@@ -5,10 +5,10 @@
   "title": "第 5 章 · 快照与截断",
   "src": {
     "file": "notebook/projects/raft/cpp/NOTES.md",
-    "sha256": "sha256:326d17460d334327b0bb7407c8da1ab0083012d0c96e131babbd2720f677e049"
+    "sha256": "sha256:dcdad7842dca3e6bfe2ed72b1aeeb67c75ec1ab14715255e44376bbda84cdde4"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "DF02.7:body.s01",
@@ -24,7 +24,7 @@
     "project": "cpp",
     "file": "NOTES.md",
     "part": 6,
-    "parts": 9,
+    "parts": 11,
     "section": "第 5 章 · 快照与截断"
   }
 }

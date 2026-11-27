@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/la/M1-LA-0402-非齐次方程组.md",
     "sha256": "sha256:6b711d33a118293d1b6b16a5c08946739d01dbd6be430f96cf944dd66379bec2"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "LA04.2:intro.s01",

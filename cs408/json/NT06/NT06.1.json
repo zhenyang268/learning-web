@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/408/net/408-NET-0601-模型.md",
     "sha256": "sha256:76ea1e9a554bc9195f49f8c04966389e6760bbf2ef4d8d9a764768affe035452"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "NT06.1:intro.s01",

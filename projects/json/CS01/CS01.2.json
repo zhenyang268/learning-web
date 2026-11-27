@@ -7,8 +7,8 @@
     "file": "notebook/projects/csapp/NOTES.md",
     "sha256": "sha256:fc656798fb3ee41c4155506b28801842a9cce805c8792f61500942a494e4a254"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CS01.2:intro.s01",

@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/la/M1-LA-0602-正定判定.md",
     "sha256": "sha256:1b697c6a3c4a2ba1fe1a403fff6ff3b36f5b1c21e6bec9842dce3a260e524bba"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "LA06.2:intro.s01",

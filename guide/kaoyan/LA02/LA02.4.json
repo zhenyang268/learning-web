@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0204.md",
     "talkSha": "bf4e5fd6a4e6",
     "unit": "kaoyan/json/LA02/LA02.4.json",
-    "unitSha": "622336a0092f"
+    "unitSha": "0702d8e704e9"
   },
   "fixes": [
     "talk 的「整行乘倍数、一行加上另一行的倍数」按 unit 考法 1 的术语写成初等行变换，并把左行右列落到 $PA$、$AP$ 两个位置",

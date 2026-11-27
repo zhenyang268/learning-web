@@ -7,8 +7,8 @@
     "file": "notebook/projects/codedesign/strategy/NOTES.md",
     "sha256": "sha256:9385cbf03096266650a90e6a789141473e73129972b6500ed6fd52ba9532618f"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CD05.5:body.s01",

@@ -5,10 +5,10 @@
   "title": "8 色彩管线与输出",
   "src": {
     "file": "notebook/projects/cg/rasterizer/NOTES.md",
-    "sha256": "sha256:189bc6c94f641497f4bb86840d0f7a71d0db09d22e543b7b83b04decf76debf5"
+    "sha256": "sha256:de874b66a2f53923c40e569e01f2da07a403946915a32a78934e1abfd597a02f"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "GX01.11:body.s01",
@@ -24,7 +24,7 @@
     "project": "rasterizer",
     "file": "NOTES.md",
     "part": 10,
-    "parts": 12,
+    "parts": 13,
     "section": "8 色彩管线与输出"
   }
 }

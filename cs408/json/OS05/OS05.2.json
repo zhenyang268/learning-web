@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/408/os/408-OS-0502-设备独立软件.md",
     "sha256": "sha256:59762bfc29802ce6677dedf2aac8d9518ecd55f060baad2650750c5d3091321c"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "OS05.2:intro.s01",

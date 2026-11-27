@@ -7,8 +7,8 @@
     "file": "notebook/projects/parallel/OUTLINE.md",
     "sha256": "sha256:41c39af65b0408fe2d4ff522584122e11063b2148c893f63efe17a436e5f46b0"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "LG00.1:intro.s01",

@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/408/net/408-NET-0403-IPv4-地址与子网.md",
     "sha256": "sha256:53584a42195a0ca3e289df5a70cae8909588be8fbc35e735e64fdd8e6e677ea7"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "NT04.3:intro.s01",

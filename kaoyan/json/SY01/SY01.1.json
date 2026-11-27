@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/syllabus/tiers.md",
     "sha256": "sha256:45786a0b8f4c4472ca167f16d60e517aa8cb41f0f24103f25b9c65b1d7d80f22"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "SY01.1:intro.s01",

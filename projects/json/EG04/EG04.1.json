@@ -7,8 +7,8 @@
     "file": "notebook/projects/eng/system-design/OUTLINE.md",
     "sha256": "sha256:647e1ea542807781b04c534b2d308eaec60d61e3eeaa21b0a324d353b2381c95"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "EG04.1:body.s01",

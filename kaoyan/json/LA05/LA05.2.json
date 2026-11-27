@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/la/M1-LA-0502-相似对角化.md",
     "sha256": "sha256:9954b15f0f1d11dd0f448dfa938b8d3a0a435fa6b262bc061b2abf51b2844303"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "LA05.2:intro.s01",

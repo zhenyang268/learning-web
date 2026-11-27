@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/hs/M1-HS-0703-傅里叶级数.md",
     "sha256": "sha256:19eebefac2434af07139dcb151dc8d16ab15cb907d3210bfd6cc4b4fc008e674"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "HS07.3:intro.s01",

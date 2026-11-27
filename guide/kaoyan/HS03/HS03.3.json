@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-HS-0303.md",
     "talkSha": "f9fd2673699b",
     "unit": "kaoyan/json/HS03/HS03.3.json",
-    "unitSha": "3aed9c2ba20a"
+    "unitSha": "9138fd0e6d02"
   },
   "generated": {
     "model": "coding-agent",

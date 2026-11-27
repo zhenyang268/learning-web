@@ -7,8 +7,8 @@
     "file": "notebook/projects/cpu/compiler/MINI-COMPILER.md",
     "sha256": "sha256:70aef4a0f8bbe77d73612f47154822a0de126c2b4a7dfdf5f8b0f483cedbb43f"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CP04.92:intro.s01",

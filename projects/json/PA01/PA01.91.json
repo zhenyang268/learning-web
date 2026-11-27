@@ -7,8 +7,8 @@
     "file": "notebook/projects/cs149/OUTLINE.bi.md",
     "sha256": "sha256:2df5f4aaeee24db432e31273967c960d06979ad20144111607c659f91aa51f92"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "PA01.91:intro.s01",

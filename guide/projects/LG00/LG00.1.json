@@ -22,7 +22,7 @@
   "connect": "组内按十章顺序走：先执行模型，再内存层次，然后占用率与延迟隐藏，才轮到归约、扫描与矩阵乘分块，收益都用性能分析器的指标记录（LG03.1）。测量口径回到 EG03.1，硬件事实不在本组。",
   "source": {
     "unit": "projects/json/LG00/LG00.1.json",
-    "unitSha": "6768e3dd0439",
+    "unitSha": "40fd85720101",
     "note": "notebook/projects/parallel/OUTLINE.md",
     "noteSha": "41c39af65b04"
   },

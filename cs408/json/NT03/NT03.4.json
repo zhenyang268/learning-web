@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/408/net/408-NET-0304-介质访问控制.md",
     "sha256": "sha256:644869febedb6bf7246cc2f5d197220509bd2e6f00a3fc86825e0a02c1fac22a"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "NT03.4:intro.s01",

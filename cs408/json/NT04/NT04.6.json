@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/408/net/408-NET-0406-网络层设备.md",
     "sha256": "sha256:262946a96817363a91f2dc6e587481e27d0c78637a67543f8b57ea82d049fb2f"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "NT04.6:intro.s01",

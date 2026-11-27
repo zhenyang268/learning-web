@@ -7,8 +7,8 @@
     "file": "notebook/projects/discrete-math/NOTES.md",
     "sha256": "sha256:ce5e8b7b7448da96cd78f9c2b7bbf459e68cc35a1eb39be08d591e88dcde8d03"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "DX01.2:body.s01",

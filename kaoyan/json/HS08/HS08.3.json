@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/hs/M1-HS-0803-常系数线性方程.md",
     "sha256": "sha256:3e16f33587035bd451e8cbbe225de7dcbe9d62c54c974efcfe82909de96539da"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "HS08.3:intro.s01",

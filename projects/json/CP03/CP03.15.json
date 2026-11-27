@@ -5,10 +5,10 @@
   "title": "附录 A 判据表模板（每个改动都要填）",
   "src": {
     "file": "notebook/projects/cpu/riscv-core/NOTES.md",
-    "sha256": "sha256:c3709d99d3e32a895466f2c6fe463aee88617e6b68baa967fec70de3527f952c"
+    "sha256": "sha256:e96e87d41f87f01f5162264b8035add728d201db7833620e3a346b3e1f1289d5"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CP03.15:body.s01",

@@ -7,8 +7,8 @@
     "file": "notebook/projects/ai/OUTLINE.md",
     "sha256": "sha256:29a2047c3e1b490dea4a8ac56ff761ab6f871f940c518e7ae921e4510a3ccc17"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "AI01.1:body.s01",

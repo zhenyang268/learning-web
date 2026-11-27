@@ -7,8 +7,8 @@
     "file": "notebook/projects/parallel/cuda/NOTES.md",
     "sha256": "sha256:d28750e42e41e2d9683a44653a40e2a9685b4209ef050c102a3c1599a73d9c81"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "LG03.2:body.s01",

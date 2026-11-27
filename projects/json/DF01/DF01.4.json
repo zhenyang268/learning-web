@@ -7,8 +7,8 @@
     "file": "notebook/projects/raft/go-lab/NOTES.md",
     "sha256": "sha256:b18216ee2836e911aa1713889307c68af193bafb789b231d240ef7cd3c7272f5"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "DF01.4:body.s01",

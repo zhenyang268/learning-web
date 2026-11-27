@@ -7,8 +7,8 @@
     "file": "notebook/projects/raft/NOTES.md",
     "sha256": "sha256:76ac62a602ab5b84a3446b929e1affd827a04a93365a0a75c804d24547445d4f"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "DF00.5:body.s01",

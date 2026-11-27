@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/408/co/408-CO-0303-主存与-CPU-连接.md",
     "sha256": "sha256:080e4bf10c3a19b5a34d901c9879fab3f244f141715b78a0aa807c18adfd0373"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CO03.3:intro.s01",

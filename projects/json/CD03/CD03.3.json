@@ -7,8 +7,8 @@
     "file": "notebook/projects/codedesign/associate/NOTES.md",
     "sha256": "sha256:e0db903589e1db91f8182938a950d92b9fae2fe4c4114f0ef37a9cbf2c768d75"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CD03.3:body.s01",

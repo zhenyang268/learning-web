@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/quick/408-ds.md",
     "sha256": "sha256:3641e20bba9b58db66db9c6eda16b0c926899c554ce835ce4ee1883d34df2fe9"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "QK01.1:body.s01",

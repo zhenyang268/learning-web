@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/ps/M1-PS-0801-两类错误与流程.md",
     "sha256": "sha256:9185efad8867af6a9e2e03d55745f7db5e51da1f371cd08fc4910ac9dc584b1a"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "PS08.1:intro.s01",

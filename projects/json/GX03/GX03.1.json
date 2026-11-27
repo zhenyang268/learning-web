@@ -7,8 +7,8 @@
     "file": "notebook/projects/cg/geometry-anim/OUTLINE.md",
     "sha256": "sha256:c4154f83a4369d3cf770420200285d04c690d37c2d2b8f855f710c9f2f74578d"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "GX03.1:body.s01",

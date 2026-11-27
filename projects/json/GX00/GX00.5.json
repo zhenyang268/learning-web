@@ -5,10 +5,10 @@
   "title": "2 跨项目追问（面试官会怎么把两条线串起来问）",
   "src": {
     "file": "notebook/projects/cg/NOTES.md",
-    "sha256": "sha256:373aa8c10be69fc1a7bb6ebad51cb94834d59ff1f1b4b13e3d95cf914c7c764a"
+    "sha256": "sha256:a03f4e553054bf6554244ce273a528c983072e21ca95e3cb4ab17864bb59f736"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "GX00.5:body.s01",
@@ -23,7 +23,7 @@
     "group": "cg",
     "file": "NOTES.md",
     "part": 4,
-    "parts": 7,
+    "parts": 8,
     "section": "2 跨项目追问（面试官会怎么把两条线串起来问）"
   }
 }

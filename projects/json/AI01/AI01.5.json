@@ -7,8 +7,8 @@
     "file": "notebook/projects/ai/NOTES.md",
     "sha256": "sha256:1cf4e0aa160c61aa9f87967082eee26c05a0f005a45a9f5b367ba822c50b3d15"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "AI01.5:body.s01",

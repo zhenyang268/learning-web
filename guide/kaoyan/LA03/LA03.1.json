@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0301.md",
     "talkSha": "6f164a82ee69",
     "unit": "kaoyan/json/LA03/LA03.1.json",
-    "unitSha": "e579b044a049"
+    "unitSha": "b253b92cf53b"
   },
   "fixes": [
     "talk 的「按列拼还是按行拼」一句按 unit 考法 1 补上「按列拼、行变换不改变列向量组之间的线性关系」这一依据",

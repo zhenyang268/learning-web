@@ -7,8 +7,8 @@
     "file": "notebook/projects/cpu/cpu-microarchitecture/NOTES.md",
     "sha256": "sha256:b1539a87a7849b9ecba5e0bf6800be550395ec0b2c83652efc9050ba7e9db83f"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CP02.7:body.s01",

@@ -7,8 +7,8 @@
     "file": "notebook/projects/codedesign/metrics/NOTES.md",
     "sha256": "sha256:d8b24f8c6dad9fdb7bbfd0bdd24df2e50300ae3ff328a1f7b6612905cc9005aa"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CD01.2:intro.s01",

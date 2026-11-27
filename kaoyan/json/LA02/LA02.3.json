@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/la/M1-LA-0203-秩.md",
     "sha256": "sha256:481f50451befc1bac31b46c3c02a563ad1ba22f63dcb9c78edac8d5686ba45cd"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "LA02.3:intro.s01",

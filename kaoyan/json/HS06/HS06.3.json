@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/hs/M1-HS-0603-曲线积分.md",
     "sha256": "sha256:bcb0cc2eeda208ec0bce2a76e2729edf774c78230f833362c4c112531fc2001a"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "HS06.3:intro.s01",

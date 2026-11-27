@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/exam/真题/2017.md",
     "sha256": "sha256:bc3736a26c0a0619a3156f098b3087c3d98d7b7be05bccd0c94c2831e22276ac"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "EX17.1:intro.s01",

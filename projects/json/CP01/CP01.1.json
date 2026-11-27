@@ -7,8 +7,8 @@
     "file": "notebook/projects/cpu/asm-link-arch/OUTLINE.md",
     "sha256": "sha256:c2cb1f89d4ea6f824dc98be161cdc393a609a81e4c15cc5768f15e3f369f4256"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CP01.1:body.s01",

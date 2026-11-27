@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/hs/M1-HS-0701-数项级数判敛.md",
     "sha256": "sha256:a9a9aa3d2a2fb923d0fdd695e34dae657f2d65fafe8426c286267037d9c52f28"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "HS07.1:intro.s01",

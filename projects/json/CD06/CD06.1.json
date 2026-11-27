@@ -7,8 +7,8 @@
     "file": "notebook/projects/codedesign/library/OUTLINE.md",
     "sha256": "sha256:a8fd5d3f391a45246cf58a0fec56b0b08c923a301a4af3bee30bf13faf3a5afa"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CD06.1:intro.s01",

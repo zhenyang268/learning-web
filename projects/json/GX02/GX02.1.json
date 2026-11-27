@@ -7,8 +7,8 @@
     "file": "notebook/projects/cg/raytrace/OUTLINE.md",
     "sha256": "sha256:3be04216527ba8788e80b57e282b032fa14fb385387307d6278b8957a4891426"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "GX02.1:body.s01",

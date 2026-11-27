@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0302.md",
     "talkSha": "869615d68769",
     "unit": "kaoyan/json/LA03/LA03.2.json",
-    "unitSha": "d9ab7df15cd2"
+    "unitSha": "c5208f713020"
   },
   "fixes": [
     "talk 的「后一组拼的矩阵除以先一组拼的矩阵」改成 unit 考法 3 的 $C=A^{-1}B$，方向以 Definition 式 $(\\beta_1,\\dots,\\beta_n)=(\\alpha_1,\\dots,\\alpha_n)C$ 为准",

@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/math1/ps/M1-PS-0701-矩估计与最大似然.md",
     "sha256": "sha256:0cf6e4cad136008680ee6e45ad1a493f05fa4f0c20cce3082b05c1da4ec21163"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "PS07.1:intro.s01",

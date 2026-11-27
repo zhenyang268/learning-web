@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/408/net/408-NET-0404-分片与配套协议.md",
     "sha256": "sha256:be5994b25ac96558603e119054d2ebee94390073bb317d9c068d1fdaa0db0460"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "NT04.4:intro.s01",

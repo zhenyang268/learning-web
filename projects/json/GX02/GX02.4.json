@@ -5,10 +5,10 @@
   "title": "1 Ray 与求交基础",
   "src": {
     "file": "notebook/projects/cg/raytrace/NOTES.md",
-    "sha256": "sha256:ddd0564d84493eff25a8d3e1589f3eb594df2cf1fa226f2cb15f85b7b0bb1c87"
+    "sha256": "sha256:630cff6b4430d5f5b65dfd6966fd63aadafa90efc24fc9c401c2052eda64f8af"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "GX02.4:body.s01",

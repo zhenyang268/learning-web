@@ -7,8 +7,8 @@
     "file": "notebook/kaoyan/note/408/co/408-CO-0601-总线概述.md",
     "sha256": "sha256:dfa3cbad7e725ab0d0b9c79ac8caa098aad68e5712f8368074021e67b7fd1193"
   },
-  "notebook_commit": "118b0a21e76a2d70430ccc2249d7e571aa115604",
-  "notebook_dirty": false,
+  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "CO06.1:intro.s01",

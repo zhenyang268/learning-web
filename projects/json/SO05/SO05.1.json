@@ -7,8 +7,8 @@
     "file": "notebook/projects/os/security/OUTLINE.md",
     "sha256": "sha256:e931c5bc812597769aca77c89e7d6909e072647ccae6e0f6860ce1b18da17bf7"
   },
-  "notebook_commit": "529acb5dbd24b13df9a758635d66ebe212054e32",
-  "notebook_dirty": false,
+  "notebook_commit": "3a835ce391808d43fb33b8e7fa5674f74cebc8ec",
+  "notebook_dirty": true,
   "entries": [
     {
       "id": "SO05.1:intro.s01",
