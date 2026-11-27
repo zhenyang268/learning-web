@@ -78,6 +78,24 @@ const esc = (s: unknown): string =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+/**
+ * 换篇复位滚动。
+ *
+ * 朗读版是文档流（window 一条滚动条），hash 路由本身不归零；内容又分两次落盘
+ * （先「载入中…」再正文），所以同步复位一次、下一帧再复位一次 —— 正文替换后
+ * 文档高度先缩后涨，浏览器会把旧的 scrollY 夹到新的最大值上，只在同步那一发
+ * 复位会被夹回来（用户实测「打开下一篇直接落在结尾」）。
+ */
+function resetScroll(): void {
+  window.scrollTo(0, 0);
+  elDoc.scrollTop = 0;
+  // rAF 不是所有宿主都有（jsdom 在非 visual 模式下就没有）：缺了只少一次补正，
+  // 不能因为一个调度 API 让整篇载入失败。
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  }
+}
+
 /** 读一个 json：快照走内联表，dev 走 fetch。 */
 async function loadJson<T>(path: string): Promise<T> {
   const pack = window.__readingPack;
@@ -166,13 +184,16 @@ async function show(
       ...unit.blocks.map(blockHtml),
     ].join('');
     document.title = `${unit.title} · 朗读版`;
-    window.scrollTo(0, 0);
+    resetScroll();
   } catch (err) {
     elDoc.innerHTML = `<p class="bad">载入失败：${esc((err as Error).message)}</p>`;
   }
 }
 
 async function boot(): Promise<void> {
+  // 浏览器默认会在 hash 回退/前进时恢复上次滚动位置；这里所有复位都由 resetScroll 负责，
+  // 交给浏览器的自动恢复只会把「上一篇的结尾」搬到下一篇（实测过的问题）。
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (window.__readingFatal) {
     elDoc.innerHTML = `<p class="bad">${esc(window.__readingFatal)}</p>`;
     return;

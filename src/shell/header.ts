@@ -209,6 +209,7 @@ export function renderHeader(host: HTMLElement, model: HeaderModel): void {
   if (!searchEl || !host.contains(searchEl)) {
     host.innerHTML = `
       <div class="logo">learning-web</div>
+      <button class="navtoggle" type="button" data-navtoggle="1" aria-controls="sidebar" aria-expanded="true" aria-label="目录：显示或收起左侧目录" title="目录：显示或收起左侧目录（M）"><span aria-hidden="true">▤</span><span class="navtoggle-txt">目录</span></button>
       <label class="domnav" title="域 / 进度：展开可跳到任意域或索引章">
         <span class="dnv-ico" aria-hidden="true">☰</span>
         <span class="dnv-txt"></span>

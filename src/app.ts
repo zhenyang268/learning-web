@@ -101,6 +101,83 @@ const elReader = document.getElementById('reader')!;
 const elAside = document.getElementById('aside')!;
 const elOverlay = document.getElementById('overlay-root')!;
 
+/* ------------------------------------------------------------ 目录开合（桌面折叠 / 窄屏抽屉） */
+
+/**
+ * 三栏布局在窄屏会退化成单列，`nav` 直接压在正文上面 —— 一条几百行的目录
+ * 会把「第一章结尾」推到几屏之外。所以窄屏改成抽屉：默认收起、按「目录」滑出，
+ * 桌面则回到原三栏，只是把左栏让给正文。
+ *
+ * 两套状态只用两个类表达，互不重叠：
+ *   · 桌面：`body.nav-collapsed` = 收起（默认展开）；
+ *   · 窄屏：`body.nav-open` = 展开（默认收起，CSS 里直接 translateX 移出屏幕）。
+ * 用 `matchMedia` 而不是 `innerWidth`：旋转屏/分屏拖动时能收到 change，不用监听 resize。
+ */
+const NAV_MQ = '(max-width: 1150px)';
+// `matchMedia` 不是所有宿主都有（jsdom 验收台就没有）：缺了就按宽屏处理，
+// 抽屉在那种环境里由 CSS 断点决定，不该因为一个查询 API 让整页崩掉。
+const navMq: MediaQueryList | null =
+  typeof window.matchMedia === 'function' ? window.matchMedia(NAV_MQ) : null;
+const isNarrow = (): boolean => navMq?.matches ?? false;
+let navOpen = !isNarrow();
+
+const navBackdrop = document.createElement('div');
+navBackdrop.id = 'navbackdrop';
+navBackdrop.hidden = true;
+navBackdrop.addEventListener('click', () => setNavOpen(false));
+document.body.appendChild(navBackdrop);
+
+// 抽屉开着时顶栏被遮罩盖住，需要一颗自己的关闭键（不放进 #sidebar：侧栏整块重建会把它冲掉）
+const navClose = document.createElement('button');
+navClose.type = 'button';
+navClose.id = 'navclose';
+navClose.setAttribute('data-navtoggle-mobile', '1');
+navClose.setAttribute('aria-label', '收起目录');
+navClose.textContent = '×';
+document.body.appendChild(navClose);
+
+function setNavOpen(open: boolean): void {
+  navOpen = open;
+  const narrow = isNarrow();
+  document.body.classList.toggle('nav-open', narrow && open);
+  document.body.classList.toggle('nav-collapsed', !narrow && !open);
+  navBackdrop.hidden = !(narrow && open);
+  document
+    .querySelectorAll<HTMLElement>('[data-navtoggle], [data-navtoggle-mobile]')
+    .forEach((b) => b.setAttribute('aria-expanded', String(open)));
+}
+
+function toggleNav(): void {
+  setNavOpen(!navOpen);
+}
+
+if (navMq) {
+  const onMqChange = (): void => setNavOpen(!isNarrow());
+  if (typeof navMq.addEventListener === 'function') navMq.addEventListener('change', onMqChange);
+  // Safari 13 只有 addListener，没有 addEventListener
+  else (navMq as unknown as { addListener?: (cb: () => void) => void }).addListener?.(onMqChange);
+}
+
+/**
+ * 换页复位滚动位置。
+ *
+ * 为什么需要：正文是文档流（不是 `#reader` 自身滚动），window 只有一条滚动条，
+ * hash 路由切换**不会**自动归零 —— 在上一单元读到结尾、点下一个，新页面直接落在
+ * 同一偏移上（用户实测）。只在**代号变化**时复位：`ensure()` 载入完成会再跑一次
+ * `apply()`，那是同一页，不能把人拽回顶部。
+ */
+let scrollOwner: string | null = null;
+function resetRouteScroll(code: string): void {
+  if (scrollOwner === code) return;
+  scrollOwner = code;
+  window.scrollTo(0, 0);
+  elReader.scrollTop = 0;
+  // 目录在桌面是独立滚动区、窄屏是抽屉：换页也回顶，随后由侧栏自己把当前行带进视口
+  elSidebar.scrollTop = 0;
+  const box = elSidebar.querySelector<HTMLElement>('.box');
+  if (box) box.scrollTop = 0;
+}
+
 
 /**
  * 数据分两层：
@@ -975,6 +1052,9 @@ function prefetch(code: string): void {
 
 function apply(): void {
   const code = currentCode();
+  resetRouteScroll(code);
+  // 窄屏抽屉只是导航：选完就该让出正文（桌面不受影响）
+  if (isNarrow() && navOpen) setNavOpen(false);
   refreshChrome();
   if (code === 'graph') {
     docView('graph');
@@ -1259,6 +1339,9 @@ function scopeOfProbeKey(key: string): string {
 }
 
 export async function boot(subject: Subject = MATH): Promise<void> {
+  // 滚动复位由 resetRouteScroll 统一负责；交给浏览器的历史恢复会把
+  // 「上一篇读到结尾」的偏移搬到下一篇（用户实测的共用滚动条问题）。
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   current = subject;
   // 域表随学科切换（英语一要为撞车前缀 `NT` 重新裁决）。必须在任何
   // `domainOf`/`groupOf`/`domainRank` 调用之前设置 —— boot 之后才有渲染。
@@ -1312,6 +1395,13 @@ export async function boot(subject: Subject = MATH): Promise<void> {
 }
 
 document.addEventListener('click', (ev) => {
+  // 目录开合：顶栏按钮与窄屏抽屉里的同一颗按钮都走这里（纯状态切换，不改 hash）
+  const navBtn = (ev.target as HTMLElement).closest<HTMLElement>('[data-navtoggle], [data-navtoggle-mobile]');
+  if (navBtn) {
+    ev.preventDefault();
+    toggleNav();
+    return;
+  }
   // 五站互链里的**当前站**不自跳（`aria-current` + `data-current`）。
   // 只拦当前站：别的站是真链接，file:// 与 dev 都由浏览器整页跳转完成，
   // 不经过任何路由代码（这也是 standalone 快照能互链的原因）。
@@ -1378,6 +1468,20 @@ document.addEventListener('kb:mastery', (ev) => {
   refreshMasteryLight(scope);
 });
 document.addEventListener('keydown', (ev) => {
+  // 窄屏抽屉：Esc 先关抽屉，再谈「文档页回程」——两件事都绑 Esc 时，抽屉最该先让开
+  if (ev.key === 'Escape' && navOpen && isNarrow()) {
+    ev.preventDefault();
+    setNavOpen(false);
+    return;
+  }
+  // 目录开关的键盘入口（在输入框里打字不算）
+  if ((ev.key === 'm' || ev.key === 'M') && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+    const t = ev.target as HTMLElement | null;
+    if (t?.closest('input, textarea, select, [contenteditable]')) return;
+    ev.preventDefault();
+    toggleNav();
+    return;
+  }
   // Esc 从「总纲 / 路线」文档页回到上一个阅读单元（2026-11）：
   // 这两个页面是从顶栏进去的，窄屏顶栏按钮收起后如果没有回程键，
   // 用户只能用浏览器后退 —— 键盘用户尤其需要一条明文出口。

@@ -2712,3 +2712,132 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
+/* ============================ 目录开合（2026-11-27） ============================
+ *
+ * 两个诉求来自同一处：左栏在**窄屏会压到正文上面**（≤1150 单列，整条目录
+ * 排在正文之前，等于每换一个单元都要先滚过几百行）。
+ *
+ * 状态用两个类，各自只在一个断点生效 —— 不合并成一个类，是因为「默认」在两处相反：
+ *   · 桌面 `body.nav-collapsed`：收起左栏（默认展开），正文与右栏吃掉整行；
+ *   · 窄屏 `body.nav-open`：抽屉滑出（默认收起），带遮罩与关闭键。
+ * 这样 CSS 里不必写 `:not(.x)` 的反向条件，也不依赖 JS 初始化时机来避免首屏闪烁。
+ */
+
+.navtoggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--tx2);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.navtoggle:hover {
+  color: var(--tx);
+  border-color: var(--line2);
+}
+
+.navtoggle[aria-expanded='false'] {
+  color: var(--tx3);
+}
+
+/* 390 视口顶栏已经住着 logo / 域下拉 / 换站 / 搜索，目录只留图标；
+   文字仍在 DOM 里（aria-label 兜底），不是只有视觉隐藏的失焦按钮。 */
+@media (max-width: 700px) {
+  .navtoggle {
+    padding: 5px 9px;
+  }
+
+  .navtoggle-txt {
+    display: none;
+  }
+}
+
+/* 桌面：收起左栏 */
+body.nav-collapsed main {
+  grid-template-columns: minmax(0, 1fr) 285px;
+}
+
+body.nav-collapsed nav {
+  display: none;
+}
+
+/* 遮罩与关闭键：只在窄屏抽屉打开时出现 */
+#navbackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(6, 9, 18, .5);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+}
+
+#navbackdrop[hidden] {
+  display: none;
+}
+
+#navclose {
+  display: none;
+}
+
+@media (max-width: 1150px) {
+  /* 窄屏：目录本身就是抽屉，默认移出屏幕 */
+  nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(86vw, 340px);
+    z-index: 60;
+    margin: 0;
+    padding: 12px 12px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--panel-solid);
+    border-right: 1px solid var(--line);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .38);
+    transform: translateX(-102%);
+    transition: transform .22s ease;
+  }
+
+  /* 抽屉里不再需要「限高 + 自身滚动」那一层：外层已经是滚动宿主 */
+  nav .box {
+    max-height: none;
+    overflow: visible;
+  }
+
+  body.nav-open nav {
+    transform: none;
+  }
+
+  /* 抽屉开着时锁住正文滚动，避免背后的长页面跟着动 */
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  body.nav-open #navclose {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    z-index: 61;
+    top: 10px;
+    left: calc(min(86vw, 340px) - 44px);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line2);
+    background: var(--panel-solid);
+    color: var(--tx2);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+

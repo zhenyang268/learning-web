@@ -179,6 +179,29 @@ async function mount(bundleJs, opts = {}) {
   dom.window.__guideRoot = GUIDE_ROOT;
   dom.window.__guideDir = path.join(ROOT, GUIDE_ROOT);
   if (opts.mutate) dom.window.__mutate = opts.mutate;
+  // 滚动复位断言用：jsdom 没有布局，`scrollTo` 是空实现，换成记录器。
+  // 只记录入参，不影响任何布局断言（jsdom 本来就不排版）。
+  dom.window.__scrolls = [];
+  dom.window.scrollTo = (...args) => {
+    dom.window.__scrolls.push(args);
+  };
+  // 窄屏分支：jsdom 没有 matchMedia，注入一个恒 true 的最小实现。
+  // 应用侧只看 `.matches`，所以这个桩足够覆盖抽屉的默认收起/滑出/自动收起三条路径。
+  if (opts.narrow) {
+    const mql = (q) => ({
+      matches: true,
+      media: q,
+      onchange: null,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      dispatchEvent() {
+        return false;
+      },
+    });
+    dom.window.matchMedia = mql;
+  }
   const t0 = Date.now();
   dom.window.eval(bundleJs);
   // 启动是异步的：索引 → 目标单元按需拉取 → 渲染。等渲染真出现（而不是固定 sleep）
@@ -912,6 +935,77 @@ async function runRace(bundleJs, codeA, codeB) {
   check(`切到重单元后首卡就位（红线 ≤${red.first}ms）`, firstMs > 0 && firstMs <= red.first, `${firstMs}ms`);
   check(`切到重单元后全部卡片就绪（红线 ≤${red.ready}ms）`, readyMs > 0 && readyMs <= red.ready, `${readyMs}ms`);
   dom.window.close();
+}
+
+/* --------------------------------------------- 目录开合与换页滚动复位 */
+
+/**
+ * 两个用户实测的问题各配一条断言：
+ *   1. 左栏不可收起 —— 窄屏单列时整条目录压在正文前面；
+ *   2. 换页共用滚动条 —— hash 路由不归零，点下一篇直接落在上一篇的偏移上。
+ *
+ * 宽屏与窄屏各 mount 一次：窄屏靠注入的 `matchMedia`（恒 true）模拟，
+ * 应用侧只读 `.matches`，这个桩能覆盖「默认收起 / 点开 / 选中后自动收起」三条路径。
+ */
+async function runNavChrome(bundleJs, codeA, codeB) {
+  console.log('\n10) 目录开合与换页滚动复位');
+
+  // ── 宽屏：默认展开，点一次收起，换页复位滚动
+  {
+    const dom = await mount(bundleJs, { hash: codeA, timeout: 5000 });
+    const d = dom.window.document;
+    const btn = d.querySelector('[data-navtoggle]');
+    check('顶栏有目录开关（data-navtoggle）', !!btn);
+    check('宽屏默认展开（aria-expanded=true）', btn?.getAttribute('aria-expanded') === 'true',
+      btn?.getAttribute('aria-expanded'));
+    check('宽屏默认不叠 nav-collapsed', !d.body.classList.contains('nav-collapsed'));
+
+    btn?.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+    check('点一次：宽屏收起（nav-collapsed + aria-expanded=false）',
+      d.body.classList.contains('nav-collapsed') && btn?.getAttribute('aria-expanded') === 'false',
+      String(d.body.className));
+    btn?.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+    check('再点一次：恢复展开', !d.body.classList.contains('nav-collapsed'));
+
+    // 换页复位：清空记录 → 切到另一单元 → 必须调用过 scrollTo(0,0)
+    dom.window.__scrolls.length = 0;
+    dom.window.location.hash = `#/${codeB}`;
+    const reader = d.getElementById('reader');
+    const t0 = Date.now();
+    while (Date.now() - t0 < 5000) {
+      if (textOf(reader.querySelector('.pagehead h1')).includes(codeB)) break;
+      await sleep(5);
+    }
+    const calls = dom.window.__scrolls;
+    check('换到另一单元会复位滚动（scrollTo(0,0) 被调用）',
+      calls.some((a) => a[0] === 0 && a[1] === 0), JSON.stringify(calls.slice(0, 3)));
+    dom.window.close();
+  }
+
+  // ── 窄屏：默认收起，点开是抽屉 + 遮罩，选中单元后自动收起
+  {
+    const dom = await mount(bundleJs, { hash: codeA, timeout: 5000, narrow: true });
+    const d = dom.window.document;
+    const btn = d.querySelector('[data-navtoggle]');
+    const backdrop = d.getElementById('navbackdrop');
+    check('窄屏默认收起（无 nav-open）', !d.body.classList.contains('nav-open'));
+    check('窄屏默认遮罩隐藏', backdrop?.hidden === true, String(backdrop?.hidden));
+
+    btn?.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+    check('窄屏点开：nav-open + 遮罩出现',
+      d.body.classList.contains('nav-open') && backdrop?.hidden === false,
+      `${d.body.className} hidden=${String(backdrop?.hidden)}`);
+
+    dom.window.location.hash = `#/${codeB}`;
+    const reader = d.getElementById('reader');
+    const t0 = Date.now();
+    while (Date.now() - t0 < 5000) {
+      if (textOf(reader.querySelector('.pagehead h1')).includes(codeB)) break;
+      await sleep(5);
+    }
+    check('窄屏选中单元后抽屉自动收起', !d.body.classList.contains('nav-open'), String(d.body.className));
+    dom.window.close();
+  }
 }
 
 /* ------------------------------------------- standalone 单文件快照验收 */
@@ -1700,6 +1794,9 @@ async function main() {
     console.log(`\n分帧挂载并发检验：${heaviest[0]} → ${heaviest[1]}（不等待即切走）`);
     await runRace(bundleJs, heaviest[0], heaviest[1]);
   }
+
+  // 目录开合与换页滚动复位：只在多单元运行时跑（否则没有「换页」可验）
+  if (codes.length >= 2) await runNavChrome(bundleJs, codes[0], codes[1]);
 
   // 代码文本 vs 数学定界符：只在工程线跑（shell/awk 片段是那边文档的常态）。
   // 放在单元断言之后、快照之前 —— 它验的是渲染层不变式，与具体单元无关。
