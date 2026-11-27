@@ -990,6 +990,10 @@ async function runNavChrome(bundleJs, codeA, codeB) {
     const backdrop = d.getElementById('navbackdrop');
     check('窄屏默认收起（无 nav-open）', !d.body.classList.contains('nav-open'));
     check('窄屏默认遮罩隐藏', backdrop?.hidden === true, String(backdrop?.hidden));
+    // 抽屉从顶栏下沿起的**前提**：高度被量出来写进变量（jsdom 无布局 → 0px 也算已写入）
+    check('顶栏高度写进 --header-h（抽屉不压顶栏的前提）',
+      /^\d+px$/.test(d.documentElement.style.getPropertyValue('--header-h')),
+      d.documentElement.style.getPropertyValue('--header-h') || '(未设置)');
 
     btn?.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
     check('窄屏点开：nav-open + 遮罩出现',

@@ -2770,9 +2770,14 @@ body.nav-collapsed nav {
 }
 
 /* 遮罩与关闭键：只在窄屏抽屉打开时出现 */
+/* 遮罩从顶栏下沿开始：顶栏（logo / 搜索 / 目录键）保持可见可点，
+   再点一次目录键就能收起 —— 否则抽屉一开，关闭键之外的入口全被盖住。 */
 #navbackdrop {
   position: fixed;
-  inset: 0;
+  top: var(--header-h, 0px);
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 55;
   background: rgba(6, 9, 18, .5);
   -webkit-backdrop-filter: blur(1.5px);
@@ -2791,7 +2796,8 @@ body.nav-collapsed nav {
   /* 窄屏：目录本身就是抽屉，默认移出屏幕 */
   nav {
     position: fixed;
-    top: 0;
+    /* 从顶栏下沿起：顶栏不参与「被盖住」的观感，也不会挡住抽屉、抽屉也挡不住它 */
+    top: var(--header-h, 0px);
     bottom: 0;
     left: 0;
     width: min(86vw, 340px);
@@ -2827,7 +2833,7 @@ body.nav-collapsed nav {
     place-items: center;
     position: fixed;
     z-index: 61;
-    top: 10px;
+    top: calc(var(--header-h, 0px) + 10px);
     left: calc(min(86vw, 340px) - 44px);
     width: 32px;
     height: 32px;

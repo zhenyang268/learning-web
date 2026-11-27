@@ -127,6 +127,24 @@ navBackdrop.hidden = true;
 navBackdrop.addEventListener('click', () => setNavOpen(false));
 document.body.appendChild(navBackdrop);
 
+/**
+ * 顶栏高度写进 `--header-h`：抽屉要从**顶栏下沿**起，而不是从 top:0 盖住它。
+ *
+ * 为什么必须在 JS 里量：顶栏是 sticky 且在 ≤700 会换行（390 视口实测 142px、
+ * 桌面 61px），CSS 里写死任何一个数都会在另一个断点错位。ResizeObserver 而不是
+ * 监听 resize：换行是内容变化引起的，窗口尺寸不一定变。
+ */
+function syncHeaderHeight(): void {
+  const h = Math.round(elHeader.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--header-h', `${h}px`);
+}
+syncHeaderHeight();
+if (typeof ResizeObserver === 'function') {
+  new ResizeObserver(syncHeaderHeight).observe(elHeader);
+} else {
+  window.addEventListener('resize', syncHeaderHeight);
+}
+
 // 抽屉开着时顶栏被遮罩盖住，需要一颗自己的关闭键（不放进 #sidebar：侧栏整块重建会把它冲掉）
 const navClose = document.createElement('button');
 navClose.type = 'button';
