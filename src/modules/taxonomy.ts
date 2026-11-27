@@ -250,10 +250,24 @@ export const DOMAINS: Domain[] = [
     legacyChapters: [],
   },
   {
+    id: 'AL',
+    group: 'project',
+    label: '算法能力',
+    blurb: '实现边界体检 / 题型识别 / 代价曲线（复用 benchmark 的 case 口径）',
+    legacyChapters: [],
+  },
+  {
     id: 'SO',
     group: 'project',
     label: '操作系统项目',
     blurb: 'linux-api / xv6 / kernel-compare / drivers / security / virtualization',
+    legacyChapters: [],
+  },
+  {
+    id: 'NW',
+    group: 'project',
+    label: '网络协议栈',
+    blurb: '驱动环 / ARP·IP / UDP / TCP / 拥塞控制',
     legacyChapters: [],
   },
   {

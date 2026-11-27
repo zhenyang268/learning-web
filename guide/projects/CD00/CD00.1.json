@@ -22,7 +22,7 @@
   "connect": "往前先立度量，没有成本口径后面只能背结论。读法上序列与关联两族可并行（CD02.1、CD03.1），图依赖前者的队列与栈（CD04.1）。往后交给库工程与数值章（CD06.1、CD07.1）。",
   "source": {
     "unit": "projects/json/CD00/CD00.1.json",
-    "unitSha": "717a27c23524",
+    "unitSha": "b154e9def03d",
     "note": "notebook/projects/codedesign/OUTLINE.md",
     "noteSha": "95fdd88b4f56"
   },

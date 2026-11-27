@@ -479,7 +479,7 @@ def check_coverage() -> None:
     # 工程线
     docs = load_docs(ROOTS["projects"])
     leaves = [p for p in NB.glob("projects/*/*/OUTLINE.md") if "_archive" not in p.parts] + [
-        NB / "projects" / s / "OUTLINE.md" for s in ("csapp", "cs149", "database", "ai", "discrete-math")
+        NB / "projects" / s / "OUTLINE.md" for s in ("csapp", "cs149", "database", "ai", "discrete-math", "net")
     ]
     leaves = [p for p in leaves if p.exists()]
     got_outline = sum(
@@ -492,7 +492,7 @@ def check_coverage() -> None:
     groups = len(
         [
             g
-            for g in ("os", "raft", "cpu", "parallel", "codedesign", "eng", "cg")
+            for g in ("os", "raft", "cpu", "parallel", "codedesign", "eng", "cg", "algo")
             if (NB / "projects" / g / "NOTES.md").exists()
         ]
     )

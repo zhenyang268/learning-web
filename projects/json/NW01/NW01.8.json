@@ -1,0 +1,30 @@
+{
+  "schema": "doc-card/v1",
+  "code": "NW01.8",
+  "chapter": "NW01",
+  "title": "V5 拥塞控制",
+  "src": {
+    "file": "notebook/projects/net/NOTES.md",
+    "sha256": "sha256:8dde89bfee7bb2b8064339c35aec48be8831ce43b25a19b0bd0411c200d63a31"
+  },
+  "notebook_commit": "d92225270c3f06ede53e5ea038b04d45cc59a5ec",
+  "notebook_dirty": true,
+  "entries": [
+    {
+      "id": "NW01.8:body.s01",
+      "type": "extension",
+      "title": "V5 拥塞控制",
+      "level": 2,
+      "content": "### 要解决的问题\n\nV4 做到了「可靠」，但可靠有个副作用：**丢包就重传，重传加剧拥塞，拥塞导致更多丢包**。没有拥塞控制，TCP 会把网络打死。\n\n### 机制\n\n**两个窗口，取小者**：\n\n```\n发送窗口 = min(rwnd, cwnd)\n         ↑ 接收方给    ↑ 自己算\n```\n\n| 阶段 | 规则 | 触发 |\n|---|---|---|\n| 慢启动 | `cwnd` 每 RTT 翻倍 | 连接开始 |\n| 拥塞避免 | `cwnd` 每 RTT +1 | `cwnd >= ssthresh` |\n| 快速重传 | 3 个重复 ACK 立刻重发 | 收到 3 dup ACK |\n| 快速恢复 | `ssthresh = cwnd/2`，`cwnd = ssthresh + 3` | 同上 |\n| 超时 | `ssthresh = cwnd/2`，`cwnd = 1`，回慢启动 | `RTO` 到 |\n\n**为什么快速恢复是 `+3`**：因为已经收到 3 个重复 ACK，说明有 3 个包已经离开了网络，所以可以先「透支」3 个 MSS。\n\n### 最小例子\n\n```\ncwnd 随时间的锯齿（示意，RTT = 100ms）\n\ncwnd(段)\n  32 |        /\\          /\\\n     |       /  \\        /  \\\n  16 |      /    \\      /    \\\n     |     /      \\    /      \\\n   8 |    /        \\  /        \\\n     |   /          \\/          \\\n   1 |  /           丢包         丢包\n     +--------------------------------> t\n       慢启动     拥塞避免\n```\n\n**判据**：一次丢包后 `cwnd` 必须**减半**（快速恢复）或**归 1**（超时）。\n只重传不减窗 → 把 UDP 加了个 ACK，不是 TCP。\n锯齿**必须能画出来**——画不出来说明你没真的按 RTT 推进。\n\n### 面试高频问法\n\n**「拥塞控制和流控的区别？」** → 考点：两个窗口分不分得清。\n→ 答：流控防「把接收方打爆」（`rwnd`，接收方给）；拥塞控制防「把网络打爆」（`cwnd`，发送方自己算）。\n**实际发送窗口取两者最小值。** 只实现一个就是半成品。\n\n**「丢包一定是拥塞吗？」** → 考点：有没有想过无线场景。\n→ 答：不一定。无线链路的随机误码也会丢包，此时减窗是错的（链路没拥塞）。\n这就是为什么有 `TCP Westwood`/`BBR` 这类「用带宽估计代替丢包信号」的方案。**这条能答出来是加分项，说明你知道「丢包 = 拥塞」是一个假设，不是事实。**\n\n---"
+    }
+  ],
+  "meta": {
+    "kind": "project-chapter",
+    "group": "single",
+    "project": "net",
+    "file": "NOTES.md",
+    "part": 7,
+    "parts": 8,
+    "section": "V5 拥塞控制"
+  }
+}

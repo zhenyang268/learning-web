@@ -26,7 +26,7 @@
   "connect": "读侧的归因口径来自微架构那一篇（CP02.1），指令与调用边界的细节回到汇编那一篇（CP01.1）；生成什么指令序列由编译器那一头决定（CP04.1），进程与特权级留给内核那侧（SO02.1）。",
   "source": {
     "unit": "projects/json/CP03/CP03.1.json",
-    "unitSha": "6097f6ac0444",
+    "unitSha": "c891ae0cebbf",
     "note": "notebook/projects/cpu/riscv-core/OUTLINE.md",
     "noteSha": "ecbdf34d4326"
   },

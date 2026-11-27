@@ -22,7 +22,7 @@
   "connect": "先读总纲选线，再进分组总览，两处都会指向具体项目。分组层见 SO00.1、CP00.1、CD00.1、EG00.1、GX00.1 与 DF00.1；底座线可从 LG00.1 起。",
   "source": {
     "unit": "notebook/projects/README.md",
-    "unitSha": "aeac76574a15"
+    "unitSha": "6ff61a88f7c1"
   },
   "generated": {
     "model": "coding-agent",

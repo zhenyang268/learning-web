@@ -26,16 +26,24 @@ GROUP_DOMAIN = {
     "codedesign": "CD",  # 代码设计与实现：替补班底（原 langs/cpp-basics、langs/python-basics、algo）
     "eng": "EG",
     "cg": "GX",  # 与数学的 CG（图形学）区分：代号域全局唯一
+    "algo": "AL",  # 2026-11-25 复活：代码基座 + 题型题库两个叶子，bench-cases 不是两件套
 }
 
 # 代号一旦发布就固定：删叶子后组内序号会前移，这里给仍在用的章钉死旧号。
-CODE_OVERRIDE = {"parallel/cuda": "LG03"}
+CODE_OVERRIDE = {
+    "parallel/cuda": "LG03",
+    # algo 的两个叶子不在 README 的 `group/leaf/` 表里，按字典序补位；
+    # 一旦 README 以后调整顺序，代号会静默对调 —— 这里钉死（2026-11-27）。
+    "algo/algorithm": "AL01",
+    "algo/algorithm-interview": "AL02",
+}
 SINGLES = [  # README §七 的单列，各自一个域
     ("csapp", "CS"),
     ("cs149", "PA"),
     ("database", "DB"),
     ("ai", "AI"),
     ("discrete-math", "DX"),  # 与数一拔高的 DM 区分
+    ("net", "NW"),  # 与 408 的 NT（计算机网络）区分：代号域全局唯一
 ]
 EXTRA_FILE = {"OUTLINE.bi.md": "OUTLINE（英文）", "MINI-COMPILER.md": "自研编译器路线"}
 # NOTES 按 `##` 一节一页；超过这个行数且含 `###` 的节再按 `###` 拆（CSAPP §7 有 1344 行）。

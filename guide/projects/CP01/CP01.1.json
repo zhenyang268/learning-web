@@ -22,7 +22,7 @@
   "connect": "它给出的读法在后面几处复用：判断慢在哪一级结构时读的是同一条指令（CP02.1），自己写核时看编译器生成了什么（CP03.1），代码生成后指令序列怎么来的（CP04.1）。进程如何进了地址空间由 SO02.1 接续。",
   "source": {
     "unit": "projects/json/CP01/CP01.1.json",
-    "unitSha": "4f1817d64b3e",
+    "unitSha": "07b986516a64",
     "note": "notebook/projects/cpu/asm-link-arch/OUTLINE.md",
     "noteSha": "c2cb1f89d4ea"
   },

@@ -1,0 +1,30 @@
+{
+  "schema": "doc-card/v1",
+  "code": "NW01.9",
+  "chapter": "NW01",
+  "title": "附：与 `os/xv6/` B10 的分界",
+  "src": {
+    "file": "notebook/projects/net/NOTES.md",
+    "sha256": "sha256:8dde89bfee7bb2b8064339c35aec48be8831ce43b25a19b0bd0411c200d63a31"
+  },
+  "notebook_commit": "d92225270c3f06ede53e5ea038b04d45cc59a5ec",
+  "notebook_dirty": true,
+  "entries": [
+    {
+      "id": "NW01.9:body.s01",
+      "type": "extension",
+      "title": "附：与 `os/xv6/` B10 的分界",
+      "level": 2,
+      "content": "`os/xv6/OUTLINE.md` 的 B10 写着「使用面：`send/recv`／`bind`／（**若做 TCP**）可靠 + 有序」，判据「ping 通；丢包后能重传（**若做 TCP**）」\n——但它 §四 范围又写着「网络**只到驱动与一跳，不做 TCP**」。\n\n**这两处口径不一致**（`若做 TCP` vs `不做 TCP`）。本目录的处理方式：\n\n- **xv6 的 B10 保持原样，不改**（它守的是「驱动与一跳」的判据）；\n- **本目录承接「若做 TCP」那一支**，从 B10 之上继续；\n- 两边的接口就一句话：**xv6 交出一个「能收发帧」的函数，本目录从它之上开始堆协议。**\n\n`net/` 不复制 xv6 的驱动判据（`RDT`/`RDH`、环满 `-1`），只在 V1 引用它。"
+    }
+  ],
+  "meta": {
+    "kind": "project-chapter",
+    "group": "single",
+    "project": "net",
+    "file": "NOTES.md",
+    "part": 8,
+    "parts": 8,
+    "section": "附：与 `os/xv6/` B10 的分界"
+  }
+}
