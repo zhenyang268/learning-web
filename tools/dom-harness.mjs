@@ -186,7 +186,7 @@ async function mount(bundleJs, opts = {}) {
     dom.window.__scrolls.push(args);
   };
   // 窄屏分支：jsdom 没有 matchMedia，注入一个恒 true 的最小实现。
-  // 应用侧只看 `.matches`，所以这个桩足够覆盖抽屉的默认收起/滑出/自动收起三条路径。
+  // 应用侧只看 `.matches`，这个桩足够覆盖「默认收起 / 点开 / 选中后自动收起」三条路径。
   if (opts.narrow) {
     const mql = (q) => ({
       matches: true,
@@ -982,23 +982,20 @@ async function runNavChrome(bundleJs, codeA, codeB) {
     dom.window.close();
   }
 
-  // ── 窄屏：默认收起，点开是抽屉 + 遮罩，选中单元后自动收起
+  // ── 窄屏：默认收起，点开后是**文档流展开**（不覆盖正文），选中单元后自动收起
   {
     const dom = await mount(bundleJs, { hash: codeA, timeout: 5000, narrow: true });
     const d = dom.window.document;
     const btn = d.querySelector('[data-navtoggle]');
-    const backdrop = d.getElementById('navbackdrop');
     check('窄屏默认收起（无 nav-open）', !d.body.classList.contains('nav-open'));
-    check('窄屏默认遮罩隐藏', backdrop?.hidden === true, String(backdrop?.hidden));
-    // 抽屉从顶栏下沿起的**前提**：高度被量出来写进变量（jsdom 无布局 → 0px 也算已写入）
-    check('顶栏高度写进 --header-h（抽屉不压顶栏的前提）',
-      /^\d+px$/.test(d.documentElement.style.getPropertyValue('--header-h')),
-      d.documentElement.style.getPropertyValue('--header-h') || '(未设置)');
+    // 覆盖层的两类隐患（顶栏对齐、遮罩起点）随 DOM 一起消失，结构上就不可能再「叠」：
+    check('无覆盖层残留（#navbackdrop / #navclose 已移除）',
+      !d.getElementById('navbackdrop') && !d.getElementById('navclose'));
+    check('目录仍是 main 的网格子项（展开时不脱离文档流）',
+      d.getElementById('sidebar')?.parentElement === d.querySelector('main'));
 
     btn?.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
-    check('窄屏点开：nav-open + 遮罩出现',
-      d.body.classList.contains('nav-open') && backdrop?.hidden === false,
-      `${d.body.className} hidden=${String(backdrop?.hidden)}`);
+    check('窄屏点开：nav-open', d.body.classList.contains('nav-open'), String(d.body.className));
 
     dom.window.location.hash = `#/${codeB}`;
     const reader = d.getElementById('reader');
@@ -1007,7 +1004,7 @@ async function runNavChrome(bundleJs, codeA, codeB) {
       if (textOf(reader.querySelector('.pagehead h1')).includes(codeB)) break;
       await sleep(5);
     }
-    check('窄屏选中单元后抽屉自动收起', !d.body.classList.contains('nav-open'), String(d.body.className));
+    check('窄屏选中单元后目录自动收起', !d.body.classList.contains('nav-open'), String(d.body.className));
     dom.window.close();
   }
 }
@@ -1032,6 +1029,13 @@ async function runStandalone(subj) {
   check('无 <script src> / <link href>（零外部请求）',
     !/<(script|link)[^>]*(src|href)=/.test(html));
   check('无外部 url() 引用（字体已 base64 内联）', !/url\((?!data:|#)/.test(html));
+  // 目录开合的选择器必须限定到 `#sidebar`：页面里还有第二个 `<nav>`（顶栏 `.sitenav`），
+  // 裸 `nav` 会把那排站内链接一起改成 fixed/block —— 700–1150 时它变成浮层压在正文上，
+  // 开目录时又被 display:block 拉出来（2026-11-28 用户实测的「重叠 / 时好时坏」）。
+  check('目录开合选择器限定 #sidebar（不波及顶栏 .sitenav）',
+    /body\.nav-open #sidebar/.test(html) &&
+      !/body\.nav-(open|collapsed) nav[\s,{]/.test(html),
+    /body\.nav-(open|collapsed) nav[\s,{]/.test(html) ? '存在裸 nav 选择器，会命中 .sitenav' : '');
   // 2026-10-30 起数据是 gzip+base64 块（原先 9.7MB 明文内联，解析太贵）
   check('数据已内联（gzip base64 块存在）',
     /window\.__kbPayload\s*=\s*"[A-Za-z0-9+/=]{5000,}"/.test(html),

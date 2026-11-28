@@ -2719,8 +2719,9 @@ input:focus-visible {
  *
  * 状态用两个类，各自只在一个断点生效 —— 不合并成一个类，是因为「默认」在两处相反：
  *   · 桌面 `body.nav-collapsed`：收起左栏（默认展开），正文与右栏吃掉整行；
- *   · 窄屏 `body.nav-open`：抽屉滑出（默认收起），带遮罩与关闭键。
- * 这样 CSS 里不必写 `:not(.x)` 的反向条件，也不依赖 JS 初始化时机来避免首屏闪烁。
+ *   · 窄屏 `body.nav-open`：目录回到文档流里（默认收起），正文整体下移。
+ * 两种形态**都不覆盖正文**：浮层要同时对齐顶栏高度、遮罩起点、滚动锁，
+ * 窗口一换宽度就变行为（宽屏折叠、窄屏浮层），实测会「有时正常、有时和正文叠在一起」。
  */
 
 .navtoggle {
@@ -2748,6 +2749,13 @@ input:focus-visible {
   color: var(--tx3);
 }
 
+/* 滚动位置全部由 `resetRouteScroll` / 目录开合自己管：浏览器自带的滚动锚定
+   会在「目录从文档流里增删」时额外补偿一次，把我们显式设置的 scrollY 再推走
+   一个目录高度（实测 390 视口多跳 605px）。两套机制只能留一套。 */
+html {
+  overflow-anchor: none;
+}
+
 /* 390 视口顶栏已经住着 logo / 域下拉 / 换站 / 搜索，目录只留图标；
    文字仍在 DOM 里（aria-label 兜底），不是只有视觉隐藏的失焦按钮。 */
 @media (max-width: 700px) {
@@ -2765,85 +2773,43 @@ body.nav-collapsed main {
   grid-template-columns: minmax(0, 1fr) 285px;
 }
 
-body.nav-collapsed nav {
-  display: none;
-}
-
-/* 遮罩与关闭键：只在窄屏抽屉打开时出现 */
-/* 遮罩从顶栏下沿开始：顶栏（logo / 搜索 / 目录键）保持可见可点，
-   再点一次目录键就能收起 —— 否则抽屉一开，关闭键之外的入口全被盖住。 */
-#navbackdrop {
-  position: fixed;
-  top: var(--header-h, 0px);
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 55;
-  background: rgba(6, 9, 18, .5);
-  -webkit-backdrop-filter: blur(1.5px);
-  backdrop-filter: blur(1.5px);
-}
-
-#navbackdrop[hidden] {
-  display: none;
-}
-
-#navclose {
+body.nav-collapsed #sidebar {
   display: none;
 }
 
 @media (max-width: 1150px) {
-  /* 窄屏：目录本身就是抽屉，默认移出屏幕 */
-  nav {
-    position: fixed;
-    /* 从顶栏下沿起：顶栏不参与「被盖住」的观感，也不会挡住抽屉、抽屉也挡不住它 */
-    top: var(--header-h, 0px);
-    bottom: 0;
-    left: 0;
-    width: min(86vw, 340px);
-    z-index: 60;
-    margin: 0;
-    padding: 12px 12px 24px;
+  /* 窄屏默认收起：目录不进文档流，正文直接开始（旧版整条目录压在正文前，
+     换一个单元要先滚过几百行）。
+     注意选择器必须是 `#sidebar`：顶栏那排站内链接也是 `<nav class="sitenav">`，
+     裸 `nav` 会把它一起改成 fixed/block —— 实测 700–1150 时它变成浮层压在正文上。 */
+  #sidebar {
+    display: none;
+  }
+
+  /* 展开：回到文档流，自己限高滚动。不覆盖正文，所以没有 z-index / 顶栏高度 /
+     滚动锁这些要在不同宽度与时机上互相配合的状态。 */
+  body.nav-open #sidebar {
+    display: block;
+    margin-bottom: 14px;
+    padding: 6px;
+    max-height: 62vh;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--panel-solid);
-    border-right: 1px solid var(--line);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, .38);
-    transform: translateX(-102%);
-    transition: transform .22s ease;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
   }
 
-  /* 抽屉里不再需要「限高 + 自身滚动」那一层：外层已经是滚动宿主 */
-  nav .box {
+  /* 外层已经有框与底色，内层卡片去掉自己的框、限高与底色（否则两层框套着） */
+  body.nav-open #sidebar .box {
+    position: static;
     max-height: none;
     overflow: visible;
-  }
-
-  body.nav-open nav {
-    transform: none;
-  }
-
-  /* 抽屉开着时锁住正文滚动，避免背后的长页面跟着动 */
-  body.nav-open {
-    overflow: hidden;
-  }
-
-  body.nav-open #navclose {
-    display: grid;
-    place-items: center;
-    position: fixed;
-    z-index: 61;
-    top: calc(var(--header-h, 0px) + 10px);
-    left: calc(min(86vw, 340px) - 44px);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid var(--line2);
-    background: var(--panel-solid);
-    color: var(--tx2);
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    padding: 8px 6px;
   }
 }
-

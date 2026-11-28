@@ -101,68 +101,65 @@ const elReader = document.getElementById('reader')!;
 const elAside = document.getElementById('aside')!;
 const elOverlay = document.getElementById('overlay-root')!;
 
-/* ------------------------------------------------------------ 目录开合（桌面折叠 / 窄屏抽屉） */
+/* ------------------------------------------------------------ 目录开合（宽屏折叠 / 窄屏展开） */
 
 /**
  * 三栏布局在窄屏会退化成单列，`nav` 直接压在正文上面 —— 一条几百行的目录
- * 会把「第一章结尾」推到几屏之外。所以窄屏改成抽屉：默认收起、按「目录」滑出，
- * 桌面则回到原三栏，只是把左栏让给正文。
+ * 会把「第一章结尾」推到几屏之外。所以窄屏默认收起、按「目录」在文档流里展开，
+ * 桌面则维持三栏，只是允许把左栏让给正文。
  *
  * 两套状态只用两个类表达，互不重叠：
  *   · 桌面：`body.nav-collapsed` = 收起（默认展开）；
- *   · 窄屏：`body.nav-open` = 展开（默认收起，CSS 里直接 translateX 移出屏幕）。
+ *   · 窄屏：`body.nav-open` = 展开（默认收起，展开后目录自己限高滚动）。
  * 用 `matchMedia` 而不是 `innerWidth`：旋转屏/分屏拖动时能收到 change，不用监听 resize。
  */
 const NAV_MQ = '(max-width: 1150px)';
 // `matchMedia` 不是所有宿主都有（jsdom 验收台就没有）：缺了就按宽屏处理，
-// 抽屉在那种环境里由 CSS 断点决定，不该因为一个查询 API 让整页崩掉。
+// 窄屏的展开由 CSS 断点决定，不该因为一个查询 API 让整页崩掉。
 const navMq: MediaQueryList | null =
   typeof window.matchMedia === 'function' ? window.matchMedia(NAV_MQ) : null;
 const isNarrow = (): boolean => navMq?.matches ?? false;
 let navOpen = !isNarrow();
 
-const navBackdrop = document.createElement('div');
-navBackdrop.id = 'navbackdrop';
-navBackdrop.hidden = true;
-navBackdrop.addEventListener('click', () => setNavOpen(false));
-document.body.appendChild(navBackdrop);
-
 /**
- * 顶栏高度写进 `--header-h`：抽屉要从**顶栏下沿**起，而不是从 top:0 盖住它。
+ * 目录开合**只改版式，不做覆盖层**。
  *
- * 为什么必须在 JS 里量：顶栏是 sticky 且在 ≤700 会换行（390 视口实测 142px、
- * 桌面 61px），CSS 里写死任何一个数都会在另一个断点错位。ResizeObserver 而不是
- * 监听 resize：换行是内容变化引起的，窗口尺寸不一定变。
+ * 为什么不做抽屉：覆盖层要处理「盖不盖顶栏、遮罩起点在哪、滚动锁不锁」这些
+ * 相互耦合的量和时机，窗口一换宽度行为就变（宽屏是折叠、窄屏是浮层），
+ * 实测表现为「有时正常、有时和正文叠在一起」。展开式没有这些状态：
+ *   · 宽屏：`nav-collapsed` → 左栏不参与网格（正文与右栏吃掉整行）；
+ *   · 窄屏：`nav-open` → 目录回到页面流里（正文整体下移，目录自己限高滚动）。
+ * 两种形态都不叠在正文上，也就不存在 z-index / 顶栏高度 / 滚动锁的时序问题。
  */
-function syncHeaderHeight(): void {
-  const h = Math.round(elHeader.getBoundingClientRect().height);
-  document.documentElement.style.setProperty('--header-h', `${h}px`);
-}
-syncHeaderHeight();
-if (typeof ResizeObserver === 'function') {
-  new ResizeObserver(syncHeaderHeight).observe(elHeader);
-} else {
-  window.addEventListener('resize', syncHeaderHeight);
-}
+/** 窄屏展开目录前的阅读位置：收起时回到这里 */
+let navReturnScroll: number | null = null;
 
-// 抽屉开着时顶栏被遮罩盖住，需要一颗自己的关闭键（不放进 #sidebar：侧栏整块重建会把它冲掉）
-const navClose = document.createElement('button');
-navClose.type = 'button';
-navClose.id = 'navclose';
-navClose.setAttribute('data-navtoggle-mobile', '1');
-navClose.setAttribute('aria-label', '收起目录');
-navClose.textContent = '×';
-document.body.appendChild(navClose);
-
-function setNavOpen(open: boolean): void {
-  navOpen = open;
+function setNavOpen(open: boolean, opts: { restoreScroll?: boolean } = {}): void {
   const narrow = isNarrow();
+  navOpen = open;
   document.body.classList.toggle('nav-open', narrow && open);
   document.body.classList.toggle('nav-collapsed', !narrow && !open);
-  navBackdrop.hidden = !(narrow && open);
   document
-    .querySelectorAll<HTMLElement>('[data-navtoggle], [data-navtoggle-mobile]')
+    .querySelectorAll<HTMLElement>('[data-navtoggle]')
     .forEach((b) => b.setAttribute('aria-expanded', String(open)));
+
+  if (!narrow) {
+    navReturnScroll = null;
+    return;
+  }
+  if (open) {
+    // 展开的目录在文档流上方：读者可能在几千像素深处，点完按钮什么也看不到。
+    // 先在它被滚出顶栏时把目录带到视野里；已经在首屏就别多滚那几像素。
+    navReturnScroll = window.scrollY;
+    const headerH = elHeader.getBoundingClientRect().height;
+    const navTop = elSidebar.getBoundingClientRect().top;
+    if (navTop < headerH) window.scrollTo(0, Math.max(0, window.scrollY + navTop - headerH - 8));
+  } else {
+    // 收起后正文上移、目录消失：回到展开前的位置，读者不被甩走。
+    // 换页时不能回位（新单元要从顶部开始）—— 调用方传 restoreScroll:false。
+    if (opts.restoreScroll !== false && navReturnScroll != null) window.scrollTo(0, navReturnScroll);
+    navReturnScroll = null;
+  }
 }
 
 function toggleNav(): void {
@@ -190,7 +187,7 @@ function resetRouteScroll(code: string): void {
   scrollOwner = code;
   window.scrollTo(0, 0);
   elReader.scrollTop = 0;
-  // 目录在桌面是独立滚动区、窄屏是抽屉：换页也回顶，随后由侧栏自己把当前行带进视口
+  // 目录在桌面是独立滚动区、窄屏是展开面板：换页也回顶，随后由侧栏自己把当前行带进视口
   elSidebar.scrollTop = 0;
   const box = elSidebar.querySelector<HTMLElement>('.box');
   if (box) box.scrollTop = 0;
@@ -1071,8 +1068,9 @@ function prefetch(code: string): void {
 function apply(): void {
   const code = currentCode();
   resetRouteScroll(code);
-  // 窄屏抽屉只是导航：选完就该让出正文（桌面不受影响）
-  if (isNarrow() && navOpen) setNavOpen(false);
+  // 窄屏展开的目录只是导航：选完就该收起、让出正文（桌面不受影响）。
+  // 不回位：新单元由 resetRouteScroll 从顶部开始，回位会把读者又拽回上一页的偏移。
+  if (isNarrow() && navOpen) setNavOpen(false, { restoreScroll: false });
   refreshChrome();
   if (code === 'graph') {
     docView('graph');
@@ -1413,8 +1411,8 @@ export async function boot(subject: Subject = MATH): Promise<void> {
 }
 
 document.addEventListener('click', (ev) => {
-  // 目录开合：顶栏按钮与窄屏抽屉里的同一颗按钮都走这里（纯状态切换，不改 hash）
-  const navBtn = (ev.target as HTMLElement).closest<HTMLElement>('[data-navtoggle], [data-navtoggle-mobile]');
+  // 目录开合：顶栏那颗按钮（宽屏折叠 / 窄屏展开）纯状态切换，不改 hash
+  const navBtn = (ev.target as HTMLElement).closest<HTMLElement>('[data-navtoggle]');
   if (navBtn) {
     ev.preventDefault();
     toggleNav();
@@ -1486,7 +1484,7 @@ document.addEventListener('kb:mastery', (ev) => {
   refreshMasteryLight(scope);
 });
 document.addEventListener('keydown', (ev) => {
-  // 窄屏抽屉：Esc 先关抽屉，再谈「文档页回程」——两件事都绑 Esc 时，抽屉最该先让开
+  // 窄屏展开的目录：Esc 先收起目录，再谈「文档页回程」——同一颗键上，目录最该先让开
   if (ev.key === 'Escape' && navOpen && isNarrow()) {
     ev.preventDefault();
     setNavOpen(false);
