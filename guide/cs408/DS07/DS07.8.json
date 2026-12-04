@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/408-kp-0708.md",
     "talkSha": "74212b01c1de",
     "unit": "cs408/json/DS07/DS07.8.json",
-    "unitSha": "cb82bd516a92"
+    "unitSha": "a35bba20a74f"
   },
   "generated": {
     "model": "coding-agent",

@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-HS-0803.md",
     "talkSha": "8550eebd988d",
     "unit": "kaoyan/json/HS08/HS08.3.json",
-    "unitSha": "7097a60ec481"
+    "unitSha": "47783441cca4"
   },
   "fixes": [
     "talk 的「三种根，五类问法」只作分类用，三档解形与 $x^k$ 因子一律以 unit 考法 1–3 的写法为准",

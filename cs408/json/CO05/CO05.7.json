@@ -5,9 +5,9 @@
   "title": "多处理器概念",
   "src": {
     "file": "notebook/kaoyan/note/408/co/408-CO-0507-多处理器概念.md",
-    "sha256": "sha256:5627ff537af1b3a41766395aeeb2d4d4a4e9d9599904f0c4464280f6418f4acd"
+    "sha256": "sha256:2b53b2f3c2ab3e49b4576ad16475d9750ae7504dfc70c0e8e434a5cc1abcba46"
   },
-  "notebook_commit": "c8feb9ca91261daa7710a3f851c972f33cd51978",
+  "notebook_commit": "76902231c347dba68b493cfe6ef895b83f89dc46",
   "notebook_dirty": true,
   "entries": [
     {
@@ -15,7 +15,7 @@
       "type": "introduction",
       "title": "",
       "level": 0,
-      "content": "> 章：CO-05 中央处理器　｜　档位：掌握　｜　真题落点：1 题：2022 #22\n\n**在考什么**：关键在按「指令流/数据流是否单一、控制部件是否多份」定性，误把向量处理器归到 MIMD 或当成多核处理器就整题崩盘。"
+      "content": "> 章：CO-05 中央处理器　｜　档位：了解　｜　真题落点：1 题：2022 #22\n\n**在考什么**：关键在按「指令流/数据流是否单一、控制部件是否多份」定性，误把向量处理器归到 MIMD 或当成多核处理器就整题崩盘。"
     },
     {
       "id": "CO05.7:kaofa.s01",
@@ -70,10 +70,10 @@
     "tag": "可能不考",
     "header": [
       "章：CO-05 中央处理器",
-      "档位：掌握",
+      "档位：了解",
       "真题落点：1 题：2022 #22"
     ],
-    "tier": "掌握",
+    "tier": "了解",
     "examCount": 1,
     "examHits": [
       {

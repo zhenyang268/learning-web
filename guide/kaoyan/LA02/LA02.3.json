@@ -28,7 +28,7 @@
     "talk": "build/reading/talk/math1-LA-0203.md",
     "talkSha": "3ff7758e7f61",
     "unit": "kaoyan/json/LA02/LA02.3.json",
-    "unitSha": "4113dbbee7ed"
+    "unitSha": "d6c4055dd7f5"
   },
   "fixes": [
     "talk 的「阶数一上去，个数涨得没法看」改成 unit 考法 1 的口径：含参数时须把矩阵推成阶梯形再看整行归零的临界值",

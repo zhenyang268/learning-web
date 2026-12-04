@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0102.md",
     "talkSha": "275cb8dbeaa5",
     "unit": "kaoyan/json/LA01/LA01.2.json",
-    "unitSha": "7e8fa931adc0"
+    "unitSha": "a9244cd257bc"
   },
   "fixes": [
     "talk 的「一行一行消零」「差因子连乘」等口述改成 unit 考法 2 的 $\\prod_{i<j}(x_j-x_i)$ 写法，并保留「顺序反转要补符号」这一条"

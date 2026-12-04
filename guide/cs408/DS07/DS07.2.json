@@ -28,7 +28,7 @@
     "talk": "build/reading/talk/408-kp-0702.md",
     "talkSha": "4b3bc7e520e0",
     "unit": "cs408/json/DS07/DS07.2.json",
-    "unitSha": "b0b51a2ee31a"
+    "unitSha": "478a916f28d8"
   },
   "fixes": [
     "talk 把折半插入称作「第三版」、希尔称作「第三版」，前后编号自相矛盾；按 notebook 源与 unit 的顺序改为直接插入、折半插入、希尔三个版本并存。",

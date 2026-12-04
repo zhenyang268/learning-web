@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0303.md",
     "talkSha": "d8f76a050f7c",
     "unit": "kaoyan/json/LA03/LA03.3.json",
-    "unitSha": "885cee6d1a51"
+    "unitSha": "24d02d981a3f"
   },
   "fixes": [
     "talk 的「每个长度为一」按 unit 考法 3 的定义写成 $A^{T}A=AA^{T}=E$，判正交时两条要一起验",

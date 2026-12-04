@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/408-kp-OS-0202.md",
     "talkSha": "0c993d51f45c",
     "unit": "cs408/json/OS02/OS02.2.json",
-    "unitSha": "28d119ff839e"
+    "unitSha": "dcee8e71a76c"
   },
   "generated": {
     "model": "coding-agent",

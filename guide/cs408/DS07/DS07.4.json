@@ -28,7 +28,7 @@
     "talk": "build/reading/talk/408-kp-0704.md",
     "talkSha": "d88bf6a6dd38",
     "unit": "cs408/json/DS07/DS07.4.json",
-    "unitSha": "e211d52e52cf"
+    "unitSha": "ce5d04d0b261"
   },
   "fixes": [
     "talk 未提「次大值只在根与根的两个孩子之中」这条堆性质；按 notebook 源与 unit 的真题要点（大根堆性质判断）补入 principle 的边界。",

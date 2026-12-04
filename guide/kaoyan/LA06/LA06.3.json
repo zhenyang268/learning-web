@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0603.md",
     "talkSha": "b1bb9864c077",
     "unit": "kaoyan/json/LA06/LA06.3.json",
-    "unitSha": "51a777851caf"
+    "unitSha": "9bb1698a2d8d"
   },
   "generated": {
     "model": "coding-agent",
