@@ -51,12 +51,122 @@
       "title": "常见误解",
       "level": 3,
       "content": "以为「稀疏存储一定更快」。$n$ 小或密度高时，索引开销会反超；\n判据是「实际耗时比」而不是「理论复杂度」。"
+    },
+    {
+      "id": "NL11.1:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "Krylov 子空间与共轭方向",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL11.1:body.s01-2",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "CG 在 Krylov 子空间 $\\mathcal K_k=\\mathrm{span}\\{b,Ab,\\dots,A^{k-1}b\\}$ 中找\n使 $\\left\\lVert e_k\\right\\rVert _{A}$ 最小的 $x_k$；方向 $p_k$ 满足 $A$-共轭（$p_i^{H}Ap_j=0$，$i\\ne j$）。"
+    },
+    {
+      "id": "NL11.1:body.s02-2",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是「迭代解」的原型：只用一个矩阵-向量乘，不存矩阵，内存 $O(n)$。"
+    },
+    {
+      "id": "NL11.1:body.s03-2",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "三项递推：$r_k=b-Ax_k$、$\\alpha_k=\\frac{r_k^{H}r_k}{p_k^{H}Ap_k}$、\n$x_{k+1}=x_k+\\alpha_kp_k$、$p_{k+1}=r_{k+1}+\\beta_kp_k$。共轭方向保证「每个方向只走一次」，\n故理论上 $n$ 步精确收敛。成立条件：$A$ 对称正定（否则 $\\left\\lVert \\cdot\\right\\rVert _{A}$ 不是范数）。"
+    },
+    {
+      "id": "NL11.1:body.s04-2",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "与直接解对拍，残差 $\\le10^{-10}$；迭代数只记录不设阈值（1D 无预条件约 $O(n)$ 量级）；\n把 $\\alpha$ 写成反号必须立刻发散——这是注入对照。"
+    },
+    {
+      "id": "NL11.1:body.s05-2",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "F7、L4、N8。"
+    },
+    {
+      "id": "NL11.1:body.s06-2",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「共轭梯度就是最速下降的改进版」。最速下降每步正交于残差、会「锯齿」；\nCG 每步 $A$-正交于所有历史方向，所以能在一个 $n$ 维空间里走 $n$ 步精确到达。"
+    },
+    {
+      "id": "NL11.1:merged.s03",
+      "type": "heading",
+      "subject": "merged",
+      "title": "CG 的收敛率与「为什么必须 SPD」",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL11.1:body.s01-3",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "误差界：\n\n$$\n\\left\\lVert e_k\\right\\rVert _{A}\\le2\\left(\\frac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}\\right)^{k}\\left\\lVert e_0\\right\\rVert _{A},\n$$\n\n$\\kappa=\\lambda_{\\max}/\\lambda_{\\min}$。"
+    },
+    {
+      "id": "NL11.1:body.s02-3",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它决定「迭代多少次」，也解释「为什么预处理是必要的」（把 $\\kappa$ 压小）。"
+    },
+    {
+      "id": "NL11.1:body.s03-3",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "$\\kappa$ 大时收敛慢（$\\kappa=10^{4}$ 需要约 $100$ 次以上量级）；\n非 SPD 时 $p^{H}Ap$ 可能为 0 或负，$\\alpha$ 无意义 → 残差停滞或上升。\n成立条件：$A$ 对称正定；精确算术；浮点上收敛会因舍入而偏离界。"
+    },
+    {
+      "id": "NL11.1:body.s04-3",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "非 SPD 的 `apply`（例如未加边界的纯拉普拉斯）必须表现为残差停滞/上升并被\n最大迭代数截断，**不许死循环**。"
+    },
+    {
+      "id": "NL11.1:body.s05-3",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "F8、A4、N8。"
+    },
+    {
+      "id": "NL11.1:body.s06-3",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「CG 对任何矩阵都能用，只是慢一点」。对非对称矩阵它连「下降方向」都无法保证，\n会直接崩；这就是为什么对称性（F5）是硬约束。"
     }
   ],
   "meta": {
     "kind": "library-know",
     "surveyId": "F7",
     "status": "未建：linalg/sparse.hpp",
-    "section": "离散化与变分：连续方程怎么变成 $Au=b$"
+    "section": "离散化与变分：连续方程怎么变成 $Au=b$",
+    "merged_from": [
+      "NL11.2",
+      "NL11.3"
+    ],
+    "merged_at": "2026-12-05",
+    "surveyIds": [
+      "F7",
+      "F8",
+      "F9"
+    ]
   }
 }

@@ -51,12 +51,330 @@
       "title": "常见误解",
       "level": 3,
       "content": "以为「$k$-形式就是反对称张量」。还要有**拉回**与**外微分**这两件配套运算，\n否则它只是个带符号的表。"
+    },
+    {
+      "id": "NL13.1:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "外积（楔积）",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL13.1:body.s01-2",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$(\\omega\\wedge\\eta)(v_1,\\dots,v_{p+q})=\\sum_\\sigma\\mathrm{sgn}(\\sigma)\\,\n\\omega(v_{\\sigma(1)},\\dots)\\eta(v_{\\sigma(p+1)},\\dots)/\\text{重复计数}$；\n分量层面就是「按组合数展开并带符号」。"
+    },
+    {
+      "id": "NL13.1:body.s02-2",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它把低阶形式建成高阶，且天然反对称——行列式、体积形式 $dx\\wedge dy\\wedge dz$ 都是它。"
+    },
+    {
+      "id": "NL13.1:body.s03-2",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "反交换：$\\omega\\wedge\\eta=(-1)^{pq}\\eta\\wedge\\omega$（$p,q$ 为阶数）；\n$\\omega\\wedge\\omega=0$ 当 $p$ 为奇数。成立条件：$p+q\\le n$（超过就表示层存不下，抛错）。"
+    },
+    {
+      "id": "NL13.1:body.s04-2",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "与显式叉积/行列式对拍（$n=3$ 的全部组合）；$k+l>n$ 必须抛错而不是截断。"
+    },
+    {
+      "id": "NL13.1:body.s05-2",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "M1。"
+    },
+    {
+      "id": "NL13.1:body.s06-2",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「$\\omega\\wedge\\eta=\\eta\\wedge\\omega$ 差个符号而已」。差的符号是 $(-1)^{pq}$，\n两个奇形式交换**不变号**（$pq$ 为奇 $\\times$ 奇 = 奇？注意 $p=q=1$ 时 $pq=1$，故反号）。\n算清楚指数，别背口诀。"
+    },
+    {
+      "id": "NL13.1:merged.s03",
+      "type": "heading",
+      "subject": "merged",
+      "title": "外微分与 $d^{2}=0$",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL13.1:body.s01-3",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$d$ 把 $k$-形式映到 $k+1$ 形式，分量上是对系数取偏导再反对称组合；\n库的实现里**偏导由调用方给**（$C(n,k)\\times n$ 矩阵），只做反对称组装。"
+    },
+    {
+      "id": "NL13.1:body.s02-3",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是「梯度、旋度、散度」的统一算子，也是 $d^{2}=0$ 这条「边界没有边界」的代数表述。"
+    },
+    {
+      "id": "NL13.1:body.s03-3",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "两条恒等式：$d^{2}=0$；Leibniz 律 $d(\\omega\\wedge\\eta)=d\\omega\\wedge\\eta+(-1)^{p}\\omega\\wedge d\\eta$\n（$p=\\deg\\omega$，符号来自反交换）。成立条件：系数 $C^{2}$（混合偏导可交换）。"
+    },
+    {
+      "id": "NL13.1:body.s04-3",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "在二次多项式上 $d^{2}=0$ 逐分量 $\\le10^{-14}$；Leibniz 律同样；\n「$d$ 的符号约定」用 $n=3$ 字典（M7）反查，不与叉积冲突。"
+    },
+    {
+      "id": "NL13.1:body.s05-3",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "M1、M2。"
+    },
+    {
+      "id": "NL13.1:body.s06-3",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「$d^{2}=0$ 只是符号巧合」。它的实质是「混合偏导可交换 + 反对称化」，\n所以凡是对称二阶导可交换的场合都成立；在离散化里它会以「边界算子复合为零」的形式重现（串讲六）。"
+    },
+    {
+      "id": "NL13.1:merged.s04",
+      "type": "heading",
+      "subject": "merged",
+      "title": "拉回",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL13.1:body.s01-4",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "光滑映射 $F:M\\to N$ 把 $N$ 上的 $k$-形式拉回成 $M$ 上的 $k$-形式：\n$(F^{*}\\omega)_p(v_1,\\dots,v_k)=\\omega_{F(p)}(dF_pv_1,\\dots,dF_pv_k)$；分量上是 Cauchy--Binet 子式。"
+    },
+    {
+      "id": "NL13.1:body.s02-4",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "换元积分、坐标变换下「同一个量怎么写」全靠它；也是「$F^{*}$ 与 $d$ 可交换」这条结构的载体。"
+    },
+    {
+      "id": "NL13.1:body.s03-4",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "$F^{*}(d\\omega)=d(F^{*}\\omega)$（与 $d$ 交换）；$F^{*}(dx\\wedge dy)=\\det(J)\\,dx\\wedge dy$（2 维）。\n成立条件：$F$ 光滑；定向一致（否则符号翻转）。"
+    },
+    {
+      "id": "NL13.1:body.s04-4",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "线性 $F$ 与二次 $F$ 各一例；$\\det(J)$ 与显式行列式对拍。"
+    },
+    {
+      "id": "NL13.1:body.s05-4",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "M2、M3、L9。"
+    },
+    {
+      "id": "NL13.1:body.s06-4",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「拉回就是换元」。换元是拉回在积分里的**一个应用**；\n拉回本身定义在形式上，与积分无关，所以它才能与 $d$ 交换。"
+    },
+    {
+      "id": "NL13.1:merged.s05",
+      "type": "heading",
+      "subject": "merged",
+      "title": "Hodge star",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL13.1:body.s01-5",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "在 $\\mathbb{R}^{n}$ 的欧氏度量与标准定向下，$\\star$ 把 $k$-形式映到 $(n-k)$-形式，\n由 $\\omega\\wedge\\star\\eta=\\langle \\omega,\\eta\\rangle \\,\\mathrm{vol}$ 唯一确定。"
+    },
+    {
+      "id": "NL13.1:body.s02-5",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它把「内积」翻译成「楔积 + 体积」，从而把散度写成 $d\\star$，把拉普拉斯写成 $\\star d\\star d$。"
+    },
+    {
+      "id": "NL13.1:body.s03-5",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "对合性 $\\star\\star\\omega=(-1)^{k(n-k)}\\omega$；成立条件：只做欧氏度量（非欧需度量矩阵）。"
+    },
+    {
+      "id": "NL13.1:body.s04-5",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "对合性逐分量 $\\le10^{-14}$；$n=3$ 时 $\\star$ 与叉积/散度的对应（M7）。"
+    },
+    {
+      "id": "NL13.1:body.s05-5",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "M2、L4。"
+    },
+    {
+      "id": "NL13.1:body.s06-5",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「$\\star$ 就是补下标」。补下标只是一半，还要按体积元与定向确定符号；\n搞错符号会让散度差一个负号，在 PDE 里表现为「椭圆算子变双曲」。"
+    },
+    {
+      "id": "NL13.1:merged.s06",
+      "type": "heading",
+      "subject": "merged",
+      "title": "Stokes 三定理的统一形式",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL13.1:body.s01-6",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$\\int_M d\\omega=\\int_{\\partial M}\\omega$。取 $n=3$ 的不同阶即得 Green、散度、Stokes 三条经典定理。"
+    },
+    {
+      "id": "NL13.1:body.s02-6",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它把「边界上的积分」与「内部微分」等价，是有限元弱形式（F3）的几何版本。"
+    },
+    {
+      "id": "NL13.1:body.s03-6",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "三条退化：0-形式给梯度定理、1-形式给 Stokes（环量=旋度通量）、\n2-形式给散度定理（通量=散度积分）。成立条件：$M$ 有定向、边界分段光滑、$\\omega$ 在闭包上 $C^{1}$。"
+    },
+    {
+      "id": "NL13.1:body.s04-6",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "三次多项式 + 张量积 Simpson（对三次精确），两边差 $\\le10^{-13}$。"
+    },
+    {
+      "id": "NL13.1:body.s05-6",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "M3、M4。"
+    },
+    {
+      "id": "NL13.1:body.s06-6",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「这是三个定理」。它是一个定理的三次取值；记住 $\\int_{\\partial}=\\int d$ 即可，\n三条公式都能现推。"
+    },
+    {
+      "id": "NL13.1:merged.s07",
+      "type": "heading",
+      "subject": "merged",
+      "title": "$n=3$ 字典：grad / curl / div",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL13.1:body.s01-7",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "0-形式 $\\leftrightarrow$ 梯度、1-形式 $\\leftrightarrow$ 旋度、2-形式 $\\leftrightarrow$ 散度；\n即 $d$ 在三个阶上分别实现这三个算子（配合 M5 的 $\\star$）。"
+    },
+    {
+      "id": "NL13.1:body.s02-7",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是「微分形式不是抽象玩具」的证据：向量分析的三件套就是同一个 $d$ 的不同阶表现。"
+    },
+    {
+      "id": "NL13.1:body.s03-7",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "两条熟知的恒等式在此变成一句话：$\\mathrm{curl}\\,\\mathrm{grad}=0$ 与\n$\\mathrm{div}\\,\\mathrm{curl}=0$ 都是 $d^{2}=0$。成立条件：欧氏度量 + 标准定向。"
+    },
+    {
+      "id": "NL13.1:body.s04-7",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "与显式叉积/散度逐分量对拍；$d^{2}=0$ 的三阶版本各自验证。"
+    },
+    {
+      "id": "NL13.1:body.s05-7",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "M3、M5。"
+    },
+    {
+      "id": "NL13.1:body.s06-7",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「$\\mathrm{curl}\\,\\mathrm{grad}=0$ 是算出来的巧合」。它是拓扑事实\n（$d^{2}=0$），与坐标系无关；换成曲线坐标依然成立，而手算展开会累死。"
     }
   ],
   "meta": {
     "kind": "library-know",
     "surveyId": "M1",
     "status": "未建：math/forms.hpp",
-    "section": "张量代数与微分形式"
+    "section": "张量代数与微分形式",
+    "merged_from": [
+      "NL13.2",
+      "NL13.3",
+      "NL13.4",
+      "NL13.5",
+      "NL13.6",
+      "NL13.7"
+    ],
+    "merged_at": "2026-12-05",
+    "surveyIds": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7"
+    ]
   }
 }

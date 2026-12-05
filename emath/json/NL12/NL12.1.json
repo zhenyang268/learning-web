@@ -58,12 +58,330 @@
       "title": "常见误解",
       "level": 3,
       "content": "以为「步长就是形状的累乘」。只在行主序且连续时才对；\n换轴之后步长与形状不再有那个关系（T4），这正是「视图」能零拷贝的原因。"
+    },
+    {
+      "id": "NL12.1:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "下标到偏移的线性映射",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL12.1:body.s01-2",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$\\text{offset}=\\sum_{d=0}^{r-1}\\text{idxs}[d]\\cdot\\text{strides}[d]$。"
+    },
+    {
+      "id": "NL12.1:body.s02-2",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是「多维数组」的全部实现原理：所有访问都是这一行点积。"
+    },
+    {
+      "id": "NL12.1:body.s03-2",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "这是**线性映射**（对下标线性），所以换轴=换求和顺序、切片=给某一项加常数。\n成立条件：$0\\le\\text{idxs}[d]<\\text{shape}[d]$；下标个数必须等于秩。库只在 `at()`里查越界，\n`operator()`不逐维查——个数写错会越界读或丢下标（静默错）。"
+    },
+    {
+      "id": "NL12.1:body.s04-2",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "shape $\\{2,3,4\\}$ 下 $(1,2,3)=1\\cdot12+2\\cdot4+3=23$。"
+    },
+    {
+      "id": "NL12.1:body.s05-2",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "T1。"
+    },
+    {
+      "id": "NL12.1:body.s06-2",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「列主序只是把两个下标换一下」。步长整组都变（$\\text{strides}=\\{1,2,6\\}$），\n所有切片与换轴的语义随之改变；两套约定不能局部混用。"
+    },
+    {
+      "id": "NL12.1:merged.s03",
+      "type": "heading",
+      "subject": "merged",
+      "title": "连续性的正确定义",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL12.1:body.s01-3",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$\\text{IsContiguous}\\iff\\text{strides}=\\text{ComputeStrides(shape)}$（逐维相等）。"
+    },
+    {
+      "id": "NL12.1:body.s02-3",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是 reshape 能否零拷贝的唯一判据；也是性能上「能不能走顺序访问」的判据。"
+    },
+    {
+      "id": "NL12.1:body.s03-3",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "连续性是**布局性质**，与指针是否相邻无关——换轴后某些情形下标恰好仍然连续，\n但一般不是；用「肉眼看着挨着」判断必错。成立条件：秩相同。"
+    },
+    {
+      "id": "NL12.1:body.s04-3",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "直接比两组步长（不抽样、不看内容）。"
+    },
+    {
+      "id": "NL12.1:body.s05-3",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "T1。"
+    },
+    {
+      "id": "NL12.1:body.s06-3",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「转置之后还是连续」。转置交换了步长（$\\{12,4,1\\}\\to\\{1,4,12\\}$），\n绝大多数情况不再连续；numpy 也是这样。"
+    },
+    {
+      "id": "NL12.1:merged.s04",
+      "type": "heading",
+      "subject": "merged",
+      "title": "切片与换轴：零拷贝视图",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL12.1:body.s01-4",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "沿轴 $a$ 取 $[b,e)$：指针加 $b\\cdot\\text{strides}[a]$、$\\text{shape}'[a]=e-b$、步长不变。\n换轴（置换）：$\\text{shape}'[d]=\\text{shape}[\\text{axes}[d]]$、$\\text{strides}'[d]=\\text{strides}[\\text{axes}[d]]$、指针不变。"
+    },
+    {
+      "id": "NL12.1:body.s02-4",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "大张量的切片必须是 $O(1)$；复制会让「取一个通道」这种操作退化成整块搬运。"
+    },
+    {
+      "id": "NL12.1:body.s03-4",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "两者都不搬字节，所以都**与宿主共享内存**——视图生命周期不得长于宿主（契约，不做运行期检查）。\n成立条件：切片区间合法；置换须是 $0..r-1$ 的排列。"
+    },
+    {
+      "id": "NL12.1:body.s04-4",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "切片/换轴后元素总数与预期一致；修改视图要能反映到宿主（别名语义）。"
+    },
+    {
+      "id": "NL12.1:body.s05-4",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "T1、T3。"
+    },
+    {
+      "id": "NL12.1:body.s06-4",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「换轴会把数据搬成新布局」。不搬；搬的话 reshape 就不需要「非连续必须抛错」这条规则了。"
+    },
+    {
+      "id": "NL12.1:merged.s05",
+      "type": "heading",
+      "subject": "merged",
+      "title": "reshape 的合法条件与拷贝顺序",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL12.1:body.s01-5",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "合法的充要条件：(1) $\\text{IsContiguous}()$；(2) $\\prod\\text{newShape}=\\text{Size}()$。"
+    },
+    {
+      "id": "NL12.1:body.s02-5",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "非连续张量的「内存顺序」与新形状的行主序不一致，直接重解释会得到**形状对、数值错**的结果。"
+    },
+    {
+      "id": "NL12.1:body.s03-5",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "深拷贝必须按「里程表」从**最后一维**进位递增下标，\n\n$$\n\\text{out}[n]=\\text{ptr}\\big[\\text{Offset}(\\text{idx},\\text{srcStrides})\\big];\n$$\n\n从第 0 维进位会得到转置结果。\n成立条件：连续性 + 元素数相等。非连续时库**一律抛错**（numpy 会静默复制，语义陷阱）。"
+    },
+    {
+      "id": "NL12.1:body.s04-5",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "拿 $a^{\\mathsf T}$ 的拷贝与「转置后的拷贝」对比，两者必须不同（否则进位方向错了）。"
+    },
+    {
+      "id": "NL12.1:body.s05-5",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "T1、T2、T3。"
+    },
+    {
+      "id": "NL12.1:body.s06-5",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「reshape 就是改形状标签」。只有连续张量才可以只改标签；否则必须复制，\n而复制顺序错了就是个静默的转置 bug。"
+    },
+    {
+      "id": "NL12.1:merged.s06",
+      "type": "heading",
+      "subject": "merged",
+      "title": "广播与形状推导",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL12.1:body.s01-6",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "逐元素运算要求形状相同或可广播（例如 $1\\times1$ 的标量与 $m\\times n$ 张量）——\n库的选择是：**只在明确的 $1\\times1$ 情形放行**，其余同形状要求，否则抛错。"
+    },
+    {
+      "id": "NL12.1:body.s02-6",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "广播能省内存，但也让形状错误变得难以发现；自动微分的雅可比形状尤其依赖这条约定。"
+    },
+    {
+      "id": "NL12.1:body.s03-6",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "广播的数学后果：$f$ 为标量函数作用在 $1\\times1$ 上时，$J=\\varphi'(a)\\cdot\\mathbf 1$（全 1 矩阵）；\n形状错误必须**逐维**检查（只比一个维度会退化成恒真——源码记录过这个 bug 导致越界读）。\n成立条件：被广播维度确实是 1，或形状完全一致。"
+    },
+    {
+      "id": "NL12.1:body.s04-6",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "形状校验逐维；广播情形的 $J$ 与解析值对拍。"
+    },
+    {
+      "id": "NL12.1:body.s05-6",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "T1、D3。"
+    },
+    {
+      "id": "NL12.1:body.s06-6",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「广播是免费的」。它放大的是**读写次数**（同一份数据被重复读），\n在 cache 带宽受限时是实打实的代价。"
+    },
+    {
+      "id": "NL12.1:merged.s07",
+      "type": "heading",
+      "subject": "merged",
+      "title": "元素总数与空乘积",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL12.1:body.s01-7",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$\\text{Size}()=\\prod_d\\text{shape}[d]$；秩 0（标量）时**空乘积为 1**。"
+    },
+    {
+      "id": "NL12.1:body.s02-7",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "标量必须有一个元素而不是零个；否则「$1\\times1$ 矩阵」与「标量」的运算语义会分裂。"
+    },
+    {
+      "id": "NL12.1:body.s03-7",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "任一维为 0 $\\Rightarrow\\text{Size}=0$（合法空张量，不是错误）；含 0 维时**秩仍照算**（$\\{2,0,3\\}$ 的秩是 3、元素数 0）。成立条件：形状非负。"
+    },
+    {
+      "id": "NL12.1:body.s04-7",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "空张量与标量分别用例；`0×0` 的写盘/读回（对应 NOW 的 npy 契约）也要能过。"
+    },
+    {
+      "id": "NL12.1:body.s05-7",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "T1。"
+    },
+    {
+      "id": "NL12.1:body.s06-7",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「元素数为 0 就是秩为 0」。秩是维数、元素数是乘积；$\\{0\\}$ 的秩是 1、元素数是 0。"
     }
   ],
   "meta": {
     "kind": "library-know",
     "surveyId": "T1",
     "status": "框架：core/tensor.hpp",
-    "section": "张量代数与微分形式"
+    "section": "张量代数与微分形式",
+    "merged_from": [
+      "NL12.2",
+      "NL12.3",
+      "NL12.4",
+      "NL12.5",
+      "NL12.6",
+      "NL12.7"
+    ],
+    "merged_at": "2026-12-05",
+    "surveyIds": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ]
   }
 }

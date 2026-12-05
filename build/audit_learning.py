@@ -196,7 +196,7 @@ def audit_entry_card(site: str, code: str, path: Path, d: dict, findings: list):
         if e.get("type") != "heading" and not c.strip():
             add("CRIT", "empty-content", eid)
         # 数值库的六字段单元（NL 的 body.s01–s06）按契约就是短条目，不判短
-        nl_six = re.match(r"NL\d+\.\d+:body\.s0[1-6]$", eid)
+        nl_six = re.match(r"NL\d+\.\d+:body\.s0[1-6](?:-\d+)?$", eid)
         if (len(c.strip()) < 120 and not nl_six
                 and e.get("type") not in ("heading", "introduction")
                 and "lec-head" not in eid):
@@ -241,7 +241,7 @@ def audit_doc_card(site: str, code: str, path: Path, d: dict, findings: list):
         if e.get("type") != "heading" and not c.strip():
             add("CRIT", "empty-content", eid)
         # 数值库六字段单元按契约就是短条目（survey 的 是什么/为什么/结论/判据/前置/误解）
-        nl_six = re.match(r"NL\d+\.\d+:body\.s0[1-6]$", eid)
+        nl_six = re.match(r"NL\d+\.\d+:body\.s0[1-6](?:-\d+)?$", eid)
         if (len(c.strip()) < 60 and not nl_six
                 and e.get("type") not in ("heading", "introduction")
                 and "lec-head" not in eid):

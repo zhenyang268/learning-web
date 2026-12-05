@@ -58,12 +58,278 @@
       "title": "常见误解",
       "level": 3,
       "content": "以为「单元数等于节点数」。1D 单元是 $n-1$、2D 单元是 $2(n_x-1)(n_y-1)$；\n把单元当节点会导致刚度矩阵维度错。"
+    },
+    {
+      "id": "NL10.1:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "P1 单元刚度矩阵",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL10.1:body.s01-2",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "1D：$K_e=\\frac1h\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}$；\n2D 直角三角形：$K_e=\\frac12\\begin{bmatrix}2&-1&-1\\\\-1&1&0\\\\-1&0&1\\end{bmatrix}$。"
+    },
+    {
+      "id": "NL10.1:body.s02-2",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是「$-\\Delta$ 在分片线性空间上的矩阵表示」，整个有限元就是从它装配出来的。"
+    },
+    {
+      "id": "NL10.1:body.s03-2",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "两个必查性质：**行和为 0**（常函数在核里，对应「常数不影响梯度」）、\n**对称**（因为双线性形式对称）。成立条件：P1（分片线性）基函数；单元几何规则。"
+    },
+    {
+      "id": "NL10.1:body.s04-2",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "1D $n=3,h=0.5$：$A=\\frac1h\\begin{bmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{bmatrix}$ 逐项对拍；\n$A(i,j)=A(j,i)$ 要求浮点**精确**相等（同一条装配路径算两次）。"
+    },
+    {
+      "id": "NL10.1:body.s05-2",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "F1。"
+    },
+    {
+      "id": "NL10.1:body.s06-2",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「2D 的 $K_e$ 是 1D 的张量积」。直角三角形的 $K_e$ 不是矩形元的张量积形式；\n用错会得到与解析解不符的收敛阶。"
+    },
+    {
+      "id": "NL10.1:merged.s03",
+      "type": "heading",
+      "subject": "merged",
+      "title": "弱形式与分部积分",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL10.1:body.s01-3",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "对 $-\\Delta u=f$（Dirichlet 0），两边乘测试函数 $v$ 并积分，用分部积分：\n\n$$\n\\int_\\Omega\\nabla u\\cdot\\nabla v\\,dx=\\int_\\Omega fv\\,dx \\forall v\\in H^{1}_{0}.\n$$"
+    },
+    {
+      "id": "NL10.1:body.s02-3",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "强形式要求 $u$ 二阶可导；弱形式只要求一阶可积——这才让分片线性函数成为合法解。"
+    },
+    {
+      "id": "NL10.1:body.s03-3",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "分部积分把「一个二阶导」换成「两个一阶导的乘积」，同时**把边界项丢给自然边界条件**。\nDirichlet 条件是本质边界（要强加），Neumann 是自然边界（出现在右端）。\n成立条件：$u,v\\in H^{1}$；边界足够正则（分段光滑即可）。"
+    },
+    {
+      "id": "NL10.1:body.s04-3",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "无（这一步是推导，不是计算）；但「行和为 0」（F2）就是弱形式在常数上的推论。"
+    },
+    {
+      "id": "NL10.1:body.s05-3",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "F2。"
+    },
+    {
+      "id": "NL10.1:body.s06-3",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「弱形式是强形式的近似」。两者对光滑解**完全等价**；弱形式只是把要求放宽到\n更差的函数类，从而让离散解有定义。"
+    },
+    {
+      "id": "NL10.1:merged.s04",
+      "type": "heading",
+      "subject": "merged",
+      "title": "一致载荷与闭式积分",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL10.1:body.s01-4",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$b_i=\\int f\\varphi_i$。1D 线性 $f$：单元上 $\\frac h6[2f_i+f_{i+1},\\ f_i+2f_{i+1}]$；\n2D 三角形用 $\\int\\lambda_1^{a}\\lambda_2^{b}\\lambda_3^{c}\\,dA=2A\\frac{a!\\,b!\\,c!}{(a+b+c+2)!}$。"
+    },
+    {
+      "id": "NL10.1:body.s02-4",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "载荷的误差会**直接进入解**；用「节点值代替积分」（集中质量）会把插值误差与\n积分误差混在一起，让收敛阶无法归因。"
+    },
+    {
+      "id": "NL10.1:body.s03-4",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "只接受次数 $\\le2$ 的多项式 $f$（有闭式），其余需要求积器（不做）。\n成立条件：$f$ 多项式；单元几何规则。"
+    },
+    {
+      "id": "NL10.1:body.s04-4",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "1D 节点精确性（F6）：$u=x(1-x)$、$f=2$ 时 P1 解在节点上与解析解**逐点相等**（机器精度）——\n载荷、边界、单元刚度任一错，这条立刻红。"
+    },
+    {
+      "id": "NL10.1:body.s05-4",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "F2、F3。"
+    },
+    {
+      "id": "NL10.1:body.s06-4",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「一致性质量矩阵不如集中质量好」。集中质量是对角矩阵、求解快，\n但它**对应另一个离散问题**；混用会让「二阶收敛」的归因失效。"
+    },
+    {
+      "id": "NL10.1:merged.s05",
+      "type": "heading",
+      "subject": "merged",
+      "title": "Dirichlet 消元与保持对称",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL10.1:body.s01-5",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "对边界自由度：把对应行列清零、对角置 1、右端置为边界值，并把边界值对内部的贡献从 $b$ 里扣掉。"
+    },
+    {
+      "id": "NL10.1:body.s02-5",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "不处理边界，$A$ 有非平凡零空间（常向量），CG 必失败（F9）；\n处理不当，$A$ 变不对称，CG 的整个理论前提崩掉。"
+    },
+    {
+      "id": "NL10.1:body.s03-5",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "「行、列都清零 + 对角置 1」保持**对称**；只清行会破坏对称性。\n成立条件：Dirichlet 值已知；边界自由度集合正确（F1）。"
+    },
+    {
+      "id": "NL10.1:body.s04-5",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "处理后 $A$ 仍对称、对角非零、$x$ 的边界分量等于给定值；未加边界时内部节点行和为 0。"
+    },
+    {
+      "id": "NL10.1:body.s05-5",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "F1、F2。"
+    },
+    {
+      "id": "NL10.1:body.s06-5",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「把边界节点从矩阵里删掉」更干净。删行删列会改变未知量编号（要重排索引），\n工程上更容易出错；清零法保留维度、保持结构。"
+    },
+    {
+      "id": "NL10.1:merged.s06",
+      "type": "heading",
+      "subject": "merged",
+      "title": "收敛阶 2 与 1D 的节点精确性",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL10.1:body.s01-6",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "P1 元在 $L^{2}$ 下有二阶收敛：$\\left\\lVert u-u_h\\right\\rVert _{L^{2}}\\le Ch^{2}\\left\\lvert u\\right\\rvert _{H^{2}}$。\n1D 的特殊性：节点上的值**精确**（不用减 $O(h^{2})$）。"
+    },
+    {
+      "id": "NL10.1:body.s02-6",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是「离散解是否可信」的唯一客观判据；1D 的节点精确性是整条链最锋利的验收工具。"
+    },
+    {
+      "id": "NL10.1:body.s03-6",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "阶 2 的来源：$L^{2}$ 误差 $\\sim h\\cdot$（插值误差 $O(h)$ 的一阶矩），\n两个 $h$ 相乘。1D 节点精确的原因：Green 函数对称性使得节点误差的主项恒为零——这是 1D 的偶然，**2D 不成立**。\n成立条件：解足够光滑（$H^{2}$）；网格拟一致。"
+    },
+    {
+      "id": "NL10.1:body.s04-6",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "$n=16/32/64/128$ 三次 $h$ 减半的误差比值落在 $[3.8,4.2]$；\n2D 用 $u=x(1-x)y(1-y)$、$f=2y(1-y)+2x(1-x)$，阶 2 但节点**不**精确。"
+    },
+    {
+      "id": "NL10.1:body.s05-6",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "A5、F2、F4。"
+    },
+    {
+      "id": "NL10.1:body.s06-6",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「1D 节点精确说明我的离散是超收敛的」。它是 1D 的结构性巧合；\n照搬到 2D 会得到一个必然失败的判据。"
     }
   ],
   "meta": {
     "kind": "library-know",
     "surveyId": "F1",
     "status": "未建：math/grid.hpp",
-    "section": "离散化与变分：连续方程怎么变成 $Au=b$"
+    "section": "离散化与变分：连续方程怎么变成 $Au=b$",
+    "merged_from": [
+      "NL10.2",
+      "NL10.3",
+      "NL10.4",
+      "NL10.5",
+      "NL10.6"
+    ],
+    "merged_at": "2026-12-05",
+    "surveyIds": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+    ]
   }
 }

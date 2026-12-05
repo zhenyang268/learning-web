@@ -538,12 +538,16 @@ def check_coverage() -> None:
     check_project_notes_lossless()
 
     # 数值库（2026-11-17 起随工程数学站，根是 emath/json）
+    # 2026-12-05：NL01–NL13 的 library-know 已并进章页；surveyId 汇总在 meta.surveyIds，
+    # 覆盖判据按「单元 surveyId + 章页 surveyIds」取并集，不要求一单元一条。
     docs = load_docs(ROOTS["emath"])
-    know = {
-        (d.get("meta") or {}).get("surveyId")
-        for _, d in docs
-        if (d.get("meta") or {}).get("kind") == "library-know"
-    }
+    know: set[str] = set()
+    for _, d in docs:
+        meta = d.get("meta") or {}
+        if meta.get("kind") == "library-know" and meta.get("surveyId"):
+            know.add(meta["surveyId"])
+        for sid in meta.get("surveyIds") or []:
+            know.add(sid)
     want = {f"{k}{i}" for k, n in SURVEY_SPACE.items() for i in range(1, n + 1)}
     if know != want:
         crit(f"数值库: survey 条目对不上（缺 {sorted(want - know)[:8]}，多 {sorted(know - want)[:8]}）")

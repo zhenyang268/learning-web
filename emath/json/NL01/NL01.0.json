@@ -44,10 +44,334 @@
       "title": "读法：三层",
       "level": 3,
       "content": "1. **查漏**：翻到某分支，逐条看「常见误解」——能反驳自己直觉的，才说明真懂；\n1. **补基础**：条目末的「前置」给出向上追溯的路径，追到 A 开头的条目为止；\n1. **建直觉**：星号节「串讲」是跨分支的边，专门讲「为什么这两个看起来无关的东西是同一件事」。\n\n本份清单共 **97 条**知识点：已实现 **49 条**、框架 **28 条**、骨架 **3 条**、\n未建 **16 条**、缺位 **1 条**。这五类数字的差别比总数重要得多，含义见前面的状态表。\n\n状态词是**白名单五值**、可脚本核对（`math/survey/verify.py`的 V2）：\n其中「未建」指只在 `NOW.md`里规划、「缺位」指库里既无位置也无规划。\n两个词不许混用，混了计数就对不上。"
+    },
+    {
+      "id": "NL01.0:merged.s01",
+      "type": "heading",
+      "subject": "merged",
+      "title": "机器 epsilon 与相对精度",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL01.0:intro.s01",
+      "type": "introduction",
+      "title": "",
+      "level": 0,
+      "content": "这一节是全篇的地基。后面每个阈值、每条「误差 $O(h^p)$」的判据，根都在这里。"
+    },
+    {
+      "id": "NL01.0:body.s01-2",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "设浮点舍入到最近，$\\varepsilon$ 定义为满足 $1+\\delta\\ne1$ 的最小正 $\\delta$。\n它给的不是「最小正数」，而是**相对精度**的量级单位：$\\left\\lvert \\mathrm{fl}(x)-x\\right\\rvert \\lesssim \\varepsilon\\left\\lvert x\\right\\rvert /2$。"
+    },
+    {
+      "id": "NL01.0:body.s02-2",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "全库所有容差都以它为分子；判断「这个残渣算不算零」必须先知道机器能分辨到哪。"
+    },
+    {
+      "id": "NL01.0:body.s03-2",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "$\\varepsilon_{\\text{float}}\\approx1.19\\times10^{-7}$，$\\varepsilon_{\\text{double}}\\approx2.22\\times10^{-16}$，\n**两者差 9 个数量级**。成立条件：舍入到最近；进入次正规数区间后相对误差界失效。"
+    },
+    {
+      "id": "NL01.0:body.s04-2",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "源码无独立用例，但它是 `DefaultTol`的唯一来源。"
+    },
+    {
+      "id": "NL01.0:body.s05-2",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "无。"
+    },
+    {
+      "id": "NL01.0:body.s06",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为 $\\varepsilon$ 是「最小正浮点数」。那是次正规下界（double 约 $5\\times10^{-324}$），\n与 $\\varepsilon$ 差三百多个数量级；两者混用会让阈值失去量纲意义。"
+    },
+    {
+      "id": "NL01.0:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "累加误差与 $8n\\varepsilon$ 的来历",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL01.0:body.s01-3",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$n$ 次量级相当的加减乘，舍入误差累积上界约为 $n\\varepsilon\\cdot(\\text{结果量级})$；\n库取系数 $8$ 作余量，定义 $\\mathrm{DefaultTol}(n)=8n\\varepsilon(\\text{real\\_t})$。"
+    },
+    {
+      "id": "NL01.0:body.s02-3",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是全库**唯一默认容差**：判主元是否为零、判 Cholesky 主元是否为正、\n判特征值迭代是否收敛，都用它。"
+    },
+    {
+      "id": "NL01.0:body.s03-3",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "$8n\\varepsilon$ 的量级是「$n$ 次累加的最坏舍入」。成立条件：各步量级相当、\n**没有相消**（见 A6）。一旦出现严重相消，相对误差无界，这个界不再有效。"
+    },
+    {
+      "id": "NL01.0:body.s04-3",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "`solve.hpp`判 $\\left\\lvert \\text{pivot}\\right\\rvert \\le \\mathrm{DefaultTol}(n)$；\n`cholesky.hpp`判 $\\mathrm{real}(d)>\\mathrm{DefaultTol}(n)$（写成 `!(d>tol)`让 NaN 也抛）。"
+    },
+    {
+      "id": "NL01.0:body.s05-3",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "A1。"
+    },
+    {
+      "id": "NL01.0:body.s06-2",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为 $8n\\varepsilon$ 是误差分析严格推出来的。源码明确写着「系数 8 是余量、非推导」——\n它是个经过实测校准的工程常数，不是定理。"
+    },
+    {
+      "id": "NL01.0:merged.s03",
+      "type": "heading",
+      "subject": "merged",
+      "title": "前向误差与后向误差",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL01.0:body.s01-4",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "前向误差 $\\left\\lvert \\hat x-x\\right\\rvert /\\left\\lvert x\\right\\rvert $；后向误差是最小的 $\\left\\lVert E\\right\\rVert /\\left\\lVert A\\right\\rVert $，\n使 $(A+E)\\hat x=b$ 精确成立。前者问「算得准不准」，后者问「算的是不是某个邻近问题的精确解」。"
+    },
+    {
+      "id": "NL01.0:body.s02-4",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "判断一个算法「稳不稳」必须说清是哪一种。LU 带部分主元是**后向稳定**的\n（$\\left\\lVert E\\right\\rVert \\sim n\\varepsilon\\left\\lVert A\\right\\rVert $），但它的前向误差还要被 $\\kappa(A)$ 放大。"
+    },
+    {
+      "id": "NL01.0:body.s03-4",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "一阶近似下 $\\text{前向}\\lesssim\\kappa(A)\\cdot\\text{后向}$。成立条件：$\\kappa$ 取与范数匹配的\n2-范数条件数，且扰动不改变秩。"
+    },
+    {
+      "id": "NL01.0:body.s04-4",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "原文未给——`solve.hpp`的「三」段没有展开这条链，属于缺口。"
+    },
+    {
+      "id": "NL01.0:body.s05-4",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "A1、A4。"
+    },
+    {
+      "id": "NL01.0:body.s06-3",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「残差小就等于解准」。残差正是后向误差；$\\kappa$ 很大时，\n残差 $10^{-16}$ 的解可以离真解差很远。"
+    },
+    {
+      "id": "NL01.0:merged.s04",
+      "type": "heading",
+      "subject": "merged",
+      "title": "条件数与误差放大",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL01.0:body.s01-5",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$\\kappa(A)=\\left\\lVert A\\right\\rVert \\left\\lVert A^{-1}\\right\\rVert $；在谱范数下 $\\kappa=\\sigma_{\\max}/\\sigma_{\\min}$\n（对可逆矩阵）。它衡量「输入的小相对扰动最多被放大几倍」。"
+    },
+    {
+      "id": "NL01.0:body.s02-5",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "解释「为什么解方程的结果比矩阵本身还不准」，也是 SVD 走 $A^{H}A$ 路线\n精度损失的唯一解释（N12）。"
+    },
+    {
+      "id": "NL01.0:body.s03-5",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "$\\kappa(A^{H}A)=\\kappa(A)^{2}$；$\\sigma$ 的相对误差约 $\\sqrt{\\varepsilon}$ 而非 $\\varepsilon$。\n成立条件：$A$ 非奇异；方阵。"
+    },
+    {
+      "id": "NL01.0:body.s04-5",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "原文只给了一个数字：$\\kappa(A)=10^{8}$ 时 $\\sigma$ 的相对误差约 $10^{-8}$。\n其余文件都「原文未给」（属缺口）。"
+    },
+    {
+      "id": "NL01.0:body.s05-5",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "L7。"
+    },
+    {
+      "id": "NL01.0:body.s06-4",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为 $\\kappa$ 是矩阵的固有性质、与范数无关。换范数 $\\kappa$ 会差常数倍；\n说 $\\kappa$ 必须同时说范数。"
+    },
+    {
+      "id": "NL01.0:merged.s05",
+      "type": "heading",
+      "subject": "merged",
+      "title": "收敛阶与「h 减半」判据",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL01.0:body.s01-6",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "全局误差 $e(h)=O(h^{p})$ 称 $p$ 阶。实操判据：$h$ 每减半，误差应降 $2^{p}$ 倍，\n即 $\\log e$ 对 $\\log h$ 的斜率约为 $p$。"
+    },
+    {
+      "id": "NL01.0:body.s02-6",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "RK4 的四阶、P1 有限元在 $L^{2}$ 下的二阶，都只能这样验收——没有精确解的场合\n这是唯一可用的客观判据。"
+    },
+    {
+      "id": "NL01.0:body.s03-6",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "局部截断误差 $p+1$ 阶 $\\Rightarrow$ 全局 $p$ 阶。成立条件：方法稳定、右端项足够光滑、\n**步长已进入渐近区**（$h$ 太大时高阶项未起来，比值会乱）。"
+    },
+    {
+      "id": "NL01.0:body.s04-6",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "三次 $h$ 减半的比值落在区间内（P1 取 $[3.8,4.2]$）；Euler 减半降 2 倍、RK4 降 16 倍。"
+    },
+    {
+      "id": "NL01.0:body.s05-6",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "A1。"
+    },
+    {
+      "id": "NL01.0:body.s06-5",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「阶越高越准」。阶是渐近率；常数项很大时，低阶方法在中等 $h$ 下可能更准\n（RK4 步长过大时反而不如小步长 Euler）。"
+    },
+    {
+      "id": "NL01.0:merged.s06",
+      "type": "heading",
+      "subject": "merged",
+      "title": "相消与三种改写",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL01.0:body.s01-7",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "两个相近数相减，结果的相对误差约为 $\\varepsilon\\left\\lvert a\\right\\rvert /\\left\\lvert a-b\\right\\rvert $——\n当 $\\left\\lvert a-b\\right\\rvert \\ll\\left\\lvert a\\right\\rvert $ 时有效位成批消失。"
+    },
+    {
+      "id": "NL01.0:body.s02-7",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "四个地方直接踩它：复数模长 $\\sqrt{a^{2}+b^{2}}$、开方里的 $\\left\\lvert z\\right\\rvert \\pm a$、\n`erfc`的大参数、二次方程小根。"
+    },
+    {
+      "id": "NL01.0:body.s03-7",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "三条改写手段：**换形式**（分子有理化、半角公式）、\n**用不抵消表达式**（`hypot`、倒数形式）、**切到互补函数**（$\\mathrm{erf}\\leftrightarrow\\mathrm{erfc}$、\n$\\Phi(-x)=\\mathrm{erfc}(x/\\sqrt2)/2$）。成立条件：改写必须在同一数学恒等式的两侧，不能引入新的近似。"
+    },
+    {
+      "id": "NL01.0:body.s04-7",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "`special.hpp`要求 $\\mathrm{erf}/\\mathrm{erfc}$ 与语言内建差 $\\le 2$ ulp；\n$\\mathrm{erfc}$ 在 $x\\gtrsim5.9$ 处若用 $1-\\mathrm{erf}$ 只剩 1 ulp 可用，必错。"
+    },
+    {
+      "id": "NL01.0:body.s05-7",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "A1。"
+    },
+    {
+      "id": "NL01.0:body.s06-6",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「上 long double 就能治相消」。相消丢的是**已经算出来的位**，\n加精度只多几位，改写形式才根治。"
     }
   ],
   "meta": {
     "kind": "library-section",
-    "surveyFile": "p1-overview.tex"
+    "surveyFile": "p1-overview.tex",
+    "merged_from": [
+      "NL01.1",
+      "NL01.2",
+      "NL01.3",
+      "NL01.4",
+      "NL01.5",
+      "NL01.6"
+    ],
+    "merged_at": "2026-12-05",
+    "surveyIds": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+    ]
   }
 }

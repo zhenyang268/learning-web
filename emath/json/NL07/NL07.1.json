@@ -58,12 +58,226 @@
       "title": "常见误解",
       "level": 3,
       "content": "以为「$\\varepsilon$ 是个很小的数」。它不是数，是一个幂零生成元；\n写成 $10^{-8}$ 就退化成数值差分，误差从机器精度掉到 $O(\\sqrt\\varepsilon)$。"
+    },
+    {
+      "id": "NL07.1:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "传播规则与链式法则",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL07.1:body.s01-2",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$(a+b\\varepsilon)(c+e\\varepsilon)=ac+(ae+bc)\\varepsilon$；\n$(a+b\\varepsilon)/(c+e\\varepsilon)=\\frac ac+\\frac{bc-ae}{c^{2}}\\varepsilon$（$c\\ne0$）。\n原函数：$\\sin:( \\sin a,\\ \\cos a\\cdot b)$、$\\exp:(\\exp a,\\ \\exp a\\cdot b)$、$\\ln:(\\ln a,\\ b/a)$、\n$\\sqrt:(\\sqrt a,\\ b/(2\\sqrt a))$。"
+    },
+    {
+      "id": "NL07.1:body.s02-2",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "只要每种原函数都满足「值 + 导数」二元传播，整条表达式树就自动正确——\n这是把微积分降级成算术的关键。"
+    },
+    {
+      "id": "NL07.1:body.s03-2",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "连乘的导数用前后缀积可做到 $O(n)$ 而避免零因子问题：\n$dY=\\sum_i\\big(\\prod_{j\\ne i}v_j\\big)dx_i$。成立条件：$c\\ne0$（除零由 IEEE 传播，标量层不判，D12）。"
+    },
+    {
+      "id": "NL07.1:body.s04-2",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "与解析导数对拍；$n$ 元连乘的 $O(n)$ 版本与朴素 $O(n^{2})$ 版本互相对拍。"
+    },
+    {
+      "id": "NL07.1:body.s05-2",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "D1。"
+    },
+    {
+      "id": "NL07.1:body.s06-2",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「除法要单独实现一套导数」。它完全由乘法与可逆元推出；\n手写公式容易在 $c$ 接近 0 时与乘法版本不一致。"
+    },
+    {
+      "id": "NL07.1:merged.s03",
+      "type": "heading",
+      "subject": "merged",
+      "title": "雅可比布局：行是输出、列是输入",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL07.1:body.s01-3",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "分子布局：$J\\in\\mathbb{R}^{m\\times n}$，$J_{ij}=\\partial y_i/\\partial x_j$（D19 第二次修订）；\n链式法则取自然序 $J_{f\\circ g}=J_f\\cdot J_g$。"
+    },
+    {
+      "id": "NL07.1:body.s02-3",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "布局不统一，全库的「转置」会到处漏；链式法则的方向一错，反传全错。"
+    },
+    {
+      "id": "NL07.1:body.s03-3",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "标量输出时 $J$ 是 $1\\times n$ **行**向量，而梯度 $\\nabla f=J^{\\mathsf T}$ 是 $n\\times 1$ 列——\n两者**不是同一个东西**，梯度与被微对象同形。成立条件：向量一律 $n\\times1$（D19）。"
+    },
+    {
+      "id": "NL07.1:body.s04-3",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "差分校验 $J_{ij}\\approx\\frac{f_i(x+he_j)-f_i(x-he_j)}{2h}$，$h=10^{-6}$ 时误差约 $10^{-10}$，\n判据取差 $<10^{-8}$。"
+    },
+    {
+      "id": "NL07.1:body.s05-3",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "L1、L2。"
+    },
+    {
+      "id": "NL07.1:body.s06-3",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「分母布局只是写法的偏好」。两种布局互为转置，链式法则的乘法顺序相反\n（$J_gJ_f$）；混用一次就会得到形状对、数值错的结果。"
+    },
+    {
+      "id": "NL07.1:merged.s04",
+      "type": "heading",
+      "subject": "merged",
+      "title": "种子 sweep：一次填一列",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL07.1:body.s01-4",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "令 $x=x_0+e_j\\varepsilon$，则 $f(x)=f(x_0)+(\\partial f/\\partial x_j)\\varepsilon$；\n扫遍 $j=1..n$ 即得完整 $J$，共 $n$ 次前向。"
+    },
+    {
+      "id": "NL07.1:body.s02-4",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是前向模式的实际算法，也是「代价 = 输入维数」这个说法的出处。"
+    },
+    {
+      "id": "NL07.1:body.s03-4",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "第 $j$ 次 sweep 只填第 $j$ 列；形状校验必须**逐维**（只比一个维度会退化成恒真）。\n成立条件：$x$ 为 $n\\times1$、输出 $m\\times1$。"
+    },
+    {
+      "id": "NL07.1:body.s04-4",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "与 D3 的差分校验对拍；对角/逐元素函数的 $J$ 应为 $\\mathrm{diag}(\\varphi')$，\n广播（$f$ 为 $1\\times1$）时 $J=\\varphi'(a)\\cdot\\mathbf{1}$。"
+    },
+    {
+      "id": "NL07.1:body.s05-4",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "D1、D3。"
+    },
+    {
+      "id": "NL07.1:body.s06-4",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「一次 sweep 能得整行」。前向一次只给一列；要整行必须反向（D5）。\n方向搞反会让整体代价从 $O(n)$ 变成 $O(n^{2})$ 而不报错。"
+    },
+    {
+      "id": "NL07.1:merged.s05",
+      "type": "heading",
+      "subject": "merged",
+      "title": "反向模式与伴随传播",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL07.1:body.s01-5",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "设 $v=\\partial L/\\partial z$ 为「上游伴随」，则\n$\\partial L/\\partial n=\\sum_{m:n\\to m}(\\partial L/\\partial m)(\\partial m/\\partial n)$。"
+    },
+    {
+      "id": "NL07.1:body.s02-5",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "$m=1$ 时一次反向得到整个梯度，代价与参数规模成线性——这是训练可行性的全部基础。"
+    },
+    {
+      "id": "NL07.1:body.s03-5",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "三条要点：(1)fan-out 处必须**累加**（同一节点被多条路径用到）；\n(2)局部导数按算子给：MatMul 是 $\\partial L/\\partial W=vx^{\\mathsf T}$、$\\partial L/\\partial x=W^{\\mathsf T}v$；\n(3)形状唯一确定公式（$vx^{\\mathsf T}$ 必为 $m\\times n$）。成立条件：图是有向无环；无 tape 时 fan-out 会重算导致指数爆炸。"
+    },
+    {
+      "id": "NL07.1:body.s04-5",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "恒等图 $L=x$ 的梯度必须恰为 $1$；差分校验 $h=10^{-6}$、误差约 $1\\times10^{-10}$。"
+    },
+    {
+      "id": "NL07.1:body.s05-5",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "D3、L10。"
+    },
+    {
+      "id": "NL07.1:body.s06-5",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「反向就是前向的逆运算」。它不是逆矩阵，是**转置**（伴随）传播：\n每一步乘的是局部雅可比的转置，而不是它的逆。"
     }
   ],
   "meta": {
     "kind": "library-know",
     "surveyId": "D1",
     "status": "已实现：autodiff/dual.hpp",
-    "section": "微分：从 $\\eps^{2}=0$ 到伴随传播"
+    "section": "微分：从 $\\eps^{2}=0$ 到伴随传播",
+    "merged_from": [
+      "NL07.2",
+      "NL07.3",
+      "NL07.4",
+      "NL07.5"
+    ],
+    "merged_at": "2026-12-05",
+    "surveyIds": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+    ]
   }
 }

@@ -51,12 +51,538 @@
       "title": "常见误解",
       "level": 3,
       "content": "以为「不归一化」是无所谓的选择。它决定了卷积定理里有没有附加因子（H3）、\nParseval 里 $1/N$ 放在哪边（H8）——一处改，处处变。"
+    },
+    {
+      "id": "NL05.1:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "逆变换：$1/N$ 只出现一次",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-2",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$x_n=\\frac1N\\sum_k X_k e^{+2\\pi ikn/N}$。"
+    },
+    {
+      "id": "NL05.1:body.s02-2",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "正逆必须复合为恒等：$\\frac1N\\sum_k e^{2\\pi ik(n-m)/N}=\\delta_{nm}$。\n这个 $1/N$ 是「$N$ 个正交方向的平均」的代价。"
+    },
+    {
+      "id": "NL05.1:body.s03-2",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "两个方向的**符号相反**是定义本身，不是笔误；$1/N$ 全库只在 IFFT 出现一次。\n成立条件：$N$ 与正向一致；复数域共轭关系 $x=\\overline{\\mathrm{FFT}(\\overline{X})}/N$ 可作为实现路径。"
+    },
+    {
+      "id": "NL05.1:body.s04-2",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "往返 $\\left\\lVert \\mathrm{IFFT}(\\mathrm{FFT}(x))-x\\right\\rVert _{\\infty}\\le10^{-13}$。"
+    },
+    {
+      "id": "NL05.1:body.s05-2",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H1。"
+    },
+    {
+      "id": "NL05.1:body.s06-2",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「正变换除 $\\sqrt N$、逆变换除 $\\sqrt N$」更对称。那是酉归一化（Parseval 无因子），\n与 D20 约定的 $\\pm1$、$1/N$ 方案不同；混用会让卷积少（或多）一个因子。"
+    },
+    {
+      "id": "NL05.1:merged.s03",
+      "type": "heading",
+      "subject": "merged",
+      "title": "循环卷积定理",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-3",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$(a\\circledast b)_n=\\sum_{m}a_m b_{(n-m)\\bmod N}$，则\n$\\mathrm{FFT}(a\\circledast b)_k=A_kB_k$（**无附加因子**）。"
+    },
+    {
+      "id": "NL05.1:body.s02-3",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "时域卷积变成频域乘法，是 FFT 全部实用价值的来源。"
+    },
+    {
+      "id": "NL05.1:body.s03-3",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "前提是**循环**卷积（下标模 $N$）；无附加因子正是不归一化 + $1/N$ 只在逆变换的后果。\n成立条件：两序列等长 $N$；不等长要先补零到同一长度，否则得到的是循环的、绕回的结果。"
+    },
+    {
+      "id": "NL05.1:body.s04-3",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "三条路径对拍：时域直接、频域补零、循环矩阵乘，逐点 $\\le10^{-12}$。"
+    },
+    {
+      "id": "NL05.1:body.s05-3",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H1、H2。"
+    },
+    {
+      "id": "NL05.1:body.s06-3",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「FFT 卷一下就得到线性卷积」。循环卷积会把尾部**绕回**头部；\n结果看起来「差不多」但边界全错，这是最常见的静默错。"
+    },
+    {
+      "id": "NL05.1:merged.s04",
+      "type": "heading",
+      "subject": "merged",
+      "title": "线性卷积与补零长度",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-4",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$(a*b)_n=\\sum_m a_mb_{n-m}$，长度 $N+M-1$；用 FFT 时补零到\n$L\\ge N+M-1$ 且 $L=2^{k}$。"
+    },
+    {
+      "id": "NL05.1:body.s02-4",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "线性卷积是滤波、多项式乘法的标准形式；只有补够零，循环卷积才与它相等。"
+    },
+    {
+      "id": "NL05.1:body.s03-4",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "$L<N+M-1$ 时尾部环绕（$y_{n}$ 与 $y_{n+L}$ 混在一起），这是**另一个函数**而非精度问题。\n源码取 $L=\\text{NextPowerOfTwo}(N+M-1)$，且**不做自动分派**——非 2 的幂不会偷偷退回 $O(N^{2})$ 的 DFT。"
+    },
+    {
+      "id": "NL05.1:body.s04-4",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "前 $N+M-1$ 项与直接卷积逐点 $\\le10^{-12}$；$L$ 取小一位时应当出现可见差异（反例用例）。"
+    },
+    {
+      "id": "NL05.1:body.s05-4",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H3。"
+    },
+    {
+      "id": "NL05.1:body.s06-4",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「补零只是形式」。补零长度决定**语义**：够长才是线性卷积，\n不够长就是循环卷积，两者在边界差一整段。"
+    },
+    {
+      "id": "NL05.1:merged.s05",
+      "type": "heading",
+      "subject": "merged",
+      "title": "频轴与 Nyquist",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-5",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "采样间隔 $dx$ 下，$\\xi_k=k/(N\\,dx)$（$k\\le N/2$）；后半段\n$\\xi_k=(k-N)/(N\\,dx)$（$k>N/2$）。采样率 $f_s=1/dx$，Nyquist 频率 $f_s/2$ 落在 $k=N/2$。"
+    },
+    {
+      "id": "NL05.1:body.s02-5",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "没有频轴，$X_k$ 只是「第 $k$ 个数」；有了频轴才能说「这是 3 Hz 的分量」。"
+    },
+    {
+      "id": "NL05.1:body.s03-5",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "前半段是正频率、后半段是负频率（因为 DFT 是周期谱，$\\xi$ 与 $\\xi+f_s$ 不可分辨）。\n成立条件：等距采样；$dx>0$。$N$ 偶数时 $k=N/2$ 是自共轭点（实信号下该点相位移 $\\pi$ 无意义）。"
+    },
+    {
+      "id": "NL05.1:body.s04-5",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "直流分量在 $k=0$；实信号在 $k$ 与 $N-k$ 共轭（H8 的对称性）。"
+    },
+    {
+      "id": "NL05.1:body.s05-5",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H1。"
+    },
+    {
+      "id": "NL05.1:body.s06-5",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为频点顺序是「从 0 到最大频率」。DFT 的排列是\n$0,1,\\dots,N/2,-N/2+1,\\dots,-1$，中间那个折返点最容易被忽略。"
+    },
+    {
+      "id": "NL05.1:merged.s06",
+      "type": "heading",
+      "subject": "merged",
+      "title": "radix-2：位反转与蝶形",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-6",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "按频率下标的二进制位反转做一次重排，然后做 $\\log_2N$ 层蝶形，每层步长 $2,4,\\dots,N$。"
+    },
+    {
+      "id": "NL05.1:body.s02-6",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "把 $O(N^{2})$ 的求和拆成两半递归，是「分治」在变换上的原型；\n它也是「算法结构决定常数」的样板。"
+    },
+    {
+      "id": "NL05.1:body.s03-6",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "位反转的原因：递归拆偶/奇下标后，叶子顺序是「下标反转二进制」。\n$N=1$ 合法（恒等）。成立条件：$N=2^{k}$；旋转因子必须**直接算 $\\cos/\\sin$ 建表**——\n用递推 $w^{k+1}=w^{k}\\cdot w$ 会把误差累到 $N\\varepsilon$（$N=2^{20}$ 时约 $2\\times10^{-10}$，跨过 $10^{-12}$ 判据）。"
+    },
+    {
+      "id": "NL05.1:body.s04-6",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "与 DFT 对拍（H1）；$\\log$-$\\log$ 斜率不是判据（这是精确算法，不是逼近）。"
+    },
+    {
+      "id": "NL05.1:body.s05-6",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H1、A2。"
+    },
+    {
+      "id": "NL05.1:body.s06-6",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「FFT 是一种近似」。除了浮点舍入，FFT 与 DFT 给出**完全相同**的结果；\n速度来自因子分解，不来自截断。"
+    },
+    {
+      "id": "NL05.1:merged.s07",
+      "type": "heading",
+      "subject": "merged",
+      "title": "复杂度：$O(N^{2})$ 与 $O(N\\log N)$ 的量级差",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-7",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "DFT 需 $N^{2}$ 次复乘；FFT 需约 $\\frac N2\\log_2N$ 次蝶形（每次一个复乘两个复加）。"
+    },
+    {
+      "id": "NL05.1:body.s02-7",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它解释「为什么 FFT 是信号处理的起点」：$N=2^{20}$ 时约 $10^{12}$ 对 $2\\times10^{7}$，\n差四个数量级。"
+    },
+    {
+      "id": "NL05.1:body.s03-7",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "比值约 $2N/\\log_2N$。成立条件：$N$ 为 2 的幂；常数因子未计。"
+    },
+    {
+      "id": "NL05.1:body.s04-7",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "无（复杂度是量级陈述，不进 ctest）；实测只记一笔不设阈值。"
+    },
+    {
+      "id": "NL05.1:body.s05-7",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H6。"
+    },
+    {
+      "id": "NL05.1:body.s06-7",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「$O(N\\log N)$ 一定比 $O(N^{2})$ 快」。小 $N$（几十）时 DFT 的常数更小，\n这也是库在小规模时用 DFT 作参照基线的原因。"
+    },
+    {
+      "id": "NL05.1:merged.s08",
+      "type": "heading",
+      "subject": "merged",
+      "title": "Parseval 与归一化因子",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-8",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "在不归一化 + $1/N$ 逆变换的约定下：$\\sum_n\\left\\lvert x_n\\right\\rvert ^{2}=\\frac1N\\sum_k\\left\\lvert X_k\\right\\rvert ^{2}$。"
+    },
+    {
+      "id": "NL05.1:body.s02-8",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "能量守恒是检验「变换有没有算错」的全局判据——它不依赖任何单个频点的精度。"
+    },
+    {
+      "id": "NL05.1:body.s03-8",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "因子 $1/N$ 来自 H2 的逆变换归一化；若改用酉归一化（正逆各除 $\\sqrt N$），因子变成 1。\n成立条件：同一约定下两边比较；$\\mathrm{abs2}$ 求和（不取模开方）。"
+    },
+    {
+      "id": "NL05.1:body.s04-8",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "两边比值与 1 的差 $\\le10^{-12}$。"
+    },
+    {
+      "id": "NL05.1:body.s05-8",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H1、H2。"
+    },
+    {
+      "id": "NL05.1:body.s06-8",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为 Parseval 是「近似成立的能量关系」。它是精确恒等式（离散、有限、无截断），\n浮点上只差舍入。"
+    },
+    {
+      "id": "NL05.1:merged.s09",
+      "type": "heading",
+      "subject": "merged",
+      "title": "傅里叶级数：系数就是归一化谱",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-9",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "$c_k=\\frac1N\\sum_{n=0}^{N-1}x_ne^{-2\\pi ikn/N}=X_k/N$，$k\\in\\mathbb{Z}$；\n布局为 $(2K+1)\\times1$，第 $r$ 行对应 $k=r-K$。"
+    },
+    {
+      "id": "NL05.1:body.s02-9",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "把「周期函数的频谱」与「离散 DFT」接上：级数系数不是新对象，就是 DFT 除 $N$。"
+    },
+    {
+      "id": "NL05.1:body.s03-9",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "手算锚点：$x_n=\\cos(2\\pi\\cdot3n/N)\\Rightarrow c_{\\pm3}=1/2$，其余 $0$。\n截断重构 $f_K(t)=\\sum_{k=-K}^{K}c_ke^{2\\pi ikt}$ 在节点上等于 $N\\cdot\\mathrm{IFFT}(S)$——\n**乘 $N$ 不是笔误**，因为 IFFT 自带 $1/N$（H2）。成立条件：$N=2^{k}$、$0\\le K$、$2K+1\\le N$；\n截断窗口必须**对称**（单边截断得到的是解析信号，实部只剩一半）。"
+    },
+    {
+      "id": "NL05.1:body.s04-9",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "漏乘 $N$ 的病态要能被幅度判据抓住（$f_K$ 与实际值差一个 $N$ 倍）。"
+    },
+    {
+      "id": "NL05.1:body.s05-9",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H1、H2。"
+    },
+    {
+      "id": "NL05.1:body.s06-9",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为 $c_k$ 与 $X_k$ 是「两个不同的量」。差别只有一个常数 $1/N$；\n真正的差别在**索引约定**（$k$ 取负、居中存放）。"
+    },
+    {
+      "id": "NL05.1:merged.s10",
+      "type": "heading",
+      "subject": "merged",
+      "title": "截断与 Gibbs 过冲",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-10",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "用前 $K$ 个谐波重构有跳变的周期函数时，跳变附近出现过冲，峰值趋于\n$\\frac2\\pi\\int_0^{\\pi}\\frac{\\sin t}{t}dt=1.08948987\\ldots$，即约 $8.95\\%$ 的相对过冲。"
+    },
+    {
+      "id": "NL05.1:body.s02-10",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它是「逐点收敛」与「一致收敛」分家的经典例子；也是「误差不随 $K$ 减小」的唯一常见例外。"
+    },
+    {
+      "id": "NL05.1:body.s03-10",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "过冲幅度**与 $K$ 无关**（只与跳变高度有关），过冲宽度 $\\sim1/K$——\n所以 $L^{2}$ 误差趋于 0（H11），而 $\\sup$ 误差不趋于 0。成立条件：函数有第一类间断。"
+    },
+    {
+      "id": "NL05.1:body.s04-10",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "方波重构的峰值比 $\\approx1.0895$，且 $K$ 增大时该比值不降；「不随 $K$ 减小」本身就是判据。"
+    },
+    {
+      "id": "NL05.1:body.s05-10",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H9。"
+    },
+    {
+      "id": "NL05.1:body.s06-10",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「加更多项就能消除振铃」。可以把振铃**挤窄**，不能压平；\n要压平必须换求和法（Fejér / Lanczos $\\sigma$ 因子），那是改变函数而非提高分辨率。"
+    },
+    {
+      "id": "NL05.1:merged.s11",
+      "type": "heading",
+      "subject": "merged",
+      "title": "谱收敛：光滑度决定衰减速度",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "NL05.1:body.s01-11",
+      "type": "extension",
+      "title": "是什么",
+      "level": 3,
+      "content": "若周期函数 $x$ 有 $p$ 阶连续导数（$x\\in C^{p}$），则 $\\left\\lvert c_k\\right\\rvert =O(\\left\\lvert k\\right\\rvert ^{-p-1})$。"
+    },
+    {
+      "id": "NL05.1:body.s02-11",
+      "type": "extension",
+      "title": "为什么需要",
+      "level": 3,
+      "content": "它把「函数有多光滑」翻译成「系数掉得多快」，是选 $K$ 的唯一依据。"
+    },
+    {
+      "id": "NL05.1:body.s03-11",
+      "type": "proof",
+      "title": "关键结论",
+      "level": 3,
+      "content": "方波 $p=0\\Rightarrow\\left\\lvert c_k\\right\\rvert =O(1/\\left\\lvert k\\right\\rvert )$，截断误差 $O(1/K)$；\n解析函数则指数衰减。成立条件：$p$ 阶导数连续（分段光滑时按最差的那段算）。"
+    },
+    {
+      "id": "NL05.1:body.s04-11",
+      "type": "proof",
+      "title": "判据",
+      "level": 3,
+      "content": "双对数坐标下 $\\left\\lvert c_k\\right\\rvert $ 的斜率约 $-(p+1)$。"
+    },
+    {
+      "id": "NL05.1:body.s05-11",
+      "type": "extension",
+      "title": "前置",
+      "level": 3,
+      "content": "H9。"
+    },
+    {
+      "id": "NL05.1:body.s06-11",
+      "type": "extension",
+      "title": "常见误解",
+      "level": 3,
+      "content": "以为「光滑函数的系数一定很快衰减」。$C^{1}$ 但二阶导数跳变的函数，\n衰减只有 $O(k^{-3})$；指数衰减要求**解析**，比「无限可微」更强。"
     }
   ],
   "meta": {
     "kind": "library-know",
     "surveyId": "H1",
     "status": "框架：math/fourier.hpp",
-    "section": "调和分析：变换的两端与归一化的位置"
+    "section": "调和分析：变换的两端与归一化的位置",
+    "merged_from": [
+      "NL05.2",
+      "NL05.3",
+      "NL05.4",
+      "NL05.5",
+      "NL05.6",
+      "NL05.7",
+      "NL05.8",
+      "NL05.9",
+      "NL05.10",
+      "NL05.11"
+    ],
+    "merged_at": "2026-12-05",
+    "surveyIds": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6",
+      "H7",
+      "H8",
+      "H9",
+      "H10",
+      "H11"
+    ]
   }
 }
