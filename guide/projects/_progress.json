@@ -297,247 +297,6 @@
       "date": "2026-11-20",
       "reviewed": true
     },
-    "__site": {
-      "status": "done",
-      "unitSha": "7533ba2b4970",
-      "date": "2026-11-20",
-      "reviewed": true
-    },
-    "AI01.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "AI01.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "AI01.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "AI01.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "AI01.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "AI01.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "AI01.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "AI01.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD00.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD00.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD01.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD01.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD01.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD01.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD01.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD01.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD02.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD02.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD02.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD02.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD02.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD02.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD02.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD02.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD03.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD03.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD03.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD03.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD03.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD03.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD03.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD03.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD04.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD04.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD04.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD04.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD04.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD04.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD04.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD05.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD05.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD05.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD05.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD05.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD05.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD05.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD06.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "CD06.3": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -569,96 +328,6 @@
       "kind": "project-chapter"
     },
     "CD06.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.10": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CD07.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.10": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP00.9": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
@@ -713,56 +382,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "CP02.10": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.11": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP02.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "CP03.10": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -788,11 +407,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "CP03.15": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "CP03.16": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -804,11 +418,6 @@
       "kind": "project-chapter"
     },
     "CP03.18": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CP03.2": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
@@ -963,11 +572,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "CS01.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "CS01.20": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -978,17 +582,7 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "CS01.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "CS01.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "CS01.5": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
@@ -1078,211 +672,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "DF00.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF00.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF00.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF00.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF00.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF00.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF01.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF01.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF01.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF01.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF01.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF01.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF01.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF01.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.10": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DF02.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "DX01.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG00.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG00.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG00.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG00.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG00.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG00.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG00.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG00.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.10": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG01.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "EG02.2": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -1303,11 +692,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "EG02.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "EG02.7": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -1319,86 +703,6 @@
       "kind": "project-chapter"
     },
     "EG02.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG03.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG03.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG03.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG03.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG03.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG03.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG03.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG03.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG04.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG04.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG04.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG04.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG04.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG04.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG04.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "EG04.9": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
@@ -1463,41 +767,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "GX00.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX00.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX00.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX00.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX00.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX00.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX00.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "GX01.10": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -1514,16 +783,6 @@
       "kind": "project-chapter"
     },
     "GX01.13": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX01.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX01.3": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
@@ -1568,16 +827,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "GX02.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX02.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "GX02.4": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -1614,16 +863,6 @@
       "kind": "project-chapter"
     },
     "GX03.11": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX03.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX03.3": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
@@ -1678,16 +917,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "GX04.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX04.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "GX04.4": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -1738,16 +967,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "GX05.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "GX05.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "GX05.4": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -1774,16 +993,6 @@
       "kind": "project-chapter"
     },
     "GX05.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "LG00.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "LG00.3": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
@@ -1883,26 +1092,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "PA01.19": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "PA01.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "PA01.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "PA01.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "PA01.5": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -1923,11 +1112,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "PA01.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "PA01.91": {
       "status": "skip",
       "reason": "附加页（英文大纲/编译器路线），不是项目总览",
@@ -1937,41 +1121,6 @@
       "status": "skip",
       "reason": "检索表，不是教学单元",
       "kind": "project-index"
-    },
-    "SO00.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO00.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO00.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO00.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO00.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO00.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO00.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
     },
     "SO01.10": {
       "status": "skip",
@@ -2113,21 +1262,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "SO02.19": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO02.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO02.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "SO02.4": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -2158,176 +1292,6 @@
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
     },
-    "SO03.10": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.11": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.12": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.13": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO03.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.10": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.11": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO04.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.10": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.11": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.12": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.13": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.2": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.3": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.4": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.5": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.6": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.7": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.8": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO05.9": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
     "SO06.10": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
@@ -2339,11 +1303,6 @@
       "kind": "project-chapter"
     },
     "SO06.12": {
-      "status": "skip",
-      "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
-      "kind": "project-chapter"
-    },
-    "SO06.2": {
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
@@ -2382,6 +1341,12 @@
       "status": "skip",
       "reason": "正文是逐节教材，已有自己的导语；导学卡在项目/分组层",
       "kind": "project-chapter"
+    },
+    "__site": {
+      "status": "done",
+      "unitSha": "7533ba2b4970",
+      "date": "2026-11-20",
+      "reviewed": true
     }
   }
 }

@@ -26,7 +26,7 @@
   "connect": "组内按接口、实现、对比、设备、边界、虚拟化依次展开（SO01.1、SO02.1、SO03.1、SO04.1、SO05.1、SO06.1）。涉及进程与地址空间的观测可回到系统编程那一篇（CS01.1），性能侧归因在微架构那一篇（CP02.1）。",
   "source": {
     "unit": "projects/json/SO00/SO00.1.json",
-    "unitSha": "ee903ff3cfad",
+    "unitSha": "1fd42f4deeb6",
     "note": "notebook/projects/os/OUTLINE.md",
     "noteSha": "260aabfaf136"
   },

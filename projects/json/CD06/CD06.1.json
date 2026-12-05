@@ -58,6 +58,21 @@
       "title": "六、动手产物",
       "level": 2,
       "content": "1. 一个带异常安全的资源类：构造失败、拷贝失败、赋值失败三条路径各一次注入；\n2. 一个 SPSC 环形队列，附 happens-before 论证与压测；\n3. 一张共享状态表：模块 / 共享变量 / 保护方式 / 可见性来源 / 一致性承诺。"
+    },
+    {
+      "id": "CD06.1:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "library · 导读",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "CD06.1:intro.s01-2",
+      "type": "introduction",
+      "title": "",
+      "level": 0,
+      "content": "算法章节说\"算得对不对\"，本章说\"出错时留下什么\"和\"多线程时谁能看见谁\"。七个单元按生命周期、所有权、约束、互斥、内存序、一致性、失败注入逐级收紧，终点是一张共享状态表、一个带异常安全的资源类、一个 SPSC 队列。协议正确性不在本章（归 `data/`），futex 与调度不在本章（归 `os/`），硬件屏障实现在 `machine/`。判据只有一条：能给一个模块写出共享状态清单、失败路径清单与锁/原子选择，并用失败注入证明不泄漏。"
     }
   ],
   "source_h1": "library/ · 库工程：内存、资源、并发",
@@ -65,6 +80,10 @@
     "kind": "project",
     "group": "codedesign",
     "project": "library",
-    "file": "OUTLINE.md"
+    "file": "OUTLINE.md",
+    "merged_from": [
+      "CD06.2"
+    ],
+    "merged_at": "2026-12-05"
   }
 }

@@ -51,12 +51,47 @@
       "title": "五、面试怎么讲",
       "level": 2,
       "content": "**30 秒版本**\n\n> 这一组只回答一件事：一个 CUDA kernel 为什么跑不满、下一步该改哪里。我按 SIMT 与延迟隐藏、内存层次与 bank conflict、占用率、归约/扫描/矩阵乘 tiling、Nsight 归因五段组织；每个 kernel 的交付物都是同一套三件套——baseline、改法、`ncu` 指标名与数值。硬件原理和 benchmark 方法论不在这里重讲，只给指针。\n\n**可能被追问的 6 个点**\n\n1. **「SIMT 和 SIMD 有什么区别？分支发散损失什么？」** → 真实考点：执行模型是否真的理解。\n   → 答法：SIMD 是一条指令作用于打包的数据，SIMT 是同一指令由多个线程按 warp 锁步执行，线程各有寄存器与状态。分支发散时同一个 warp 内两条路径要串行执行、用掩码屏蔽不活跃线程，损失的是该 warp 的有效吞吐而不是总指令数。边界：warp 之外的调度仍可掩盖一部分损失。\n\n2. **「bank conflict 怎么算？一次 `__shared__` 访问要几个事务？」** → 真实考点：能不能落到事务数。\n   → 答法：共享内存按 bank 分块，一个 warp 内若多条 lane 访问同一 bank 的不同地址就串行化；访问同一地址则是广播，不冲突。事务数按「最坏 bank 上的不同地址数」算。padding、改变访问步长或让 lane 映射到不同 bank 是常见消法。\n\n3. **「占用率低，先查什么？」** → 真实考点：会不会按资源归因。\n   → 答法：按三类限制逐项查——每线程寄存器数、每 block 共享内存、block 尺寸与最大 block 数；占用率只是结果，不是目标。判据是 `ncu` 的 occupancy 小节能指到具体限制项。边界：占用率高但 stall 在长延迟访存时，提占用率不一定提速。\n\n4. **「归约、扫描、矩阵乘 tiling，各自的瓶颈在哪？」** → 真实考点：能否把算法结构映射到内存层次。\n   → 答法：归约的瓶颈是全局访存与同步次数，用共享内存做树形归约；扫描多一层前缀传递，要处理 bank 与同步；矩阵乘 tiling 是把全局访存换成共享内存复用，瓶颈转为 tile 大小与 bank conflict。每步都要给 baseline 与改后的指标。\n\n5. **「`ncu` 报 `stall_long_scoreboard`，怎么反推到源码行？」** → 真实考点：归因链路是否闭环。\n   → 答法：先用 source/SASS 视图定位到高 stall 的指令，再判断是等全局访存、等共享内存还是等同步；结合 memory workload 与 occupancy 两张表确认，最后用一次只改一处的实验验证。判据是改完指标朝预期方向动。\n\n6. **「为什么这里只留 CUDA，不讲 CPU 并行和 GPU 架构？」** → 真实考点：边界是否有依据。\n   → 答法：判据不同。CPU 并行与 roofline 归因在 `cs149`，分布式在 `raft`，GPU 微架构在 `machine`；混进来会让「这个 kernel 为什么跑不满」这个单一判据被稀释。这里只保留写 kernel 的人直接踩的坑。\n\n**别说什么**\n\n- **「占用率越高越好。」** 占用率是资源约束的结果，不是性能目标。\n- **报没有 `ncu` 指标支撑的加速比。** 没有 baseline 与指标名，等于没测。\n- **把 CUDA 当语法课讲。** 线程映射、bank、并发度都要落到具体 kernel 的数值上。"
+    },
+    {
+      "id": "LG00.1:merged.s02",
+      "type": "heading",
+      "subject": "merged",
+      "title": "parallel · 分组 · 导读",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "LG00.1:intro.s01-2",
+      "type": "introduction",
+      "title": "",
+      "level": 0,
+      "content": "> 编排，不是教材：规定读哪几章、用哪个指标验证。"
+    },
+    {
+      "id": "LG00.1:merged.s03",
+      "type": "heading",
+      "subject": "merged",
+      "title": "怎么用这条线",
+      "level": 2,
+      "content": ""
+    },
+    {
+      "id": "LG00.1:body.s01-2",
+      "type": "extension",
+      "title": "怎么用这条线",
+      "level": 2,
+      "content": "1. **先读 `cuda/OUTLINE.md` 的十章顺序**：从 SIMT 模型到 Nsight 归因，顺序不能跳——占用率之前必须先懂内存层次，否则改法全靠猜。\n2. **每一章带一个可重放的 kernel**：源码 + 编译命令 + `ncu` 指标名。没有指标的结论不算结论。\n3. **判据三件套**：baseline 数值、改法、改进后的同一指标。缺任一项视为没做。\n4. **失效条件必须写**：换 SM 架构、换 `ncu` 版本、换 launch config，数字都会变；写清\"这组数字在什么条件下成立\"。\n\n**与其它块的接口**：硬件事实查 `machine/`（cache、流水线、SIMT 执行模型）；benchmark 方法查 `EG03`；kernel 内部优化只看本组。\n\n**不做**：不重讲 CPU 并行，不写分布式，不把 `ncu` 指标当成 benchmark 结论。"
     }
   ],
   "source_h1": "parallel/ · 并行执行模型（CUDA）",
   "meta": {
     "kind": "project-group",
     "group": "parallel",
-    "file": "OUTLINE.md"
+    "file": "OUTLINE.md",
+    "merged_from": [
+      "LG00.2",
+      "LG00.3"
+    ],
+    "merged_at": "2026-12-05"
   }
 }
