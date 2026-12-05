@@ -3,7 +3,7 @@
   "code": "TL03.1",
   "site": "math",
   "scope": "unit",
-  "lead": "四件套共用一个来源：把交叉项换掉，让两个本来独立可估的量各走一边。",
+  "lead": "为什么四件套能共用一套放缩动作？判据：是否把交叉项换成两个可分别估的量。",
   "why": [
     {
       "h": "为什么要把交叉项拆开",
@@ -22,7 +22,7 @@
   "connect": "往前走一步是整条依赖链的源头：凸性经条件期望给出这些不等式（TL03.3）。零散的单函数放缩归入 TL03.2 那一盒。往后，能量估计要把交叉项吸收进等式左边，靠的正是带小参数的版本（TL09.2），最后再由 Gronwall 收尾。",
   "source": {
     "unit": "json/TL03/TL03.1.json",
-    "unitSha": "26d0aee18d90",
+    "unitSha": "ecfc31ab978e",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

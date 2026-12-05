@@ -3,7 +3,7 @@
   "code": "AG05.1",
   "site": "math",
   "scope": "unit",
-  "lead": "分离公理把拓扑空间从「只知道开集」抬到能谈论极限与连续函数的层次。",
+  "lead": "为什么有的空间里序列能同时收敛到每一点？判据：看任意两点能否找到不相交的开邻域。",
   "why": [
     {
       "h": "为什么极限需要分离",
@@ -22,7 +22,7 @@
   "connect": "正规加第二可数就落回度量空间，这条线通向度量化定理与 Urysohn 引理。紧性在 Hausdorff 条件下才逼出闭与正规（AG06.1），商空间却可能把 Hausdorff 挤掉（AG08.1）。函数空间的弱拓扑要重新验证 Hausdorff，见分析册的弱收敛一节。",
   "source": {
     "unit": "json/AG05/AG05.1.json",
-    "unitSha": "f52fc3818d7b",
+    "unitSha": "44f35e2ccaaf",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

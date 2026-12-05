@@ -3,7 +3,7 @@
   "code": "AG15.1",
   "site": "math",
   "scope": "unit",
-  "lead": "分类定理把无穷多个复李代数收成有限张图，前提是先规定只用括号来切分。",
+  "lead": "为什么有限多张图就能装下全部复半单代数？判据：单根加夹角是否定死括号。",
   "why": [
     {
       "h": "为什么理想用括号定",
@@ -26,7 +26,7 @@
   "connect": "往后需要看清每一块的骨架，于是引入根与 Dynkin 图，把代数换成组合数据（AG15.4、AG15.5）。例外代数与经典系列都靠这张图读出维度（AG15.2、AG15.3），表示的最高权也直接标在图上（AG15.6）。",
   "source": {
     "unit": "json/AG15/AG15.1.json",
-    "unitSha": "71ebc5ee3345",
+    "unitSha": "1b915a89eaaf",
     "note": "notebook/math/lie2.tex",
     "noteSha": "af4d9fe82efb"
   },

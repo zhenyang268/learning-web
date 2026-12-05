@@ -3,7 +3,7 @@
   "code": "TL01.3",
   "site": "math",
   "scope": "unit",
-  "lead": "升一阶的差能凑出想求的幂，这条替代了逐个背幂和公式。",
+  "lead": "为什么忘了幂和公式也能现场推出来？判据：差分的主项是不是那个幂。",
   "why": [
     {
       "h": "为什么升一阶就够",
@@ -22,7 +22,7 @@
   "connect": "往前是 TL01.1 的恒等式与 TL01.2 的三条实例，这里把「找原差分」从查表变成构造。往后接 TL09.3 的渐近：推出来的闭式只管主项与次项，更高阶的修正交给渐近记号去收拾，不必在推导里一次写尽。",
   "source": {
     "unit": "json/TL01/TL01.3.json",
-    "unitSha": "568b40215d64",
+    "unitSha": "a387c0f7d72a",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

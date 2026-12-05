@@ -3,7 +3,7 @@
   "code": "MP12.1",
   "site": "math",
   "scope": "unit",
-  "lead": "承重墙的判据只有一条：缺了它，后面某一步直接走不下去；由此要求闭卷能推。",
+  "lead": "为什么八章必须最先学，其余可以缓？判据：删掉它之后，下游还能不能写出合法的一步。",
   "why": [
     {
       "h": "为什么按依赖层数分层",
@@ -25,7 +25,7 @@
   "connect": "往后十二项支撑层用「不能不读」的同一判据接续（MP13.1），再往后工具层换成触发条件（MP14.1）。教材版本的同一批章节见 MP11.1。",
   "source": {
     "unit": "json/MP12/MP12.1.json",
-    "unitSha": "3e3ca28cc5ef",
+    "unitSha": "a4a45c0bc4b4",
     "note": "notebook/math/partN.tex",
     "noteSha": "9782f4d884bc"
   },

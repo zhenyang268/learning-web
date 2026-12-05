@@ -3,7 +3,7 @@
   "code": "TL09.2",
   "site": "math",
   "scope": "unit",
-  "lead": "能量法去掉的是「先解出解再谈行为」这个前提，把偏微分方程降成一个标量的耗散记录。",
+  "lead": "不先解出方程，凭什么断定解在衰减？判据：每步只换一种量，换到最后只剩标量的不等式。",
   "why": [
     {
       "h": "为什么乘的是解本身",
@@ -22,7 +22,7 @@
   "connect": "往下，椭圆与抛物方程的既有能量估计就是同一条流水线加了截断函数（AN11.1）；变分框架里的强制性也靠这里第几步的组合（AN11.1）。选型时回到不等式对照（TL09.4）。",
   "source": {
     "unit": "json/TL09/TL09.2.json",
-    "unitSha": "20689b5ca03f",
+    "unitSha": "c65fbcb4bca3",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

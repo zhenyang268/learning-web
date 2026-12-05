@@ -3,7 +3,7 @@
   "code": "TL09.4",
   "site": "math",
   "scope": "unit",
-  "lead": "决策树去掉的是「凭手感挑不等式」这个前提，把选工具换成按手上量的形状与前提逐节点判定。",
+  "lead": "该掏哪件不等式，凭什么不靠手感？判据：先认手上量的形状，再查工具的前提满不满足。",
   "why": [
     {
       "h": "为什么会挑错工具",
@@ -22,7 +22,7 @@
   "connect": "往上，五件工具的陈述与证明分别在不等式那两处（TL03.1、TL03.3）；往下它只是导航，真正被导航的是能量法第几步该掏哪件（TL09.2）。",
   "source": {
     "unit": "json/TL09/TL09.4.json",
-    "unitSha": "cf268e685bc6",
+    "unitSha": "3b0fd9ceab63",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },
