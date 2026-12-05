@@ -61,7 +61,6 @@ LITERAL_NL_RE = re.compile(r"(?<!\\)\\n(?![A-Za-z])")
 # 单元代号：同一分句里必须有中文说明（v8.13 §4.10 第 8 条的「代号必带人话」）
 CODE_RE = re.compile(r"\b(?:AG|AN|CG|PH|TL|NL|CS|KY|EM|PR|EN|RS)\d{1,2}\.\d{1,3}\b")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
-CLAUSE_SPLIT_RE = re.compile(r"[，,。；;：:、\n]")
 # 延伸变路线图（v8.13 §4.6 第 13 条）：只许换一个词，不许换一个科目
 ROADMAP_RE = re.compile(r"建议先学|先学.{0,12}再学|学习顺序|后续方向|推荐书单")
 
@@ -139,15 +138,11 @@ def check_marks(content: str, add):
             add("INFO", "verified-number-uncheckable", f"{val_s}（{expr}）")
 
 
-def clause_of(s: str, pos: int) -> str:
-    """取 pos 所在的分句（按中英文标点切）。用于判断代号旁边有没有人话。"""
-    start = 0
-    for m in CLAUSE_SPLIT_RE.finditer(s):
-        if m.end() <= pos:
-            start = m.end()
-        elif m.start() >= pos:
-            return s[start:m.start()]
-    return s[start:]
+def line_of(s: str, pos: int) -> str:
+    """取 pos 所在的整行（列表项 / 段落一行）。代号与说明通常在同一行。"""
+    start = s.rfind("\n", 0, pos) + 1
+    end = s.find("\n", pos)
+    return s[start:] if end < 0 else s[start:end]
 
 
 def check_text(content: str, add, where: str):
@@ -242,9 +237,10 @@ def audit_entry_card(site: str, code: str, path: Path, d: dict, findings: list):
             add("CRIT", "slice-reference",
                 f"{eid}: …{c[s:m.end() + 10]}…".replace("\n", " "))
         for m in CODE_RE.finditer(c):
-            if not CJK_RE.search(CODE_RE.sub("", clause_of(c, m.start()))):
+            ctx = CODE_RE.sub("", line_of(c, m.start()))
+            if len(CJK_RE.findall(ctx)) < 4:
                 add("WARN", "bare-code",
-                    f"{eid}: {m.group()} 同分句无中文说明")
+                    f"{eid}: {m.group()} 同段无中文说明")
                 break
         for kw in e.get("keywords") or []:
             if isinstance(kw, str) and KEYWORD_LATEX_RE.search(kw):

@@ -210,6 +210,9 @@
 - 完成本文全部判据后：`status: "reviewed"`，`generated_by.reviewed: true`，
   并在 `generated_by` 加 `reviewed_at`（`YYYY-MM-DD`）与 `review_note`（一句话说改了什么）。
 - **未过审的条目不得标 reviewed**；审计工具会把「标了 reviewed 但仍有 CRIT」当成错误。
+- **两处 `reviewed` 语义不同**：`guide/` 里的 `generated.reviewed` 是**生成完成标志**（`check:guide` 强制为 true），
+  不等于人工验收；人工验收只认词条 `status: "reviewed"` 且 `generated_by.reviewed_by` 存在
+  （`audit_learning.py` 的 `reviewed-without-human` 会拦）。
 
 ### 4.6 渲染契约（2026-12-05，D33）
 
