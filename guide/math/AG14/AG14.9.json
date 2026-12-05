@@ -3,7 +3,7 @@
   "code": "AG14.9",
   "site": "math",
   "scope": "unit",
-  "lead": "结构常数把李代数压成一张乘法表，表满足 Jacobi 就唯一决定这个代数。",
+  "lead": "为什么有限多个常数就能锁住整个李代数？判据：看这张表是否满足 Jacobi 这个二次约束。",
   "why": [
     {
       "h": "为什么要有结构常数",
@@ -26,7 +26,7 @@
   "connect": "往后靠结构常数造 Killing 形式，半单性由它的行列式是否为零决定（AG15.1），Cartan 判据正是这样把表翻译成性质。再往后进入根系与 Dynkin 图，分类只保留表里筛选后的不变量（AG15.2）。",
   "source": {
     "unit": "json/AG14/AG14.9.json",
-    "unitSha": "afafc486bec6",
+    "unitSha": "d659b87d1242",
     "note": "notebook/math/lie1.tex",
     "noteSha": "a312906cc05d"
   },

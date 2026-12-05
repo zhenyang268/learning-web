@@ -3,7 +3,7 @@
   "code": "AG10.1",
   "site": "math",
   "scope": "unit",
-  "lead": "同调把「边界」写成带符号的链映，把同伦群的难题变回一次可做的线性计算。",
+  "lead": "为什么边界的边界总是空的？判据：看每个顶点在两次取边界后符号是否相消。",
   "why": [
     {
       "h": "为什么从同伦群转过来",
@@ -26,7 +26,7 @@
   "connect": "往后一步是把核摸去像写成 $H_k$，秩给出 Betti 数与 Euler 特征，闭曲面上的离散 Gauss--Bonnet 就在那里对接（AG10.2）。同调与同伦比对的账记在 AG10.3，连续一侧的对应物是微分形式的 $d^2=0$（AG11.1）。",
   "source": {
     "unit": "json/AG10/AG10.1.json",
-    "unitSha": "a512b727c623",
+    "unitSha": "5d025c3cec31",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

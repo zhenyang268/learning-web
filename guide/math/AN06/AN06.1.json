@@ -3,7 +3,7 @@
   "code": "AN06.1",
   "site": "math",
   "scope": "unit",
-  "lead": "围道积分把复平面上的曲线换成实参数区间，于是复积分回到已经会算的定积分。",
+  "lead": "为什么复积分不算新东西？判据：看它能不能被一条参数化原样拉回实变量的定积分。",
   "why": [
     {
       "h": "为什么必须先参数化",
@@ -22,7 +22,7 @@
   "connect": "往下是 Cauchy 定理：全纯加上单连通，整条围道的积分直接归零（AN06.2）。再往后，沿圆环逐圈积分留下的常数就是留数（AN08.1），级数的系数也由同一套积分给出（AN07.1）。",
   "source": {
     "unit": "json/AN06/AN06.1.json",
-    "unitSha": "3b98de353350",
+    "unitSha": "21b2ed7b6eba",
     "note": "notebook/math/R_complex.tex",
     "noteSha": "e5a5263cec60"
   },

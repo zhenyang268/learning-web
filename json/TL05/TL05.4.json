@@ -30,7 +30,7 @@
         "line_end": 299
       },
       "fill_hint": "原文只有三条原函数公式（无证明、无条件语）；条件表是使用层面展开，失效数值带【待核验】。",
-      "content": "切片的三条原函数公式是**恒等式族**（对一切实 $x$ 成立），真正的「条件」在使用层面。逐条拆解：\n\n| 条件／限定 | 违反后的具体例子 | 误用后果 | 能否放宽 |\n|---|---|---|---|\n| 不定积分必须带 $+C$ | $\\int\\sin^2x\\,dx=\\tfrac x2-\\tfrac{\\sin2x}{4}$ 少写 $C$：直接代入数值时侥幸没事，一旦做变上限求导 $\\tfrac{d}{dt}\\int_0^t$ 或拼接两段积分就出错 | 原函数族被当成单个函数 | 不能省；$C$ 是「同斜率曲线族」的标记 |\n| $x$ 以弧度计 | $\\int_0^{30}\\sin^2x\\,dx$ 若把 30 当「度」会全错（30 弧度 $\\approx 4.8$ 圈）【已核验:4.77464829276|30/(2*pi)】 | 数值全错 | 不能：$\\tfrac x2$ 的系数 $\\tfrac12$ 由弧度制下的降幂恒等式决定 |\n| 降幂时倍频必须是 $2x$ | 误写 $\\sin^2x=\\tfrac{1-\\cos x}{2}$：在 $x=\\tfrac\\pi2$ 处右边 $=0.5$【已核验:0.5|(1-cos(pi/2))/2】，左边 $\\sin^2\\tfrac\\pi2=1$【已核验:1|sin(pi/2)**2】 | 整条积分公式跟着错 | 不能：见 half-angle.misuse 的完整计算 |\n| $\\sin x\\cos x$ 的原函数不唯一 | $\\tfrac{\\sin^2x}{2}$、$-\\tfrac{\\cos^2x}{2}$、$-\\tfrac{\\cos2x}{4}$ 三个答案互相差常数 | 两个「正确答案」对不上引起恐慌 | 这是特性不是 bug：差常数＝同一原函数族 |\n| 定积分优先用周期性 | $\\int_0^{2\\pi}\\sin^2=\\pi$ 不必逐段算 | —— | 放宽：区间 $[a,a+2\\pi]$ 任意平移结论不变（TL05.3） |\n\n总结一句：三条公式的推导前提都是 TL05.1 的降幂恒等式（$2x$ 倍频），其余坑全在「$+C$／弧度」两处惯例。",
+      "content": "三条原函数公式是**恒等式族**（对一切实 $x$ 成立），真正的「条件」在使用层面。逐条拆解：\n\n| 条件／限定 | 违反后的具体例子 | 误用后果 | 能否放宽 |\n|---|---|---|---|\n| 不定积分必须带 $+C$ | $\\int\\sin^2x\\,dx=\\tfrac x2-\\tfrac{\\sin2x}{4}$ 少写 $C$：直接代入数值时侥幸没事，一旦做变上限求导 $\\tfrac{d}{dt}\\int_0^t$ 或拼接两段积分就出错 | 原函数族被当成单个函数 | 不能省；$C$ 是「同斜率曲线族」的标记 |\n| $x$ 以弧度计 | $\\int_0^{30}\\sin^2x\\,dx$ 若把 30 当「度」会全错（30 弧度 $\\approx 4.8$ 圈）【已核验:4.77464829276|30/(2*pi)】 | 数值全错 | 不能：$\\tfrac x2$ 的系数 $\\tfrac12$ 由弧度制下的降幂恒等式决定 |\n| 降幂时倍频必须是 $2x$ | 误写 $\\sin^2x=\\tfrac{1-\\cos x}{2}$：在 $x=\\tfrac\\pi2$ 处右边 $=0.5$【已核验:0.5|(1-cos(pi/2))/2】，左边 $\\sin^2\\tfrac\\pi2=1$【已核验:1|sin(pi/2)**2】 | 整条积分公式跟着错 | 不能：见 half-angle.misuse 的完整计算 |\n| $\\sin x\\cos x$ 的原函数不唯一 | $\\tfrac{\\sin^2x}{2}$、$-\\tfrac{\\cos^2x}{2}$、$-\\tfrac{\\cos2x}{4}$ 三个答案互相差常数 | 两个「正确答案」对不上引起恐慌 | 这是特性不是 bug：差常数＝同一原函数族 |\n| 定积分优先用周期性 | $\\int_0^{2\\pi}\\sin^2=\\pi$ 不必逐段算 | —— | 放宽：区间 $[a,a+2\\pi]$ 任意平移结论不变（TL05.3） |\n\n总结一句：三条公式的推导前提都是 TL05.1 的降幂恒等式（$2x$ 倍频），其余坑全在「$+C$／弧度」两处惯例。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -68,12 +68,12 @@
       "id": "TL05.4:half-angle.statement",
       "type": "statement",
       "subject": "half-angle",
-      "title": "常用三角积分三公式（切片逐字）",
+      "title": "常用三角积分三公式",
       "keywords": [
         "∫sin^2x dx = x/2 − sin2x/4 + C",
         "∫cos^2x dx = x/2 + sin2x/4 + C",
         "∫sinx cosx dx = sin^2x/2 + C",
-        "切片标注【必】",
+        "标【必】：常备公式",
         "全部来自 P5.1 降幂恒等式"
       ],
       "tex_ref": {
@@ -82,7 +82,7 @@
         "line_end": 299
       },
       "fill_hint": "原文公式逐字转写（补上教科书惯例的 +C）。三条公式的推导见 half-angle.proof。",
-      "content": "常用三角积分（切片标注【必】，公式逐字，补 $+C$）：\n\n$$\\int\\sin^2x\\,dx=\\frac x2-\\frac{\\sin2x}{4}+C,\\qquad \\int\\cos^2x\\,dx=\\frac x2+\\frac{\\sin2x}{4}+C$$\n$$\\int\\sin x\\cos x\\,dx=\\frac{\\sin^2x}{2}+C$$\n\n成立条件：$x$ 以弧度计（系数 $\\tfrac12,\\tfrac14$ 全部由弧度制下的降幂恒等式决定，见 quantifiers 表）。结构一眼读出：平方函数的原函数 = 「线性项 $\\tfrac x2$」＋「倍频振荡项」——线性项是均值 $\\tfrac12$ 的累积，振荡项是交流分量的原函数。\n\n注意 $\\int\\sin x\\cos x\\,dx$ 有一族等价答案：$\\tfrac{\\sin^2x}{2}$、$-\\tfrac{\\cos^2x}{2}$、$-\\tfrac{\\cos2x}{4}$（互相只差常数），切片采用 $\\tfrac{\\sin^2x}{2}$（凑微分 $\\sin x\\,dx=-d\\cos x$ 的另一面：$\\cos x\\,dx=d\\sin x$，一眼出结果）。",
+      "content": "**为什么平方项积不出来，降一次幂就能积？**\n\n常用三角积分（【必】，公式逐字，补 $+C$）：\n\n$$\\int\\sin^2x\\,dx=\\frac x2-\\frac{\\sin2x}{4}+C,\\qquad \\int\\cos^2x\\,dx=\\frac x2+\\frac{\\sin2x}{4}+C$$\n$$\\int\\sin x\\cos x\\,dx=\\frac{\\sin^2x}{2}+C$$\n\n成立条件：$x$ 以弧度计（系数 $\\tfrac12,\\tfrac14$ 全部由弧度制下的降幂恒等式决定，见 quantifiers 表）。结构一眼读出：平方函数的原函数 = 「线性项 $\\tfrac x2$」＋「倍频振荡项」——线性项是均值 $\\tfrac12$ 的累积，振荡项是交流分量的原函数。\n\n注意 $\\int\\sin x\\cos x\\,dx$ 有一族等价答案：$\\tfrac{\\sin^2x}{2}$、$-\\tfrac{\\cos^2x}{2}$、$-\\tfrac{\\cos2x}{4}$（互相只差常数），这里采用 $\\tfrac{\\sin^2x}{2}$（凑微分 $\\sin x\\,dx=-d\\cos x$ 的另一面：$\\cos x\\,dx=d\\sin x$，一眼出结果）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -108,7 +108,7 @@
         "line_end": 299
       },
       "fill_hint": "TL05.1 double-angle.extension「平方 → 直流 + 二倍频」的积分版直觉；假设/结论分开写。",
-      "content": "**假设给了什么**：TL05.1 的降幂恒等式 $\\sin^2x=\\tfrac{1-\\cos2x}{2}$、$\\cos^2x=\\tfrac{1+\\cos2x}{2}$——平方函数被拆成「**直流分量** $\\tfrac12$ ＋ **二倍频**振荡」。\n\n**结论为什么因此成立**：积分是线性运算，直流 $\\tfrac12$ 积出线性项 $\\tfrac x2$（均值匀速累积），倍频 $\\tfrac{\\cos2x}{2}$ 积出 $\\tfrac{\\sin2x}{4}$（频率翻倍、幅度除以 $2\\times2=4$）。图像：一条以斜率 $\\tfrac12$ 缓慢上升的直线（水面）上，漂着一个小幅二倍频波纹。\n\n这个「直流＋倍频」图像同时解释：\n\n- 为什么 $\\sin^2$ 与 $\\cos^2$ 的原函数只差一个符号（交流分量反相，直流相同）；\n- 为什么 $\\int_0^{2\\pi}\\sin^2=\\pi$（振荡项整圈归零，只剩直流 $\\tfrac12\\times2\\pi$，见 half-angle.definite）；\n- 为什么信号处理里说「整流后的正弦波含直流与二次谐波」——同一恒等式的工程方言。",
+      "content": "**你已经有**：TL05.1 的降幂恒等式 $\\sin^2x=\\tfrac{1-\\cos2x}{2}$、$\\cos^2x=\\tfrac{1+\\cos2x}{2}$——平方被拆成「**直流分量** $\\tfrac12$ ＋ **二倍频**振荡」。 / **缺的是**：拆开后两项各自怎么积、积出来是什么形状。 / **所以**：逐项积分，直流积成线性项，倍频余弦积成小幅正弦。\n\n**结论为什么因此成立**：积分是线性运算，直流 $\\tfrac12$ 积出线性项 $\\tfrac x2$（均值匀速累积），倍频 $\\tfrac{\\cos2x}{2}$ 积出 $\\tfrac{\\sin2x}{4}$（频率翻倍、幅度除以 $2\\times2=4$）。图像：一条以斜率 $\\tfrac12$ 缓慢上升的直线（水面）上，漂着一个小幅二倍频波纹。\n\n这个「直流＋倍频」图像同时解释：\n\n- 为什么 $\\sin^2$ 与 $\\cos^2$ 的原函数只差一个符号（交流分量反相，直流相同）；\n- 为什么 $\\int_0^{2\\pi}\\sin^2=\\pi$（振荡项整圈归零，只剩直流 $\\tfrac12\\times2\\pi$，见 half-angle.definite）；\n- 为什么信号处理里说「整流后的正弦波含直流与二次谐波」——同一恒等式的工程方言。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -134,7 +134,7 @@
         "line_end": 299
       },
       "fill_hint": "原文无证明；推导按 TL05.1 依赖链写全（降幂→逐项积分），第三条给两条路线。",
-      "content": "推导骨架（每步给理由）：\n\n**第一条** $\\int\\sin^2x\\,dx$：\n\n1. 降幂（TL05.1 倍角公式反解）：$\\sin^2x=\\dfrac{1-\\cos2x}{2}$。（理由：$\\cos2x=1-2\\sin^2x$ 移项除 2。）\n2. 逐项积分：$\\displaystyle\\int\\frac{1-\\cos2x}{2}dx=\\frac x2-\\frac{\\sin2x}{4}+C$。（理由：线性性；$\\int\\cos(kx)dx=\\tfrac{\\sin(kx)}{k}$，链式法则补偿 $k=2$。）\n\n**第二条** $\\int\\cos^2x\\,dx$：同款，降幂 $\\cos^2x=\\tfrac{1+\\cos2x}{2}$，得 $\\tfrac x2+\\tfrac{\\sin2x}{4}+C$。\n\n**第三条** $\\int\\sin x\\cos x\\,dx$，两条路线：\n\n- 路线 A（倍角）：$\\sin x\\cos x=\\tfrac{\\sin2x}{2}$（TL05.1 倍角公式），积分得 $-\\tfrac{\\cos2x}{4}+C$——与 $\\tfrac{\\sin^2x}{2}+C$ 差常数 $\\tfrac14$（用 $\\sin^2x=\\tfrac{1-\\cos2x}{2}$ 对账即知）；\n- 路线 B（凑微分）：$\\cos x\\,dx=d(\\sin x)$，故积分 $=\\tfrac{\\sin^2x}{2}+C$（切片采用的答案）。\n\n易错点：①降幂后频率是 $2x$ 不是 $x$（见 half-angle.misuse 的 0.5 vs 1 对拍）；②出口补 $+C$；③两条路线答案不同属正常（差常数）。",
+      "content": "推导骨架（每步给理由）：\n\n**第一条** $\\int\\sin^2x\\,dx$：\n\n1. 降幂（TL05.1 倍角公式反解）：$\\sin^2x=\\dfrac{1-\\cos2x}{2}$。（理由：$\\cos2x=1-2\\sin^2x$ 移项除 2。）\n2. 逐项积分：$\\displaystyle\\int\\frac{1-\\cos2x}{2}dx=\\frac x2-\\frac{\\sin2x}{4}+C$。（理由：线性性；$\\int\\cos(kx)dx=\\tfrac{\\sin(kx)}{k}$，链式法则补偿 $k=2$。）\n\n**第二条** $\\int\\cos^2x\\,dx$：同款，降幂 $\\cos^2x=\\tfrac{1+\\cos2x}{2}$，得 $\\tfrac x2+\\tfrac{\\sin2x}{4}+C$。\n\n**第三条** $\\int\\sin x\\cos x\\,dx$，两条路线：\n\n- 路线 A（倍角）：$\\sin x\\cos x=\\tfrac{\\sin2x}{2}$（TL05.1 倍角公式），积分得 $-\\tfrac{\\cos2x}{4}+C$——与 $\\tfrac{\\sin^2x}{2}+C$ 差常数 $\\tfrac14$（用 $\\sin^2x=\\tfrac{1-\\cos2x}{2}$ 对账即知）；\n- 路线 B（凑微分）：$\\cos x\\,dx=d(\\sin x)$，故积分 $=\\tfrac{\\sin^2x}{2}+C$（常用的答案）。\n\n易错点：①降幂后频率是 $2x$ 不是 $x$（见 half-angle.misuse 的 0.5 vs 1 对拍）；②出口补 $+C$；③两条路线答案不同属正常（差常数）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -160,7 +160,7 @@
         "line_end": 299
       },
       "fill_hint": "由原文三条原函数代上下限得到的定积分族（数值均带【待核验】）；与 TL05.3 的 m=n 行对账。",
-      "content": "把切片三条原函数代入常用区间，得到一套「免思考定积分」：\n\n- 整周期：$\\displaystyle\\int_0^{2\\pi}\\sin^2x\\,dx=\\Big[\\tfrac x2-\\tfrac{\\sin2x}{4}\\Big]_0^{2\\pi}=\\pi$【已核验:3.14159265359|2*pi/2-sin(2*2*pi)/4】；同法 $\\int_0^{2\\pi}\\cos^2x\\,dx=\\pi$【已核验:3.14159265359|2*pi/2+sin(2*2*pi)/4】。\n- 半周期：$\\displaystyle\\int_0^{\\pi}\\sin^2x\\,dx=\\tfrac\\pi2$【已核验:1.57079632679|pi/2-sin(2*pi)/4】（振荡项在 $\\pi$ 处也归零）。\n- 四分之一周期：$\\displaystyle\\int_0^{\\pi/2}\\sin^2x\\,dx=\\tfrac\\pi4$【已核验:0.785398163397|(pi/2)/2-sin(pi)/4】（此时 $\\sin^2$ 与 $\\cos^2$ 的积分相等，因为图形关于 $x=\\tfrac\\pi4$ 互换）。\n- 交叉项：$\\displaystyle\\int_0^{2\\pi}\\sin x\\cos x\\,dx=\\Big[\\tfrac{\\sin^2x}{2}\\Big]_0^{2\\pi}=0$【已核验:0|sin(2*pi)**2/2-sin(0)**2/2】（首尾同值；也是 TL05.3 sin–cos 正交性的 $m=n=1$ 行）。\n\n机制总结：**整圈（或半圈）上振荡项自动归零，定积分只剩「均值 $\\tfrac12\\times$ 区间长」**——这就是为什么这些结果全是 $\\pi$ 的有理倍数、一个三角函数值都不剩。\n\n工程方言：正弦信号的有效值（RMS）$=\\sqrt{\\tfrac1{2\\pi}\\int_0^{2\\pi}\\sin^2}=\\sqrt{\\tfrac12}\\approx0.7071$【已核验:0.707106781187|sqrt(1/2)】——交流电「220V 有效值」的数学来源。",
+      "content": "把三条原函数代入常用区间，得到一套「免思考定积分」：\n\n- 整周期：$\\displaystyle\\int_0^{2\\pi}\\sin^2x\\,dx=\\Big[\\tfrac x2-\\tfrac{\\sin2x}{4}\\Big]_0^{2\\pi}=\\pi$【已核验:3.14159265359|2*pi/2-sin(2*2*pi)/4】；同法 $\\int_0^{2\\pi}\\cos^2x\\,dx=\\pi$【已核验:3.14159265359|2*pi/2+sin(2*2*pi)/4】。\n- 半周期：$\\displaystyle\\int_0^{\\pi}\\sin^2x\\,dx=\\tfrac\\pi2$【已核验:1.57079632679|pi/2-sin(2*pi)/4】（振荡项在 $\\pi$ 处也归零）。\n- 四分之一周期：$\\displaystyle\\int_0^{\\pi/2}\\sin^2x\\,dx=\\tfrac\\pi4$【已核验:0.785398163397|(pi/2)/2-sin(pi)/4】（此时 $\\sin^2$ 与 $\\cos^2$ 的积分相等，因为图形关于 $x=\\tfrac\\pi4$ 互换）。\n- 交叉项：$\\displaystyle\\int_0^{2\\pi}\\sin x\\cos x\\,dx=\\Big[\\tfrac{\\sin^2x}{2}\\Big]_0^{2\\pi}=0$【已核验:0|sin(2*pi)**2/2-sin(0)**2/2】（首尾同值；也是 TL05.3 sin–cos 正交性的 $m=n=1$ 行）。\n\n机制总结：**整圈（或半圈）上振荡项自动归零，定积分只剩「均值 $\\tfrac12\\times$ 区间长」**——这就是为什么这些结果全是 $\\pi$ 的有理倍数、一个三角函数值都不剩。\n\n工程方言：正弦信号的有效值（RMS）$=\\sqrt{\\tfrac1{2\\pi}\\int_0^{2\\pi}\\sin^2}=\\sqrt{\\tfrac12}\\approx0.7071$【已核验:0.707106781187|sqrt(1/2)】——交流电「220V 有效值」的数学来源。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",

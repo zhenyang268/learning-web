@@ -3,7 +3,7 @@
   "code": "TL07.2",
   "site": "math",
   "scope": "unit",
-  "lead": "五条技术把「查不到原函数」换成「先认形状，再按前提换形态」。",
+  "lead": "为什么有的积分要先把导数挪到另一个因子上？判据：看哪个因子求导之后更简单。",
   "why": [
     {
       "h": "为什么不能靠原函数表",
@@ -22,7 +22,7 @@
   "connect": "部分分式的分块依据在 TL02.4，凑微分的产物靠 TL07.3 的小表回收，三角幂次与换元则接 TL08.3。往后 TL09.1 的能量法就是分部积分搬导数的高维版。",
   "source": {
     "unit": "json/TL07/TL07.2.json",
-    "unitSha": "6fee86a38eb8",
+    "unitSha": "299494644c74",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

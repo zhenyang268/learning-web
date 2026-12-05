@@ -3,7 +3,7 @@
   "code": "NM05.1",
   "site": "emath",
   "scope": "unit",
-  "lead": "优化方法的分层只看一件事：手里有多少关于曲率的信息，以及为它付多少代价。",
+  "lead": "为什么优化方法要分这么多层？判据：看你手里有多少曲率信息、愿为它付多少代价。",
   "why": [
     {
       "h": "为什么一阶方法会卡住",
@@ -22,7 +22,7 @@
   "connect": "每步的线性系统由 NM03.1 提供，那边讨论的条件数在这里决定锯齿的严重程度。LCP 的互补条件正是只有不等式约束时的特例，见 NM06.1；辛积分器在离散层面把变分条件直接抄下来，见 NM07.1。",
   "source": {
     "unit": "emath/json/NM05/NM05.1.json",
-    "unitSha": "0abfcc65616e",
+    "unitSha": "db389a44ce81",
     "note": "notebook/math/G_numeric.tex",
     "noteSha": "63e2fa138564"
   },

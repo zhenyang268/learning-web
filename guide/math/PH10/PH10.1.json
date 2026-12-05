@@ -3,7 +3,7 @@
   "code": "PH10.1",
   "site": "math",
   "scope": "unit",
-  "lead": "黑体谱是两股趋势的乘积：短波一侧态越来越密，占起来却越来越贵，交点给出峰值。",
+  "lead": "为什么黑体谱会有一个峰？判据：看态密度与占据数哪个在短波一侧先掉下去。",
   "why": [
     {
       "h": "为什么短波处必须衰减",
@@ -27,7 +27,7 @@
   },
   "source": {
     "unit": "json/PH10/PH10.1.json",
-    "unitSha": "b7a4f36da417",
+    "unitSha": "93b40b80a0b0",
     "note": "notebook/math/M_addition.tex",
     "noteSha": "44aa083ef0df"
   }
