@@ -158,7 +158,9 @@ for (const [letter, doc] of yamls) {
   const r = normalizeSemYaml(letter, doc, known);
   check(`graph/${letter}.yaml 规范化零问题`, r.problems.length === 0, r.problems.join('；'));
   if (doc && typeof doc === 'object') {
-    check(`graph/${letter}.yaml 有 notebook_commit`, typeof doc.notebook_commit === 'string' && doc.notebook_commit.length > 0);
+    const commit = doc.content_commit || doc.notebook_commit;
+    check(`graph/${letter}.yaml 有 content_commit（或历史 notebook_commit）`,
+      typeof commit === 'string' && commit.length > 0);
     check(`graph/${letter}.yaml nodes 非空`, doc.nodes && Object.keys(doc.nodes).length > 0);
   }
 }

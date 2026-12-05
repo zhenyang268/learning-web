@@ -74,7 +74,9 @@ for (const chapter of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
     } catch {
       continue;
     }
-    if (d.schema !== 'doc-card/v1') continue;
+    // 2026-12-05：entry-card/v2 也是内容真源，公式同样必须能渲染。
+    // 旧版只扫 doc-card/v1，数学站 199 个 entry-card 单元一直是 0 覆盖。
+    if (d.schema !== 'doc-card/v1' && d.schema !== 'entry-card/v2') continue;
     files += 1;
     for (const e of d.entries ?? []) scan(d.code, String(e.content ?? ''));
   }

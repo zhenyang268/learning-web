@@ -149,9 +149,16 @@ function validateCard(card, ctx) {
       if (src.talkSha !== ctx.talkSha) add(`talk sha 漂移：${String(src.talkSha)} ≠ ${ctx.talkSha}`);
     }
     if (!ctx.isSite && ctx.modeS) {
-      if (!src.note) add('source.note 缺失（Mode S 应指向 notebook 内容源）');
-      else if (src.note !== ctx.notePath) add(`source.note 路径不符：${src.note} ≠ ${ctx.notePath}`);
-      if (src.noteSha !== ctx.noteSha) add(`note sha 漂移：${String(src.noteSha)} ≠ ${ctx.noteSha}`);
+      // D31（2026-12-05）：note/noteSha 是历史溯源，可选。
+      // 有就校验；没有不报错（notebook 退场后新 guide 只写 unit + unitSha）。
+      if (src.note) {
+        if (ctx.notePath && src.note !== ctx.notePath) {
+          add(`source.note 路径不符：${src.note} ≠ ${ctx.notePath}`);
+        }
+        if (ctx.noteSha && src.noteSha !== ctx.noteSha) {
+          add(`note sha 漂移：${String(src.noteSha)} ≠ ${ctx.noteSha}`);
+        }
+      }
     }
   }
 

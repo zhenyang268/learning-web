@@ -162,8 +162,14 @@
 | 加一条线 | 同上，并确认它只属于一个域 | 同上 |
 | 改数值库映射 | `numericChapters[]`（`surveyEntries` / `libraryFiles`） | 同上 |
 | 改路线页 | `routePage.tracks` | 同上 |
+| 改单元内容 | 直接改对应数据根的 `<章>/<代号>.json`（判据 `CONTENT.md`） | 跑 `npm run audit:learning -- --code <代号>` |
+| 改导读 | `guide/<site>/<章>/<代号>.json` | 跑 `npm run check:guide` |
 | 记录已知错位 | `fixups[]`（谁在什么时候修） | 不用改数据，导入期处理 |
-| 源笔记改了内容 | **不改 json**，重跑搬运 | `npm run import:docs` → `npm run verify:docs` |
+| 从历史 notebook 恢复某单元 | **考古场景**：`npm run import:docs`（会用旧源覆盖，先备份） | 跑 `npm run verify:docs` |
+
+> **2026-12-05 反转（D31）**：内容真源是 web 的六个数据根与 `guide/`；
+> `notebook/` 已降级为历史源，不再作为改内容的入口。上表「从历史 notebook 恢复」只用于考古，
+> 日常改内容不要重导入。
 
 ### 5.2 校验判据（`node tools/check-content-map.mjs`）
 

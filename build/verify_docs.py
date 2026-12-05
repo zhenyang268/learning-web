@@ -26,6 +26,10 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parents[1]
 NB = WEB.parent / "notebook"
+# 2026-12-05（D31）：内容真源是 web，doc-card 的正文可以不再等于 notebook 源。
+# 默认只跑结构校验；`--legacy-source` 才跑「源一致性 / 无损 / 源侧覆盖」的考古判据。
+HAS_NB = NB.exists()
+LEGACY_SOURCE = "--legacy-source" in sys.argv
 IMPORTER = WEB / "build" / "importer"
 sys.path.insert(0, str(IMPORTER))
 
@@ -560,8 +564,9 @@ def main() -> int:
         total += len(docs)
         for p, d in docs:
             check_structure(p, d)
-            check_source(p, d)
-            check_lossless(p, d)
+            if HAS_NB and LEGACY_SOURCE:
+                check_source(p, d)
+                check_lossless(p, d)
         if not quiet:
             kinds: dict[str, int] = {}
             for _, d in docs:
@@ -569,9 +574,13 @@ def main() -> int:
                 kinds[k] = kinds.get(k, 0) + 1
             print(f"{name:9s} {len(docs):4d} 单元  {kinds}")
 
-    check_coverage()
-    check_english1_coverage()
-    check_english1_words()
+    if HAS_NB and LEGACY_SOURCE:
+        check_coverage()
+        check_english1_coverage()
+        check_english1_words()
+    else:
+        print("注意：默认只跑结构校验；源一致性 / 无损 / 源侧覆盖需加 --legacy-source"
+              "（D31：内容真源是 web，doc-card 正文可不再等于 notebook 源）")
     if errs:
         print()
         for e in errs[:60]:

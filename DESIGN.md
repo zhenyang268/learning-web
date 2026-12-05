@@ -6,9 +6,10 @@
 >
 > 真源约定（唯一一处定义，别处只引用）：
 > - 硬规则与判据 → `AGENTS.md`
-> - 笔记内容 → `../notebook/*.tex`（只读）
+> - **内容 → 本仓 `json/` 等六个数据根 + `guide/`（2026-12-05 反转，D31）**
 > - 语义边 → `graph/<chapter>.yaml`（本仓，见 `AGENTS.md` §3.4）
 > - 进度与 Gate → `../dev-progress.md`
+> - `../notebook/` 是**历史源**（只读，不再回写）；退场清单 → `docs/migration-notebook.md`
 
 ---
 
@@ -54,11 +55,12 @@
 | **D24** | 侧栏改**三层（域 → 章 → 单元）+ 单元懒渲染**；`<details>` 承载章，首次展开才插单元节点 | 318 个单元节点常驻 DOM，且每次掌握度变动都要整树重建 + 强制 reflow。改后首屏侧栏只有「当前章」的行数（通常 1–5 行），域/章进度条仍按全量元数据算，不依赖 DOM |
 | **D25** | **总纲与切入点拆成两页**：`#graph` = 数学大观（四条主轴 / 两个出口 / 交叉点 / 五个切入点 / 四阶段），`#angles` = 原「现代分析学总纲 v3.0」 | 原 `syllabus.ts` 其实是作者选定的**一条**切入线（微积分 → 测度 → L^p → Sobolev），被误放在「总纲」位置。两者混在一起会让人以为「数学只有这一条路」 |
 
-| **D27** | **生成线保留**（原「归档」撤回）：`build/` 的切片与生成脚本继续维护，用于「源改 → 重生成 `json/`」。当前代码在 `build/archive/`，需恢复到 `build/` 下可运行 | 原归档理由是「源不再需要」（旧 D26）+「人工校订会被覆盖」；现在源是 `.tex`，重生成是常态，这条线必须保留。`build/archive/` 内的历史版本可作实现参考 |
-| **D26** | **`json/` 是 notebook 的构建产物**：每轮从 `.tex` 重新生成并覆盖，**改内容改源、不改 json**。`src.file` / `tex_ref` / `notebook_commit` 保留为溯源线索（`⌾ 溯源`） | 源始终是 `.tex`。早期按「解耦」定为唯一真源，但那样「改内容」与「重新生成」会互相打架；运行时不读笔记这一点不变（`src/` 只有 3 处显示），区别只在**谁是源** |
+| **D27**（**已被 D31 取代**） | **生成线保留**（原「归档」撤回）：`build/` 的切片与生成脚本继续维护，用于「源改 → 重生成 `json/`」。当前代码在 `build/archive/`，需恢复到 `build/` 下可运行 | 原归档理由是「源不再需要」（旧 D26）+「人工校订会被覆盖」；现在源是 `.tex`，重生成是常态，这条线必须保留。`build/archive/` 内的历史版本可作实现参考 |
+| **D26**（**已被 D31 取代**） | **`json/` 是 notebook 的构建产物**：每轮从 `.tex` 重新生成并覆盖，**改内容改源、不改 json**。`src.file` / `tex_ref` / `notebook_commit` 保留为溯源线索（`⌾ 溯源`） | 源始终是 `.tex`。早期按「解耦」定为唯一真源，但那样「改内容」与「重新生成」会互相打架；运行时不读笔记这一点不变（`src/` 只有 3 处显示），区别只在**谁是源** |
 
 | **D28** | **正文导航三件套在渲染层补，不进数据**（2026-11-29）：页头面包屑（组 › 线/域 › 章）、页底「上一单元 / 下一单元」、长文档页内目录。阅读顺序由 `shell/sidebar.ts` 的 `readingOrder()` 从**侧栏同一套排序键**推出，`shell/pager.ts` 只负责渲染 | 三栏布局里正文只有「左侧目录」一条出路：读者读到底部要么滚回左栏、要么浏览器后退（直接离开站）。顺序若在 pager 里再写一份，会与目录出现两套答案 —— 所以 `readingOrder` 复用 `groupRank → domainRank/线序 → 章序 → 单元序` 并逐个注释对齐。页内目录用 `data-anchor` + `scrollIntoView` 而**不用** `<a href="#…">`：本站 hash 是路由，写锚点会被判成「尚未生成的单元」。章单元标题自带的代号（408 25 处 + 数一 22 处，如「DS01 绪论」）在 h1 里重复，剥在渲染层（`codes.ts` 的 `titleWithoutCode`）而不是改 json：那两个数据根是 `npm run import:docs` 的产物，改数据会被重导入冲掉 |
 | **D29** | **跨站 `links` 渲染成真链接，不内联、不加载对方数据**（2026-12-05）：`links` 的目标若属于另一站点（数学 ↔ 工程数学 ↔ 工程线），`renderers/card.ts` 渲染为 `<a class="chip xsite" href="./emath.html#/CG08.2">`（快照里是 `knowledge-emath.html`），站点判定走 `subjects.ts` 的 `crossSiteLinkOf`（读 `content-map.json` 的 `lines[].site`）；`verify_kb.py` 把这类代号计入「跨站 links」而不是 CRIT | 数学站拆站（2026-11-17）后，数学站有 1560 条 `links` 指向搬家后的单元，页面渲染成灰色「·待生成」死按钮、内容审计报 1560 条 CRIT。内联对方正文会违反「两站互不加载对方数据」（D18）并让快照重复；只留死按钮等于把「搬走了」显示成「还没写」。目标站快照不在本目录时（单站重建）仍降级为不可点（`missing`），不造坏链接 |
+| **D31** | **内容真源反转为 web**（2026-12-05）：`json/`、`emath/json/`、`cs408/json/`、`kaoyan/json/`、`projects/json/`、`english1/json/` 与 `guide/` 是内容真源；`../notebook/` 降级为历史源（只读、不回写、不再重导入）。`src.file` / `tex_ref` / `notebook_commit` / `guide.source.note` 降级为历史溯源字段，新内容不依赖。**取代 D26/D27**；内容判据由 `CONTENT.md` 接管 | 2026-09 批量生成的内容从未审核（`reviewed: false` 3073 条），而 LEARNING.md 在 2026-11/12 新增了回答约束、三层骨架、顿悟点、反模式 16 条 —— 继续走「改 tex → 重导入」会让每次内容升级都被旧源覆盖，且 notebook 的批量产物质量不可保证。反转后改内容直接改 web，notebook 只留方法层与历史 `.tex`；代价是 `verify_docs` 的源一致性/无损判据、`write-provenance` 的 notebook 快照、guide 的 `noteSha` 都要拆（清单见 `docs/migration-notebook.md`） |
 | **D30** | **考点页顶部的「本节讲解」只存指针**（2026-12-05）：考点 json 记 `meta.lecture_section = {unit, seq, title}`，章首 json 记 `meta.lecture.sections[i]`（与考纲考点一一对应，`import_kaoyan.py` 对不上直接退出）；考点页渲染时从**章首单元**的 `:lec-body` 里按 `seq` 切出那一节（`renderers/doc.ts` 的 `lectureSectionMarkdown`），不复制正文。对账在 `verify_docs.py`：两处指针必须指同一节 | 数一与 408 的知识讲解只有章讲义一层（`note/` 按 `BOUNDARY.md` 只写考法），读者点进考点只看到「考法 / 思路 / 坑」，得自己回章首页找对应节。把整章塞进每个考点 json 会让 json 翻倍、并与章讲义成为两份会漂移的副本；只存 `seq` 则漂移由 lint（讲义小节 == 考纲考点）与 verify_docs（指针一致）两处闸门挡住 |
 
 > **D6 与旧的 `learning-viz/python/notes_pipeline/` 方案冲突，以后者为准已废弃。**
@@ -548,11 +550,11 @@ const data = src === 'frontend'
 
 ---
 
-## 16. 学习词条占位库：`json/`（阶段一，2026-09-23 建立）
+## 16. 学习词条库：`json/`（阶段一 2026-09-23 建立；2026-12-05 升为内容真源）
 
-> **定位**：本目录是「学习过程中产生的关键词占位符」，**不是构建产物、不是第二份笔记内容**。
-> 它由学习会话随手追加（agent 职责：记笔记、记关键词），后期由 AI 补全（阶段二），
-> 再交给 web 前端引用做可视化演示（阶段三）。
+> **定位（D31 后）**：本目录是**内容真源**，不是构建产物、也不是第二份笔记内容。
+> 阶段一「只记关键词」已完成到阶段二「补全」；当前判据由 `CONTENT.md` 接管。
+> 旧的「由学习会话追加关键词 → AI 补全 → 前端引用」三阶段保留为历史说明。
 
 ### 16.1 三阶段流水线
 
@@ -708,7 +710,8 @@ n 个限定词，每个限定词配「去掉后的具体反例 + 结论如何失
 
 - `lead` 是判断句，≤60 字；`why` 2–4 条，每条 80–180 字；`connect` 60–160 字且代号必须存在；
 - `source.unit` 永远指向**知识单元 json**（`json/...`、`cs408/json/...` 等），`unitSha` 是它的 sha256 前 12 位；
-- Mode S（数学/工程数学/工程线）另有 `source.note` + `noteSha` 指向 notebook 内容源（`.tex` / `OUTLINE.md`）；
+- Mode S 另有 `source.note` + `noteSha` 指向 notebook 内容源（`.tex` / `OUTLINE.md`）——
+  **D31 后这两个字段是历史溯源，可选**；新 guide 只要求 `unit` + `unitSha`；
 - Mode T 另有 `source.talk` + `talkSha` 指向口述稿；`__site` 没有单元 json，`unit` 沿用 `notebook/projects/README.md`；
 - `generated.reviewed` 必须为 `true` 才算 done；
 - 公式只允许 KaTeX `$...$`，禁止 Unicode 上标与裸 `_`。

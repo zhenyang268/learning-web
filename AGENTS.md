@@ -1,14 +1,14 @@
 # learning-web — 协作规约
 
-> **读者**：人 + 编码 agent ｜ **最后更新**：2026-09-24
+> **读者**：人 + 编码 agent ｜ **最后更新**：2026-12-05
 > **本文是 `learning-web` 仓的入口文件**。展开内容按文档地图按需读取，不要一次性全读。
 >
-> **一句话**：把父仓 `notebook/*.tex` 转成可交互的知识图谱与阅读面。
+> **一句话**：本仓是**内容真源**（六个数据根 + 导读侧车）与可交互阅读面；`../notebook/` 已降级为历史源。
 > 前端负责绘制与交互，计算按分级判据决定放前端还是走 `learning-viz`。
 >
 > **本文只放「规约」** —— 每次会话都要遵守的硬规则、判据、命令、红线。
-> **「设计」一律在 `DESIGN.md`**：决策记录、数据结构、契约样例、规模策略、风险明细、
-> 判据示例。只在动手改契约 / 渲染器 / 构建脚本时才读它（§11）。
+> **「内容」判据在 `CONTENT.md`**；**「设计」在 `DESIGN.md`**（决策记录、数据结构、契约样例、
+> 规模策略、风险明细、判据示例）。只在动手改契约 / 渲染器 / 构建脚本时才读它（§11）。
 
 ---
 
@@ -17,9 +17,11 @@
 | 文件 | 内容 | 什么时候读 |
 |---|---|---|
 | 本文 | 硬规则、分级判据、目录、命令 | 每次会话开始 |
+| `CONTENT.md` | **内容标准**：单元结构、词条规范、数值与公式、反模式、审核状态、批量施工 | 改任何单元 / guide / 词条正文之前 |
 | `DESIGN.md` | 决策记录、数据流、数据结构、契约样例、规模策略、风险明细、A1 切片验收 | 动 renderers / viz 注册表 / 契约之前 |
 | `src/content/content-map.json` + `docs/content-map.md` | **整站内容总图**：站点 / 组 / 线 / 章 / 数值库映射（事实在 json，理由在 md） | 加站、加章、加线、改数值库映射之前 |
-| `build/archive/README.md` | **内容生成线的归档说明**：这条线已跑完（318/318），代码留档不再维护；同时列出「仍然在用的」 | 想改内容、或好奇 json 怎么来的 |
+| `docs/migration-notebook.md` | **notebook 退场清单**：哪些字段/脚本/闸门仍依赖它、按什么顺序拆、当前阻塞 | 改 `src`/`tex_ref`/`notebook_commit`/guide `source.note` 之前 |
+| `build/archive/README.md` | **内容生成线的归档说明**：这条线已跑完（318/318），代码留档不再维护 | 想改内容、或好奇 json 怎么来的 |
 | `build/archive/TASKBOOK.md` | 生成线施工任务书 v1.4（三 pass 流程、批次、P 篇特化）—— **历史档案** | 只在考据生成流程时读 |
 | `build/archive/orchestrate/` | 生成线总控：`pipeline.zsh`（D16/D17）、批次定义、交接文档（`HANDOFF-json.md` 是当时的进度真源） | 同上，历史档案 |
 | `../AGENTS.md`（父仓） | 代号体系、符号规范、环境坑、红线 | 任何时候都要遵守 |
@@ -30,13 +32,18 @@
 
 | 事实 | 唯一真源 | 本仓怎么处理 |
 |---|---|---|
-| 词条正文 | `../notebook/*.tex`（**源**） | 每轮生成到 `json/`；**改内容改 tex**，再重新生成（D26） |
-| 原始笔记 | `../notebook/*.tex` | **源**：`json/` 由它生成；运行时不读，回原文核对走 `⌾ 溯源` 的文件:行区间 |
+| 词条正文 | `json/`、`emath/json/`、`cs408/json/`、`kaoyan/json/`、`projects/json/`、`english1/json/`（**本仓**） | **直接改 json**；`../notebook/` 已降级为历史源，不再回写、不再重导入（D31） |
+| 导读层 | `guide/<site>/<章>/<代号>.json`（**本仓**） | 与单元 json 同步改；契约见 `DESIGN.md` §17，内容判据见 `CONTENT.md` §3 |
 | 知识图谱的边与探针 | `graph/<chapter>.yaml`（**本仓**，见 §3.1） | 本仓维护 |
-| 学习词条占位 | `json/<chapter>/<code>.json`（**本仓**） | 阶段一只追加关键词（`DESIGN.md` §16） |
+| 学习词条占位 | `json/<chapter>/<code>.json`（**本仓**） | 已完成到「补全」，判据升级为 `CONTENT.md`（不再回阶段一只记关键词） |
 | 掌握度状态 | `../learning-todo/ns-progress.md` | **只读** + 生成待粘贴的 diff，不直接写 |
 | 进度与 Gate | `../dev-progress.md` | 只读 |
 | 构建产物 | `dist/` | 本仓生成，**gitignore** |
+
+> **2026-12-05 反转**：`json/` 从「notebook 的构建产物」改为**内容真源**。
+> 起因：notebook 内容是 2026-09 批量生成的，质量未经审核；新 LEARNING.md 约束要求直接改内容。
+> `src.file` / `tex_ref` / `notebook_commit` / `guide.source.note` 降级为**历史溯源字段**，
+> 新内容不依赖它们；拆解顺序见 `docs/migration-notebook.md`。
 
 > 若某项真源缺失（如某个 `graph/*.yaml` 尚未建立），**明确标注「待核」并停下报告**，
 > 不要另立第二份等效数据 —— 那是漂移的起点。
@@ -46,39 +53,39 @@
 
 ---
 
-## 1. 上游依赖：如何引用父仓 notebook
+## 1. notebook 的历史地位与溯源字段
 
-### 1.1 与笔记仓的关系：源 → 产物
+### 1.1 源 → 产物已反转（2026-12-05，D31）
 
-**`json/` 是 `notebook/*.tex` 的构建产物**：每轮重新生成并覆盖，**改内容改 `.tex`，不改 `json/`**。
-运行时不读任何 `.tex`：`src/` 里对笔记的引用只剩三处**悬停线索**（页头 `⌾ 溯源`、右栏 `⌾ 溯源`、
-词条会标的 `⌾`），数据来自 `src.file` / `tex_ref` / `notebook_commit` 三个字段，删掉它们页面照样工作。
+**`json/` 是内容真源，不是 `notebook/*.tex` 的构建产物。** 改内容直接改 json（判据见 `CONTENT.md`），
+**不要**改 `.tex` 再重导入 —— `build/importer/` 已归档，重跑会用旧源覆盖新内容。
 
-要回原文核对时，按下列顺序解析，找到即停：
+运行时不读任何 `.tex`；`src/` 里对笔记的引用只剩三处**悬停线索**（页头 `⌾ 溯源`、右栏 `⌾ 溯源`、
+词条会标的 `⌾`），数据来自 `src.file` / `tex_ref` / `notebook_commit` 三个字段。它们是**历史溯源**，
+不是内容依赖：notebook 退场后这三处显示「历史源已归档」即可，页面不依赖它们工作。
+
+要回原文核对时（迁移期），按下列顺序解析，找到即停：
 
 ```
 1. $LEARNING_NOTEBOOK      环境变量（优先，CI / worktree 场景）
-2. ../notebook             相对本仓父目录（常规开发场景）
-3. 解析失败 → 立即报错退出，不要静默 fallback 到任何默认路径
+2. ../notebook             相对本仓父目录（迁移期仍可用）
+3. 解析失败 → 显示「历史源已归档」，不要静默 fallback 到任何默认路径
 ```
 
 > **路径漂移校正（2026-11-01 复核）**：2026-10-30 曾把笔记目录改名 `math-notebook/`，
 > **2026-11-01 已并回 `notebook/`**（其下再分 `math/` `kaoyan/` `projects/`）。
-> 故解析顺序第 2 条的目标是 `../notebook`；写路径前先 `ls` 确认，别沿用 `math-notebook`。
-> 词条里的 `tex_ref.file` 前缀仍是 `notebook/`（历史产物口径），与磁盘目录一致；
-> 但具体文件已下移到 `notebook/math/`，回原文核对时以 `tex_ref.file` 的实测路径为准。
+> 词条里的 `tex_ref.file` 前缀仍是 `notebook/`（历史产物口径），具体文件已下移到 `notebook/math/`。
 
-> **不再同步（DESIGN D26）**：代号不回写 `.tex`。`docs/codes-map-*.md` 已降级为
+> **不再同步（D26/D31）**：代号不回写 `.tex`。`docs/codes-map-*.md` 已降级为
 > **一次性迁移档案**。`tex_ref` 的行区间校验依赖 `build/state/slices.json`，
-> 而它是生成线派生物、**不入库**；且其代号仍是重排前的旧表 ——
-> `verify_kb.py` 会显式打印「已跳过区间校验」，不要把它当成通过。
+> 而它是生成线派生物、**不入库**；`verify_kb.py` 会显式打印「已跳过区间校验」。
 
 ### 1.2 构建时快照 + 溯源
 
-构建脚本**必须**把 notebook 的 git 状态写进 `dist/provenance.json`
-（字段与样例见 `DESIGN.md` §3）—— 它把「notebook 后续会固定住」变成**可验证的事实**：
-`notebook_dirty: true` 或 commit 变化 = 图谱可能与笔记不一致，需重建；
-同一份 `notebook_commit` 还用于校验 `graph/*.yaml` 是否过期（§3.1）。
+构建脚本把**本仓内容状态**写进 `dist/provenance.json`（字段与样例见 `DESIGN.md` §3）：
+`content_commit` / `content_dirty` 是当前判据；`notebook_commit` 仅作历史字段保留，
+notebook 退场后不再参与「是否过期」的判断。`graph/*.yaml` 的 `notebook_commit` 同理，
+新 yaml 写 `content_commit`（旧字段兼容读取）。
 
 ### 1.3 代号即主键（2026-10-30 重排，三级可 Derive）
 
@@ -151,12 +158,13 @@
 
 ### 3.1 语义边的真源在**本仓**（§10 问题 Q1 已决，2026-09-22）
 
-`prereq` 可半自动抽取（从 `.tex` 的 `\ref` 与代号提及），
+`prereq` 可半自动抽取（从历史 `.tex` 的 `\ref` 与代号提及），
 但 `tension` / `dual` / `applies` 是**语义边，只能人工标注**，`.tex` 里没有。
-**决定**：落在**本仓** `graph/<chapter>.yaml`，与 `build/` 同仓迭代。
+**决定**：落在**本仓** `graph/<chapter>.yaml`，与内容同仓迭代。
 
-**必须做的三条缓解**（`notebook_commit` 校验 + 版本比对 + 代号消失即失败）——
+**必须做的三条缓解**（`content_commit` 校验 + 版本比对 + 代号消失即失败）——
 细则见 `DESIGN.md` §10.1。**缺了它，「放本仓」的脱节代价会变成事故。**
+旧 yaml 的 `notebook_commit` 是历史字段，迁移期兼容读取。
 
 > 取舍论证表与 yaml 字段样例见 `DESIGN.md` §10。
 
@@ -167,7 +175,7 @@
 > **数据结构全文（`ConceptNode` / `Probe` 接口、字段语义）见 `DESIGN.md` §8。**
 > 本节只留必须记住的约束。
 
-- **代号只到两级**（§1.3）；节点 `code` 取自 `.tex`，不是手写的。
+- **代号只到两级**（§1.3）；节点 `code` 取自单元 json 的 `code` 字段，不是手写的。
 - `difficulty`（内容有多难，来自 `ns-progress`）与 `mastery`（学到哪一级）
   **两者正交**，UI 必须同时编码 —— 不要用颜色只表示其中一个。
 - **frontier 是算出来的**：`{ n | n.mastery < 3 且其所有 prereq 满足 mastery >= 3 }`，
@@ -195,14 +203,15 @@ learning-web/
   kaoyan/json/           # 数一考研数据根（408 之外的另一门，主键前缀不同）
   projects/json/         # 工程线数据根（OUTLINE 总览 + NOTES 逐节；按能力线分组）
   build/
-    verify_kb.py         # **仍在用**：内容校验器（npm run audit:content 调它，只读模式）
-    verify_docs.py       # doc-card/v1 四类校验（npm run verify:docs）
-    importer/            # notebook → json 的搬运线（npm run import:docs；规则见其 README）
+    verify_kb.py         # **仍在用**：结构校验器（npm run audit:content 调它，只读模式）
+    verify_docs.py       # doc-card/v1 四类校验（npm run verify:docs；源一致性迁移期保留）
+    audit_learning.py    # **内容标准体检**（npm run audit:learning；判据见 CONTENT.md）
+    importer/            # **已归档**：notebook → json 的搬运线（考古用，不是日常回路）
     vendored/            # KaTeX JS + CSS + 字体（离线，禁 CDN；见 §7 公式渲染）
     logs/ state/ slices/ # 报告与生成线派生物（.gitignore 忽略）
     archive/             # **内容生成线归档**（318/318 完工，不再维护）
       README.md          #   归档说明 + 「仍然在用的有哪些」
-      slice_notebook.py  #   按 .tex 切片（源，D26）
+      slice_notebook.py  #   按 .tex 切片（历史源，D26）
       make_prefix.py inject_meta.py
       orchestrate/       #   pipeline.zsh（D16/D17）、批次定义、交接文档
       prompts/ TASKBOOK.md
@@ -210,9 +219,9 @@ learning-web/
     <chapter>.yaml
   guide/                 # 导读侧车（guide-card/v1）：<site>/<章>/<代号>.json
                          #   与单元 json 分离；闸门 tools/check-guide.mjs
-  json/                  # 学习词条占位库（阶段一：只记关键词，DESIGN.md §16）
+  json/                  # 学习词条库（**内容真源**，不再是阶段一占位）
     <chapter>/
-      <code>.json        # 一个小目一个文件，如 A1/A1.3.json
+      <code>.json        # 一个小目一个文件，如 AN01/AN01.1.json
   example/               # 多模型流水线演示样例（2026-09-24 起，lie 交互导读）
     lie/                 # 唯一实例：说明与生成链见 example/lie/README.md，不入正式流水线
   src/
@@ -260,13 +269,13 @@ docs/
 npm run dev                 # Vite，proxy /api → :5000
 npm run check               # 类型 + content-map + graph + sem-sync + viz + 六站全量 DOM 断言
 npm run check:content-map   # 内容总图闸门：章覆盖 / 组归属 / survey 编号全集 / 落点 / 站点唯一
-npm run import:docs         # notebook → json（408 / 数一 / 工程线 / 数值库），重跑幂等
+npm run audit:learning      # **内容标准体检**（CONTENT.md：结构/反模式/公式/审核状态）
 npm run verify:docs         # doc-card/v1 四类校验：结构 / 覆盖 / 源一致性 / 无损
 npm run check:guide         # 导读侧车（guide-card/v1）结构与覆盖闸门
 npm run check:cs408         # 408 子站复用同一套闸门（--subject cs408）
 npm run check:emath         # 工程数学站复用同一套闸门（--subject emath）
 npm run audit               # 前端全量体检（只读，产出 build/logs/health-frontend-*.md）
-npm run audit:content       # 内容体检（verify_kb --dry-run，不回填）
+npm run audit:content       # 旧结构体检（verify_kb --dry-run，不回填）
 npm run build               # tsc → vite（多入口）→ 字体瘦身 → standalone 快照
 
 # 改代号（先干跑核对，再 --apply；会重排 json/ 与 graph/）
@@ -281,11 +290,15 @@ uv run python build/guide/migrate_source.py --dry-run
 npm run check:guide
 # 导读内容审计（只读；重复/口语/元叙述/重合/链接候选 → build/logs/）
 npm run audit:guide
+
+# 迁移期遗留：notebook → json 的搬运线（**不要用于改内容**，见 D31）
+npm run import:docs         # 已归档；重跑会用旧源覆盖新内容
 ```
 
 > **内容生成线已归档**（`build/archive/`，318/318 完工，不再维护）。
 > 早前文档里的 `build/build_html.py` / `build/build_graph.py` 早就不存在了，
-> 别照着敲 —— 现在改内容就是直接改 `json/`，然后跑 `npm run audit:content`。
+> 别照着敲 —— 现在改内容就是直接改 `json/`，然后跑 `npm run audit:learning`。
+> `npm run import:docs` 只用于「从历史 notebook 恢复某单元」的考古场景，**不是日常回路**。
 
 **Python 一律走父仓的 uv 环境**（父仓 `AGENTS.md` 第七节）：
 `uv run xxx` 跑命令、`uv add xxx` 装包。
@@ -301,10 +314,10 @@ npm run audit:guide
 
 ### 内容
 
-- **`notebook/*.tex` 只读。** 本仓任何脚本不得写入父仓笔记。
-  唯一例外：需要 `\vizslot` 时在 `notebook/math/main.tex` **和** `notebook/math/bridges/main.tex`
-  的导言区各加一行 `\providecommand` 兜底 `[校正 C4]`（否则 `latexmk` 报未定义命令），
-  且改完必须重编译**两个**文档验证 PDF 不破。
+- **内容改本仓 json，不改 `../notebook/`。** `notebook/*.tex` 是历史源，本仓任何脚本不得写入。
+  考古需要 `\vizslot` 时，例外地改 `notebook/math/main.tex` **和** `notebook/math/bridges/main.tex`
+  的导言区各加一行 `\providecommand` 兜底 `[校正 C4]`，且改完必须重编译**两个**文档验证 PDF 不破。
+- **内容判据看 `CONTENT.md`**：单元三层、quantifiers 四列表、反例四件套、数值核验、反模式。
 - **禁止用编译后的全局编号 `§NN.N`** 做路由或引用，一律用代号。
 - **代号只到两级 `X#.k`** `[校正 C2]`。见到 `A1.1.3` 这类三级写法即视为错误。
 - `question` 字段（「在解决什么」）**必填**。留空的概念节点没有产品价值，宁可不建。

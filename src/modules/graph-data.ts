@@ -22,7 +22,7 @@ let cache: { units: UnitMeta[]; merged: MergedGraph } | null = null;
  * 从索引的 sem 字段**反构造** mergeGraph 期望的 SemYaml map（按章节组分组）。
  * 这样合并/拓扑/聚合逻辑只有一份（graph-model.ts），不必为「已烘入」另写一条路径。
  *
- * notebook_commit 填占位值：normalizeSemYaml 会检查它缺失并记 problem，但烘入的数据
+ * content_commit 填占位值：normalizeSemYaml 会检查它缺失并记 problem，但烘入的数据
  * 在构建期已过 `check:graph`（跑的就是同一份 yaml + 同一个 normalizeSemYaml），运行期
  * 无需重复校验 —— 占位只为让 yamlStatus 报 ok 而不是误报「部分降级」。
  */
@@ -33,7 +33,7 @@ function semYamlsFromIndex(units: UnitMeta[]): Map<string, SemYaml | null> {
     const letter = u.code.split('.')[0]; // graph/<L>.yaml 的 L = 代号去掉 .k（A1.3 → A1）
     let doc = byLetter.get(letter);
     if (!doc) {
-      doc = { notebook_commit: 'baked-into-index', nodes: {} };
+      doc = { content_commit: 'baked-into-index', nodes: {} };
       byLetter.set(letter, doc);
     }
     doc.nodes![u.code] = {

@@ -23,6 +23,9 @@ export const EDGE_KINDS: EdgeKind[] = ['prereq', 'tension', 'dual', 'applies'];
 
 /** yaml 文件的解析结果（解析器在调用方：浏览器 import 'yaml'，Node 同样）。 */
 export interface SemYaml {
+  /** 内容快照（D31 后的字段） */
+  content_commit?: string;
+  /** 历史字段：notebook 退场前的快照；迁移期兼容读取 */
   notebook_commit?: string;
   nodes?: Record<string, Partial<Record<EdgeKind, string[]>> | null>;
 }
@@ -81,8 +84,9 @@ export function normalizeSemYaml(
     problems.push(`${letter}: yaml 为空或不是对象`);
     return { directed, undirected, problems };
   }
-  if (typeof yaml.notebook_commit !== 'string' || !yaml.notebook_commit) {
-    problems.push(`${letter}: 缺 notebook_commit`);
+  if (typeof (yaml.content_commit || yaml.notebook_commit) !== 'string'
+      || !(yaml.content_commit || yaml.notebook_commit)) {
+    problems.push(`${letter}: 缺 content_commit（或历史 notebook_commit）`);
   }
   const nodes = yaml.nodes;
   if (!nodes || typeof nodes !== 'object') {
