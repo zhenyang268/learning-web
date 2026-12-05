@@ -64,6 +64,13 @@
 
 > 判档只决定第三层的形态，不决定要不要前两层。零档问答不写成单元；工程排障类内容走 doc-card 规范（§5）。
 
+**导读落点（施工前必读）**：① 导读住在 `guide/<site>/<章>/<code>.json`，由 `src/app.ts` 在单元标题之后、
+全部词条之前插入。**词条 json 的数组顺序不影响阅读序**——前端按 `READ_ORDER` 排
+（`comparison → statement → intuition → proof → application → extension → example → viz → counterexample → probe`）。
+所以「让读者先看到问句」的改法是改 guide 的 `lead` 与 `intuition` 的第一段，**不是**去调 json 数组顺序。
+`comparison`（限定词表）排第一位是有意的：先给边界再谈主张。代价是它默认读者已有主张，
+因此 **guide 不能缺**——缺了导读，读者第一眼就是一张限定词表。
+
 | 层 | 放在哪 | 必须回答 | 判据 |
 |---|---|---|---|
 | **① 导读** | `guide/<site>/<章>/<code>.json` | 干什么用、凭什么可信 | 读者能用自己的话复述主旨；说不出符号也能说 |
