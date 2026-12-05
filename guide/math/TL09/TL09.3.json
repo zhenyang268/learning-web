@@ -3,7 +3,7 @@
   "code": "TL09.3",
   "site": "math",
   "scope": "unit",
-  "lead": "渐近记号去掉的是「误差必须精确知道」这个前提，把量级比较换成对比值极限的三种约束。",
+  "lead": "为什么余项只留一个阶和一个常数就够用？判据：先看这个界在你要用的区间上成不成立。",
   "why": [
     {
       "h": "为什么不能只写一个 O",
@@ -22,7 +22,7 @@
   "connect": "往下，这套写法是极限计算里等价替换的合法依据（TL04.2）；展开表里每条余项都用带界形式写（TL07.1）。样板就是阶乘那条近似（TL08.4），能量法的收尾也靠它表述（TL09.2）。",
   "source": {
     "unit": "json/TL09/TL09.3.json",
-    "unitSha": "3fc62cbe15ea",
+    "unitSha": "11b9e563587f",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },
