@@ -363,7 +363,10 @@ async function runUnit(bundleJs, code) {
       `got=${selfNode?.querySelector('.code')?.textContent}`);
   }
   const isDoc = unit.schema === 'doc-card/v1';
-  const cards = [...reader.querySelectorAll('.card')].filter((c) => !c.classList.contains('pagehead'));
+  // 2026-12-05：entry-card 改为连续阅读，不再有「卡片」；用 .readgroup 当分组计数。
+  const cards = isDoc
+    ? [...reader.querySelectorAll('.card')].filter((c) => !c.classList.contains('pagehead'))
+    : [...reader.querySelectorAll('.readgroup')];
   if (isDoc) {
     // 搬运来的文档按「节」渲染，不出词条卡；断言改成「节数 == 词条数、标题层级在」
     const secs = [
@@ -579,16 +582,35 @@ async function runUnit(bundleJs, code) {
     p('frontier 横幅已算出', textOf(d.getElementById('frontier')).includes('今天该学'));
   }
 
-  // ── 四问 tab（仅 entry-card；doc-card 没有分页）
+  // ── 连续阅读（仅 entry-card；doc-card 本来就是文档）
   if (!isDoc) {
-    const tabsAll = cards.flatMap((c) => [...c.querySelectorAll('.tabs button')]);
-    if (unit.entries.some((e) => ['statement', 'intuition', 'proof', 'application'].includes(e.type))) {
-      p('四问 tab 存在', tabsAll.length > 0, tabsAll.slice(0, 8).map(textOf).join('/'));
+    const readRoot = reader.querySelector('.readdoc');
+    p('连续阅读容器存在', !!readRoot);
+    p('连续阅读：不再有 tab/面板', !reader.querySelector('.tabs, .pane'));
+    const visibleIds = new Set(
+      [...reader.querySelectorAll('.readdoc [data-entry]')].map((n) => n.getAttribute('data-entry')),
+    );
+    const vizIds = new Set(
+      unit.entries.filter((e) => e.viz || e.type === 'viz').map((e) => e.id),
+    );
+    const wantIds = unit.entries
+      .filter((e) => e.type !== 'viz' && !e.viz)
+      .map((e) => e.id);
+    const missing = wantIds.filter((id) => !visibleIds.has(id));
+    p('连续阅读：全部词条默认可见（无静默丢失）',
+      missing.length === 0,
+      `缺 ${missing.length}/${wantIds.length}：${missing.slice(0, 5).join(', ')}`);
+    void vizIds;
+    const toc = reader.querySelector('.readtoc');
+    if (cards.length >= 3) {
+      p('连续阅读：组数 ≥3 时有页内目录', !!toc, `groups=${cards.length}`);
+      if (toc) {
+        const anchors = [...toc.querySelectorAll('[data-anchor]')].map((n) => n.dataset.anchor);
+        p('连续阅读：目录锚点都能解析',
+          anchors.length > 0 && anchors.every((id) => !!d.getElementById(id)),
+          anchors.filter((id) => !d.getElementById(id)).slice(0, 3).join(', '));
+      }
     }
-    p('tab 数 == 面板数（逐卡）',
-      cards.every((c) => c.querySelectorAll('.pane').length === c.querySelectorAll('.tabs button').length));
-    p('默认每卡至多一个面板展开',
-      cards.every((c) => c.querySelectorAll('.pane.on').length <= 1));
   }
 
   // ── 合成 entry-card 正例：每个「已进 READ_ORDER」的类型都必须真的渲染出来
@@ -751,7 +773,7 @@ async function runUnit(bundleJs, code) {
 
   // ── 掌握度 +1 只该动「目录那一行 + 顶栏那个字母块」，**不许**整树重建目录
   //    （判据：sidebar DOM 变更节点数 ≤3；见 2026-10-30 增量刷新）
-  const masteryEl = reader.querySelector('.card [data-mastery]');
+  const masteryEl = reader.querySelector('.card [data-mastery], .readgroup [data-mastery]');
   const sideEl = d.getElementById('sidebar');
   if (masteryEl && sideEl) {
     const mrecs = [];
@@ -1473,13 +1495,6 @@ function domIssues(dom, code, entryIds) {
   if (!h1) add('P0', '缺页头', '.pagehead h1 为空');
   else if (!h1.includes(code)) add('P2', '页头代号不符', h1.slice(0, 40));
 
-  // 卡片 tab 已改懒渲染：非当前面板在首次切过去之前是空占位。
-  // 必须逐个点开再检查，否则「公式是否排版成功」只验了 1/n 的内容（会漏掉大部分公式）。
-  // 点击是同步的（fillPane 当场拼 HTML），所以这里不需要等待。
-  for (const btn of [...reader.querySelectorAll('.card .tabs button')]) {
-    btn.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
-  }
-
   // KaTeX 开的是 throwOnError:false，所以失败公式会渲染成 .katex-error：
   // title 是 ParseError 原文，textContent 是被拒的 TeX —— 两样都要抄进清单，否则「19 处报错」不可修。
   const kerrEls = [...reader.querySelectorAll('.katex-error')];
@@ -1498,9 +1513,10 @@ function domIssues(dom, code, entryIds) {
 
   const cards = [...reader.querySelectorAll('.card')].filter((c) => !c.classList.contains('pagehead'));
   // doc-card/v1 走文档渲染：**按「节」出 `.docsec`，一个 `.card` 都没有**（div 卡片会把
-  // 长文切碎）。所以「无卡片」只对 entry-card 成立；对文档契约，判据是「节渲染出来了」。
+  // 长文切碎）。entry-card 2026-12-05 起走连续阅读：`.readgroup` 是内容单元。
   const docsecs = [...reader.querySelectorAll('.docsec:not(.selftest)')];
-  if (!cards.length && !docsecs.length) add('P0', '无卡片', '');
+  const readgroups = [...reader.querySelectorAll('.readgroup')];
+  if (!cards.length && !docsecs.length && !readgroups.length) add('P0', '无正文', '');
   if (docsecs.length && !cards.length) {
     const hasHead = docsecs.some((s) => s.querySelector('.dochead'));
     if (!hasHead) add('P2', '文档节缺标题层级', `${docsecs.length} 节无 .dochead`);
@@ -1684,11 +1700,10 @@ async function runSyntheticEntryCard() {
   syntheticDone = true;
 
   const cardMod = await requireTs('src/renderers/card.ts');
-  if (typeof cardMod.renderCard !== 'function') {
-    check('合成 entry-card：renderCard 可载入', false, 'src/renderers/card.ts 未导出 renderCard');
+  if (typeof cardMod.renderReadingHtml !== 'function') {
+    check('合成 entry-card：renderReadingHtml 可载入', false, 'src/renderers/card.ts 未导出 renderReadingHtml');
     return;
   }
-  // renderCard 依赖 document：给它一个最小 jsdom（不跑应用，只当 DOM 工厂）
   const dom = new JSDOM('<!doctype html><body><div id="host"></div></body>', {
     url: 'http://localhost/',
   });
@@ -1717,10 +1732,11 @@ async function runSyntheticEntryCard() {
   const index = { codes: new Set([CODE]) };
   const group = { key: `${CODE}:${SUBJ}`, label: '合成组', subject: SUBJ, entries };
 
-  let rendered = null;
   let err = '';
   try {
-    rendered = cardMod.renderCard(file, group, index);
+    const host = dom.window.document.getElementById('host');
+    host.innerHTML = cardMod.renderReadingHtml(file, [group], index);
+    cardMod.wireReading(host, file, index);
   } catch (e) {
     err = e?.message ?? String(e);
   } finally {
@@ -1728,45 +1744,33 @@ async function runSyntheticEntryCard() {
     g.window = saved.window;
     g.HTMLElement = saved.HTMLElement;
   }
-  check('合成 entry-card 渲染不抛错', !!rendered && !err, err);
-  if (!rendered) {
+  check('合成 entry-card 连续阅读渲染不抛错', !err, err);
+  if (err) {
     dom.window.close();
     return;
   }
 
-  const el = rendered.el;
-  dom.window.document.getElementById('host').append(el);
-  // 懒渲染：把每个 tab 都点开，让所有 pane 填上内容
-  for (const btn of [...el.querySelectorAll('.tabs button')]) {
-    btn.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
-  }
+  const host = dom.window.document.getElementById('host');
+  const visible = new Set([...host.querySelectorAll('.entry')].map((n) => n.getAttribute('data-id')));
+  const want = entries.filter((e) => e.type !== 'viz').map((e) => e.id);
+  const missing = want.filter((id) => !visible.has(id));
+  check('合成 entry-card：非 viz 词条全部默认可见（无静默丢失）',
+    missing.length === 0, `未渲染 ${missing.length}/${want.length}：${missing.join(', ')}`);
+  check('合成 entry-card：不再生成 tab/面板',
+    host.querySelectorAll('.tabs, .pane').length === 0);
+  const vizHead = [...host.querySelectorAll('.vizslot .vhead')].map(textOf).join(' ');
+  check('合成 entry-card：viz 词条进入演示槽', vizHead.includes('合成词条 viz'), vizHead.slice(0, 80));
 
-  const visible = new Set([...el.querySelectorAll('.entry')].map((n) => n.getAttribute('data-id')));
-  const missing = entries.map((e) => e.id).filter((id) => !visible.has(id));
-  check('合成 entry-card：每种类型的词条都渲染进 DOM（无静默丢失）',
-    missing.length === 0, `未渲染 ${missing.length}/${entries.length}：${missing.join(', ')}`);
-
-  // 「更多」面板内的相对顺序：example 必须在 viz / counterexample / probe 之前
-  // （READ_ORDER 的 rank：example 7 < viz 8 < counterexample 9 < probe 10）
-  const paneOf = (t) => [...el.querySelectorAll('.pane')].find((p) =>
-    [...p.querySelectorAll('.entry')].some((n) => n.getAttribute('data-id') === `${CODE}:${SUBJ}.${t}`));
-  const morePane = paneOf('example');
-  const order = morePane
-    ? [...morePane.querySelectorAll('.entry')].map((n) => n.getAttribute('data-id'))
-    : [];
+  // 阅读序：comparison → statement → intuition → proof → application → extension → example → counterexample → probe
+  const order = [...host.querySelectorAll('.readsec')].map((n) => n.getAttribute('data-entry'));
   const pos = (t) => order.indexOf(`${CODE}:${SUBJ}.${t}`);
-  check('合成 entry-card：example 在「更多」面板内',
-    pos('example') >= 0,
-    order.length ? order.join(' → ') : '(未找到含 example 的面板)');
-  check('合成 entry-card：example 排在 viz / 反例 / 检验题之前（READ_ORDER）',
-    pos('example') >= 0 && pos('example') < pos('viz') &&
-      pos('example') < pos('counterexample') && pos('example') < pos('probe'),
-    `序：example=${pos('example')} viz=${pos('viz')} cx=${pos('counterexample')} probe=${pos('probe')}`);
-
-  // 四问 tab 不因这次补齐而回归：statement/intuition/proof/application 各自成 tab
-  for (const t of ['statement', 'intuition', 'proof', 'application']) {
-    check(`合成 entry-card：${t} 有独立 tab 且渲染`, !!paneOf(t), `${t} 未成 tab`);
-  }
+  check('合成 entry-card：READ_ORDER 顺序正确',
+    pos('comparison') >= 0 && pos('comparison') < pos('statement') &&
+      pos('statement') < pos('intuition') && pos('intuition') < pos('proof') &&
+      pos('proof') < pos('application') && pos('application') < pos('extension') &&
+      pos('extension') < pos('example') && pos('example') < pos('counterexample') &&
+      pos('counterexample') < pos('probe'),
+    order.join(' → '));
 
   dom.window.close();
 }

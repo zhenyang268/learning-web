@@ -31,7 +31,8 @@ import {
   difficultyOf,
   groupEntries,
   patchCardMastery,
-  renderCard,
+  renderReadingHtml,
+  wireReading,
   type EntryGroup,
   type KbIndex,
 } from './renderers/card';
@@ -825,18 +826,6 @@ function beginRender(): number {
   return renderToken;
 }
 
-const nextFrame = (fn: () => void): void => {
-  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(fn);
-  else window.setTimeout(fn, 0);
-};
-
-/**
- * 每帧补几张卡。取 2：单卡的 innerHTML + KaTeX 排版是最重的单位，
- * 一批 2 张在 jsdom 里约 30ms/帧（真浏览器远低于此），既不让帧掉出 50ms，
- * 又把「全部就绪」的帧数减半（A1.3 → C9.2 实测 706ms → 607ms，jsdom 口径）。
- */
-const CARDS_PER_FRAME = 2;
-
 /* --------------------------------------------------------------- 正文渲染 */
 
 /**
@@ -889,7 +878,7 @@ function mountPager(code: string): void {
 function renderReader(
   file: EntryFile,
   groups: EntryGroup[],
-  diffs: Array<{ level: 1 | 2 | 3; source: 'data' | 'derived' }>,
+  _diffs: Array<{ level: 1 | 2 | 3; source: 'data' | 'derived' }>,
   guide?: GuideCard | null,
 ): void {
   const unitCode = file.code ?? '';
@@ -923,7 +912,7 @@ function renderReader(
     return;
   }
 
-  const token = beginRender();
+  beginRender();
   const src = file.src;
   const srcText = src?.file
     ? `${src.file}:${src.line_start ?? '?'}${src.line_end != null && src.line_end !== src.line_start ? `–${src.line_end}` : ''}`
@@ -963,32 +952,20 @@ function renderReader(
     codes: new Set(graph.codes),
     siteLinkOf: (c) => crossSiteLinkOf(c, current.id),
   };
-  // 自测型单元：掌握度只由自测写，卡片徽标降级为派生显示（不可点写）。
-  // 徽标**显示值**必须由这里传入（`derivedLevel`），不能让它自己读 `masteryOf(group.key)`：
-  // 那是旧手动值，会让正文写 L3、侧栏写 L0（2026-11-15 独立复核发现的不一致）。
+  // 2026-12-05：entry-card 改为连续阅读——全部词条默认在 DOM 里，不再分 tab/卡片。
+  // 数据与阅读序（READ_ORDER）完全不变；交互只保留引用跳转、限定词表行展开与掌握度徽标。
   const derived = hasSelftest(file) || isSelftestKind(unitCode);
   const derivedLevel = derived ? derivedLevelOf(unitCode) : 0;
-  let i = 0;
-  const step = (): void => {
-    if (token !== renderToken) return; // 已被新渲染取代：立刻停手，别再往容器里写
-    const end = Math.min(groups.length, i + CARDS_PER_FRAME);
-    for (; i < end; i += 1) {
-      const card = renderCard(file, groups[i], index, diffs[i], {
-        derivedMastery: derived,
-        derivedLevel,
-        unitCode,
-      });
-      elReader.append(card.el);
-      vizHandles.push(...card.viz);
-    }
-    if (i < groups.length) nextFrame(step);
-    else {
-      mountPager(unitCode);
-      elReader.dataset.ready = '1';
-    }
-  };
-  // 首卡同步挂载：点完目录立刻有内容，其余卡片逐帧补齐
-  step();
+  elReader.insertAdjacentHTML(
+    'beforeend',
+    renderReadingHtml(file, groups, index, { derivedMastery: derived, derivedLevel, unitCode }),
+  );
+  const readRoot = elReader.querySelector<HTMLElement>('.readdoc');
+  if (readRoot) {
+    vizHandles.push(...wireReading(readRoot, file, index, { derivedMastery: derived, unitCode }));
+  }
+  mountPager(unitCode);
+  elReader.dataset.ready = '1';
 }
 
 function renderLoading(meta: UnitMeta): void {

@@ -952,6 +952,118 @@ nav .m {
   border-radius: 0 10px 10px 0;
 }
 
+/* ------------------------------------------------------------ 连续阅读
+   2026-12-05：entry-card 不再用卡片/tab，正文是一篇连续文档。
+   这里只做「文章」的层级与间距，不加卡片阴影/圆角——读者要的是 Markdown 式阅读。 */
+.readdoc {
+  margin: 0 0 30px;
+}
+
+.readgroup {
+  margin: 0 0 38px;
+}
+
+.readgroup-head {
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--tx);
+  margin: 30px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.readgroup-headwrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.readgroup-headwrap .mastery {
+  flex: none;
+}
+
+.readgroup:first-of-type .readgroup-head {
+  margin-top: 6px;
+}
+
+.readsec {
+  margin: 18px 0 24px;
+}
+
+.readhead {
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 650;
+  color: var(--tx);
+  margin: 22px 0 8px;
+}
+
+.readdoc .entry {
+  padding: 4px 0 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.readdoc .entry:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.readdoc .entry .emeta {
+  margin-bottom: 6px;
+}
+
+.readdoc .qbody {
+  overflow-x: auto;
+}
+
+.readdoc table.q {
+  min-width: 620px;
+}
+
+.readtoc {
+  margin: 0 0 26px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--glass);
+}
+
+.readtoc h2 {
+  font-size: 13px;
+  letter-spacing: .06em;
+  color: var(--tx3);
+  margin: 0 0 10px;
+}
+
+.readtoc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 28px;
+}
+
+.readtoc li {
+  margin: 4px 0;
+  break-inside: avoid;
+}
+
+.readtoc .toc-item {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--tx2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.readtoc .toc-item:hover {
+  color: var(--cyan);
+}
+
+
 /* 限定词表 */
 .qhead {
   display: flex;

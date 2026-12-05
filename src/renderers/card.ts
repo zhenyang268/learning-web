@@ -508,6 +508,115 @@ export function renderCard(
   return { el: card, viz };
 }
 
+/* ------------------------------------------------------------ 连续阅读 */
+
+/**
+ * 连续阅读渲染（2026-12-05，替代卡片/ tab 模式）。
+ *
+ * 数据一条不动：仍按 `groupEntries` 分组、`READ_ORDER` 排阅读序；
+ * 区别只有三处：
+ *   1. 不再生成 `.card` / `.tabs` / `.pane`，所有词条默认在 DOM 里；
+ *   2. 每张「组」变成一个 `.readgroup`，组内词条按阅读序连续排；
+ *   3. 组数 ≥3 时在顶部给页内目录（锚点 `read-grp-<i>`）。
+ *
+ * `renderQuantifiers` 仍在组内先于陈述出现；`entryBlock` 不重复渲染限定词词条。
+ */
+export function renderReadingHtml(
+  file: EntryFile,
+  groups: EntryGroup[],
+  index: KbIndex,
+  opts?: { derivedMastery?: boolean; derivedLevel?: number; unitCode?: string },
+): string {
+  const tools = makeRefTools(file, index);
+  const ctx = tools.ctx;
+  const derived = opts?.derivedMastery === true;
+  const toc: string[] = [];
+  const body: string[] = [];
+
+  groups.forEach((group, gi) => {
+    const gid = `read-grp-${gi}`;
+    toc.push(
+      `<li><button class="toc-item" data-anchor="${gid}">${renderInline(group.label, ctx)}</button></li>`,
+    );
+    const q = group.entries.find(isQuantifiers);
+    const vizEntries = group.entries.filter((e) => e.viz || e.type === 'viz');
+    const entries = group.entries
+      .filter((e) => !isQuantifiers(e) && !vizEntries.includes(e))
+      .slice()
+      .sort(readingOrder);
+    const mastery = derived ? clampLevel(opts?.derivedLevel ?? 0) : masteryOf(group.key);
+    body.push(`<section class="readgroup" id="${gid}">
+      <div class="readgroup-headwrap">
+        <h2 class="readgroup-head">${renderInline(group.label, ctx)}${
+          group.subject !== 'general' ? ` <span class="dim mono">${escapeHtml(group.subject)}</span>` : ''
+        }</h2>
+        <div class="mastery${derived ? ' derived' : ''}" data-mastery="${escapeHtml(group.key)}"
+          title="${
+            derived
+              ? '掌握度由自测推出（L1–L5 逐级达标）；手动 +1 已停用，去自测区作答'
+              : '点击 +1（0–5 循环）；数据契约无 mastery 字段，初值 0'
+          }">
+          ${masteryHtml(mastery)}
+        </div>
+      </div>
+      ${
+        q
+          ? `<section class="readsec readsec-q" data-entry="${escapeHtml(q.id)}">${renderQuantifiers(group, ctx)}</section>`
+          : ''
+      }
+      ${entries
+        .map((e, ei) => {
+          const title = (e.title ?? '').trim();
+          return `<section class="readsec" id="read-sec-${gi}-${ei}" data-entry="${escapeHtml(e.id)}">
+            ${title ? `<h3 class="readhead">${renderInline(title, ctx)}</h3>` : ''}
+            ${entryBlock(e, ctx, index.codes, index.siteLinkOf)}
+          </section>`;
+        })
+        .join('')}
+      <div class="vizslot"></div>
+    </section>`);
+  });
+
+  const tocHtml =
+    groups.length >= 3
+      ? `<nav class="doctoc readtoc" aria-label="本页目录">
+  <h2>本页目录 · ${groups.length} 节</h2>
+  <ol>${toc.join('')}</ol>
+</nav>`
+      : '';
+  return `<div class="readdoc">${tocHtml}${body.join('')}</div>`;
+}
+
+/**
+ * 连续阅读的交互绑定：引用跳转 + 限定词表的行展开 + viz 挂载。
+ * 在 `renderReadingHtml` 的结果插入 DOM 之后调用一次。
+ * 返回 viz 句柄，调用方在重渲染前负责 destroy。
+ */
+export function wireReading(
+  root: HTMLElement,
+  file: EntryFile,
+  index: KbIndex,
+  opts?: { derivedMastery?: boolean; unitCode?: string },
+): VizHandle[] {
+  const tools = makeRefTools(file, index);
+  wireRefs(root, file, tools.ctx, index.codes, index.siteLinkOf);
+  const groups = groupEntries(file);
+  const sections = root.querySelectorAll<HTMLElement>('.readgroup');
+  const derived = opts?.derivedMastery === true;
+  const handles: VizHandle[] = [];
+  groups.forEach((group, i) => {
+    const q = group.entries.find(isQuantifiers);
+    const section = sections[i];
+    if (!section) return;
+    if (q) enhanceQuantTable(section, q, tools);
+    wireMastery(section, group, derived);
+    if (derived) derivedCards.set(section, opts?.unitCode ?? file.code ?? '');
+    const vizEntries = group.entries.filter((e) => e.viz || e.type === 'viz');
+    if (vizEntries.length) handles.push(...mountVizSlots(section, vizEntries));
+  });
+  return handles;
+}
+
 /* -------------------------------------------------------- 限定词表行增强 */
 
 /**
@@ -735,7 +844,7 @@ const derivedCards = new WeakMap<HTMLElement, string>();
  * 外面那层 @param 说明保持与 app 的约定一致。
  */
 export function patchCardMastery(host: ParentNode, levelOf: (code: string) => number): void {
-  host.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+  host.querySelectorAll<HTMLElement>('.card, .readgroup').forEach((card) => {
     const unit = derivedCards.get(card);
     if (unit === undefined) return;
     const el = card.querySelector<HTMLElement>('.mastery[data-mastery]');

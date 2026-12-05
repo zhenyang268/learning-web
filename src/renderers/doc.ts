@@ -526,7 +526,7 @@ const KIND_LABEL: Record<string, string> = {
  * `doc-card/v1` 对读者是零信息，但页头和右栏两处若各写一份中文，迟早不一致。
  */
 export function schemaLabel(schema?: string): string {
-  if (schema === 'entry-card/v2') return '词条卡';
+  if (schema === 'entry-card/v2') return '连续阅读';
   if (schema === 'doc-card/v1') return '文档';
   return schema && schema.trim() ? schema : '—';
 }
