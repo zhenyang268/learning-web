@@ -3,7 +3,7 @@
   "code": "AN07.1",
   "site": "math",
   "scope": "unit",
-  "lead": "Laurent 展开把圆环上的全纯函数换成带负幂的级数，洞的强度被记成第几个负幂项。",
+  "lead": "为什么被洞挡住的圆盘上还能展开成级数？判据：看展开点到最近奇点的距离是否圈出圆环。",
   "why": [
     {
       "h": "为什么级数要带负幂",
@@ -22,7 +22,7 @@
   "connect": "往前依赖 Cauchy 积分公式给出的系数积分（AN06.3）。往后留数只看负一次幂那一项，奇点分类直接决定留数的算法（AN08.1）；解析延拓与多值函数的处理也以环上的展开为工具。",
   "source": {
     "unit": "json/AN07/AN07.1.json",
-    "unitSha": "9d76aaf9effb",
+    "unitSha": "39925cd56d6c",
     "note": "notebook/math/R_complex.tex",
     "noteSha": "e5a5263cec60"
   },

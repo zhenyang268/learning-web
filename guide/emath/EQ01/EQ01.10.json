@@ -3,7 +3,7 @@
   "code": "EQ01.10",
   "site": "emath",
   "scope": "unit",
-  "lead": "多分量耦合之后，这里把逐个方程求解换成对系数矩阵取指数。",
+  "lead": "为什么要给整组耦合方程定义一个矩阵指数？判据：看能否把解写成初值向量乘一个只依赖时间的方阵。",
   "why": [
     {
       "h": "为什么必须整块处理",
@@ -22,7 +22,7 @@
   "connect": "矩阵指数在这里是一族算子族，它的无穷维推广在 EQ03.7 与 EQ03.9。特征值的位置直接给出平衡点的类型，见 EQ01.11；齐次部分逐分量拆分仍是 EQ01.5 的特征方程。数值实现落在 NM03.1 与 NM04.1。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.10.json",
-    "unitSha": "5d2daf719dc5",
+    "unitSha": "3730f9665bdc",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

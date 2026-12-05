@@ -3,7 +3,7 @@
   "code": "EQ01.6",
   "site": "emath",
   "scope": "unit",
-  "lead": "系数随自变量成幂的同次方时，这里要解决的是换成对数坐标来解。",
+  "lead": "为什么系数带幂的方程要取对数？判据：看系数幂次是否与导数阶数对齐。",
   "why": [
     {
       "h": "为什么试幂函数而不是指数",
@@ -22,7 +22,7 @@
   "connect": "这条代换的常系数版本就是 EQ01.5，两者在对数坐标下是同一件事；Legendre 方程在换角变量后落回这个型，读到 EQ01.16。径向方程里的幂结构还在 EQ01.17 的统一表里出现，重根带来的对数因子与 EQ03.9 的若尔当块同源。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.6.json",
-    "unitSha": "921bd04092f0",
+    "unitSha": "3c6d4ad88421",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

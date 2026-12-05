@@ -3,7 +3,7 @@
   "code": "NM02.3",
   "site": "emath",
   "scope": "unit",
-  "lead": "谱方法把解摊在全球基上，换来指数收敛，代价是解的光滑性与区域的规则性都成了硬前提。",
+  "lead": "为什么几个波就能代替整条曲线？判据：看解是否光滑，不看取了多少项。",
   "why": [
     {
       "h": "为什么敢只用少数几项",
@@ -22,7 +22,7 @@
   "connect": "与 NM02.2 的对比是精度换灵活：那边局部基、稀疏矩阵、任意几何，这边全局基、稠密矩阵、只认规则或周期区域。非周期区间改用 NM04.2 的多项式与节点分布，",
   "source": {
     "unit": "emath/json/NM02/NM02.3.json",
-    "unitSha": "ee7351c1064a",
+    "unitSha": "851cce4161ac",
     "note": "notebook/math/G_numeric.tex",
     "noteSha": "63e2fa138564"
   },

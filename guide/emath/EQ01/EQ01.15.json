@@ -3,7 +3,7 @@
   "code": "EQ01.15",
   "site": "emath",
   "scope": "unit",
-  "lead": "柱坐标下把径向那一维拆出来，得到的方程只含一个阶数，解族靠零点与权重对齐。",
+  "lead": "为什么柱坐标的径向方程只含一个阶数？判据：看解在轴上是否有界，零点是否定出展开基。",
   "why": [
     {
       "h": "为什么阶数决定解的形状",
@@ -22,7 +22,7 @@
   "connect": "这是 EQ01.12 正交框架在圆柱几何里的具体形态，指数从 EQ01.14 的指标方程来。球坐标下的对应物是 EQ01.16，两者的统一说法见 EQ01.17。分离变量里真正用到解族的场合在 EQ02.10；工程实现落在 CG05.1。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.15.json",
-    "unitSha": "f0e2b26f0245",
+    "unitSha": "f9ec3c8fbaf6",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

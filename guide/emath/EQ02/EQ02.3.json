@@ -3,7 +3,7 @@
   "code": "EQ02.3",
   "site": "emath",
   "scope": "unit",
-  "lead": "四条解法各是一条生成元的通俗名，认错生成元就解错方程。",
+  "lead": "为什么四条解法本质相同？判据：看方程缺哪个变量，不看题型名字。",
   "why": [
     {
       "h": "为什么要先认生成元",
@@ -22,7 +22,7 @@
   "connect": "上游依靠对称性判据确认生成元为真（EQ02.2），开篇给无穷小生成元的定义（EQ02.1）。本单元是词典，通用流程在不变量与时间坐标那里（EQ02.4）；往前它解释可降阶方程与 Euler 方程换元的几何来源（EQ01.4）。",
   "source": {
     "unit": "emath/json/EQ02/EQ02.3.json",
-    "unitSha": "5deb6d396638",
+    "unitSha": "edf451b1b8ba",
     "note": "notebook/math/ode2.tex",
     "noteSha": "b71c71b169ad"
   },

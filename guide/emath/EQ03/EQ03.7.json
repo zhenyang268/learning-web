@@ -3,7 +3,7 @@
   "code": "EQ03.7",
   "site": "emath",
   "scope": "unit",
-  "lead": "这里要解决的是：怎样把方程整条搬进系数空间，使它只剩一条可逐行读取的递推。",
+  "lead": "为什么一个方程能写成一条递推？判据：看求导与乘法是否只动相邻几项。",
   "why": [
     {
       "h": "为什么系数能一格格定下来",
@@ -22,7 +22,7 @@
   "connect": "承接 EQ03.5 的移位矩阵，这里把方程整条放上去；EQ03.10 把这条递推收成生成函数，EQ03.8 处理同一条路上剩下的特征值问题，EQ03.14 再把同样的做法搬到偏微分一侧。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.7.json",
-    "unitSha": "2d6c9099ff80",
+    "unitSha": "d76b0832fae4",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

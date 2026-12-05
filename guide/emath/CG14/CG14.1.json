@@ -3,7 +3,7 @@
   "code": "CG14.1",
   "site": "emath",
   "scope": "unit",
-  "lead": "边界层把粘性关进薄壳，所以壳外可以被当作无粘求解。",
+  "lead": "为什么高雷诺数绕流可以在几乎全域当无粘处理？判据：看粘性影响是否被压进一层远薄于物体尺度的壳。",
   "why": [
     {
       "h": "为什么要一个薄壳",
@@ -22,7 +22,7 @@
   "connect": "无滑移与粘性来自 CG10.1 的本构；厚度律里的雷诺数按局部位置计算，见 CG11.1；边界层是涡量的唯一来源，见 CG12.1；壁面加密后步长约束变紧，见 CG17.4。",
   "source": {
     "unit": "emath/json/CG14/CG14.1.json",
-    "unitSha": "16a20db7673b",
+    "unitSha": "5052d73dfc6d",
     "note": "notebook/math/I_fluid.tex",
     "noteSha": "d99e28833f42"
   },
