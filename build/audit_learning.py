@@ -51,6 +51,21 @@ MARK_RE = re.compile(r"【已核验:([^|】]+)\|([^】]+)】")
 LEFTOVER_RE = re.compile(r"【待核验")
 KEYWORD_LATEX_RE = re.compile(r"\\[A-Za-z]+")
 
+# ---- 学习标准闸门（CONTENT.md §4.7 / §3.2，源 v8.13 §4.9–§4.10）----
+# notebook 遗留措辞：读者手里没有「切片」，这类句子必须改写成对象导向
+# entry-card 全词命中（数学/工程数学里没有正当的「切片」术语用法，误报由施工人工判）
+SLICE_RE = re.compile(r"切片")
+SLICE_STRONG_RE = re.compile(r"(这|上|那|本)一?切片|切片(表|原文|给出)")
+# content 里字面的反斜杠 n（raw 字符串没换行），前端会原样显示成 \n
+LITERAL_NL_RE = re.compile(r"(?<!\\)\\n(?![A-Za-z])")
+# 单元代号：同一分句里必须有中文说明（v8.13 §4.10 第 8 条的「代号必带人话」）
+CODE_RE = re.compile(r"\b(?:AG|AN|CG|PH|TL|NL|CS|KY|EM|PR|EN|RS)\d{1,2}\.\d{1,3}\b")
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+CLAUSE_SPLIT_RE = re.compile(r"[，,。；;：:、\n]")
+# 延伸变路线图（v8.13 §4.6 第 13 条）：只许换一个词，不许换一个科目
+ROADMAP_RE = re.compile(r"建议先学|先学.{0,12}再学|学习顺序|后续方向|推荐书单")
+
+
 SAFE = {
     "abs": abs, "min": min, "max": max, "round": round, "len": len,
     "sum": sum, "range": range, "sorted": sorted, "enumerate": enumerate,
@@ -124,9 +139,27 @@ def check_marks(content: str, add):
             add("INFO", "verified-number-uncheckable", f"{val_s}（{expr}）")
 
 
+def clause_of(s: str, pos: int) -> str:
+    """取 pos 所在的分句（按中英文标点切）。用于判断代号旁边有没有人话。"""
+    start = 0
+    for m in CLAUSE_SPLIT_RE.finditer(s):
+        if m.end() <= pos:
+            start = m.end()
+        elif m.start() >= pos:
+            return s[start:m.start()]
+    return s[start:]
+
+
 def check_text(content: str, add, where: str):
     if LEFTOVER_RE.search(content):
         add("CRIT", "leftover-pending-mark", where)
+    if LITERAL_NL_RE.search(content):
+        add("CRIT", "literal-backslash-n",
+            f"{where}: 数据里是字面反斜杠 n，前端会原样显示")
+    for m in ROADMAP_RE.finditer(content):
+        s = max(0, m.start() - 12)
+        add("WARN", "extension-roadmap",
+            f"{where}: …{content[s:m.end() + 12]}…".replace("\n", " "))
     if SUP_RE.search(content):
         m = SUP_RE.search(content)
         s = max(0, m.start() - 20)
@@ -203,6 +236,16 @@ def audit_entry_card(site: str, code: str, path: Path, d: dict, findings: list):
             add("WARN", "short-content", f"{eid}: {len(c.strip())} 字")
         seen_titles[e.get("title", "")] += 1
         check_text(c, add, eid)
+        if e.get("type") not in ("heading", "introduction") and SLICE_RE.search(c):
+            m = SLICE_RE.search(c)
+            s = max(0, m.start() - 10)
+            add("CRIT", "slice-reference",
+                f"{eid}: …{c[s:m.end() + 10]}…".replace("\n", " "))
+        for m in CODE_RE.finditer(c):
+            if not CJK_RE.search(CODE_RE.sub("", clause_of(c, m.start()))):
+                add("WARN", "bare-code",
+                    f"{eid}: {m.group()} 同分句无中文说明")
+                break
         for kw in e.get("keywords") or []:
             if isinstance(kw, str) and KEYWORD_LATEX_RE.search(kw):
                 add("WARN", "keyword-latex", f"{eid}: {kw[:40]}")
@@ -210,12 +253,28 @@ def audit_entry_card(site: str, code: str, path: Path, d: dict, findings: list):
         if title and n > 1:
             add("WARN", "duplicate-title", f"{title} ×{n}")
 
+    # ---- 单元级：学习标准（CONTENT.md §3.2 / §4.1）----
+    body = [e for e in entries if e.get("type") not in ("heading", "introduction")]
+    joined = "\n".join(e.get("content") or "" for e in body)
+    # 被删掉的问句：整单元一条问句都没有，读者拿不到「当初为什么需要它」
+    if not re.search(r"[？?]", joined):
+        add("WARN", "missing-question")
+    # 定理配反例（§4.7 第 4 条）
+    if "proof" in types and "counterexample" not in types:
+        add("WARN", "theorem-without-counterexample")
+    # 数字验伪：至少一组可算/带来源的数（§4.7 第 7 条）
+    if joined.strip() and "【已核验" not in joined and "【待核验" not in joined:
+        add("WARN", "no-verified-number")
+
     # 审核状态：reviewed 是覆盖指标，不按缺陷计
     for e in entries:
         gb = e.get("generated_by") or {}
         st = e.get("status")
         if st == "reviewed" and gb.get("reviewed") is not True:
             add("CRIT", "reviewed-state-inconsistent", f"{e.get('id')}: status=reviewed 但 reviewed!=true")
+        if st == "reviewed" and not gb.get("reviewed_by"):
+            add("CRIT", "reviewed-without-human",
+                f"{e.get('id')}: 标了 reviewed 但没有 reviewed_by（只有人能签）")
         if st not in ("reviewed", "published"):
             add("INFO", "unreviewed", str(e.get("id")))
 
@@ -247,6 +306,9 @@ def audit_doc_card(site: str, code: str, path: Path, d: dict, findings: list):
                 and "lec-head" not in eid):
             add("WARN", "short-content", f"{eid}: {len(c.strip())} 字")
         check_text(c, add, eid)
+        # doc-card 里「时间片」是正当术语，只抓 notebook 遗留的强形态
+        if SLICE_STRONG_RE.search(c):
+            add("WARN", "slice-reference", eid)
     # 应试单元至少要有考法或正文；工程线至少要有正文或引言。
     # 注意：不同章的小节拆分不同，不能按固定 `.s01` 判。
     kinds = {eid.split(":")[-1].split(".")[0] for eid in ids if ":" in eid}
@@ -327,6 +389,23 @@ def main() -> int:
     for rule, n in rules.most_common():
         lines.append(f"- `{rule}` ×{n}")
     lines.append("")
+    # ---- 待改优先级：按单元加权排序，直接回答「先改哪几个」----
+    prio = []
+    for (site, code), fs in by_unit.items():
+        crit = sum(1 for f in fs if f.severity == "CRIT")
+        warn = sum(1 for f in fs if f.severity == "WARN")
+        if crit or warn:
+            prio.append((crit * 10 + warn, crit, warn, site, code,
+                         Counter(f.rule for f in fs if f.severity != "INFO").most_common(4)))
+    prio.sort(key=lambda x: (-x[0], -x[1], x[3], x[4]))
+    lines.append("## 待改优先级（前 40）")
+    lines.append("")
+    lines.append("| # | 站点 | 单元 | 分 | CRIT | WARN | 主要规则 |")
+    lines.append("|---:|---|---|---:|---:|---:|---|")
+    for i, (score, crit, warn, site, code, top) in enumerate(prio[:40], 1):
+        lines.append(f"| {i} | {site} | {code} | {score} | {crit} | {warn} | "
+                     f"{', '.join(f'{k}×{v}' for k, v in top)} |")
+    lines.append("")
     lines.append("## 逐单元")
     lines.append("")
     for (site, code), fs in sorted(by_unit.items()):
@@ -351,6 +430,8 @@ def main() -> int:
             "severity": dict(sev),
             "rules": dict(rules),
             "findings": [f.as_dict() for f in findings],
+            "priority": [{"score": s, "crit": c, "warn": w, "site": si, "code": co,
+                          "rules": dict(t)} for s, c, w, si, co, t in prio],
         }, ensure_ascii=False, indent=2), encoding="utf-8")
     try:
         shown = out.relative_to(WEB)
