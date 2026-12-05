@@ -3,7 +3,7 @@
   "code": "TL06.4",
   "site": "math",
   "scope": "unit",
-  "lead": "正交化把斜搭的一组方向掰成互相垂直，靠的是每次只留下全新的那部分。",
+  "lead": "为什么斜搭的一组方向要掰成互相垂直？判据：看每一步是否只减掉旧方向上的影子。",
   "why": [
     {
       "h": "为什么要掰直方向",
@@ -26,7 +26,7 @@
   "connect": "往前，内积与投影的算法含义来自二次型的对称处理（TL06.3），配方的逐项消去在这里换了形式。往后，系数过滤与整圈正交的安排在 TL05.3 已经铺好，无穷维的版本才是解析一侧的落点（AN10.1）。",
   "source": {
     "unit": "json/TL06/TL06.4.json",
-    "unitSha": "92ea90cda6d4",
+    "unitSha": "6e6843bb9b23",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

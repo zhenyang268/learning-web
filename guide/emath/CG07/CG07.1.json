@@ -3,7 +3,7 @@
   "code": "CG07.1",
   "site": "emath",
   "scope": "unit",
-  "lead": "四个辐射量不是四套单位，而是同一股能量流被多除一个几何自由度后的粗细不同的读法。",
+  "lead": "为什么四个辐射量不是四套单位？判据：看每个量是不是对上一个量再除一个几何自由度。",
   "why": [
     {
       "h": "为什么只以辐射度为量",
@@ -26,7 +26,7 @@
   "connect": "这些量的第一处落点是 CG02.1 的渲染方程，未知量与被积量都写在辐射度上；角向展开成系数后的预积分见 CG05.1。采样与噪声整形那一层的对照在 CG06.1。",
   "source": {
     "unit": "emath/json/CG07/CG07.1.json",
-    "unitSha": "dab31241a123",
+    "unitSha": "ded5aa9fede9",
     "note": "notebook/math/H_cg.tex",
     "noteSha": "529e5ab57f95"
   },

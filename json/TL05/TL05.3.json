@@ -30,7 +30,7 @@
         "line_end": 291
       },
       "fill_hint": "原文只给两条公式与「用积化和差一句话即可证明」；条件表是使用层面的展开，失效数值均带【待核验】。",
-      "content": "切片的两条公式隐含三个限定词，逐条拆解（每行给失效数值）：\n\n| 条件 | 违反后的具体例子 | 误用后果 | 能否放宽 |\n|---|---|---|---|\n| $m,n$ 为**正整数** | $m=\\tfrac14,\\ n=\\tfrac12$：$\\int_0^{2\\pi}\\sin\\tfrac{\\theta}{4}\\sin\\tfrac{\\theta}{2}d\\theta=\\tfrac83\\approx2.667$【已核验:2.66666666667|0.5*(4*sin(pi/2)-(4/3)*sin(3*pi/2))】（本应为 $0$） | 不同频不再互相抵消，系数提取失真 | 能放宽一点：只要 $m\\pm n$ 都是（非零）整数即可；一般实数不行（整周期性丢失） |\n| 积分区间**恰为一个周期** $[0,2\\pi]$ | $\\int_0^{3\\pi/2}\\sin\\theta\\sin2\\theta\\,d\\theta=-\\tfrac23$【已核验:-0.666666666667|0.5*(sin(1.5*pi)-(1/3)*sin(4.5*pi))】（本应为 $0$） | 正交性丢失；$m=n$ 行的 $\\pi$ 也变（$\\int_0^{\\pi}\\sin^2=\\tfrac\\pi2$） | 区间可平移（$[a,a+2\\pi]$ 仍成立，由周期性）；长度不是 $2\\pi$ 的整数倍则失效，需换该区间上自己的正交系 |\n| $m,n\\ge1$（$m=0$ 排除） | $m=0$：左边 $\\int 0\\cdot\\sin n\\theta=0$，但 $\\pi\\delta_{0n}$ 在 $n=0$ 时给 $\\pi$——两边对不上 | $\\delta_{mn}$ 约定被破坏 | 不能：公式按正整数频率陈述；常数函数（频率 0）的账要单独算（$\\int_0^{2\\pi}1\\,d\\theta=2\\pi$） |\n| sin–cos 一条无例外 | 对一切正整数 $m,n$（含 $m=n$）恒为 $0$：$\\int_0^{2\\pi}\\sin n\\theta\\cos n\\theta=\\tfrac12\\int\\sin 2n\\theta=0$ | —— | 最稳的一条：积化和差后两项都是整周期正弦 |\n\n总结一句：正交性的全部机关是「**整数频率 × 整周期区间**」——保证每个乘积分量都恰好走完整数圈，净面积归零。",
+      "content": "两条公式隐含三个限定词，逐条拆解（每行给失效数值）：\n\n| 条件 | 违反后的具体例子 | 误用后果 | 能否放宽 |\n|---|---|---|---|\n| $m,n$ 为**正整数** | $m=\\tfrac14,\\ n=\\tfrac12$：$\\int_0^{2\\pi}\\sin\\tfrac{\\theta}{4}\\sin\\tfrac{\\theta}{2}d\\theta=\\tfrac83\\approx2.667$【已核验:2.66666666667|0.5*(4*sin(pi/2)-(4/3)*sin(3*pi/2))】（本应为 $0$） | 不同频不再互相抵消，系数提取失真 | 能放宽一点：只要 $m\\pm n$ 都是（非零）整数即可；一般实数不行（整周期性丢失） |\n| 积分区间**恰为一个周期** $[0,2\\pi]$ | $\\int_0^{3\\pi/2}\\sin\\theta\\sin2\\theta\\,d\\theta=-\\tfrac23$【已核验:-0.666666666667|0.5*(sin(1.5*pi)-(1/3)*sin(4.5*pi))】（本应为 $0$） | 正交性丢失；$m=n$ 行的 $\\pi$ 也变（$\\int_0^{\\pi}\\sin^2=\\tfrac\\pi2$） | 区间可平移（$[a,a+2\\pi]$ 仍成立，由周期性）；长度不是 $2\\pi$ 的整数倍则失效，需换该区间上自己的正交系 |\n| $m,n\\ge1$（$m=0$ 排除） | $m=0$：左边 $\\int 0\\cdot\\sin n\\theta=0$，但 $\\pi\\delta_{0n}$ 在 $n=0$ 时给 $\\pi$——两边对不上 | $\\delta_{mn}$ 约定被破坏 | 不能：公式按正整数频率陈述；常数函数（频率 0）的账要单独算（$\\int_0^{2\\pi}1\\,d\\theta=2\\pi$） |\n| sin–cos 一条无例外 | 对一切正整数 $m,n$（含 $m=n$）恒为 $0$：$\\int_0^{2\\pi}\\sin n\\theta\\cos n\\theta=\\tfrac12\\int\\sin 2n\\theta=0$ | —— | 最稳的一条：积化和差后两项都是整周期正弦 |\n\n总结一句：正交性的全部机关是「**整数频率 × 整周期区间**」——保证每个乘积分量都恰好走完整数圈，净面积归零。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -74,7 +74,7 @@
         "∫_0^{2π} sin(mθ)cos(nθ)dθ = 0",
         "条件：m、n 正整数，区间恰一个周期",
         "δ_{mn}：Kronecker 记号",
-        "切片标注【熟】：Fourier 前置"
+        "标注【熟】：Fourier 前置"
       ],
       "tex_ref": {
         "file": "notebook/P_computation.tex",
@@ -82,7 +82,7 @@
         "line_end": 289
       },
       "fill_hint": "原文公式逐字转写；条件（正整数、整周期区间）由公式语境与 quantifiers 表支撑。",
-      "content": "三角正交性（切片标注【熟】· Fourier 前置）：\n\n$$\\int_0^{2\\pi}\\sin(m\\theta)\\sin(n\\theta)\\,d\\theta=\\pi\\delta_{mn},\\qquad \\int_0^{2\\pi}\\sin(m\\theta)\\cos(n\\theta)\\,d\\theta=0$$\n\n其中 $\\delta_{mn}$ 是 Kronecker 记号（$m=n$ 时取 $1$，否则 $0$）。成立条件：$m,n$ 为**正整数**；积分区间**恰为一个完整周期** $[0,2\\pi]$（可平移，见 quantifiers 表）。用积化和差一句话即可证明（切片原话，见 orthogonality.proof）——这正是 AN02「正交基与 Fourier 分析」里 $\\{e^{inx}\\}$ 正交性的实数版（见 orthogonality.complex-version）。",
+      "content": "为什么两种不同频率的正弦乘满一整周，积分恰好归零？\n\n三角正交性（标注【熟】· Fourier 前置）：\n\n$$\\int_0^{2\\pi}\\sin(m\\theta)\\sin(n\\theta)\\,d\\theta=\\pi\\delta_{mn},\\qquad \\int_0^{2\\pi}\\sin(m\\theta)\\cos(n\\theta)\\,d\\theta=0$$\n\n其中 $\\delta_{mn}$ 是 Kronecker 记号（$m=n$ 时取 $1$，否则 $0$）。成立条件：$m,n$ 为**正整数**；积分区间**恰为一个完整周期** $[0,2\\pi]$（可平移，见 quantifiers 表）。用积化和差一句话即可证明（见 orthogonality.proof）——这正是 AN02「正交基与 Fourier 分析」里 $\\{e^{inx}\\}$ 正交性的实数版（见 orthogonality.complex-version）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -108,7 +108,7 @@
         "line_end": 291
       },
       "fill_hint": "原文「这就是 AN02 里 {e^{inx}} 正交性的实数版」的内积视角展开；假设/结论分开写。",
-      "content": "把积分当作内积：$\\langle f,g\\rangle=\\int_0^{2\\pi}fg\\,d\\theta$。在这个视角下，两条公式说的是——**不同频率的正弦互相垂直，正弦与余弦永远垂直**。\n\n**假设给了什么**：频率是正整数（$m,n\\in\\mathbb{Z}_{>0}$），积分跑满一个整周期。这保证每个乘积分量在区间上恰好走完整数圈。\n\n**结论为什么因此成立**：两个不同整数频率的波相乘，乘积的净面积归零——一个往上拱的时候另一个在均值附近上下摆，贡献互相抵消；同频同相（$m=n$ 的 sin–sin）才共振，此时 $\\sin^2$ 的均值是 $\\tfrac12$，乘区间长 $2\\pi$ 得 $\\pi$——「自己与自己的内积 = 长度的平方」，即 $\\|\\sin n\\theta\\|=\\sqrt\\pi$。\n\n几何图像：把 $\\{\\sin\\theta,\\sin2\\theta,\\dots\\}$ 想成无穷维空间里一组**互相垂直的坐标轴**。正交性就是「沿一根轴走多远都不影响别的坐标」——这正是 Fourier 展开（AN02.3）能「逐个系数独立提取」的原因（见 general.apps）。",
+      "content": "**你已经有**：两条曲线相乘再求积分，正负面积会互相抵掉——求平均值时天天这么用。\n**缺的是**：为什么不同频率的波乘起来恰好抵平，同频率却不抵平。\n**所以**：把积分当作内积 $\\langle f,g\\rangle=\\int_0^{2\\pi}fg\\,d\\theta$，两条公式就是**不同频率的正弦互相垂直，正弦与余弦永远垂直**。\n\n**假设给了什么**：频率是正整数（$m,n\\in\\mathbb{Z}_{>0}$），积分跑满一个整周期。这保证每个乘积分量在区间上恰好走完整数圈。\n\n**结论为什么因此成立**：两个不同整数频率的波相乘，乘积的净面积归零——一个往上拱的时候另一个在均值附近上下摆，贡献互相抵消；同频同相（$m=n$ 的 sin–sin）才共振，此时 $\\sin^2$ 的均值是 $\\tfrac12$，乘区间长 $2\\pi$ 得 $\\pi$——「自己与自己的内积 = 长度的平方」，即 $\\|\\sin n\\theta\\|=\\sqrt\\pi$。\n\n几何图像：把 $\\{\\sin\\theta,\\sin2\\theta,\\dots\\}$ 想成无穷维空间里一组**互相垂直的坐标轴**。正交性就是「沿一根轴走多远都不影响别的坐标」——这正是 Fourier 展开（AN02.3）能「逐个系数独立提取」的原因（见 general.apps）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -120,7 +120,7 @@
       "id": "TL05.3:orthogonality.proof",
       "type": "proof",
       "subject": "orthogonality",
-      "title": "证明：积化和差一句话（切片指定的路线）",
+      "title": "证明：积化和差一句话",
       "keywords": [
         "sinAsinB=½[cos(A−B)−cos(A+B)]",
         "m≠n：两项都是整周期余弦，积分为 0",
@@ -134,7 +134,7 @@
         "line_end": 291
       },
       "fill_hint": "原文原话「用积化和差一句话即可证明」；本条把这一句话拆成分步计算，含 m=n 的 δ 机制。",
-      "content": "切片指定路线：积化和差一句话。\n\n**sin–sin 条**：用 $\\sin A\\sin B=\\tfrac12[\\cos(A-B)-\\cos(A+B)]$（TL05.1）：\n$$\\sin(m\\theta)\\sin(n\\theta)=\\tfrac12\\big[\\cos((m{-}n)\\theta)-\\cos((m{+}n)\\theta)\\big]$$\n积分：\n- $m\\ne n$：两个频率 $|m\\pm n|$ 都是非零整数，整周期余弦积分 $\\int_0^{2\\pi}\\cos(k\\theta)d\\theta=\\tfrac{\\sin(2\\pi k)}{k}=0$【已核验:0|sin(2*pi*3)/3】——两项全灭，得 $0$；\n- $m=n$：第一项 $\\cos 0=1$，积分 $\\tfrac12\\cdot 2\\pi=\\pi$；第二项频率 $2n$ 仍整周期归零。得 $\\pi$。\n\n合并即 $\\pi\\delta_{mn}$。\n\n**sin–cos 条**：$\\sin(m\\theta)\\cos(n\\theta)=\\tfrac12[\\sin((m{+}n)\\theta)+\\sin((m{-}n)\\theta)]$，两项都是（或退化于）整周期正弦，$\\int_0^{2\\pi}\\sin(k\\theta)d\\theta=\\tfrac{1-\\cos(2\\pi k)}{k}=0$——**连 $m=n$ 都不用例外**（此时第二项为 $\\sin 0=0$，第一项频率 $2n$）。\n\n依赖链：TL05.1 积化和差 → 本证明 → AN02.3 Fourier 系数公式。易错点：区间必须是 $[0,2\\pi]$（或平移）——见 interval-counterexample 的 $-\\tfrac23$ 反例。",
+      "content": "路线：积化和差一句话。\n\n**sin–sin 条**：用 $\\sin A\\sin B=\\tfrac12[\\cos(A-B)-\\cos(A+B)]$（TL05.1 积化和差）：\n$$\\sin(m\\theta)\\sin(n\\theta)=\\tfrac12\\big[\\cos((m{-}n)\\theta)-\\cos((m{+}n)\\theta)\\big]$$\n积分：\n- $m\\ne n$：两个频率 $|m\\pm n|$ 都是非零整数，整周期余弦积分 $\\int_0^{2\\pi}\\cos(k\\theta)d\\theta=\\tfrac{\\sin(2\\pi k)}{k}=0$【已核验:0|sin(2*pi*3)/3】——两项全灭，得 $0$；\n- $m=n$：第一项 $\\cos 0=1$，积分 $\\tfrac12\\cdot 2\\pi=\\pi$；第二项频率 $2n$ 仍整周期归零。得 $\\pi$。\n\n合并即 $\\pi\\delta_{mn}$。\n\n**sin–cos 条**：$\\sin(m\\theta)\\cos(n\\theta)=\\tfrac12[\\sin((m{+}n)\\theta)+\\sin((m{-}n)\\theta)]$，两项都是（或退化于）整周期正弦，$\\int_0^{2\\pi}\\sin(k\\theta)d\\theta=\\tfrac{1-\\cos(2\\pi k)}{k}=0$——**连 $m=n$ 都不用例外**（此时第二项为 $\\sin 0=0$，第一项频率 $2n$）。\n\n依赖链：TL05.1 积化和差 → 本证明 → AN02.3 Fourier 系数公式。易错点：区间必须是 $[0,2\\pi]$（或平移）——见 interval-counterexample 的 $-\\tfrac23$ 反例。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -146,7 +146,7 @@
       "id": "TL05.3:orthogonality.complex-version",
       "type": "extension",
       "subject": "orthogonality",
-      "title": "复数版：{e^{inx}} 的正交性（切片原话的母体）",
+      "title": "复数版：{e^{inx}} 的正交性",
       "keywords": [
         "(1/2π)∫_0^{2π} e^{i(m−n)x}dx = δ_{mn}",
         "实数版两条是它的实部/虚部",
@@ -160,7 +160,7 @@
         "line_end": 291
       },
       "fill_hint": "原文原话「这就是 AN02『正交基与 Fourier 分析』里 {e^{inx}} 正交性的实数版」；本条把母体公式写出并说明母子关系。",
-      "content": "切片点破的身份：本单元两条公式是 **AN02.3 $\\{e^{inx}\\}$ 正交性的实数版**。复数版母体：\n\n$$\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{i(m-n)x}\\,dx=\\delta_{mn}$$\n\n（$m\\ne n$ 时被积函数是整周期复指数，实部虚部都归零；$m=n$ 时被积函数恒为 $1$，积分 $2\\pi$。）\n\n母子对账（用 TL05.2 Euler 公式展开 $e^{i(m-n)x}$）：\n\n- 实部：$\\cos((m{-}n)x)=\\cos mx\\cos nx+\\sin mx\\sin nx$——把 **sin–sin 与 cos–cos 两条打包**成一条（除以 $\\pi$ 归一后即 $\\delta_{mn}$）；\n- 虚部：$\\sin((m{-}n)x)=\\sin mx\\cos nx-\\cos mx\\sin nx$——给出 **sin–cos 恒零**那条。\n\n为什么用复数版更划算：一条顶四条（sin–sin、cos–cos、sin–cos、cos–sin），系数提取公式对称（正变换/逆变换只差指数符号），且与 DFT（TL05.2 单位根）、Laplace 变换（EQ02.13）、谱方法（NM02.3）共用同一套记号。实数版的好处是手算积分时直接落地（TL05.4）。",
+      "content": "本单元两条公式的身份：**AN02.3 $\\{e^{inx}\\}$ 正交性的实数版**。复数版母体：\n\n$$\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{i(m-n)x}\\,dx=\\delta_{mn}$$\n\n（$m\\ne n$ 时被积函数是整周期复指数，实部虚部都归零；$m=n$ 时被积函数恒为 $1$，积分 $2\\pi$。）\n\n母子对账（用 TL05.2 Euler 公式展开 $e^{i(m-n)x}$）：\n\n- 实部：$\\cos((m{-}n)x)=\\cos mx\\cos nx+\\sin mx\\sin nx$——把 **sin–sin 与 cos–cos 两条打包**成一条（除以 $\\pi$ 归一后即 $\\delta_{mn}$）；\n- 虚部：$\\sin((m{-}n)x)=\\sin mx\\cos nx-\\cos mx\\sin nx$——给出 **sin–cos 恒零**那条。\n\n为什么用复数版更划算：一条顶四条（sin–sin、cos–cos、sin–cos、cos–sin），系数提取公式对称（正变换/逆变换只差指数符号），且与 DFT（TL05.2 单位根）、Laplace 变换（EQ02.13）、谱方法（NM02.3）共用同一套记号。实数版的好处是手算积分时直接落地（TL05.4）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -175,7 +175,7 @@
       "title": "拓展：cos–cos 正交（实数版四条的缺角）",
       "keywords": [
         "∫_0^{2π} cos(mθ)cos(nθ)dθ = πδ_{mn}（m,n≥1）",
-        "切片未列，是复数版实部的另一半",
+        "原文未列，是复数版实部的另一半",
         "m=0 特殊：常数函数范数 √(2π)",
         "与 sin–sin 完全平行",
         "阶段2人工复核"
@@ -186,7 +186,7 @@
         "line_end": 291
       },
       "fill_hint": "原文只列 sin–sin 与 sin–cos 两条；cos–cos 是「实数版」的第三条（标题带拓展前缀），由 orthogonality.complex-version 的实部直接推出，需人工复核。",
-      "content": "（拓展：切片未列此条，它由复数版的实部 $\\cos((m{-}n)x)$ 展开的另一半给出。）与 sin–sin 完全平行的一条：\n\n$$\\int_0^{2\\pi}\\cos(m\\theta)\\cos(n\\theta)\\,d\\theta=\\pi\\delta_{mn}\\qquad(m,n\\ge1)$$\n\n证明同款：积化和差 $\\cos A\\cos B=\\tfrac12[\\cos(A+B)+\\cos(A-B)]$，$m\\ne n$ 两项全灭，$m=n$ 得 $\\tfrac12\\cdot2\\pi=\\pi$。数值抽查：$\\int_0^{2\\pi}\\cos^2(3\\theta)d\\theta=\\pi$【已核验:3.14159265359|2*pi/2+sin(2*3*0)/12-sin(2*3*2*pi)/12】（用 TL05.4 的 $\\tfrac x2+\\tfrac{\\sin2x}{4}$ 换频版）。\n\n缺角警示：$m=0$（常数函数 $\\cos0\\theta\\equiv1$）要单独记账——$\\int_0^{2\\pi}1\\cdot\\cos n\\theta=0$（与所有振荡正交），但 $\\int_0^{2\\pi}1^2=2\\pi\\ne\\pi$（范数是 $\\sqrt{2\\pi}$，不是 $\\sqrt\\pi$）。Fourier 级数里 $a_0$ 系数公式单独除以 $2\\pi$ 而不是 $\\pi$，根源就在这。",
+      "content": "（拓展：原文未列此条，它由复数版的实部 $\\cos((m{-}n)x)$ 展开的另一半给出。）与 sin–sin 完全平行的一条：\n\n$$\\int_0^{2\\pi}\\cos(m\\theta)\\cos(n\\theta)\\,d\\theta=\\pi\\delta_{mn}\\qquad(m,n\\ge1)$$\n\n证明同款：积化和差 $\\cos A\\cos B=\\tfrac12[\\cos(A+B)+\\cos(A-B)]$，$m\\ne n$ 两项全灭，$m=n$ 得 $\\tfrac12\\cdot2\\pi=\\pi$。数值抽查：$\\int_0^{2\\pi}\\cos^2(3\\theta)d\\theta=\\pi$【已核验:3.14159265359|2*pi/2+sin(2*3*0)/12-sin(2*3*2*pi)/12】（用 TL05.4 的 $\\tfrac x2+\\tfrac{\\sin2x}{4}$ 换频版）。\n\n缺角警示：$m=0$（常数函数 $\\cos0\\theta\\equiv1$）要单独记账——$\\int_0^{2\\pi}1\\cdot\\cos n\\theta=0$（与所有振荡正交），但 $\\int_0^{2\\pi}1^2=2\\pi\\ne\\pi$（范数是 $\\sqrt{2\\pi}$，不是 $\\sqrt\\pi$）。Fourier 级数里 $a_0$ 系数公式单独除以 $2\\pi$ 而不是 $\\pi$，根源就在这。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -245,7 +245,7 @@
         "line_end": 291
       },
       "fill_hint": "对照表供前端渲染；cos–cos 行标注为拓展（原文未列），m=0 行由缺角警示支撑。",
-      "content": "三条正交关系对照（区间均为 $[0,2\\pi]$，$m,n\\ge1$）：\n\n| 关系 | 值 | 机制 | 备注 |\n|---|---|---|---|\n| $\\sin m\\theta\\cdot\\sin n\\theta$ | $\\pi\\delta_{mn}$ | $\\cos((m{-}n)\\theta)-\\cos((m{+}n)\\theta)$，同频时低频项变常数 | 切片原列 |\n| $\\sin m\\theta\\cdot\\cos n\\theta$ | $0$（恒） | $\\sin((m{+}n)\\theta)+\\sin((m{-}n)\\theta)$，两项整周期正弦 | 切片原列；连 $m=n$ 都无例外 |\n| $\\cos m\\theta\\cdot\\cos n\\theta$ | $\\pi\\delta_{mn}$ | $\\cos((m{+}n)\\theta)+\\cos((m{-}n)\\theta)$ | **拓展**（切片未列） |\n| （$m=0$：常数 $1$） | 与振荡全 $0$；自内积 $2\\pi$ | 常数不震荡 | 缺角警示，见 orthogonality.cos-cos |\n\n与其他单元的接缝：\n\n- **TL05.4 常用三角积分**：$m=n$ 行正是 $\\int_0^{2\\pi}\\sin^2=\\pi$——TL05.4 是「一行一行算」，本单元是「打包成表查」；\n- **TL05.1 积化和差**：本表三条的证明工具；\n- **TL05.2 复数版**：三条打包成 $\\tfrac{1}{2\\pi}\\int e^{i(m-n)x}=\\delta_{mn}$ 一条；\n- **AN02.3**：正交基语言的正式版本（Hilbert 空间视角）。",
+      "content": "三条正交关系对照（区间均为 $[0,2\\pi]$，$m,n\\ge1$）：\n\n| 关系 | 值 | 机制 | 备注 |\n|---|---|---|---|\n| $\\sin m\\theta\\cdot\\sin n\\theta$ | $\\pi\\delta_{mn}$ | $\\cos((m{-}n)\\theta)-\\cos((m{+}n)\\theta)$，同频时低频项变常数 | 原文所列 |\n| $\\sin m\\theta\\cdot\\cos n\\theta$ | $0$（恒） | $\\sin((m{+}n)\\theta)+\\sin((m{-}n)\\theta)$，两项整周期正弦 | 原文所列；连 $m=n$ 都无例外 |\n| $\\cos m\\theta\\cdot\\cos n\\theta$ | $\\pi\\delta_{mn}$ | $\\cos((m{+}n)\\theta)+\\cos((m{-}n)\\theta)$ | **拓展**（原文未列） |\n| （$m=0$：常数 $1$） | 与振荡全 $0$；自内积 $2\\pi$ | 常数不震荡 | 缺角警示，见 orthogonality.cos-cos |\n\n与其他单元的接缝：\n\n- **TL05.4 常用三角积分**：$m=n$ 行正是 $\\int_0^{2\\pi}\\sin^2=\\pi$——TL05.4 是「一行一行算」，本单元是「打包成表查」；\n- **TL05.1 积化和差**：本表三条的证明工具；\n- **TL05.2 复数版**：三条打包成 $\\tfrac{1}{2\\pi}\\int e^{i(m-n)x}=\\delta_{mn}$ 一条；\n- **AN02.3**：正交基语言的正式版本（Hilbert 空间视角）。",
       "links": [
         "TL05.1",
         "TL05.2",

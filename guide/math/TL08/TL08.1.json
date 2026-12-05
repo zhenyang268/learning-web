@@ -3,7 +3,7 @@
   "code": "TL08.1",
   "site": "math",
   "scope": "unit",
-  "lead": "高斯积分把「先求原函数」换成「平方升维，借缩放因子换形态」。",
+  "lead": "为什么先求原函数的路一到这里就断，换个动作反而能算出精确值？判据：看被积函数有没有初等原函数。",
   "why": [
     {
       "h": "为什么原函数路线被封死",
@@ -26,7 +26,7 @@
   "connect": "升维要非负性保证次序可换，依据在 AN01.3；极坐标的缩放因子与区域改写回到 TL07.4。往后 TL08.2 的半整数值与 PR02.1 的密度归一化都是这颗种子的结果。",
   "source": {
     "unit": "json/TL08/TL08.1.json",
-    "unitSha": "1b985f95e8c2",
+    "unitSha": "b2ea8d5bcdf1",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },
