@@ -18,6 +18,7 @@
 |---|---|---|
 | 本文 | 硬规则、分级判据、目录、命令 | 每次会话开始 |
 | `CONTENT.md` | **内容标准**：单元结构、词条规范、数值与公式、反模式、审核状态、批量施工 | 改任何单元 / guide / 词条正文之前 |
+| `docs/reading-model.md` | **阅读模型规划**：从卡片/薄页到完整阅读文档；现状证据、目标模型、五条工作线、P0–P5 | 动阅读渲染、章首页、分页粒度之前 |
 | `DESIGN.md` | 决策记录、数据流、数据结构、契约样例、规模策略、风险明细、A1 切片验收 | 动 renderers / viz 注册表 / 契约之前 |
 | `src/content/content-map.json` + `docs/content-map.md` | **整站内容总图**：站点 / 组 / 线 / 章 / 数值库映射（事实在 json，理由在 md） | 加站、加章、加线、改数值库映射之前 |
 | `docs/migration-notebook.md` | **notebook 退场清单**：哪些字段/脚本/闸门仍依赖它、按什么顺序拆、当前阻塞 | 改 `src`/`tex_ref`/`notebook_commit`/guide `source.note` 之前 |
