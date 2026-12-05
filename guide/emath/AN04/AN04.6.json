@@ -22,7 +22,7 @@
   "connect": "上游是 AN04.5 给出的弱形式和存在唯一，本单元补上稳定性与质量两环；再接 AN04.4 的嵌入完成向经典解的最后一跳。工程侧的 CG16.1 与 NM02.2 面对的是同一条链：能量估计一致、紧性取极限，差别只在方程和空间怎么选。",
   "source": {
     "unit": "emath/json/AN04/AN04.6.json",
-    "unitSha": "31b601e37e52",
+    "unitSha": "99e6730f1762",
     "note": "notebook/math/A_analysis.tex",
     "noteSha": "514939e36b8e"
   },

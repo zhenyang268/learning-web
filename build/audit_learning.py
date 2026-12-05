@@ -63,6 +63,8 @@ CODE_RE = re.compile(r"\b(?:AG|AN|CG|PH|TL|NL|CS|KY|EM|PR|EN|RS)\d{1,2}\.\d{1,3}
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 # 延伸变路线图（v8.13 §4.6 第 13 条）：只许换一个词，不许换一个科目
 ROADMAP_RE = re.compile(r"建议先学|先学.{0,12}再学|学习顺序|后续方向|推荐书单")
+# 清单/索引/书目型单元按 CONTENT §4.1 可以不设 proof，但正文必须写明理由
+EXEMPT_PROOF_RE = re.compile(r"不设\s*`?proof`?|清单型|列表型|索引型")
 # 公式段：$$...$$ 或 $...$。代号落进公式，说明生成时把「见 XXX」插进了下标/分子
 MATH_SEG_RE = re.compile(r"\$\$(.+?)\$\$|\$([^$\n]+?)\$", re.S)
 
@@ -206,8 +208,6 @@ def audit_entry_card(site: str, code: str, path: Path, d: dict, findings: list):
 
     if "intuition" not in types:
         add("WARN", "missing-intuition")
-    if "proof" not in types:
-        add("WARN", "missing-proof")
     if "application" not in types:
         add("WARN", "missing-application")
     if "probe" not in types:
@@ -273,6 +273,12 @@ def audit_entry_card(site: str, code: str, path: Path, d: dict, findings: list):
     # 定理配反例（§4.7 第 4 条）
     if "proof" in types and "counterexample" not in types:
         add("WARN", "theorem-without-counterexample")
+    # 缺 proof 分两种：清单/索引/书目型按 CONTENT §4.1 允许不设，但必须在正文里声明理由
+    if "proof" not in types:
+        if EXEMPT_PROOF_RE.search(joined):
+            add("INFO", "proof-exempt-declared")
+        else:
+            add("WARN", "missing-proof")
     # 数字验伪：至少一组可算/带来源的数（§4.7 第 7 条）
     if joined.strip() and "【已核验" not in joined and "【待核验" not in joined:
         add("WARN", "no-verified-number")

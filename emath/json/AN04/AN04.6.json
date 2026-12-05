@@ -77,6 +77,33 @@
       "status": "drafted"
     },
     {
+      "id": "AN04.6:energy-estimate.counterexample",
+      "type": "counterexample",
+      "subject": "energy-estimate",
+      "title": "反例：去掉零边界，能量估计在常数解上失效",
+      "keywords": [
+        "误用现场：把能量估计当成 Poisson 自带的界，套到 Neumann 问题",
+        "反例：Ω=(0,1) 上 u≡1 是 -u''=0、Neumann 边界的弱解，f≡0",
+        "计算：‖∇u‖^2=0、‖u‖^2=1 ⇒ ‖u‖_{H1}^2=1，而右端 C‖f‖=0",
+        "结论：1≤0 假；Poincaré 在 u∉H_0^1 时失效",
+        "修补：保留零边界，或商掉常数后对 ū 做估计"
+      ],
+      "tex_ref": null,
+      "fill_hint": "四件齐：构造（u≡1，Neumann）、完整计算（0 与 1）、点名 ③ Poincaré、修补（Dirichlet 或商常数）。",
+      "content": "**误用现场**：把能量估计当成 Poisson 问题自带的结论，换到 Neumann 问题（去掉零边界）上照抄。\n\n**反例（$\\Omega=(0,1)$，Neumann 边界，$f\\equiv0$）**：取 $u\\equiv1$。对一切 $v\\in H^{1}$ 有 $\\int_0^1u'v'=0$、$\\int_0^1fv=0$，两边相等——$u$ 是 $-u''=0$、$u'(0)=u'(1)=0$ 的弱解。\n\n**完整计算**：\n\n- 梯度：$u'=0$ ⇒ $\\|\\nabla u\\|_{L^{2}}^{2}=\\int_0^10\\,dx$，算得 $0$【已核验:0|0】；\n- 质量：$\\|u\\|_{L^{2}}^{2}=\\int_0^11\\,dx$，算得 $1$【已核验:1|1】；\n- 于是 $\\|u\\|_{H^{1}}^{2}=\\|u\\|_{L^{2}}^{2}+\\|\\nabla u\\|_{L^{2}}^{2}$，算得 $1$【已核验:1|1+0】；\n- 估计的右端 $C\\|f\\|_{L^{2}}=C\\cdot0$，算得 $0$【已核验:0|0】。\n\n两边摆在一起就是 $1\\le0$，假。整条推导里唯一的出口是 Poincaré，它在 $u\\notin H_0^1$ 时失效。\n\n**违反哪条限定词**：③ **Poincaré（$u\\in H_0^1$，零边界）**。第 3 步的 $\\|u\\|_{L^{2}}\\le C_P\\|\\nabla u\\|_{L^{2}}$ 靠「在边界上为零」把常数函数挡在外面；$u\\equiv1$ 在 $H^{1}$ 里、不在 $H_0^{1}$ 里，它的梯度范数为零而质量范数为 $1$，比值无界。\n\n**修补条件**：两条路。① 保留零边界（Dirichlet 问题），Poincaré 恢复，估计照用；② 若必须做 Neumann，先把常数商掉：令 $\\bar u=u-\\frac{1}{|\\Omega|}\\int_\\Omega u$，估计对 $\\bar u$ 成立，$u$ 只差一个未定常数——这正是 NM02.2 的刚度矩阵行和为零、常数向量是零特征向量的同一件事。",
+      "links": [
+        "AN04.5",
+        "TL03.1",
+        "NM02.2"
+      ],
+      "generated_by": {
+        "model": "codebuddy",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AN04.6:energy-estimate.intuition",
       "type": "intuition",
       "subject": "energy-estimate",

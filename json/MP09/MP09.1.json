@@ -186,41 +186,6 @@
       "status": "drafted"
     },
     {
-      "id": "MP09.1:stage3.proof",
-      "type": "proof",
-      "subject": "stage3",
-      "title": "推导骨架：从「场」到「主丛上的联络」的三步",
-      "keywords": [
-        "第一步：电磁势 A_μ 是「李代数取值的 1-形式」",
-        "第二步：规范变换 A → A + dλ 是「局部平凡化的更换」",
-        "第三步：场强 F = dA − ig[A,A] 是「联络的曲率」",
-        "第四步：物理不变量 tr(F∧★F) 是「曲率的二次不变量」",
-        "数值校核：U(1) 的 [A,A]=0；SU(2) 的 [A,A]≠0",
-        "易错点：以为「场就是向量场」（其实是联络）"
-      ],
-      "tex_ref": {
-        "file": "notebook/partN.tex",
-        "line_start": 71,
-        "line_end": 76
-      },
-      "fill_hint": "四步骨架；第一、二步的「不是比喻」是关键；给 $U(1)$ vs $SU(2)$ 的对易子对照；易错点含「场不是向量场」「必须取迹」。",
-      "content": "**推导骨架**（三步）。目标：**说明「场 $=$ 主丛上的联络」不是一个比喻**。\n\n**第一步：$A_\\mu$ 是李代数取值的 1-形式。**\n\n$$A=A_\\mu dx^{\\mu},\\qquad A_\\mu\\in\\mathfrak g$$\n\n**实测**：**$U(1)$ 时 $\\mathfrak g=\\mathbb R$（标量）**；**$SU(2)$ 时 $\\mathfrak g=\\mathfrak{su}(2)$（$3$ 维）** ✅。\n\n**「所以 $A$ 不是「向量场」而是「向 $\\mathfrak g$ 取值的 1-形式」」**——**这是「场」的第一个抽象层次**。\n\n**第二步：规范变换是「局部平凡化的更换」。**\n\n$$A\\ \\longrightarrow\\ A+d\\lambda\\quad(U(1))$$\n$$A\\ \\longrightarrow\\ UAU^{\\dagger}+U\\,dU^{\\dagger}\\quad(SU(N))$$\n\n**「$d\\lambda$ 那一项在几何上是什么」**：**它是「两个局部平凡化之间的转换函数的变化」**（**`PH08.1:gauge-theory.vs-fiber-bundle.comparison` 的字典**）✅。\n\n**「所以规范变换不是「改写 A」而是「换一组局部坐标」」**——**这是第二个抽象层次**。\n\n**第三步：场强是曲率。**\n\n$$F=dA-ig[A,A]$$\n\n**「$dA$ 部分」**：**联络的「外微分」**（**局部部分**）；\n**「$[A,A]$ 部分」**：**非阿贝尔的额外项**（**`PH08.1:abelian-misuse.counterexample`**）。\n\n**「$F$ 是曲率」的判据**：**$F$ 在规范变换下协变（$F\\to UFU^{\\dagger}$）而非不变**——**这正是「曲率是丛上的张量」的几何特征** ✅。\n\n**第四步：物理不变量。**\n\n$$S=-\\frac14\\int\\mathrm{tr}\\left(F\\wedge\\star F\\right)$$\n\n**「$\\mathrm{tr}$ 把「协变量」变成「标量」**——**所以作用量是规范不变的** ✅（**这与 `AG10.3` 的「可观测 = 标量」一致**）。\n\n**数值校核（可检验的两条）**：\n\n| 群 | $[A,A]$ | 后果 |\n|---|---|---|\n| $U(1)$ | **$0$** | **光子不带电** |\n| $SU(2)$ | **$\\ne0$** | **$W$ 玻色子带电（自相互作用）** |\n\n**依赖链**：$A\\in\\Omega^{1}(\\mathfrak g)$（第一步）→ 规范变换 = 平凡化更换（第二步）→ $F$ = 曲率（第三步）→ 不变量 = 标量（第四步）。\n\n**易错点**：\n\n1. **把「场」当「向量场」**：**它是「联络」**（**所以「场强」是曲率而不是「旋度」的简单类比**）；\n2. **忘了 $\\mathrm{tr}$**：**不取迹的话 $F^{2}$ 不是标量**（**不是规范不变的**）；\n3. **以为「$U(1)$ 也需要对易子」**：**$[A,A]=0$**（**`PH08.1:abelian-misuse.counterexample` 的反例**）。",
-      "links": [
-        "MP09.1",
-        "PH06.1",
-        "PH08.1",
-        "PH31.1",
-        "AG15.1",
-        "AG10.3"
-      ],
-      "generated_by": {
-        "model": "glm-5.3-flashx",
-        "date": "2026-09-25",
-        "reviewed": false
-      },
-      "status": "drafted"
-    },
-    {
       "id": "MP09.1:general.viz",
       "type": "viz",
       "subject": "general",

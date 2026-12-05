@@ -411,6 +411,8 @@ npm run check:guide                    # 导读侧车结构/长度/代号/sha
 | `theorem-without-counterexample` | WARN | §4.7 第 4 条 | 有 `proof` 却没有任何 `counterexample` |
 | `no-verified-number` | WARN | §4.7 第 7 条 | 整单元没有 `【已核验】`/`【待核验】` |
 | `literal-backslash-n` | CRIT | §4.4 | 数据里是字面 `\n`，前端原样显示 |
+| `code-inside-formula` | CRIT | §4.4 | 单元代号落进 `$...$` / `$$...$$`，渲染成读者看不懂的编号 |
+| `proof-exempt-declared` | INFO | §4.1 例外 | 清单/索引/书目型已声明「不设 proof」——缺项有理由，可接受 |
 | `extension-roadmap` | WARN | §3.4 | 延伸写成学习顺序 / 书单 |
 | `reviewed-without-human` | CRIT | §4.5 | 标了 `reviewed` 但没有 `reviewed_by` |
 | `banned-word` | WARN | §6 词级扫描 | 显然 / 易证 / 众所周知 等 |
