@@ -22,7 +22,7 @@
   "connect": "往后，内积给出角度与正交，投影才存在（AN02.2）；同一台机器若放大倍数无界，方程适定性崩，微分的无界性正是后续要把导数搬走的起因（AN02.4）。再往后，Sobolev 空间把这套地基盖成弱解的住址，完备性直接决定存在性能否走通（AN04.3）。",
   "source": {
     "unit": "emath/json/AN02/AN02.1.json",
-    "unitSha": "00749d4d3cba",
+    "unitSha": "f8c0d50e1d9a",
     "note": "notebook/math/A_analysis.tex",
     "noteSha": "514939e36b8e"
   },

@@ -153,6 +153,32 @@
       "status": "drafted"
     },
     {
+      "id": "PH22.1:statistical-mechanics.proof",
+      "type": "proof",
+      "subject": "statistical-mechanics",
+      "title": "证明：虚时间取 βħ 且首尾同点，就是对角的迹",
+      "keywords": [
+        "入口：传播子的路径积分表示",
+        "积木①K=⟨x'|e^{-iHt/ħ}|x⟩ 的路径积分",
+        "积木②dt=-i dτ ⇒ ẋ²=-x'² ⇒ S=iS_E（动能项变 +）",
+        "积木③tr e^{-βH}=∫dx⟨x|e^{-βH}|x⟩",
+        "积木④谐振子 Z=1/(2 sinh(βħω/2))"
+      ],
+      "content": "**入口**：从传播子的路径积分表示出发，把时间取虚值，再让首尾两点重合——重合后对位置积分就是「对角的迹」，周期 $\\beta$ 是这一步的副产品。\n\n**积木**（每件可单独验）：\n\n1. **传播子**：$K(x_{b},T;x_{a},0)=\\langle x_{b}\\rvert e^{-i\\hat H T/\\hbar}\\lvert x_{a}\\rangle=\\int_{x(0)=x_{a}}^{x(T)=x_{b}}\\mathcal{D}x\\,e^{iS/\\hbar}$。\n2. **虚时代的代入**：$t=-i\\tau$ ⇒ $dt=-i\\,d\\tau$，且 $\\dot x=\\dfrac{dx}{dt}=\\dfrac{dx/d\\tau}{dt/d\\tau}=\\dfrac{x'}{-i}=i x'$，故 $\\dot x^{2}=-x'^{2}$。于是\n$$S=\\int\\left(\\tfrac m2\\dot x^{2}-V\\right)dt=\\int\\left(-\\tfrac m2x'^{2}-V\\right)(-i\\,d\\tau)=i\\int\\left(\\tfrac m2x'^{2}+V\\right)d\\tau=iS_{E},$$\n其中 $S_{E}=\\int\\left(\\tfrac m2x'^{2}+V\\right)d\\tau$——动能项在 $S_{E}$ 里是 $+$，这一步的符号全来自 $\\dot x^{2}=-x'^{2}$ 与 $dt=-i\\,d\\tau$ 两次相乘。\n3. **迹**：$\\operatorname{tr}e^{-\\beta\\hat H}=\\int dx\\,\\langle x\\rvert e^{-\\beta\\hat H}\\lvert x\\rangle$。\n4. **谐振子**：$\\sum_{n\\ge0}e^{-\\beta\\hbar\\omega(n+1/2)}=\\dfrac{e^{-\\beta\\hbar\\omega/2}}{1-e^{-\\beta\\hbar\\omega}}=\\dfrac{1}{2\\sinh(\\beta\\hbar\\omega/2)}$。\n\n**步骤**：\n\n1. 把积木 2 代入积木 1：$iS/\\hbar=i\\cdot iS_{E}/\\hbar=-S_{E}/\\hbar$，所以 $e^{iS/\\hbar}=e^{-S_{E}/\\hbar}$（依据：积木 2 的符号；$i\\cdot i=-1$）。\n2. 取虚时间长度 $T=-i\\beta\\hbar$，两端的 $e^{-i\\hat H T/\\hbar}$ 变成 $e^{-\\beta\\hat H}$；首尾同点 $x_{b}=x_{a}=x$ 时路径是闭合回路（依据：积木 1）。\n3. 对 $x$ 积分即得 $Z=\\int\\mathcal{D}[x]\\,e^{-S_{E}/\\hbar}$，端点条件 $x(\\beta\\hbar)=x(0)$（依据：积木 3）。周期 $\\beta$ 来自「痕迹」这个求和，不是额外引入的边界条件。\n4. 代入积木 4：$\\beta\\hbar\\omega=1$ 时 $Z=0.959517$；$\\beta\\hbar\\omega\\to0$ 时 $\\sinh x\\approx x$ ⇒ $Z\\approx1/(\\beta\\hbar\\omega)$，与经典配分函数对上（依据：积木 4 与 $x\\to0$ 的极限）【已核验:0.959517375667|1/(2*sinh(0.5))】 【已核验:1|1/(2*sinh(5e-07))*1e-06】。\n\n**承重条件 / 证不出的部分**：要求 $e^{iS/\\hbar}$ 在实轴与虚轴之间的扇形里解析（被积函数全纯），否则「转路径」会跨过奇点而改变积分值；这条在本条只按形式操作给出，严格的全纯性条件与扇形角的上限在 `AN10.1` 的解析延拓里，原文未给该上限的具体数值。",
+      "links": [
+        "PH17.1",
+        "PH19.1",
+        "PH22.1",
+        "AN10.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH22.1:wick-rotation.extension",
       "type": "extension",
       "subject": "wick-rotation",

@@ -22,7 +22,7 @@
   "connect": "往前，外微分的离散对应物建立在边界算子与对偶形式之上，见 AN03.1。往后，几何层里的体积比正是余切权重的来源，见 CG01.1；网格上出现的棋盘式伪振荡可以由内积失真的角度重看，见 CG17.3；",
   "source": {
     "unit": "emath/json/CG26/CG26.1.json",
-    "unitSha": "9651adcb8b4f",
+    "unitSha": "87332c7408ed",
     "note": "notebook/math/M_addition.tex",
     "noteSha": "44aa083ef0df"
   },

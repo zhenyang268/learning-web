@@ -208,6 +208,35 @@
       "status": "drafted"
     },
     {
+      "id": "CG25.1:caustic.probe1",
+      "type": "probe",
+      "subject": "caustic",
+      "title": "检验题：几何光学的无穷大离真值有多远？",
+      "keywords": [
+        "可算题：|J|=0.02 时几何预测的放大倍数",
+        "答案：50 倍（真值由 Airy 峰封顶）",
+        "追问：远场渐近 1/(π√x) 在 x=10 与 x=100 的值",
+        "再问：由 Ai''=x·Ai 得 Ai''(0) 是多少",
+        "陷阱：以为加细网格能修好焦散（结构性缺陷）"
+      ],
+      "content": "**题**（三问，都要算）：\n\n1. 折叠焦散处 $\\lvert J\\rvert=0.02$。几何光学预测亮度放大多少倍？\n2. 远场渐近 $\\lvert\\mathrm{Ai}(-x)\\rvert^{2}\\sim\\dfrac{1}{\\pi\\sqrt{x}}$：算 $x=10$ 与 $x=100$ 的值，并说出亮度随 $x$ 的衰减指数。\n3. 由 $\\mathrm{Ai}''(x)=x\\,\\mathrm{Ai}(x)$ 算 $\\mathrm{Ai}''(0)$，并说明主极大处满足什么条件。\n\n**答案**：\n\n1. $I/I_0=1/\\lvert J\\rvert=50$【已核验:50|1/0.02】，而 $\\lvert J\\rvert\\to0$ 时它是 $\\infty$——**这个无穷大不是精度问题**：加细网格只会让 $\\lvert J\\rvert$ 更小、数值更爆。\n2. $x=10$ 给 $0.1007$【已核验:0.100658424209|1/(pi*sqrt(10))】；$x=100$ 给 $0.03183$【已核验:0.0318309886184|1/(pi*10)】。比值 $\\sqrt{10}\\approx3.162$【已核验:3.1622776601683795|sqrt(10)】——**亮度按 $x^{-1/2}$ 衰减**，不是 $x^{-1}$：这就是焦散亮线「拖得远」的原因。\n3. $\\mathrm{Ai}''(0)=0\\cdot\\mathrm{Ai}(0)=0$【已核验:0|0*0.355028054】；主极大处 $\\mathrm{Ai}'(x)=0$ 且 $\\mathrm{Ai}$ 取极值，表里给 $x=-1.0188$、$\\mathrm{Ai}^{2}=0.28693$。\n\n**易错点**：\n\n- **以为提高采样能修焦散**：它是几何光学的结构性缺陷（$J\\to0$），只能换波动光学（衍射积分）；\n- **把 $\\mathrm{Ai}$ 的零点当极大**：第一个零点在 $x=-2.3381$，那里亮度是 0；\n- **混用 $\\lvert\\mathrm{Ai}\\rvert^{2}$ 与 $\\mathrm{Ai}$**：强度是模平方，峰高 0.28693 是平方后的数。",
+      "links": [
+        "CG18.1",
+        "CG19.2"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/J_rtx.tex",
+        "line_start": 96,
+        "line_end": 99
+      }
+    },
+    {
       "id": "CG25.1:general.viz",
       "type": "viz",
       "subject": "general",

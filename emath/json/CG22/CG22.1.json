@@ -144,6 +144,35 @@
       "status": "drafted"
     },
     {
+      "id": "CG22.1:rte.probe1",
+      "type": "probe",
+      "subject": "rte",
+      "title": "检验题：三个系数各算一次，透射率对得上吗？",
+      "keywords": [
+        "可算题：σ_t=2、s=0.7 的 τ 与 T",
+        "答案：τ=1.4，T=0.2466",
+        "追问：σ_a=0.3、σ_s=1.2 的单次散射反照率",
+        "再问：σ_max/σ_t=4 时空碰撞的代价",
+        "陷阱：衰减用 σ_a（应该用 σ_t）"
+      ],
+      "content": "**题**（三问，都要算）：\n\n1. 均匀介质 $\\sigma_t=2$ m$^{-1}$，光走 $s=0.7$ m。算光学厚度 $\\tau$ 与透射率 $T$。再问：要 $\\tau=3$（通常算不透明）需要多长？\n2. $(\\sigma_a,\\sigma_s)=(0.3,1.2)$ 时单次散射反照率 $\\varpi_0$ 是多少？这介质偏吸收还是偏散射？\n3. delta tracking 取 $\\sigma_{\\max}=4\\sigma_t$：接受率、期望候选数各是多少？\n\n**答案**：\n\n1. $\\tau=\\sigma_t s=1.4$【已核验:1.4|2*0.7】，$T=e^{-1.4}\\approx0.2466$【已核验:0.2465969639416065|exp(-1.4)】——约四分之一的光透过去。要 $\\tau=3$ 需 $s=3/2=1.5$ m【已核验:1.5|3/2】。\n2. $\\varpi_0=\\sigma_s/\\sigma_t=1.2/1.5=0.8$【已核验:0.8|1.2/(0.3+1.2)】——偏散射，但仍有 20% 被吸收，**多次散射后能量会掉**（保守介质才不丢能量）。\n3. 接受率 $p=1/4=0.25$【已核验:0.25|1/4】，期望候选数 $1/p=4$【已核验:4|1/(1/4)】——**每 4 次尝试才 1 次真碰撞，速度代价 4 倍，但结果无偏**。\n\n**易错点**：\n\n- **衰减用 $\\sigma_a$**：衰减是吸收 + 散射出去，必须用 $\\sigma_t$；只有**发射**项用 $\\sigma_a$（beer-lambert.wrong-sigma 的展品）；\n- **把 $\\tau$ 写成 $\\sigma_t s$ 用在非均匀介质**：$\\tau$ 是路径积分，非均匀时要 delta tracking；\n- **$\\sigma_{\\max}$ 取小了**：某处 $\\sigma_t>\\sigma_{\\max}$ 会给**看不出来的偏亮**（漏掉真碰撞），而不像取大了那样只是变慢。",
+      "links": [
+        "CG23.1",
+        "CG24.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/J_rtx.tex",
+        "line_start": 63,
+        "line_end": 70
+      }
+    },
+    {
       "id": "CG22.1:beer-lambert.proof",
       "type": "proof",
       "subject": "beer-lambert",

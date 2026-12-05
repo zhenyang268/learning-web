@@ -144,6 +144,36 @@
       "status": "drafted"
     },
     {
+      "id": "NM05.1:optimization.proof",
+      "type": "proof",
+      "subject": "optimization",
+      "title": "推导骨架：为什么梯度下降在二次函数上的率是 $(\\kappa-1)/(\\kappa+1)$",
+      "keywords": [
+        "入口：在 Hessian 的特征基下各坐标互不干扰",
+        "积木①：误差递推 e_{k+1}=(I−αA)e_k",
+        "积木②：特征基下解耦成 e_{k+1,i}=(1−αλ_i)e_{k,i}",
+        "积木③：收缩因子 = max|1−αλ_i|，取 α=2/(L+μ) 使两端相等",
+        "结果：ρ=(κ−1)/(κ+1)，κ=10 给 0.81818",
+        "边界：只对二次函数成立；一般凸 f 的率另证"
+      ],
+      "content": "**推导骨架**（入口 → 三件积木 → 两步）。slow-descent 直接用了 $\\rho=\\frac{\\kappa-1}{\\kappa+1}$，这条式子有一步可算的来历：**最坏方向决定全局率**。\n\n**入口**：把二次函数写成 $f(x)=\\tfrac12x^{T}Ax-b^{T}x$（$A$ 对称正定，特征值落在 $[\\mu,L]$），误差 $e_k=x_k-x^{*}$，看它在 $k$ 步后缩了多少。\n\n**积木①（递推）**：$\\nabla f(x_k)=Ax_k-b=Ae_k$，故 $e_{k+1}=x_k-\\alpha Ae_k-x^{*}=(I-\\alpha A)e_k$。**这是一个线性迭代**——所有结论都从它的谱来。\n\n**积木②（解耦）**：取 $A$ 的特征基 $v_i$（$Av_i=\\lambda_iv_i$），把 $e_k$ 按 $v_i$ 展开，则 $e_{k+1,i}=(1-\\alpha\\lambda_i)e_{k,i}$——每个方向独立收缩，互不干扰。\n\n**积木③（最坏方向）**：$\\lVert e_k\\rVert\\le\\rho^{k}\\lVert e_0\\rVert$，$\\rho=\\max_i\\lvert1-\\alpha\\lambda_i\\rvert=\\max\\big(\\lvert1-\\alpha\\mu\\rvert,\\lvert1-\\alpha L\\rvert\\big)$（依据：积木②，最大值在区间端点取到）。\n\n**步骤**：\n\n1. 最小化 $\\rho$：两端相等时最小，$1-\\alpha\\mu=-(1-\\alpha L)$ 给 $\\alpha=\\frac{2}{L+\\mu}$（依据：积木③ 的端点结构）。\n2. 代回：$\\rho=1-\\frac{2\\mu}{L+\\mu}=\\frac{L-\\mu}{L+\\mu}=\\frac{\\kappa-1}{\\kappa+1}$，$\\kappa=L/\\mu$（依据：积木③ 在 $\\lambda\\in\\{\\mu,L\\}$ 两端的值）。\n\n**数值校核**：$\\kappa=10$ 给 $\\rho=\\frac{9}{11}=0.818182$【已核验:0.818181818182|(10-1)/(10+1)】，$\\ln(10^{-8})/\\ln\\rho\\approx91.8$，取整 92 步【已核验:91.7955693607|log(1e-8)/log(9/11)】——与 slow-descent 的表一致；$\\kappa=100$ 给 921 步【已核验:921.0033352443|log(1e-8)/log(99/101)】。**步数只随 $\\kappa$ 线性增长，这就是「病态」的定量含义**。\n\n**承重条件**：① **二次**（$A$ 常矩阵）——一般凸 $f$ 的 Hessian 随位置变，上面的谱论证失效，那里只有 $O(1/k)$ 的次线性率，要另证；② $\\alpha$ 取最优值——实际用固定 $\\alpha$ 时 $\\rho$ 更差（只要 $\\alpha\\le2/L$ 就仍收敛，率由 $\\lvert1-\\alpha\\mu\\rvert$ 决定）。\n\n**证不出的部分**：一般凸函数上的收敛率（$f(x_k)-f^{*}\\le\\frac{L\\lVert x_0-x^{*}\\rVert^{2}}{2k}$ 一类）需要势函数论证，本词条不给；这里只交付「条件数为什么直接进入率」这一步。",
+      "links": [
+        "NM03.1",
+        "NM06.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/G_numeric.tex",
+        "line_start": 91,
+        "line_end": 97
+      }
+    },
+    {
       "id": "NM05.1:kkt.statement",
       "type": "statement",
       "subject": "kkt",

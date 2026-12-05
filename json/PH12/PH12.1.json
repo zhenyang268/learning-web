@@ -151,6 +151,33 @@
       "status": "drafted"
     },
     {
+      "id": "PH12.1:langevin.proof",
+      "type": "proof",
+      "subject": "langevin",
+      "title": "证明：Fokker–Planck 稳态给出 Boltzmann，扩散给出 2Dt",
+      "keywords": [
+        "入口：过阻尼朗之万对应的 Fokker–Planck 方程",
+        "积木①FP 方程（Kramers–Moyal 展开）",
+        "积木②零通量稳态 ⇒ P'/P=F/(k_BT)",
+        "积木③高斯二阶矩 1/(2a)",
+        "积木④自由扩散 Green 函数",
+        "结论：⟨x^2⟩=2Dt 与 ⟨x^2⟩=k_BT/k 用的是同一个 D"
+      ],
+      "content": "**入口**：从过阻尼朗之万方程对应的 Fokker–Planck 方程入手。先令 $\\partial_{t}P=0$ 解出稳态，再令 $F=0$ 读扩散；FDT 就是「这两个结果能不能同时成立」的判据。\n\n**积木**（每件可单独验）：\n\n1. **FP 方程**（由 $\\dot x=\\mu F+\\sqrt{2D}\\,\\xi$ 的 Kramers–Moyal 展开）：$\\partial_{t}P=\\partial_{x}\\left(D\\,\\partial_{x}P-\\mu FP\\right)$，其中 $\\mu=D/(k_{B}T)$。\n2. **零通量稳态**：$\\partial_{t}P=0$ 且边界无净流 ⇒ $D\\,\\partial_{x}P=\\mu FP$ ⇒ $P'/P=F/(k_{B}T)$。\n3. **高斯二阶矩**：$\\dfrac{\\int x^{2}e^{-ax^{2}}dx}{\\int e^{-ax^{2}}dx}=\\dfrac{1}{2a}$。\n4. **自由扩散的 Green 函数**：$\\partial_{t}P=D\\,\\partial_{x}^{2}P$、$P(x,0)=\\delta(x)$ ⇒ $P=(4\\pi Dt)^{-1/2}e^{-x^{2}/(4Dt)}$。\n\n**步骤**：\n\n1. $F=0$ 时 FP 退化为热方程（依据：积木 1），其解的二阶矩为 $2Dt$（依据：积木 4 代入积木 3，取 $a=1/(4Dt)$）。\n2. $F=-kx$ 时稳态解 $P\\propto e^{-kx^{2}/(2k_{B}T)}$（依据：积木 2 积分一次），故 $\\langle x^{2}\\rangle=k_{B}T/k$（依据：积木 3，取 $a=k/(2k_{B}T)$）。\n3. 代人数值（$a=1$ μm 的球、水、$300$ K）：$D=2.197371\\times10^{-13}\\ \\mathrm{m^{2}/s}$，$t=1$ s 时 $\\langle x^{2}\\rangle=4.394742\\times10^{-13}\\ \\mathrm{m^{2}}$（依据：积木 4）。同温下取 $k=10^{-3}$ N/m，稳态给出 $\\langle x^{2}\\rangle=4.141947\\times10^{-18}\\ \\mathrm{m^{2}}【已核验:4.394742e-13|2*2.197371e-13*1】 【已核验:4.141947e-18|1.380649e-23*300/1e-3】。\n4. **FDT 的判别力**（这才是「定理」的内容）：若噪声强度与摩擦不匹配，把积木 1 的扩散系数换成 $D'$，稳态变成 $P\\propto\\exp\\left(-\\dfrac{D}{D'}\\dfrac{kx^{2}}{2k_{B}T}\\right)$，于是 $\\langle x^{2}\\rangle=\\dfrac{D'}{D}\\dfrac{k_{B}T}{k}$（依据：积木 2 再积分一次 + 积木 3）。$D'\\ne D$ 时等温下每个自由度的能量不再是 $\\frac12k_{B}T$，与热力学冲突。\n5. 所以「稳态必须是 Boltzmann」反过来把噪声强度钉死成 $\\sqrt{2\\gamma k_{B}T}$（依据：步骤 4 的反向使用，$\\mu=D/(k_{B}T)$ 代入）——FDT 不是额外假设，是可被数值推翻的约束。\n\n**承重条件 / 证不出的部分**：全程只对**过阻尼**（已丢 $m\\ddot x$）与**白噪声**（$\\langle\\xi(t)\\xi(t')\\rangle=\\delta(t-t')$）成立。惯性不可忽略或噪声有相关时间 $\\tau_{c}$ 时，$t\\sim\\tau_{c}$ 附近 $\\langle x^{2}\\rangle$ 会先走弹道段（$\\propto t^{2}$），本条的 $2Dt$ 只在 $t\\gg\\tau_{c}$ 之后；那一段的系数原文未给。",
+      "links": [
+        "PH09.1",
+        "PH11.1",
+        "PH12.1",
+        "PH15.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH12.1:probe1.probe1",
       "type": "probe",
       "subject": "probe1",

@@ -22,7 +22,7 @@
   "connect": "紧性接着往连通性走：连续像同时保紧与保连通，介值定理与极值定理是同一件事的两面（AG07.1）。往分析侧落到弱收敛与紧嵌入，见分析册；往几何侧落到参数域是紧流形，见本册 AG12.1（小结）。",
   "source": {
     "unit": "json/AG06/AG06.1.json",
-    "unitSha": "cc95cb87998e",
+    "unitSha": "1e42a4a8fbd0",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

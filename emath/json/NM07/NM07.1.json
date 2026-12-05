@@ -152,6 +152,36 @@
       "status": "drafted"
     },
     {
+      "id": "NM07.1:variational-integrator.proof",
+      "type": "proof",
+      "subject": "variational-integrator",
+      "title": "推导骨架：离散变分原理为什么自动给辛映射",
+      "keywords": [
+        "入口：把 L_d 当一步映射的生成函数",
+        "积木①：p_k=−D₁L_d、p_{k+1}=D₂L_d 定义一步映射",
+        "积木②：dL_d=−p_k dq_k+p_{k+1}dq_{k+1}",
+        "积木③：再取一次外微分，用 d²=0",
+        "结果：dp∧dq 每步精确不变 ⇒ 二维即 det J=1",
+        "边界：只证辛性；收敛性/阶数不在本条"
+      ],
+      "content": "**推导骨架**（入口 → 三件积木 → 两步）。「自动辛」这句话听起来像玄学，实际是三行代数：把 $L_d$ 当生成函数，辛性就是 $d^{2}=0$ 的改写。\n\n**入口**：离散 EL 是「$S_d$ 对每个 $q_k$ 的偏导为零」。把这个条件读成**一步映射的定义方程**，再看这个映射保持什么。\n\n**积木①（一步映射的定义方程）**：给定 $L_d(q_k,q_{k+1})$，令\n$$p_k=-D_1L_d(q_k,q_{k+1}),\\qquad p_{k+1}=D_2L_d(q_k,q_{k+1}).$$\n第一条就是离散 EL 在第 $k$ 步的写法（$D_2L_d(q_{k-1},q_k)$ 记成 $p_k$ 后移项即得），所以「$(q_k,p_k)\\to(q_{k+1},p_{k+1})$」是一个良定义的映射。\n\n**积木②（全微分）**：\n$$dL_d=D_1L_d\\,dq_k+D_2L_d\\,dq_{k+1}=-p_k\\,dq_k+p_{k+1}\\,dq_{k+1}.$$\n\n**积木③（$d^{2}=0$）**：对上式再取一次外微分得 0；而 $d(p\\,dq)=dp\\wedge dq$（反对称，见 PH05.1 的 $d^{2}=0$）。\n\n**步骤**：\n\n1. $0=d^{2}L_d=-dp_k\\wedge dq_k+dp_{k+1}\\wedge dq_{k+1}$（依据：积木②③）。\n2. 移项：$dp_{k+1}\\wedge dq_{k+1}=dp_k\\wedge dq_k$——辛 2-形式 $\\omega=dp\\wedge dq$ **每步精确不变**（依据：积木③；全程没有 Taylor 截断，所以是精确而不是近似）。\n3. 二维时 $\\omega$ 不变 $\\iff$ $\\det\\frac{\\partial(q_{k+1},p_{k+1})}{\\partial(q_k,p_k)}=1$（依据：2-形式在二维的系数就是行列式）。\n\n**数值校核**（谐振子 $V=\\tfrac12\\omega^{2}q^{2}$，KDK）：$p_{k+\\frac12}=p-\\tfrac h2\\omega^{2}q$、$q'=q+hp_{k+\\frac12}$、$p'=p_{k+\\frac12}-\\tfrac h2\\omega^{2}q'$。线性化后 $q'=aq+bp$、$p'=cq+dp$，其中\n$$a=1-\\frac{h^{2}\\omega^{2}}{2},\\quad b=h,\\quad c=-h\\omega^{2}\\Big(1-\\frac{h^{2}\\omega^{2}}{4}\\Big),\\quad d=a,$$\n行列式 $a^{2}-bc=1-h^{2}\\omega^{2}+\\tfrac{h^{4}\\omega^{4}}{4}+h^{2}\\omega^{2}-\\tfrac{h^{4}\\omega^{4}}{4}=1$。取 $h=0.1$、$\\omega=1$：$a=0.995$、$c=-0.09975$，$0.995^{2}+0.1\\times0.09975=1$【已核验:1|0.995**2-0.1*(-0.09975)】——**任何 $h$ 都精确为 1，不是 $h$ 小时才近似**。\n\n**承重条件**：① $L_d$ **只依赖相邻两点**（一阶 Lagrangian）——跨三步的 $L_d$ 要改生成函数的结构；② $L_d$ 足够光滑（两个偏导存在），否则 $p$ 定义不出来，积木① 断。\n\n**证不出的部分**：格式是否收敛到连续解、是几阶，不在本词条——辛性是**纯代数**结论，「自动」二字说的正是这一点：它没用到 $L_d$ 的具体形式，只用到「$L_d$ 只连相邻两点」。",
+      "links": [
+        "NM01.2",
+        "NM06.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/M_addition.tex",
+        "line_start": 68,
+        "line_end": 79
+      }
+    },
+    {
       "id": "NM07.1:probe1.probe1",
       "type": "probe",
       "subject": "probe1",

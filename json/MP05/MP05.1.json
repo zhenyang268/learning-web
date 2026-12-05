@@ -268,6 +268,69 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "MP05.1:schrodinger.intuition",
+      "type": "intuition",
+      "subject": "schrodinger",
+      "title": "直觉：模给概率、相位给干涉，薛定谔方程在转相位",
+      "keywords": [
+        "你已经有：一个概率分布 |ψ|²，知道粒子最可能在哪",
+        "缺的是：它怎么随时间变，为什么波函数必须是复数",
+        "所以：给分布配相位，让相位按方程转，概率才守恒",
+        "图像：二能级系统的相对相位以 ω 转，概率恒为 1",
+        "同构：和不可压缩流体的密度守恒同构",
+        "记住：自伴性保证「转动」不改变总概率"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 36,
+        "line_end": 42
+      },
+      "content": "**你已经有**：一个概率分布 $|\\psi(x)|^2$——它告诉你粒子最可能在哪里被找到。**缺的是**：这个分布怎么随时间变，以及为什么波函数必须是复数。**所以**：给实分布配一个相位，写成 $\\psi=|\\psi|e^{i\\theta}$，让相位按薛定谔方程转，概率才守恒。\n\n**假设给了什么**：一个复值函数 $\\psi$、一个自伴算子 $\\hat H$。可观测量是内积 $\\langle\\psi,\\hat A\\psi\\rangle$，概率密度是 $|\\psi|^2$。\n\n**结论为什么成立**：薛定谔方程 $i\\hbar\\partial_t\\psi=\\hat H\\psi$ 右边多一个 $i$，正是为了让 $\\partial_t|\\psi|^2$ 成为某个流量的散度，全空间积分为零。若右边没有 $i$，$|\\psi|^2$ 会单调增或减，概率不守恒。\n\n**一个具体图像**：二能级系统，$\\hat H=\\mathrm{diag}(0,\\hbar\\omega)$，初态 $(1,1)/\\sqrt2$。两个分量的模不变，相对相位以 $\\omega$ 转；在 $\\sigma_x$ 上的期望值按 $\\cos\\omega t$ 振荡。概率总数恒为 $1$，振荡的是干涉项。\n\n**与什么同构**：和不可压缩流体的密度守恒同构：$\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0$，这里 $\\rho=|\\psi|^2$、$\\mathbf j=\\frac{\\hbar}{m}\\mathrm{Im}(\\bar\\psi\\nabla\\psi)$。\n\n**记这个图像**：模给概率，相位给干涉；薛定谔方程是相位的转动，自伴性保证转动不改变总概率。",
+      "links": [
+        "MP05.1",
+        "PH13.1",
+        "PH14.1",
+        "PH15.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "MP05.1:schrodinger.proof",
+      "type": "proof",
+      "subject": "schrodinger",
+      "title": "证明：Ĥ 自伴 ⇒ 范数不随时间变（概率守恒）",
+      "keywords": [
+        "入口：对 ρ=|ψ|² 求时间导数",
+        "积木一：方程与共轭方程给出两个导数",
+        "积木二：自伴把 Ĥ 从一边挪到另一边",
+        "积木三：全空间积分把散度项消掉",
+        "数值：二能级系统概率恒为 1；加 −iΓ 后 t=10 掉到 0.567668"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 36,
+        "line_end": 42
+      },
+      "content": "**入口**：要证概率守恒，直接对 $\\rho=|\\psi|^2=\\bar\\psi\\psi$ 求时间导数，用方程把两个导数换掉。\n\n**积木一（两个导数）**：\n$$\\partial_t\\psi=-\\frac{i}{\\hbar}\\hat H\\psi,\\qquad \\partial_t\\bar\\psi=+\\frac{i}{\\hbar}\\overline{\\hat H\\psi}.$$\n\n**积木二（自伴把 $\\hat H$ 挪到另一边）**：$\\hat H$ 自伴 ⇒ $\\overline{\\hat H\\psi}=\\hat H\\bar\\psi$（在 $L^2$ 内积意义下），于是\n$$\\partial_t\\rho=\\frac{i}{\\hbar}\\left(\\bar\\psi\\hat H\\psi-\\psi\\hat H\\bar\\psi\\right).$$\n括号里是两个共轭复数之差，结果是纯虚数的两倍；乘 $i$ 之后为实数，但全空间积分会归零。\n\n**积木三（写成散度）**：把上一步整理成\n$$\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0,\\qquad \\mathbf j=\\frac{\\hbar}{m}\\mathrm{Im}(\\bar\\psi\\nabla\\psi).$$\n波函数在无穷远衰减，散度项在全空间积分为零。\n\n**步骤**：\n$$\\frac{d}{dt}\\int\\rho\\,dx=\\int\\partial_t\\rho\\,dx=-\\int\\nabla\\cdot\\mathbf j\\,dx=0,$$\n所以 $\\lVert\\psi(t)\\rVert=\\lVert\\psi(0)\\rVert$，$U(t)=e^{-i\\hat Ht/\\hbar}$ 满足 $U^\\dagger U=I$。承重条件：$\\hat H$ 自伴、边界项消失。\n\n**数值核对**：$\\hat H=\\mathrm{diag}(0,\\hbar\\omega)$、$\\psi(0)=(1,1)/\\sqrt2$，则 $\\psi(t)=(1,e^{-i\\omega t})/\\sqrt2$，\n$$|\\psi_1|^2+|\\psi_2|^2=\\frac12+\\frac12=1$$【已核验:1|0.5+0.5】，\n对所有 $t$ 成立。若把 $\\hat H$ 换成 $\\hat H-i\\Gamma$，同一初态给 $\\frac12(1+e^{-2\\Gamma t/\\hbar})$，取 $\\Gamma=0.1\\hbar$、$t=10$ 得 $0.567668$【已核验:0.567667641618|0.5*(1+exp(-2))】，不再守恒。",
+      "links": [
+        "MP05.1",
+        "PH14.1",
+        "PH15.1",
+        "PH22.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

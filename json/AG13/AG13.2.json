@@ -137,6 +137,31 @@
       ]
     },
     {
+      "id": "AG13.2:tangent-space.proof",
+      "type": "proof",
+      "subject": "tangent-space",
+      "title": "切空间为什么是 n 维向量空间：速度与方向导数的同一性",
+      "keywords": [
+        "坐标卡把速度变 R^n",
+        "换卡差 Jacobian",
+        "速度与导子一一对应",
+        "维数等于流形维数",
+        "球面切向量垂直半径"
+      ],
+      "tex_ref": {
+        "file": "notebook/B_algebra.tex",
+        "line_start": 105,
+        "line_end": 105
+      },
+      "content": "**入口**：证「切空间是 $n$ 维向量空间」，从曲线速度在坐标卡下的读数入手。\n\n**积木一（一张卡把速度变成 $\\mathbb R^n$ 向量）**：取 $p$ 附近的坐标卡 $\\varphi:U\\to\\mathbb R^n$。过 $p$ 的曲线 $\\gamma$ 满足 $\\gamma(0)=p$；定义\n$$v_\\gamma=(\\varphi\\circ\\gamma)'(0)\\in\\mathbb R^n.$$\n**依据**：$\\varphi\\circ\\gamma$ 是 $\\mathbb R\\to\\mathbb R^n$ 的光滑曲线，导数就是 $n$ 个数。\n\n**积木二（换卡只差一个线性变换）**：若 $\\psi$ 是另一张卡，则\n$$(\\psi\\circ\\gamma)'(0)=D(\\psi\\circ\\varphi^{-1})|_{\\varphi(p)}\\,(\\varphi\\circ\\gamma)'(0).$$\n**依据**：链式法则。右边是同一个向量乘 Jacobian，所以「速度」在换卡下按线性规律变换；加法与数乘良定义。\n\n**积木三（与方向导数一一对应）**：对光滑 $f:M\\to\\mathbb R$，定义\n$$v_\\gamma(f)=\\left.\\frac{d}{dt}\\right|_{0}f(\\gamma(t))=\\sum_i v^i\\,\\partial_i(f\\circ\\varphi^{-1})|_{\\varphi(p)}.$$\n每个速度给一个导子；反过来，给定 $v\\in\\mathbb R^n$，曲线 $\\gamma(t)=\\varphi^{-1}(\\varphi(p)+tv)$ 的速度就是 $v$。**依据**：链式法则 + 局部坐标。\n\n**步骤**：\n1. 积木一、二：所有速度构成向量空间，维数 $n$（坐标卡给出同构）。\n2. 积木三：这个向量空间与「方向导数」是同一对象，只是两种读法。\n3. 球面核对：$p=(0,0,1)$、$\\gamma(t)=(\\sin t\\cos\\varphi,\\sin t\\sin\\varphi,\\cos t)$ 满足 $p\\cdot\\gamma'(0)=0$——切向量躺在 $xy$ 平面，维数 $2=\\dim S^2$。**依据**：$|\\gamma|^2\\equiv1$ 求导。",
+      "generated_by": {
+        "model": "deepseek-v4.1-flash",
+        "date": "2026-09-24",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG13.2:cotangent.statement",
       "type": "statement",
       "subject": "cotangent",

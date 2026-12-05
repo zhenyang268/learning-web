@@ -145,6 +145,33 @@
       "status": "drafted"
     },
     {
+      "id": "CG21.1:coherence.proof",
+      "type": "proof",
+      "subject": "coherence",
+      "title": "证明：干涉项从 ⟨|E1+E2|²⟩ 自己掉出来，可见度只是它的极值",
+      "keywords": [
+        "入口：展开 ⟨|E1+E2|^2⟩",
+        "积木①I_i=Γ_ii(0)",
+        "积木②Γ_21=Γ_12^*",
+        "积木③Cauchy–Schwarz ⇒ |γ|≤1",
+        "积木④可见度定义",
+        "结论：V=2√(I1I2)|γ|/(I1+I2)，等强度时 V=|γ|"
+      ],
+      "content": "**入口**：不背干涉公式，直接把 $\\langle\\lvert E_{1}+E_{2}\\rvert^{2}\\rangle$ 展开——干涉项会自己掉出来。可见度只是把这个式子按 $\\cos$ 的极值读一遍。\n\n**积木**（每件可单独验）：\n\n1. $I_{i}=\\langle\\lvert E_{i}\\rvert^{2}\\rangle=\\Gamma_{ii}(0)$（定义）。\n2. $\\Gamma_{21}(\\tau)=\\langle E^{*}(t+\\tau)E(t)\\rangle=\\Gamma_{12}^{*}(\\tau)$（对定义取共轭即得）。\n3. **Cauchy–Schwarz**：$\\lvert\\Gamma_{12}\\rvert^{2}\\le\\Gamma_{11}\\Gamma_{22}$ ⇒ $\\lvert\\gamma\\rvert\\le1$。\n4. **可见度**：$V=\\dfrac{I_{\\max}-I_{\\min}}{I_{\\max}+I_{\\min}}$。\n\n**步骤**：\n\n1. $I=\\langle\\lvert E_{1}+E_{2}\\rvert^{2}\\rangle=I_{1}+I_{2}+\\Gamma_{12}+\\Gamma_{21}=I_{1}+I_{2}+2\\operatorname{Re}\\Gamma_{12}$（依据：积木 1、2）。\n2. 由 $\\Gamma_{12}=\\sqrt{I_{1}I_{2}}\\,\\lvert\\gamma\\rvert e^{i\\Delta\\phi}$（$\\gamma$ 的定义就是这条归一化）得 $I=I_{1}+I_{2}+2\\sqrt{I_{1}I_{2}}\\,\\lvert\\gamma\\rvert\\cos\\Delta\\phi$（依据：归一化 + 步骤 1）。\n3. $\\cos$ 取 $\\pm1$ 得两端：$I_{\\max}=I_{1}+I_{2}+2\\sqrt{I_{1}I_{2}}\\lvert\\gamma\\rvert$、$I_{\\min}$ 取负号，代入积木 4 得 $V=\\dfrac{2\\sqrt{I_{1}I_{2}}}{I_{1}+I_{2}}\\lvert\\gamma\\rvert$（依据：积木 4）。\n4. $I_{1}=I_{2}$ 时 $V=\\lvert\\gamma\\rvert$；一般情形 $V\\le\\lvert\\gamma\\rvert$，等号只在等强度（依据：$2\\sqrt{I_{1}I_{2}}\\le I_{1}+I_{2}$，AM–GM）。\n5. 自检取 $\\lvert\\gamma\\rvert=1$：$I_{\\min}=I_{1}+I_{2}-2\\sqrt{I_{1}I_{2}}=(\\sqrt{I_{1}}-\\sqrt{I_{2}})^{2}\\ge0$，完全相干也不会出负强度（依据：积木 3）。\n\n**数值**：$I_{1}=I_{2}=1$、$\\lvert\\gamma\\rvert=0.5$ ⇒ $I_{\\max}=3$、$I_{\\min}=1$、$V=0.5$；$I_{1}=4$、$I_{2}=1$、$\\lvert\\gamma\\rvert=1$ ⇒ $V=0.8<1$（等强度假设一破，可见度就掉下来）【已核验:0.5|(3-1)/(3+1)】 【已核验:0.8|2*sqrt(4)*1/(4+1)】。\n\n**承重条件 / 证不出的部分**：要求两类场**平稳且各态历经**（时间平均才能换成系综平均 $\\langle\\cdot\\rangle$），探测器带宽远窄于光频；可见度还要求 $I_{1},I_{2}$ 在条纹周期内不变。部分相干且 $\\Delta\\phi$ 本身在慢漂移时，单次测得的 $V$ 只给出 $\\lvert\\gamma\\rvert$ 的下界，它等于 $\\lvert\\gamma\\rvert$ 需要漂移时间远短于测量时间——这个漂移模型原文未给。",
+      "links": [
+        "CG18.1",
+        "CG19.1",
+        "CG21.1",
+        "CG22.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "CG21.1:coherence.vs-phase",
       "type": "comparison",
       "subject": "coherence",

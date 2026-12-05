@@ -114,6 +114,31 @@
       "status": "drafted"
     },
     {
+      "id": "AG04.1:continuity.proof",
+      "type": "proof",
+      "subject": "continuity",
+      "title": "开集原像开与 ε-δ 的等价：两个方向各一次开球",
+      "keywords": [
+        "原像开 ⇒ ε-δ",
+        "ε-δ ⇒ 原像开",
+        "开球作检验集",
+        "同胚要逆连续",
+        "[0,1) 到 S^1 的反例"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 74,
+        "line_end": 92
+      },
+      "content": "**入口**：证「开集原像开」与「$\\varepsilon$-$\\delta$」在度量空间里是同一句话——两个方向各用一次开球。\n\n**积木一（$\\varepsilon$-$\\delta$ ⇒ 原像开）**：取 $x\\in f^{-1}(V)$，$V$ 开 ⇒ 有 $B(f(x),\\varepsilon)\\subseteq V$。由 $\\varepsilon$-$\\delta$，存在 $\\delta>0$ 使 $f(B(x,\\delta))\\subseteq B(f(x),\\varepsilon)\\subseteq V$，即 $B(x,\\delta)\\subseteq f^{-1}(V)$。**依据**：连续性的 $\\varepsilon$-$\\delta$ 定义。\n\n**积木二（原像开 ⇒ $\\varepsilon$-$\\delta$）**：给定 $x$ 与 $\\varepsilon>0$，令 $V=B(f(x),\\varepsilon)$——它是开集。假设原像开 ⇒ $f^{-1}(V)$ 含某个 $B(x,\\delta)$，即 $f(B(x,\\delta))\\subseteq V$。**依据**：开球的球心属于球，原像开的定义逐点给 $\\delta$。\n\n**积木三（同胚为什么还要逆连续）**：$f:[0,1)\\to S^1$、$f(t)=e^{2\\pi it}$ 是连续双射，但 $f^{-1}$ 在 $1\\in S^1$ 处不连续：$1$ 附近的两侧点被送到 $0$ 附近与 $1$ 附近，而这两段在 $[0,1)$ 里分开。**依据**：$[0,1)$ 不紧，「紧 → Hausdorff 免验逆」的条款不适用。\n\n**步骤**：\n1. 积木一、二合起来：两个定义等价。\n2. 所以「原像开」不是另起一套，而是 $\\varepsilon$-$\\delta$ 去掉距离后的正确推广。\n3. 同胚 = 连续双射 + 逆连续；积木三说明第二项不能省。\n\n**数值核对**：$f(x)=3x$、$x_0=2$、$\\varepsilon=0.03$，取 $\\delta=0.01$ 时 $|x-2|<\\delta\\Rightarrow|3x-6|<0.03$【已核验:0.03|3*0.01】。",
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG04.1:continuity.intuition",
       "type": "intuition",
       "subject": "continuity",

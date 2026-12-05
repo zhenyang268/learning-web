@@ -81,6 +81,56 @@
       "status": "drafted"
     },
     {
+      "id": "AN06.1:contour-integral.proof",
+      "type": "proof",
+      "subject": "contour-integral",
+      "title": "幂函数围道积分：一次换元加周期积分",
+      "keywords": [
+        "z=e^{it} 参数化",
+        "dz=ie^{it}dt",
+        "周期积分 δ",
+        "只有 n=-1 存活",
+        "绕数 k"
+      ],
+      "tex_ref": {
+        "file": "notebook/R_complex.tex",
+        "line_start": 50,
+        "line_end": 52
+      },
+      "content": "**入口**：把 $\\oint_{|z|=1}z^n dz$ 拉回实参数 $t$，只剩一个周期积分。\n\n**积木一（参数化）**：$z=e^{it}$、$t\\in[0,2\\pi]$，$dz=ie^{it}dt$，故\n$$z^n dz=e^{int}\\cdot ie^{it}dt=i e^{i(n+1)t}dt.$$\n**依据**：复指数求导 + 换元 $dz=z'(t)dt$（这正是围道积分的定义）。\n\n**积木二（周期积分）**：对整数 $k$，\n$$\\int_0^{2\\pi}e^{ikt}dt=\\begin{cases}0,&k\\ne0,\\\\2\\pi,&k=0.\\end{cases}$$\n**依据**：$k\\ne0$ 时原函数 $e^{ikt}/(ik)$ 在 $0$ 与 $2\\pi$ 同值；$k=0$ 时被积函数为 $1$。\n\n**积木三（方向与绕数）**：反向参数化 $t\\mapsto -t$ 给 $dz$ 变号，所以 $\\int_{\\gamma^-}=-\\int_\\gamma$；若 $\\gamma$ 绕原点 $k$ 圈，则 $\\int_\\gamma z^n dz=2\\pi i k\\,\\delta_{n,-1}$。**依据**：换元 + 积木二。\n\n**步骤**：\n1. 积木一把复积分变成 $i\\int_0^{2\\pi}e^{i(n+1)t}dt$。\n2. 积木二：$n+1\\ne0$ 给 $0$，$n=-1$ 给 $2\\pi$。\n3. 乘回 $i$：$n\\ne-1$ 时 $0$，$n=-1$ 时 $2\\pi i$【已核验:6.28318530718|2*pi】。\n4. 一般闭曲线由积木三乘绕数 $k$——拓扑信息（$\\pi_1(S^1)=\\mathbb Z$）就藏在这个整数里。",
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "AN06.1:contour-integral.counterexample",
+      "type": "counterexample",
+      "subject": "contour-integral",
+      "title": "漏掉 z'(t) 会把 2πi 算成 0",
+      "keywords": [
+        "1/z 绕单位圆",
+        "dz=z'(t)dt",
+        "漏换元因子",
+        "2πi 对 0",
+        "方向与分段"
+      ],
+      "tex_ref": {
+        "file": "notebook/R_complex.tex",
+        "line_start": 50,
+        "line_end": 52
+      },
+      "content": "**误用**：把围道积分当成「对 $f(z(t))$ 关于 $t$ 积分」，漏掉 $dz=z'(t)dt$ 这个因子。\n\n**具体函数**：$f(z)=1/z$，$\\gamma(t)=e^{it}$、$t\\in[0,2\\pi]$（单位圆正向）。\n\n**正确计算**：\n$$\\oint_{|z|=1}\\frac{dz}{z}=\\int_0^{2\\pi}\\frac{1}{e^{it}}\\,ie^{it}dt=\\int_0^{2\\pi}i\\,dt=2\\pi i.$$\n\n**漏 $z'$ 的计算**：把 $dz$ 当成 $dt$，\n$$\\int_0^{2\\pi}\\frac{1}{e^{it}}dt=\\int_0^{2\\pi}e^{-it}dt=0.$$\n两者差 $2\\pi i$【已核验:6.28318530718|2*pi】。\n\n**违反哪条限定词**：`contour-integral.quantifiers` 第①条「参数化公式」——$dz=z'(t)dt$ 是换元，不是 $dt$。\n\n**修补条件**：每次先写出 $z(t)$ 与 $z'(t)$，再代 $dz=z'(t)dt$；若曲线分段光滑，分段算再相加。",
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AN06.1:contour-integral.intuition",
       "type": "intuition",
       "subject": "contour-integral",

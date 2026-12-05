@@ -110,6 +110,36 @@
       "status": "drafted"
     },
     {
+      "id": "NM01.1:rk4.proof",
+      "type": "proof",
+      "subject": "rk4",
+      "title": "推导骨架：四个级为什么换来四阶——用测试方程把 $R(z)$ 算到底",
+      "keywords": [
+        "入口：取 y'=λy，四个 k 全部可显式算出",
+        "积木①：k1..k4 的显式值（含 z=λh）",
+        "积木②：加权平均后得 R(z)=1+z+z²/2+z³/6+z⁴/24",
+        "积木③：R 与 e^z 的 Taylor 到 z⁴ 相同 ⇒ 局部误差 O(h⁵)",
+        "结果：全局 O(h⁴)；实轴稳定边界 R=1 于 z≈−2.785",
+        "边界：只证线性测试方程上的阶数与稳定多项式"
+      ],
+      "content": "**推导骨架**（入口 → 三件积木 → 两步）。不去一般 $f$ 上展开 Taylor（那要 B-级条件与一大堆下标），改取测试方程 $y'=\\lambda y$——四个 $k$ 在这里都能算到底。\n\n**入口**：在 $y'=\\lambda y$ 上，RK4 的更新退化为 $y_{n+1}=R(z)y_n$，$z=\\lambda h$。阶数就是「$R$ 与 $e^{z}$ 差到几阶」，稳定域就是「$\\lvert R(z)\\rvert\\le1$ 的区域」。\n\n**积木①（四个级）**：$k_1=\\lambda y$；$k_2=\\lambda\\big(y+\\tfrac h2k_1\\big)=\\lambda y\\big(1+\\tfrac z2\\big)$；$k_3=\\lambda\\big(y+\\tfrac h2k_2\\big)=\\lambda y\\big(1+\\tfrac z2+\\tfrac{z^{2}}{4}\\big)$；$k_4=\\lambda\\big(y+hk_3\\big)=\\lambda y\\big(1+z+\\tfrac{z^{2}}{2}+\\tfrac{z^{3}}{4}\\big)$。每一条都是代一次入，可独立验算。\n\n**积木②（加权平均）**：$R(z)=1+\\tfrac z6\\big(1+2(1+\\tfrac z2)+2(1+\\tfrac z2+\\tfrac{z^{2}}4)+(1+z+\\tfrac{z^{2}}2+\\tfrac{z^{3}}4)\\big)=1+z+\\tfrac{z^{2}}{2}+\\tfrac{z^{3}}{6}+\\tfrac{z^{4}}{24}$。**$1+z+z^{2}/2$ 是中点法的部分，$z^{3}/6$、$z^{4}/24$ 是两个中点的贡献**。\n\n**积木③（与 $e^{z}$ 比）**：$e^{z}=1+z+\\tfrac{z^{2}}{2}+\\tfrac{z^{3}}{6}+\\tfrac{z^{4}}{24}+\\tfrac{z^{5}}{120}+\\cdots$，故 $R(z)-e^{z}=O(z^{5})$——一步（局部）误差 $h^{5}$ 量级，累计 $N=1/h$ 步得全局 $h^{4}$。\n\n**步骤**：\n\n1. 由积木②③，$\\lvert R(z)-e^{z}\\rvert\\approx\\lvert z\\rvert^{5}/120$（依据：Taylor 余项的首项）。数值：$z=-0.1$ 时 $R(-0.1)=0.9048375$【已核验:0.9048375|1+(-0.1)+(-0.1)**2/2+(-0.1)**3/6+(-0.1)**4/24】，$e^{-0.1}=0.904837418$【已核验:0.904837418036|exp(-0.1)】，差 $8.2\\times10^{-8}$，与 $\\lvert z\\rvert^{5}/120=8.33\\times10^{-8}$ 同量级。\n2. 稳定域：实轴上 $\\lvert R\\rvert\\le1$ 直到 $z\\approx-2.785$（该处 $R\\approx1$）【已核验:0.999557489609|1+(-2.785)+(-2.785)**2/2+(-2.785)**3/6+(-2.785)**4/24】，故 $h\\le2.785/\\lvert\\lambda\\rvert$——与 stability.statement 的表同源。\n\n**承重条件**：① 测试方程是**线性、常系数**——这一步只定「阶数与稳定多项式」，非线性 $f$ 上的四阶还要额外验证级间组合（B-级条件）；② $f$ 足够光滑，否则 Taylor 余项不存在（quantifiers 第②行）。\n\n**证不出的部分**：一般 $f$ 上的四阶（四个级与多元 Taylor 逐项匹配）本词条不展开；「四阶」的普适定义口径正是「在测试方程上与 $e^{z}$ 匹配到 $z^{4}$」，这里证的就是这个口径。",
+      "links": [
+        "NM01.2",
+        "NM02.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/G_numeric.tex",
+        "line_start": 6,
+        "line_end": 14
+      }
+    },
+    {
       "id": "NM01.1:probe1.probe1",
       "type": "probe",
       "subject": "probe1",

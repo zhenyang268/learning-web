@@ -269,6 +269,69 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "MP06.1:rendering-equation.intuition",
+      "type": "intuition",
+      "subject": "rendering-equation",
+      "title": "直觉：渲染方程是一本「光在表面之间搬运」的账本",
+      "keywords": [
+        "你已经有：一张图里每个像素的颜色",
+        "缺的是：颜色怎么由光源、材质、几何决定",
+        "所以：写出射光=自发光+所有方向反射进来的光",
+        "图像：白炉里 L 处处相等，否则能量不守恒",
+        "同构：和几何级数 1/(1−x)=Σx^n 同构",
+        "记住：路径追踪是按弹射次数把账本逐页展开"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 44,
+        "line_end": 54
+      },
+      "content": "**你已经有**：一张渲染图，每个像素有一个颜色值。**缺的是**：这个颜色怎么由场景（光源、材质、几何）决定，而不是靠调参凑。**所以**：把「出射光 $=$ 自发光 $+$ 所有方向反射进来的光」写成一个积分方程，解出 $L$。\n\n**假设给了什么**：每个点的 BSDF $f_r$、自发光 $L_e$、以及「入射光从哪来」的几何关系。未知量是 $L_o$，它同时出现在方程两边——入射光就是别的点的出射光。\n\n**结论为什么成立**：把方程看成 $L=L_e+KL$，$K$ 是「把所有入射方向的光积起来」的算子。只要每次反射能量不增（$\\int f_r\\cos\\theta\\,d\\omega\\le1$），$K$ 是压缩的，$L=\\sum_{n\\ge0}K^nL_e$ 收敛；第 $n$ 项正好是「弹射 $n$ 次」的贡献，这就是路径追踪的展开。\n\n**一个具体图像**：白炉。空腔壁不发光、BSDF 取常数 $1/\\pi$，则 $\\int_\\Omega\\frac1\\pi\\cos\\theta\\,d\\omega=1$，任何常数 $L$ 都满足方程；渲染结果必须处处同色，否则能量不守恒。\n\n**与什么同构**：和几何级数 $\\frac1{1-x}=\\sum_{n\\ge0}x^n$ 同构，$x$ 是「一次弹射后还剩多少能量」；收敛条件是 $|x|<1$，对应「能量不增殖」。\n\n**记这个图像**：渲染方程是光在表面之间搬运的账本；路径追踪是把账本按弹射次数逐页展开。",
+      "links": [
+        "MP06.1",
+        "CG02.1",
+        "CG04.1",
+        "CG24.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "MP06.1:rendering-equation.proof",
+      "type": "proof",
+      "subject": "rendering-equation",
+      "title": "证明：渲染方程的解是弹射级数，收敛靠能量不增殖",
+      "keywords": [
+        "入口：把渲染方程写成算子方程 L=L_e+KL",
+        "积木一：形式解是 (I−K)⁻¹L_e，展开成 Neumann 级数",
+        "积木二：∥K∥≤1 且严格小于 1 时级数收敛",
+        "积木三：第 n 项就是长度 n 的路径贡献",
+        "数值：白炉 ∫(1/π)cosθ dω = 1；漏 cosθ 给 2"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 44,
+        "line_end": 54
+      },
+      "content": "**入口**：把渲染方程写成算子方程\n$$L=L_e+KL,\\qquad (Kf)(x)=\\int_\\Omega f_r(x,\\omega)f(x,\\omega)\\cos\\theta\\,d\\omega.$$\n\n**积木一（形式解）**：若 $(I-K)$ 可逆，则 $L=(I-K)^{-1}L_e$。把逆写成级数：\n$$(I-K)^{-1}=\\sum_{n\\ge0}K^n\\quad\\Longrightarrow\\quad L=\\sum_{n\\ge0}K^nL_e.$$\n\n**积木二（收敛条件）**：在 $L^\\infty$ 范数下\n$$\\lVert K\\rVert\\le\\sup_x\\int_\\Omega f_r\\cos\\theta\\,d\\omega\\le1.$$\n若严格小于 $1$，级数绝对收敛（压缩映射）。物理内容就是「表面不凭空发光」。\n\n**积木三（逐项含义）**：$K^0L_e=L_e$ 是直接看到的光源；$K^1L_e$ 是一次弹射；$K^nL_e$ 是长度 $n$ 的路径。逐项把 $K$ 的定义代进去即可，不需要额外假设。\n\n**步骤**：路径追踪用蒙特卡洛估计前若干项，并用俄罗斯轮盘赌截断高阶项；轮盘赌的期望等于被截掉的尾巴，所以估计仍无偏（`CG24.1`）。承重条件：$\\int f_r\\cos\\theta\\,d\\omega\\le1$（能量守恒）与场景有界。\n\n**数值核对**：白炉取 $f_r=1/\\pi$、$L_i\\equiv L$：\n$$\\int_\\Omega\\frac1\\pi L\\cos\\theta\\,d\\omega=\\frac{L}{\\pi}\\cdot\\pi=L,$$ 系数 $\\pi=3.141593$【已核验:3.14159265359|pi】，\n方程两边相等，任意常数 $L$ 都是解。若漏掉 $\\cos\\theta$，同一积分给 $\\frac{L}{\\pi}\\cdot2\\pi$，系数 $2\\pi=6.283185$【已核验:6.28318530718|2*pi】，即 $2L$，白炉不再成立——这就是漏 $\\cos\\theta$ 的定量症状。",
+      "links": [
+        "MP06.1",
+        "CG02.1",
+        "CG04.1",
+        "CG24.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

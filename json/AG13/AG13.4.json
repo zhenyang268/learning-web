@@ -140,6 +140,31 @@
       ]
     },
     {
+      "id": "AG13.4:principal-bundle.proof",
+      "type": "proof",
+      "subject": "principal-bundle",
+      "title": "主丛的局部平凡化：自由作用给出唯一的群元素",
+      "keywords": [
+        "自由右作用",
+        "局部截面",
+        "U×G 双射",
+        "纤维是 G-轨道",
+        "唯一分解"
+      ],
+      "tex_ref": {
+        "file": "notebook/B_algebra.tex",
+        "line_start": 141,
+        "line_end": 141
+      },
+      "content": "**入口**：证「主丛局部有截面 ⇒ 局部平凡」，从自由右作用给出的「唯一群元素」入手。\n\n**积木一（自由性给唯一性）**：主丛的 $G$ 右作用自由：$p\\cdot g=p$ ⇒ $g=e$。于是若 $p=s(x)\\cdot g=s(x)\\cdot g'$，则 $s(x)\\cdot(g g'^{-1})=s(x)$ ⇒ $g=g'$。**依据**：自由作用的定义；右作用与群乘法的结合律。\n\n**积木二（局部截面）**：设 $s:U\\to P$ 光滑、$\\pi\\circ s=\\mathrm{id}_U$（$U\\subset M$ 开）。定义\n$$\\Phi:U\\times G\\to\\pi^{-1}(U),\\qquad \\Phi(x,g)=s(x)\\cdot g.$$\n**依据**：$s(x)$ 在纤维 $\\pi^{-1}(x)$ 里，右作用把整条轨道搬到自己。\n\n**积木三（$\\Phi$ 是双射）**：任取 $p\\in\\pi^{-1}(U)$，$x=\\pi(p)$；$s(x)$ 与 $p$ 在同一纤维，主丛纤维是一条 $G$-轨道 ⇒ 存在 $g$ 使 $p=s(x)\\cdot g$；积木一保证 $g$ 唯一。**依据**：纤维 = 轨道；自由性。\n\n**步骤**：\n1. 积木二、三：$\\Phi$ 双射，逆为 $p\\mapsto(\\pi(p),g)$。\n2. 光滑性：$s$ 光滑、群作用光滑 ⇒ $\\Phi$ 与逆都光滑（有限维时双射 + 常秩即微分同胚）。\n3. 所以 $\\pi^{-1}(U)\\cong U\\times G$——有截面时不需要另外验证局部平凡，上式就是平凡化。**依据**：局部平凡的定义。",
+      "generated_by": {
+        "model": "deepseek-v4.1-flash",
+        "date": "2026-09-24",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG13.4:gauge-field.application",
       "type": "application",
       "subject": "gauge-field",

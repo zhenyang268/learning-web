@@ -146,6 +146,33 @@
       "status": "drafted"
     },
     {
+      "id": "CG17.4:cfl.proof",
+      "type": "proof",
+      "subject": "cfl",
+      "title": "证明：依赖域包含给出 CFL，von Neumann 定出 C 的区间",
+      "keywords": [
+        "入口：一维对流的特征线",
+        "积木①真解只依赖一个初值点",
+        "积木②显式格式的网格依赖域是三角形",
+        "积木③包含条件 |a|Δt≤pΔx",
+        "积木④一阶迎风 |G|^2=1-2C(1-C)(1-cosθ)",
+        "结论：CFL 是必要不充分"
+      ],
+      "content": "**入口**：从一维对流 $u_{t}+au_{x}=0$ 的特征线出发，把「格式能不能收敛」翻译成两个依赖域的包含关系；再用 von Neumann 把包含关系换算成 $C$ 的具体区间。\n\n**积木**（每件可单独验）：\n\n1. **真解的依赖域**：$u(x,t)=u_{0}(x-at)$，故点 $(x_{j},t^{n+1})$ 的值只依赖初值点 $x_{j}-a\\,t^{n+1}$。\n2. **网格的依赖域**：显式格式一步只碰 $p$ 个邻居（一阶迎风 $p=1$），$n+1$ 步后是 $[x_{j}-(n+1)p\\Delta x,\\ x_{j}+(n+1)p\\Delta x]$，锥的斜率 $p\\Delta x/\\Delta t$。\n3. **包含条件**：$\\lvert a\\rvert t^{n+1}\\le(n+1)p\\Delta x$ ⇒ $\\lvert a\\rvert\\Delta t\\le p\\Delta x$。\n4. **一阶迎风的放大因子**：$G(\\theta)=1-C+Ce^{-i\\theta}$（$\\theta=k\\Delta x$），$\\lvert G\\rvert^{2}=1-2C(1-C)(1-\\cos\\theta)$。\n\n**步骤**：\n\n1. 真解依赖的初值点若落在网格依赖域外，格式根本拿不到那个信息，原理上无法收敛（依据：积木 1、2 与 Lax–Richtmyer 的稳定性一侧）。所以 CFL 是**必要条件**。\n2. 整理积木 3 得 $\\Delta t\\le p\\Delta x/\\lvert a\\rvert$（依据：不等式移项）。\n3. von Neumann 把 $C$ 钉成区间：$1-\\cos\\theta\\in[0,2]$，故 $\\lvert G\\rvert^{2}\\le1\\ \\forall\\theta\\iff0\\le C\\le1$（依据：积木 4）。\n4. 端点核对：$C=1$ ⇒ $\\lvert G\\rvert=1$（纯平移，一步正好走一格，精确）；$C=1.5$、$\\theta=\\pi$ ⇒ $\\lvert G\\rvert=2>1$（依据：积木 4 代入）【已核验:2|sqrt(1-2*1.5*(1-1.5)*(1-cos(pi)))】。\n5. 多维时每方向各自扩张，依赖域是菱形不是方形；各向同性时最快的对角速度是 $\\sqrt2\\lvert a\\rvert$，故 $C$ 要乘 $1/\\sqrt2$（依据：积木 2、3 的几何）。\n6. 隐式格式用下一时刻的全部格点，依赖域是全区域，包含关系恒成立 ⇒ 无条件稳定，$\\Delta t$ 由精度而非稳定决定（依据：积木 2 换成隐式的依赖域）。\n\n**承重条件 / 证不出的部分**：CFL 只保证**必要**；满足它仍可能不稳定（中心差对流的 $\\lvert G\\rvert>1$ 与 $C$ 无关，见本单元 counterexample），充分性要 von Neumann 单独算。粘性与表面张力两行的 $\\Delta x^{2}$、$\\Delta x^{3/2}$ 幂次来自「扩散前沿 $\\sqrt{\\nu t}$」「毛细波 $c\\propto k^{1/2}$」两条色散输入，它们的前提（各向同性、线性色散）若破，幂次会变，本条不覆盖。",
+      "links": [
+        "CG17.2",
+        "CG17.4",
+        "CG17.3",
+        "CG17.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "CG17.4:cfl.extension",
       "type": "extension",
       "subject": "cfl",

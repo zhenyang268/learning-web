@@ -306,6 +306,38 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "MP02.1:exp-map.proof",
+      "type": "proof",
+      "subject": "exp-map",
+      "title": "证明：exp 在 0 处的微分是恒等，所以只保证局部同胚",
+      "keywords": [
+        "入口：沿直线 t↦exp(tX) 求导，只看 t=0",
+        "积木一：矩阵指数级数逐项求导给 X exp(tX)",
+        "积木二：t=0 时导数是 X，即微分为恒等",
+        "积木三：逆映射定理把「可逆微分」升级为局部微分同胚",
+        "数值：π[z]× 的指数是绕 z 转 180°；exp(4πT₃)=I"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 12,
+        "line_end": 18
+      },
+      "content": "**入口**：exp 是不是局部同胚，只看它在 $0$ 处的微分。沿任意方向 $X\\in\\mathfrak g$ 走一条直线 $t\\mapsto\\exp(tX)$，算它在 $t=0$ 的速度。\n\n**积木一（逐项求导）**：$\\exp(tX)=\\sum_{k\\ge0}\\frac{t^kX^k}{k!}$，对 $t$ 逐项求导：\n$$\\frac{d}{dt}\\exp(tX)=\\sum_{k\\ge1}\\frac{t^{k-1}X^k}{(k-1)!}=X\\exp(tX)=\\exp(tX)X.$$\n\n**积木二（在 0 处取值）**：令 $t=0$，得 $\\left.\\frac{d}{dt}\\right|_{t=0}\\exp(tX)=X$。也就是说，$d(\\exp)_0:\\mathfrak g\\to T_IG$ 把 $X$ 送回 $X$，是恒等映射。\n\n**积木三（逆映射定理）**：恒等映射可逆、$\\mathfrak g$ 与 $T_IG$ 同维、$\\exp$ 光滑，所以存在 $0$ 的邻域 $U$，使 $\\exp|_U$ 是到 $\\exp(U)$ 的微分同胚（`AG01.2`）。\n\n**步骤**：局部同胚只保证「$0$ 附近一对一」，不保证全局单射。反证用的两个点：$\\exp(0)=I$，而 $\\exp(4\\pi T_3)=I$（$T_3=i\\sigma_3/2$），$4\\pi T_3\\ne0$，所以 $\\exp$ 全局不单。\n\n**数值核对**：$\\mathfrak{so}(3)$ 中 $\\pi[z]_\\times$ 的指数是绕 $z$ 轴转 $180^\\circ$ 的矩阵 $\\mathrm{diag}(-1,-1,1)$；在 $0$ 处沿 $[z]_\\times$ 的方向导数是 $[z]_\\times e_1=(0,1,0)$，与「微分是恒等」一致。\n\n**承重条件**：$G$ 必须是李群（有光滑结构），$\\mathfrak g$ 有限维。抽象群上没有切空间，这句话无从谈起；形式群只保留幂级数层面。",
+      "links": [
+        "MP02.1",
+        "AG01.1",
+        "AG01.2",
+        "AG14.3",
+        "AG16.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

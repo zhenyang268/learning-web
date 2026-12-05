@@ -22,7 +22,7 @@
   "connect": "往前是承重墙八项用同一条判据的收紧版（MP12.1），往后工具层换成「什么时候翻它」（MP14.1）。时间配比与依赖顺序在延伸层一并收口（MP15.1）。",
   "source": {
     "unit": "json/MP13/MP13.1.json",
-    "unitSha": "ee9cd6bd7b1f",
+    "unitSha": "c643b55c64c3",
     "note": "notebook/math/partN.tex",
     "noteSha": "9782f4d884bc"
   },

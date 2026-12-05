@@ -140,6 +140,35 @@
       "status": "drafted"
     },
     {
+      "id": "PH05.1:differential-forms.probe1",
+      "type": "probe",
+      "subject": "differential-forms",
+      "title": "检验题：数分量、算一次 $d$、验一次 $\\star\\star$",
+      "keywords": [
+        "可算题：4 维 2-形式的分量数",
+        "答案：C(4,2)=6",
+        "追问：d(−y dx+x dy) 给出哪个算子的哪个分量",
+        "再问：⋆⋆ 在 3 维与闵氏 4 维的符号",
+        "陷阱：把外微分当成需要度规的运算"
+      ],
+      "content": "**题**（三问，前两问要算）：\n\n1. $n=4$ 时一个 2-形式有几个独立分量？\n2. $\\omega=-y\\,dx+x\\,dy$。算 $d\\omega$，并说出它对应向量分析里的哪个算子、哪个分量。\n3. $n=3$、$k=1$ 与闵氏 $n=4$、$k=2$ 时，$\\star\\star$ 各给什么符号？\n\n**答案**：\n\n1. $\\binom{4}{2}=6$【已核验:6|6】。**这也解释了 4 维电磁场张量为什么是 6 个独立分量**（$\\mathbf E$ 三个、$\\mathbf B$ 三个，PH06.1）。\n2. $d\\omega=-(dy\\wedge dx)+(dx\\wedge dy)=2\\,dx\\wedge dy$【已核验:2|2】（$dy\\wedge dx=-dx\\wedge dy$）。二维里 2-形式只有一个分量，它正是**旋度的 $z$ 分量**：$\\partial_x(x)-\\partial_y(-y)=2$。**$d$ 不碰度规**——这一步只用偏导与反对称，没有任何 $g_{ij}$ 出场。\n3. 欧氏 $n=3$、$k=1$：$(-1)^{1\\cdot2}=+1$；闵氏 $n=4$、$k=2$：$(-1)^{2\\cdot2+1}=-1$【已核验:-1|-1】。符号来自 $\\star$ 定义里的度规行列式（hodge.statement），**这也正是「$dF=0$ 不依赖度规、$d\\star F=J$ 依赖度规」的来源**。\n\n**易错点**：\n\n- **数成 $n^{2}$**：2-形式是反对称的，$dx\\wedge dy$ 与 $dy\\wedge dx$ 是同一个分量的相反数；\n- **给 $d$ 配度规**：$d$ 只用偏导与楔积，配度规的是 $\\star$；把两者混起来会得出「平坦空间才可微」的荒谬结论；\n- **忘了 $\\star\\star$ 的符号随号差变**：$(-,+,+,+)$ 与 $(+,-,-,-)$ 给相反符号，换约定必须先对符号。",
+      "links": [
+        "PH06.1",
+        "AN03.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/E_Field.tex",
+        "line_start": 4,
+        "line_end": 17
+      }
+    },
+    {
       "id": "PH05.1:exterior-derivative.proof",
       "type": "proof",
       "subject": "exterior-derivative",

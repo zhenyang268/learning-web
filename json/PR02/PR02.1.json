@@ -136,6 +136,36 @@
       "status": "drafted"
     },
     {
+      "id": "PR02.1:normal.proof",
+      "type": "proof",
+      "subject": "normal",
+      "title": "推导骨架：$\\int e^{-u^{2}/2}du=\\sqrt{2\\pi}$——平方后转极坐标",
+      "keywords": [
+        "入口：一维原函数写不出，先把 I 平方成二重积分",
+        "积木①：I 有限（被 e^(-|u|) 控制），否则 I^2 只是 ∞·∞",
+        "积木②：非负 ⇒ Tonelli 允许交换次序，不需 Fubini 前提",
+        "积木③：极坐标换元，雅可比 r（PR03.1）",
+        "结果：内层 ∫r e^(-r²/2)dr=1，外层 2π，故 I=√(2π)",
+        "承重条件：非负性 + 零测集上 r=0 的奇点可忽略"
+      ],
+      "tex_ref": {
+        "file": "notebook/C_partial.tex",
+        "line_start": 26,
+        "line_end": 26
+      },
+      "content": "**推导骨架**（入口 → 三件积木 → 三步）。要证的就是归一化常数里的那个数：$\\int_{-\\infty}^{\\infty}e^{-u^{2}/2}\\,du=\\sqrt{2\\pi}$。一维没有初等原函数（Liouville 的结论，不是技巧不够），所以换一条路：先平方。\n\n**入口**：把一维积分写成 $I$。$I$ 算不出来，但 $I^{2}$ 是一个二维积分——二维有极坐标。\n\n**积木①（$I$ 有限）**：$e^{-u^{2}/2}\\le e^{-\\lvert u\\rvert+1/2}$ 且 $\\int_{\\mathbb{R}}e^{-\\lvert u\\rvert}du=2$ 收敛，由比较判据（AN01.4）$I<\\infty$。**没有这一步，$I^{2}=\\infty\\cdot\\infty$ 无意义**——这是「先平方」合法的全部前提。\n\n**积木②（Tonelli）**：被积函数非负，故 $I^{2}=\\iint_{\\mathbb{R}^{2}}e^{-(x^{2}+y^{2})/2}\\,dx\\,dy$，二重积分可按任意次序算；非负性让我们不必先验证明可积性（Fubini 的额外条件在这里用不上）。\n\n**积木③（极坐标）**：$x=r\\cos\\theta$、$y=r\\sin\\theta$，雅可比 $\\lvert J\\rvert=r$（推导见 PR03.1），\n$$I^{2}=\\int_{0}^{2\\pi}\\!\\!\\int_{0}^{\\infty}e^{-r^{2}/2}\\,r\\,dr\\,d\\theta .$$\n\n**步骤**：\n\n1. 内层：$\\int_{0}^{\\infty}r e^{-r^{2}/2}dr=\\big[-e^{-r^{2}/2}\\big]_{0}^{\\infty}=1$（依据：直接把 $-e^{-r^{2}/2}$ 求导验回被积函数，一步）。\n2. 外层：$\\int_{0}^{2\\pi}d\\theta=2\\pi$（依据：常数积分）。\n3. 相乘：$I^{2}=2\\pi\\cdot1=2\\pi$，取正根 $I=\\sqrt{2\\pi}$。\n\n**代入密度**：取 $u=(x-\\mu)/\\sigma$、$dx=\\sigma\\,du$，则\n$$\\int_{-\\infty}^{\\infty}\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^{2}}{2\\sigma^{2}}}dx=\\frac{\\sigma}{\\sqrt{2\\pi}\\sigma}\\cdot\\sqrt{2\\pi}=1 .$$\n数值：$\\sqrt{2\\pi}\\approx2.5066$【已核验:2.50662827463|sqrt(2*pi)】；$\\sigma=2$ 时系数 $\\approx0.1995$【已核验:0.199471140201|1/(sqrt(2*pi)*2)】，乘回 $2\\sqrt{2\\pi}$ 恰为 1【已核验:1|2*sqrt(2*pi)/(sqrt(2*pi)*2)】。\n\n**承重条件**：① **非负性**——积木② 只用 Tonelli，不用 Fubini；若被积函数变号（如有符号的振荡核），先平方这一步要另证绝对收敛；② 极坐标在 $r=0$ 处 $\\lvert J\\rvert=0$，但那是单点、Lebesgue 测度为 0，被积函数在那里连续，换元照样成立（PR03.1 的 jacobian.quantifiers 第②行）。\n\n**证不出的部分**：「$e^{-u^{2}}$ 无初等原函数」是 Liouville 定理的推论，本词条不证，只用来解释为什么必须绕道平方；多元换元定理的完整证明也不在此（属分析侧）。",
+      "links": [
+        "TL08.1",
+        "PR03.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PR02.1:exponential.memoryless",
       "type": "extension",
       "subject": "exponential",

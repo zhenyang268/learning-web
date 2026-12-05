@@ -126,6 +126,31 @@
       "status": "drafted"
     },
     {
+      "id": "AG06.1:compactness.proof",
+      "type": "proof",
+      "subject": "compactness",
+      "title": "紧性为什么能取到极值：连续像保紧",
+      "keywords": [
+        "开覆盖拉回",
+        "有限子覆盖压回",
+        "连续像保紧",
+        "极值定理",
+        "Heine-Borel 收口"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 128,
+        "line_end": 161
+      },
+      "content": "**入口**：紧性最常用的一次出场是「连续函数取到最小值」——证「紧集的连续像仍紧」，其余都是它的推论。\n\n**积木一（覆盖拉回）**：设 $\\{V_\\alpha\\}$ 是 $f(K)$ 的开覆盖。对每个 $y=f(x)\\in f(K)$，选一个 $V_\\alpha\\ni y$；则 $\\{f^{-1}(V_\\alpha)\\}$ 覆盖 $K$。**依据**：原像把「$y$ 被盖住」翻译成「$x$ 被盖住」，$f$ 连续保证每个 $f^{-1}(V_\\alpha)$ 开。\n\n**积木二（用紧性取有限）**：$K$ 紧 ⇒ 存在有限个 $\\alpha_1,\\ldots,\\alpha_n$ 使 $K\\subseteq\\bigcup_{i=1}^n f^{-1}(V_{\\alpha_i})$。**依据**：紧性的定义，作用在积木一的覆盖上。\n\n**积木三（压回目标）**：对任意 $y\\in f(K)$，有 $x\\in K$ 使 $y=f(x)$；$x$ 落在某个 $f^{-1}(V_{\\alpha_i})$ 里 ⇒ $y\\in V_{\\alpha_i}$。故 $f(K)\\subseteq\\bigcup_{i=1}^n V_{\\alpha_i}$。**依据**：像与原像的基本关系 $y=f(x)\\in V\\iff x\\in f^{-1}(V)$。\n\n**步骤**：\n1. 任给 $f(K)$ 的开覆盖（积木一拉回）。\n2. 紧性抽出有限个（积木二）。\n3. 压回 $f(K)$，得到有限子覆盖（积木三）——所以 $f(K)$ 紧。\n4. 取 $f:K\\to\\mathbb R$ 连续、$K$ 紧：$f(K)\\subset\\mathbb R$ 紧 ⇒ 有界且闭 ⇒ $\\sup f(K)$ 与 $\\inf f(K)$ 都在 $f(K)$ 内取到。**依据**：$\\mathbb R$ 的 Heine–Borel。\n\n**数值核对**：$K=[0,1]$、$f(x)=x^2$，$f(K)=[0,1]$ 紧，最大值 $1$ 在 $x=1$ 取到【已核验:1|1**2】。",
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG06.1:compactness.intuition",
       "type": "intuition",
       "subject": "compactness",

@@ -309,6 +309,66 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "MP01.1:parseval.proof",
+      "type": "proof",
+      "subject": "parseval",
+      "title": "证明：Parseval 是「残差范数归零」的勾股定理",
+      "keywords": [
+        "入口：不看 f 怎么展开，看 f 减掉前 N 项还剩多少",
+        "积木一：残差与前 N 个基正交，所以没有交叉项",
+        "积木二：前 N 项和的范数就是系数平方和",
+        "积木三：完备性把残差压到零（承重条件）",
+        "数值：f≡1 两边都是 1；漏 1/2π 给 2π=6.283185"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 4,
+        "line_end": 10
+      },
+      "content": "**入口**：要证的是一条范数恒等式，省力的入手点不是「把 $f$ 展开」，而是「把 $f$ 减掉前 $N$ 项，看剩下多少」。设 $S_N=\\sum_{|n|\\le N}\\hat f_n e^{inx}$，残差 $R_N=f-S_N$。\n\n**积木一（正交性给出交叉项为零）**：对 $|m|\\le N$，\n$$\\langle R_N,e^{imx}\\rangle=\\langle f,e^{imx}\\rangle-\\hat f_m\\langle e^{imx},e^{imx}\\rangle=0.$$\n所以 $R_N$ 与前 $N$ 个基全部正交。展开 $\\lVert f\\rVert^2=\\lVert S_N+R_N\\rVert^2$ 时，交叉项 $\\langle S_N,R_N\\rangle$ 是这些内积的线性组合，整块为零。\n\n**积木二（部分和的范数就是系数平方和）**：基按 $\\frac1{2\\pi}\\int_0^{2\\pi}$ 归一，$\\langle e^{inx},e^{imx}\\rangle=\\delta_{nm}$，于是\n$$\\lVert S_N\\rVert^2=\\sum_{|n|\\le N}|\\hat f_n|^2.$$\n\n**积木三（完备性把残差压到零）**：$\\{e^{inx}\\}_{n\\in\\mathbb Z}$ 在 $L^2[0,2\\pi]$ 完备，等价于 $\\lVert R_N\\rVert\\to0$（`AN02.1`）。这一步是承重条件：换成 $\\{e^{inx}\\}_{n\\ge1}$ 就不完备，残差停在常数项上（见本单元的反例）。\n\n**步骤**：由积木一、二，\n$$\\lVert f\\rVert^2=\\sum_{|n|\\le N}|\\hat f_n|^2+\\lVert R_N\\rVert^2,$$\n令 $N\\to\\infty$，由积木三得 $\\lVert f\\rVert^2=\\sum_n|\\hat f_n|^2$。这就是 Parseval。\n\n**数值核对**：$f\\equiv1$ 时 $\\hat f_0=1$、其余系数为 $0$，右边 $=1$；左边 $=\\frac1{2\\pi}\\int_0^{2\\pi}1\\,dx=1$【已核验:1|1.0】。若漏掉 $1/2\\pi$，左边给 $2\\pi=6.283185$【已核验:6.28318530718|2*pi】，两边不再相等。\n\n**边界**：本单元只证 Parseval。广义 Stokes 的证明在 `AN03.1`（微分形式）与 `PH06.1`（向量场版本），这里不重复。两条定理共用「把难算的整体量换成可算分解」的结构，但入口不同：Parseval 的入口是残差，Stokes 的入口是定向与边界。",
+      "links": [
+        "MP01.1",
+        "AN02.1",
+        "AN01.5"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "MP01.1:parseval.counterexample",
+      "type": "counterexample",
+      "subject": "parseval",
+      "title": "反例：只用 n≥1 的基，Parseval 差掉常数项",
+      "keywords": [
+        "反例：f≡1 在 [0,2π]，只用 {e^{inx}} 的 n≥1 半边",
+        "计算：所有 n≥1 的系数都是 0，右边给 0，左边给 1",
+        "违反：限定词①「基要完备」",
+        "修补：把 n=0 加回来，或换任何完备正交基",
+        "判据：先算残差与每个基的内积，非零就说明漏了方向"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 4,
+        "line_end": 10
+      },
+      "content": "**反例（漏掉常数项）**：取 $f\\equiv1$ 在 $[0,2\\pi]$ 上，只用基 $\\{e^{inx}\\}_{n\\ge1}$ 展开。\n\n**完整计算**：对 $n\\ge1$，\n$$\\hat f_n=\\frac1{2\\pi}\\int_0^{2\\pi}1\\cdot e^{-inx}\\,dx=\\frac1{2\\pi}\\left[\\frac{e^{-inx}}{-in}\\right]_0^{2\\pi}=0,$$\n因为 $e^{-2\\pi in}=1$。于是 $\\sum_{n\\ge1}|\\hat f_n|^2=0$，而\n$$\\lVert f\\rVert^2=\\frac1{2\\pi}\\int_0^{2\\pi}1\\,dx=1$$【已核验:1|1.0】。\n右边少掉的正好是 $|\\hat f_0|^2=1$。\n\n**违反哪条限定词**：①「基要完备」。$\\{e^{inx}\\}_{n\\ge1}$ 张不出常数函数，残差 $R=f-0=1$ 的范数为 $1$，不趋零。\n\n**修补**：把 $n=0$ 加回来，或换任何一组完备正交基（如 $\\{1,\\cos nx,\\sin nx\\}$）。判据：先算「残差与每个基的内积」——只要有一个非零，基就漏了方向，Parseval 一定不成立。",
+      "links": [
+        "MP01.1",
+        "AN02.1",
+        "AN01.5"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

@@ -161,6 +161,31 @@
       "status": "drafted"
     },
     {
+      "id": "AN02.1:norm.proof",
+      "type": "proof",
+      "subject": "norm",
+      "title": "范数一键送度量：三条公理逐条对账",
+      "keywords": [
+        "d(x,y)=‖x-y‖",
+        "正定与对称",
+        "三角不等式",
+        "平移不变",
+        "l1 与 l2 不同距离"
+      ],
+      "tex_ref": {
+        "file": "notebook/A_analysis.tex",
+        "line_start": 184,
+        "line_end": 186
+      },
+      "content": "**入口**：证「范数一键送度量」：把 $d(x,y)=\\|x-y\\|$ 逐条对照度量的三条公理。\n\n**积木一（正定与对称）**：$d(x,y)=0\\iff\\|x-y\\|=0\\iff x-y=0\\iff x=y$；对称来自齐次性取 $\\lambda=-1$：$\\|x-y\\|=\\|-(y-x)\\|=\\|y-x\\|$。**依据**：范数公理①正定、②齐次性。\n\n**积木二（三角不等式）**：$d(x,z)=\\|x-z\\|=\\|(x-y)+(y-z)\\|\\le\\|x-y\\|+\\|y-z\\|=d(x,y)+d(y,z)$。**依据**：范数公理③，作用在 $u=x-y$、$v=y-z$ 上。\n\n**积木三（平移与伸缩不变）**：$d(x+a,y+a)=\\|(x+a)-(y+a)\\|=\\|x-y\\|$；$d(\\lambda x,\\lambda y)=|\\lambda|\\,\\|x-y\\|$。**依据**：向量加法交换 + 齐次性。所以「收敛」可以只盯 $x_n-x$。\n\n**步骤**：\n1. 积木一、二：$d$ 是度量。\n2. 积木三：这个度量与线性结构兼容——平移不改变距离，伸缩按 $|\\lambda|$ 缩放。\n3. 于是开集、连续、完备全部可以只由范数说；两条范数给出同一个 $d$ 当且仅当它们逐点相等。**数值对照**：$\\mathbb R^2$ 上 $(1,1)$ 的 $\\ell^1$ 范数是 $2$、$\\ell^2$ 范数是 $\\sqrt2$【已核验:1.41421356237|sqrt(2)】——不同范数给不同距离，但都满足同一套公理。",
+      "generated_by": {
+        "model": "deepseek-v4.1-flash",
+        "date": "2026-09-24",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AN02.1:norm.intuition",
       "type": "intuition",
       "subject": "norm",

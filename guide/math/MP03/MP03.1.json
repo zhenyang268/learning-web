@@ -26,7 +26,7 @@
   "connect": "往前是测度的地基：概率空间与分布函数（PR01.1、PR02.1）。往后分两路，一路是收敛模式与鞅（PR06.1、PR04.1），另一路是样本相关时的修正（PR08.1）。同一个方差公式再用于误差估计（TL03.1），标度不改。",
   "source": {
     "unit": "json/MP03/MP03.1.json",
-    "unitSha": "8be1c43c48b1",
+    "unitSha": "555eb4b83463",
     "note": "notebook/math/partN.tex",
     "noteSha": "9782f4d884bc"
   },

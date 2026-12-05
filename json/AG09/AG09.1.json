@@ -125,6 +125,31 @@
       "status": "drafted"
     },
     {
+      "id": "AG09.1:homotopy.proof",
+      "type": "proof",
+      "subject": "homotopy",
+      "title": "基本群的群公理：拼接只在同伦意义下结合",
+      "keywords": [
+        "拼接良定义",
+        "同伦按半程拼接",
+        "结合律差重参数化",
+        "常道路是单位",
+        "逆道路收缩到常点"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 209,
+        "line_end": 243
+      },
+      "content": "**入口**：先证「拼接」在同伦类上良定义，再逐条验群公理——四条里没有一条是白送的，结合律只在同伦意义下成立。\n\n**积木一（拼接良定义）**：设 $\\alpha\\simeq\\alpha'$、$\\beta\\simeq\\beta'$（都固定端点）。把两个同伦 $H,K$ 按时间各用一半拼起来：\n$$(\\alpha*\\beta)(t)=\\begin{cases}\\alpha(2t),&0\\le t\\le\\tfrac12\\\\ \\beta(2t-1),&\\tfrac12\\le t\\le1.\\end{cases}$$\n拼出的 $H*K$ 连续（在接口 $t=\\tfrac12$ 处两边都等于 $\\alpha'(1)=\\beta'(0)$）。**依据**：分段函数的粘合引理（两片在接口同值）。\n\n**积木二（结合律只到同伦）**：$(\\alpha*\\beta)*\\gamma$ 与 $\\alpha*(\\beta*\\gamma)$ 的差别只是「在哪个时刻切分参数」：前者在 $\\tfrac14,\\tfrac12$ 切，后者在 $\\tfrac12,\\tfrac34$ 切。存在连续单调的 $\\varphi:[0,1]\\to[0,1]$、$\\varphi(0)=0,\\varphi(1)=1$，把一组切分搬到另一组；$((\\alpha*\\beta)*\\gamma)\\circ\\varphi$ 给出同伦。**依据**：道路的重新参数化不改变同伦类（$[0,1]$ 上的单调满射与恒等同伦）。\n\n**积木三（单位与逆）**：常道路 $e(t)=x_0$。$e*\\alpha$ 与 $\\alpha$ 只差「先停半拍再走」，同上重参数化 ⇒ 同伦；$\\alpha*\\alpha^{-}$（$\\alpha^{-}(t)=\\alpha(1-t)$）能连续收缩到 $e$：\n$$H(s,t)=\\begin{cases}\\alpha((1-s)2t),&0\\le t\\le\\tfrac12,\\\\ \\alpha((1-s)(2-2t)),&\\tfrac12\\le t\\le1.\\end{cases}$$\n$s=0$ 时正是 $\\alpha*\\alpha^{-}$，$s=1$ 时是常点 $x_0$。**依据**：同伦的定义，$H$ 连续且两端点固定。\n\n**步骤**：\n1. 积木一：运算 $[\\alpha][\\beta]=[\\alpha*\\beta]$ 与代表元选择无关。\n2. 积木二：结合律在商掉同伦后成立。\n3. 积木三：$[e]$ 是单位、$[\\alpha^{-}]$ 是逆。**数值核对**：绕数意义上的逆元把 $1$ 与 $-1$ 抵消，$1+(-1)=0$【已核验:0|1-1】——$\\alpha*\\alpha^{-}$ 的绕数正好是常道路的绕数。\n**结论**：$\\pi_1(X,x_0)$ 是群；它不是「道路的集合」，而是「同伦类的集合」——这正是把连续变形算作同一类的回报。",
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG09.1:homotopy.intuition",
       "type": "intuition",
       "subject": "homotopy",

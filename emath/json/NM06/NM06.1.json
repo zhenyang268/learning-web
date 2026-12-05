@@ -145,6 +145,36 @@
       "status": "drafted"
     },
     {
+      "id": "NM06.1:lcp.proof",
+      "type": "proof",
+      "subject": "lcp",
+      "title": "推导骨架：LCP 就是二次规划的 KKT 系统",
+      "keywords": [
+        "入口：从一个只有非负约束的 QP 出发，抄 KKT",
+        "积木①：QP 的形式 ½z^T M z+q^T z，z≥0",
+        "积木②：KKT 四行——平稳性/原始可行/对偶可行/互补",
+        "积木③：M 对称半正定 ⇒ KKT 点即全局最优",
+        "结果：w=Mz+q ≥0、z≥0、z^T w=0 三行对上 LCP",
+        "边界：M 不对称时 w≠Mz+q，要换成对称部分"
+      ],
+      "content": "**推导骨架**（入口 → 三件积木 → 两步）。LCP 的三条约束不是「拼出来的」，它是二次规划 KKT 的逐行抄写——把这条对上，才知道为什么 $z$ 与 $w$ 不能同时为正。\n\n**入口**：先不碰 LCP，只看一个只有非负约束的二次规划；把它的 KKT 一行行写出来，再对着 LCP 的定义看。\n\n**积木①（QP 的形式）**：\n$$\\min_{z\\ge0}\\ \\tfrac12z^{T}Mz+q^{T}z\\qquad(M\\ \\text{对称}).$$\n\n**积木②（KKT 四行）**：拉格朗日 $L=\\tfrac12z^{T}Mz+q^{T}z-\\lambda^{T}z$，平稳性给 $Mz+q-\\lambda=0$；记 $w:=\\lambda$，则 $w=Mz+q$。四行合起来：$w=Mz+q$、$z\\ge0$（原始可行）、$w\\ge0$（对偶可行）、$\\lambda_iz_i=0$ 即 $z^{T}w=0$（互补松弛）。**这就是 NM05.1:kkt.statement 的三条**，只是换了名字。\n\n**积木③（凸时的充分性）**：$M$ 对称半正定时 $f$ 凸，一阶（KKT）条件对凸问题是**全局最优的充分条件**；严格正定时 $f$ 严格凸，最优解唯一。\n\n**步骤**：\n\n1. **② ⟹ LCP**：积木② 给出的四行逐条就是 LCP 的定义式（依据：积木②的改名 $\\lambda\\to w$）。\n2. **LCP ⟹ QP 的最优性**：给定 LCP 解 $(z,w)$，取 $\\lambda=w$，积木② 的四行全部成立，故 $z$ 是 QP 的 KKT 点；$M$ 半正定时由积木③ 它是全局最优。\n\n**数值校核**：$M=2I$、$q=(-1,-2)^{T}$，解 $z=(0.5,1)$、$w=(0,0)$。目标值\n$$f=0.25+1-0.5-2=-1.25$$\n【已核验:-1.25|0.25+1-0.5-2】。无约束最小点 $M^{-1}(-q)=(0.5,1)$ 落在 $z>0$ 内部，约束不起作用，于是 $\\lambda=w=0$——与「约束松则乘子为零」的互补松弛图像一致。\n\n**承重条件**：① **$M$ 对称**——否则 $\\tfrac12z^{T}Mz$ 的梯度是 $\\tfrac12(M+M^{T})z$，平稳性给的是 $\\tfrac12(M+M^{T})z+q=w$，与 $Mz+q$ 差一个斜对称部分（`lcp.statement` 的 $w=Mz+q$ 就不再是 KKT 的乘子）；② **凸性**（$M$ 半正定）——KKT 只是必要条件，非凸时它同时是鞍点的条件（NM05.1 已点过这条边界）。\n\n**证不出的部分**：「$M$ 是 P-矩阵 $\\iff$ 任意 $q$ 唯一可解」是 Murty 一类构造性定理，证它要对每个非 P-矩阵造出多解或无解的 $q$，本词条不证；non-p-matrix 只给判据与实测表。",
+      "links": [
+        "NM05.1",
+        "NM07.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/M_addition.tex",
+        "line_start": 31,
+        "line_end": 40
+      }
+    },
+    {
       "id": "NM06.1:probe1.probe1",
       "type": "probe",
       "subject": "probe1",

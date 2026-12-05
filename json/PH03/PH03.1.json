@@ -145,6 +145,35 @@
       "status": "drafted"
     },
     {
+      "id": "PH03.1:hamiltonian.probe1",
+      "type": "probe",
+      "subject": "hamiltonian",
+      "title": "检验题：从 $H$ 读出速度，再用括号算一次",
+      "keywords": [
+        "可算题：给定 m,k,q,p 求 H 与 q̇、ṗ",
+        "答案：H=1.25 J，q̇=0.5，ṗ=−4",
+        "追问：同一个 L 的 H 值（q=1.3,p=0.7）",
+        "再问：{q²,p²} 等于多少",
+        "陷阱：把 H 写成 T+V 直接代入（速度相关势时错）"
+      ],
+      "content": "**题**（三问，都要算）：\n\n1. 谐振子 $H=\\dfrac{p^{2}}{2m}+\\tfrac12kq^{2}$，取 $m=2$、$k=8$、$q=0.5$、$p=1$。求 $H$、$\\dot q$、$\\dot p$。\n2. $L=\\tfrac12\\dot q^{2}-\\tfrac12q^{2}$，在 $q=1.3$、$p=0.7$ 处求 $H$。\n3. 同一组 $(q,p)$ 下算泊松括号 $\\{q^{2},p^{2}\\}$。\n\n**答案**：\n\n1. $H=\\dfrac{1^{2}}{2\\cdot2}+\\tfrac12\\cdot8\\cdot0.5^{2}=0.25+1=1.25$【已核验:1.25|1**2/(2*2)+0.5*8*0.5**2】；$\\dot q=\\partial H/\\partial p=p/m=0.5$【已核验:0.5|1/2】；$\\dot p=-\\partial H/\\partial q=-kq=-4$【已核验:-4|-8*0.5】。\n2. $p=\\dot q$ 故 $H=p\\dot q-L=\\tfrac12(p^{2}+q^{2})=\\tfrac12(0.49+1.69)=1.09$【已核验:1.09|0.5*(0.7**2+1.3**2)】。\n3. $\\{q^{2},p^{2}\\}=\\partial_q(q^{2})\\partial_p(p^{2})-\\partial_p(q^{2})\\partial_q(p^{2})=2q\\cdot2p=4\\cdot1.3\\cdot0.7=3.64$【已核验:3.64|4*1.3*0.7】。**它给出 $\\dot{q^{2}}=\\{q^{2},H\\}=2qp$，与链式法则一致**——括号不是新运算，是把「对时间求导」搬进相空间。\n\n**易错点**：\n\n- **把 $H$ 当 $T+V$ 直接代入**：有速度相关势（磁场）时 $H=\\frac{1}{2m}(\\mathbf p-q\\mathbf A)^{2}+q\\phi$，与 $\\frac{p^{2}}{2m}+V$ 不同；\n- **符号搞反**：$\\dot p=-\\partial H/\\partial q$ 的负号是哈密顿方程与牛顿方程对上的关键，漏了就得到「能量自增」；\n- **括号里忘了反对称**：$\\{p,q\\}=-\\{q,p\\}=-1$，不是 1。",
+      "links": [
+        "PH01.1",
+        "NM01.2"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/D_classic.tex",
+        "line_start": 43,
+        "line_end": 61
+      }
+    },
+    {
       "id": "PH03.1:legendre.proof",
       "type": "proof",
       "subject": "legendre",

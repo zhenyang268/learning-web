@@ -237,6 +237,99 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "MP04.1:el-equation.intuition",
+      "type": "intuition",
+      "subject": "el-equation",
+      "title": "直觉：在无穷多条想象路径里，实际那条是作用量的驻点",
+      "keywords": [
+        "你已经有：一个看得见的运动过程（小球、单摆）",
+        "缺的是：在从 A 到 B 的所有路径里凭什么挑出实际那条",
+        "所以：给每条路径算 S=∫L dt，取驻值的那条",
+        "图像：把路径挪一小步，S 的一阶变化为零",
+        "同构：和「多元函数极值处梯度为零」同构",
+        "记住：驻点不是最小，鞍点也算"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 28,
+        "line_end": 34
+      },
+      "content": "**你已经有**：一个从 $A$ 到 $B$ 的运动过程——小球怎么落、单摆怎么摆，轨迹看得见。**缺的是**：在所有「从 $A$ 到 $B$ 的想象路径」里，凭什么挑出实际那条。**所以**：给每条路径算一个数 $S=\\int L\\,dt$，实际路径是 $S$ 取驻值的那条。\n\n**假设给了什么**：一个拉格朗日量 $L(q,\\dot q,t)$ 和两个端点时刻的 $q$。路径是函数 $q(t)$，不是一条几何曲线；变分就是在这个函数空间里挪一小步。\n\n**结论为什么成立**：把路径挪一小步 $q+\\epsilon\\delta q$，端点不动。$S$ 的变化一阶项是 $\\int(\\partial_qL\\,\\delta q+\\partial_{\\dot q}L\\,\\delta\\dot q)\\,dt$；把 $\\delta\\dot q$ 分部积分挪到 $\\delta q$ 上，边界项因端点固定而消失，剩下 $\\int(\\partial_qL-\\frac{d}{dt}\\partial_{\\dot q}L)\\delta q\\,dt$。它对任意 $\\delta q$ 为零，括号就只能为零。\n\n**一个具体图像**：单摆。$L=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta$，代进括号得 $\\ddot\\theta+\\frac gl\\sin\\theta=0$——这就是看得见的摆动方程。\n\n**与什么同构**：和「多元函数取极值时梯度为零」同构：$\\delta S=0$ 是「函数空间上的梯度为零」，E-L 方程是这条「梯度为零」的坐标表达。\n\n**记这个图像**：$S$ 是路径的代价，实际路径是代价的驻点；不是最小，鞍点也算。",
+      "links": [
+        "MP04.1",
+        "PH01.1",
+        "PH03.1",
+        "PH19.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "MP04.1:el-equation.proof",
+      "type": "proof",
+      "subject": "el-equation",
+      "title": "证明：δS=0 经分部积分就是 Euler–Lagrange 方程",
+      "keywords": [
+        "入口：在候选路径上加小扰动，端点固定",
+        "积木一：作用量的一阶变分写成两项",
+        "积木二：分部积分把 δq̇ 挪到 δq，边界项消失",
+        "积木三：变分法基本引理把积分方程变成逐点方程",
+        "数值：L=½q̇²−½q² 给 q̈=−q，q=sin t 逐点满足"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 28,
+        "line_end": 34
+      },
+      "content": "**入口**：在候选路径 $q(t)$ 上加一个小扰动 $q_\\epsilon=q+\\epsilon\\eta$，要求 $\\eta(t_1)=\\eta(t_2)=0$，看 $S(\\epsilon)$ 在 $\\epsilon=0$ 的导数。\n\n**积木一（一阶展开）**：\n$$\\left.\\frac{d}{d\\epsilon}S\\right|_{\\epsilon=0}=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}\\eta+\\frac{\\partial L}{\\partial\\dot q}\\dot\\eta\\right)dt.$$\n\n**积木二（分部积分）**：\n$$\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial\\dot q}\\dot\\eta\\,dt=\\left[\\frac{\\partial L}{\\partial\\dot q}\\eta\\right]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial\\dot q}\\right)\\eta\\,dt,$$\n边界项因 $\\eta$ 在两端为零而整块消失。\n\n**积木三（变分法基本引理）**：若 $\\int g(t)\\eta(t)\\,dt=0$ 对一切端点为零的光滑 $\\eta$ 成立，则 $g=0$。\n\n**步骤**：取 $g=\\frac{\\partial L}{\\partial q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}$，由引理得 E-L 方程。承重条件：$L$ 只依赖 $(q,\\dot q,t)$、$q$ 是独立广义坐标、端点固定；三条缺一条，积木二或积木三就不成立。\n\n**数值核对**：$L=\\frac12\\dot q^2-\\frac12q^2$ 给 $\\ddot q=-q$。取 $q=\\sin t$，$\\ddot q=-\\sin t=-q$，逐点成立。若把符号写成 $L=\\frac12\\dot q^2+\\frac12q^2$，同一个代入给 $\\ddot q=+q$，$q=\\sin t$ 不再满足——符号错在一次代入里就暴露。",
+      "links": [
+        "MP04.1",
+        "PH01.1",
+        "PH03.1",
+        "EQ02.15"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "MP04.1:el-equation.counterexample",
+      "type": "counterexample",
+      "subject": "el-equation",
+      "title": "反例：用多余坐标又不加乘子，单摆变成自由落体",
+      "keywords": [
+        "反例：单摆用 (x,y) 写 L，不把约束 x²+y²=1 放进去",
+        "计算：E-L 给 ẍ=0、ÿ=−g，解是竖直直线",
+        "数值：t=1 时落到 (1,−4.9)，离圆周 4.9 m",
+        "违反：限定词③「q 是广义坐标，不含多余约束」",
+        "修补：消去 y 用 θ，或用 Lagrange 乘子承担约束力"
+      ],
+      "tex_ref": {
+        "file": "notebook/partN.tex",
+        "line_start": 28,
+        "line_end": 34
+      },
+      "content": "**反例（用多余坐标又不加乘子）**：单摆，摆长 $l=1$，用直角坐标 $(x,y)$ 写\n$$L=\\frac12m(\\dot x^2+\\dot y^2)-mgy,$$\n但不把约束 $x^2+y^2=1$ 放进 $L$。E-L 对 $x$、$y$ 分别给\n$$\\ddot x=0,\\qquad\\ddot y=-g.$$\n\n**完整计算**：从 $(1,0)$ 静止释放，解是 $x(t)=1$、$y(t)=-4.9t^2$——一条竖直下落的直线。$t=1$ 时到 $(1,-4.9)$，离圆周 $4.9$ m【已核验:4.9|4.9*1^2】。真实单摆必须留在 $x^2+y^2=1$ 上。\n\n**违反哪条限定词**：③「$q$ 是广义坐标，不含多余约束」。这里两个坐标带一个约束，自由度是 $1$，却当 $2$ 个用；约束力没有被写进方程。\n\n**修补**：要么消去 $y$，用 $\\theta$ 一个坐标（$L=\\frac12\\dot\\theta^2+g\\cos\\theta$）；要么用乘子 $L+\\lambda(x^2+y^2-1)$，让 $\\lambda$ 承担约束力（`PH01.1`）。判据：数一数「坐标个数」与「自由度」是否相等。",
+      "links": [
+        "MP04.1",
+        "PH01.1",
+        "PH03.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

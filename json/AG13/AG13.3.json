@@ -135,6 +135,31 @@
       ]
     },
     {
+      "id": "AG13.3:geodesic.proof",
+      "type": "proof",
+      "subject": "geodesic",
+      "title": "测地线方程的来源：能量泛函的 Euler-Lagrange 方程",
+      "keywords": [
+        "能量与长度同临界",
+        "Euler-Lagrange",
+        "升指标得 Γ",
+        "直角坐标校准",
+        "极坐标向心项"
+      ],
+      "tex_ref": {
+        "file": "notebook/B_algebra.tex",
+        "line_start": 127,
+        "line_end": 130
+      },
+      "content": "**入口**：测地线是「长度泛函的临界点」；直接对长度泛函变分会出根号，改对能量泛函变分，再把参数换成弧长。\n\n**积木一（能量与长度同临界）**：令\n$$E[\\gamma]=\\int_a^b g_{ij}(\\gamma)\\dot\\gamma^i\\dot\\gamma^j\\,dt,\\qquad L[\\gamma]=\\int_a^b\\sqrt{g_{ij}\\dot\\gamma^i\\dot\\gamma^j}\\,dt.$$\n对固定端点，$E$ 的临界点正是 $L$ 的临界点（按弧长参数化时 $E=L^2/(b-a)$，且两者的变分方程只差一个非零因子）。**依据**：Cauchy–Schwarz；参数化不影响曲线作为点集。\n\n**积木二（Euler–Lagrange）**：对 $E$ 变分，\n$$\\frac{d}{dt}\\frac{\\partial E}{\\partial\\dot\\gamma^k}-\\frac{\\partial E}{\\partial\\gamma^k}=0.$$\n**依据**：变分法的基本引理（端点固定时，任意变分方向上的第一变分为零）。\n\n**积木三（展开出 $\\Gamma$）**：把 $E$ 的被积函数 $g_{ij}\\dot\\gamma^i\\dot\\gamma^j$ 代入积木二：\n$$2g_{kl}\\ddot\\gamma^l+2\\partial_i g_{kj}\\dot\\gamma^i\\dot\\gamma^j-\\partial_k g_{ij}\\dot\\gamma^i\\dot\\gamma^j=0.$$\n用 $g^{kl}$ 升指标并整理，导数项合并成\n$$\\ddot\\gamma^k+\\Gamma^k_{ij}\\dot\\gamma^i\\dot\\gamma^j=0,\\qquad \\Gamma^k_{ij}=\\tfrac12g^{kl}\\left(\\partial_i g_{jl}+\\partial_j g_{il}-\\partial_l g_{ij}\\right).$$\n**依据**：$g^{kl}g_{lm}=\\delta^k_m$；括号里三项正好是「把 $\\partial_k g_{ij}$ 的指标轮换后配平」。\n\n**步骤**：\n1. 积木一把长度问题换成能量问题。\n2. 积木二给出变分方程。\n3. 积木三展开、升指标，得到测地线方程。\n4. 校准：直角坐标 $g=I$ ⇒ $\\Gamma=0$ ⇒ $\\ddot x=0$（直线）；极坐标 $g=\\mathrm{diag}(1,r^2)$ ⇒ $\\Gamma^r_{\\varphi\\varphi}=-r$，向心项出现——$\\Gamma$ 是坐标的假加速度，不是几何的力。",
+      "generated_by": {
+        "model": "deepseek-v4.1-flash",
+        "date": "2026-09-24",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG13.3:geodesic.intuition",
       "type": "intuition",
       "subject": "geodesic",

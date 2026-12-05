@@ -187,6 +187,31 @@
       ]
     },
     {
+      "id": "AG13.1:theorema-egregium.proof",
+      "type": "proof",
+      "subject": "theorema-egregium",
+      "title": "绝妙定理的骨架：把外蕴的 II 换成由 I 算出的曲率",
+      "keywords": [
+        "Christoffel 只含 I",
+        "Gauss 方程接内外",
+        "分母是 det g",
+        "Brioschi 形式",
+        "符号随定向"
+      ],
+      "tex_ref": {
+        "file": "notebook/B_algebra.tex",
+        "line_start": 96,
+        "line_end": 96
+      },
+      "content": "**入口**：不从 $K=\\frac{LN-M^2}{EG-F^2}$ 里的 $L,M,N$ 出发，而从 Gauss 方程出发——把「外蕴的 $II$」换成「由 $I$ 算出的曲率」。\n\n**积木一（由 $I$ 算 $\\Gamma$）**：Christoffel 符号\n$$\\Gamma^k_{ij}=\\tfrac12g^{kl}\\left(\\partial_i g_{jl}+\\partial_j g_{il}-\\partial_l g_{ij}\\right)$$\n只含 $E,F,G$ 及其一阶偏导。**依据**：AG13.3 的公式；$g_{ij}$ 就是 $I$ 的系数矩阵。\n\n**积木二（Gauss 方程）**：把 $r_{ij}=\\Gamma^k_{ij}r_k+II_{ij}n$ 代入曲率张量，得到\n$$\\langle R(\\partial_u,\\partial_v)\\partial_v,\\partial_u\\rangle=LN-M^2.$$\n左边只由 $\\Gamma$ 及其一阶导构成，因此只由 $I$ 决定。**依据**：Gauss 方程（曲面论基本方程之一），把外蕴的 $II$ 与内蕴的 $R$ 接起来。\n\n**积木三（分母）**：$EG-F^2=\\det(g_{ij})$，只由 $I$ 决定。**依据**：$2\\times2$ 行列式。\n\n**步骤**：\n1. 由积木一算 $\\Gamma$（$I$ 的一阶导）。\n2. 由积木二算 $\\langle R(\\partial_u,\\partial_v)\\partial_v,\\partial_u\\rangle=LN-M^2$（$\\Gamma$ 及其一阶导）。\n3. 除以积木三的 $EG-F^2$，得\n$$K=\\frac{\\langle R(\\partial_u,\\partial_v)\\partial_v,\\partial_u\\rangle}{\\det(g_{ij})},$$\n右边只含 $E,F,G$ 及其一、二阶偏导。\n4. 数值核对：半径 $R=2$ 的球面 $K=1/R^2=0.25$【已核验:0.25|1/2**2】；平面 $K=0$。两者 $I$ 不可能等距对应。\n\n**符号约定**：$R$ 的指标顺序不同会整体差一个符号；$K$ 的值由定向固定，绝对值与「只依赖 $I$」的结论不变。",
+      "generated_by": {
+        "model": "deepseek-v4.1-flash",
+        "date": "2026-09-24",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG13.1:theorema-egregium.intuition",
       "type": "intuition",
       "subject": "theorema-egregium",

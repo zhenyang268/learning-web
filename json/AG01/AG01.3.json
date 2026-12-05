@@ -167,6 +167,31 @@
       ]
     },
     {
+      "id": "AG01.3:so3-reps.proof",
+      "type": "proof",
+      "subject": "so3-reps",
+      "title": "一般 l 的证明骨架：球谐空间为什么是第 l 个不可约表示",
+      "keywords": [
+        "旋转与 Laplacian 交换",
+        "齐次多项式维数差 2l+1",
+        "最高权向量与降算子",
+        "L_z 特征值 m",
+        "不可约的循环论证"
+      ],
+      "tex_ref": {
+        "file": "notebook/B_algebra.tex",
+        "line_start": 63,
+        "line_end": 68
+      },
+      "content": "**入口**：不从「旋转矩阵」硬拆，而从球谐空间 $H_l=\\{\\text{次数 }l\\text{ 的调和多项式在 }S^2\\text{ 上的限制}\\}$ 入手——它是 $SO(3)$ 作用下的天然候选房间。\n\n**积木一（旋转保持调和）**：Laplacian $\\Delta=\\partial_x^2+\\partial_y^2+\\partial_z^2$ 与旋转 $R\\in SO(3)$ 满足 $\\Delta(f\\circ R)=(\\Delta f)\\circ R$。**依据**：链式法则 + $R$ 是正交阵，二阶导的交叉项恰好抵消。于是 $H_l$ 在旋转下封闭：转完仍是次数 $l$ 的调和多项式。\n\n**积木二（数维数）**：次数 $l$ 的齐次多项式有 $\\binom{l+2}{2}$ 个系数；$\\Delta$ 把它打到次数 $l-2$ 的齐次多项式，核的维数是 $\\binom{l+2}{2}-\\binom{l}{2}=2l+1$。**依据**：线性映射的秩-零化度，且 $\\Delta$ 在齐次多项式上是满射（直接核对单项式）。\n\n**积木三（最高权生成整个房间）**：取 $v_l=(x+iy)^l\\in H_l$。绕 $z$ 轴转 $\\theta$ 时 $v_l\\mapsto e^{il\\theta}v_l$——它是 $L_z$ 的最高权向量。用降算子 $L_-=\\partial_x+i\\partial_y$ 作用 $l$ 次，得到 $m=l,l-1,\\ldots,-l$ 的 $2l+1$ 个线性无关向量，张满 $H_l$。**依据**：$\\mathfrak{sl}_2$ 的三条关系 $[L_z,L_\\pm]=\\pm L_\\pm$、$[L_+,L_-]=2L_z$（AG01.2）。\n\n**步骤**：\n1. 任一非零不变子空间 $W\\subseteq H_l$ 里取 $L_z$ 特征值最大的向量（有限维，复化后必存在）——它必是某个最高权向量。\n2. 积木三说明从它出发用 $L_-$ 能走遍所有 $m$ 档，故 $W=H_l$。**依据**：不变子空间对 $L_-\\in\\mathfrak{so}(3)$ 封闭。\n3. 所以 $H_l$ 不可约，维数 $2l+1$（积木二）。$l=0,1,2,3$ 给 $1,3,5,7$；$2\\cdot3+1=7$【已核验:7|2*3+1】。\n\n**证不出的部分**：这里用的是复化 + 最高权（李代数）路线；若要求「只用实旋转矩阵、不引入 $\\mathfrak{sl}_2$」，需要另做一套实表示论证，本单元不展开。",
+      "generated_by": {
+        "model": "deepseek-v4.1-flash",
+        "date": "2026-09-24",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG01.3:irrep.intuition",
       "type": "intuition",
       "subject": "irrep",

@@ -279,6 +279,36 @@
       "status": "drafted"
     },
     {
+      "id": "PR06.2:museum.proof",
+      "type": "proof",
+      "subject": "museum",
+      "title": "推导骨架：为什么「常数极限」是依分布 ⟹ 依概率的唯一免费通道",
+      "keywords": [
+        "入口：把 |X_n−c|>ε 翻译成 CDF 能回答的事件",
+        "积木①：事件包含 {X_n<c−ε}∪{X_n>c+ε}",
+        "积木②：常数极限的 CDF 只在 c 不连续 ⇒ c±ε 都是连续点",
+        "积木③：依分布收敛只在连续点给极限",
+        "结果：两侧概率都 →0 ⇒ 依概率收敛",
+        "反向：非常数极限用 museum.iid 的数（0.4795 不降）"
+      ],
+      "content": "**推导骨架**（入口 → 三件积木 → 两步）。博物馆第三件展品说「依分布 ↛ 依概率」，但补一句「极限是常数」就通了——这条补丁为什么有效，可以算出来。\n\n**入口**：依分布只知道 $F_n(x)\\to F(x)$；依概率要的是 $P(\\lvert X_n-c\\rvert>\\varepsilon)$。把后者**翻译成前者的语言**，翻译只在 $c$ 是常数时成立。\n\n**积木①（事件包含）**：$\\{\\lvert X_n-c\\rvert>\\varepsilon\\}\\subseteq\\{X_n<c-\\varepsilon\\}\\cup\\{X_n>c+\\varepsilon\\}$，故\n$$P(\\lvert X_n-c\\rvert>\\varepsilon)\\le F_n(c-\\varepsilon)+\\big(1-F_n(c+\\varepsilon)\\big).$$\n\n**积木②（连续点）**：常数 $c$ 的 CDF 是阶跃 $\\mathbf{1}_{x\\ge c}$，唯一不连续点是 $c$；所以对每个 $\\varepsilon>0$，$c\\pm\\varepsilon$ 都是 $F$ 的连续点。\n\n**积木③（依分布的定义）**：$F_n\\Rightarrow F$ 只在 $F$ 的连续点保证 $F_n(x)\\to F(x)$（PR06.1）。**积木②正是为此而设**：换成非常数极限，$c\\pm\\varepsilon$ 可能落进不连续点，翻译就断。\n\n**步骤**：\n\n1. 取极限：$F_n(c-\\varepsilon)\\to F(c-\\varepsilon)=0$、$1-F_n(c+\\varepsilon)\\to1-F(c+\\varepsilon)=0$（依据：积木②③）。\n2. 由积木①，$P(\\lvert X_n-c\\rvert>\\varepsilon)\\to0$，即依概率收敛——**不需要任何耦合信息**。\n\n**反向（非常数极限为什么不行）**：museum.iid 已把数算出来了——$X_n,X$ 独立同 $N(0,1)$ 时$X_n-X\\sim N(0,2)$，$\\varepsilon=1$ 处 $P=1-\\mathrm{erf}(0.5)\\approx0.4795$【已核验:0.479500122187|1-erf(0.5)】，与 $n$ 无关。同一列边际、同一个 $\\varepsilon$，常数极限给 $0$、非常数极限给 $0.4795$——差额就是「耦合自由度」的价钱。\n\n**承重条件**：① 极限必须是**常数**（退化）；② 判据用 $F$ 的连续点——若在 $c\\pm\\varepsilon$ 处强行要求$F_n\\to F$，会得到不成立的结论（该点 $F_n$ 可以任意跳动）。\n\n**证不出的部分**：「非常数极限必不成立」的完整证明要能构造出独立耦合的 $X_n$（即取 $X_n$ 与 $X$ 独立），本词条只给一个具体反例的数，不声称覆盖所有非常数极限的构造。",
+      "links": [
+        "PR06.1",
+        "PR06.3"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/C_partial.tex",
+        "line_start": 110,
+        "line_end": 131
+      }
+    },
+    {
       "id": "PR06.2:general.compare",
       "type": "comparison",
       "subject": "general",

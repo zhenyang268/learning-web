@@ -194,6 +194,36 @@
       "status": "drafted"
     },
     {
+      "id": "PR05.1:brownian.proof",
+      "type": "proof",
+      "subject": "brownian",
+      "title": "推导骨架：为什么「连续」与「处处不可微」能同时成立",
+      "keywords": [
+        "入口：不正面证不可微，只算差商的尺度",
+        "积木①：增量正态 ⇒ 差商标准差 1/√h",
+        "积木②：取不交环带，各段斜率两两独立",
+        "积木③：Borel–Cantelli 第一引理，概率和可积即可",
+        "结果：沿该序列斜率 →∞ a.s.，与可微矛盾",
+        "边界：只证固定 t；对一切 t 同时不可微要局部一致模"
+      ],
+      "content": "**推导骨架**（入口 → 三件积木 → 两步）。目标是条件命题：假若路径在 $t$ 处可微，则差商必须收敛到有限数；而公理算出来的差商沿一条特殊序列发散。\n\n**入口**：不去啃「不可微」的定义，只算差商的分布——差商是随机变量，有方差就有尺度。\n\n**积木①（差商的尺度）**：$W_{t+h}-W_t\\sim N(0,h)$，故 $\\dfrac{W_{t+h}-W_t}{h}\\sim N\\!\\left(0,\\dfrac1h\\right)$，标准差 $1/\\sqrt h$（依据：公理三，sde.intuition 的 $\\sqrt t$ 尺度）。\n\n**积木②（独立化）**：$h_n=4^{-n}$ 时区间 $[t+h_{n+1},t+h_n]$ **两两不交**，故弦斜率\n$$D_n=\\frac{W_{t+h_n}-W_{t+h_{n+1}}}{h_n-h_{n+1}}\\sim N\\!\\left(0,\\frac{1}{h_n-h_{n+1}}\\right)$$\n两两独立（依据：独立增量公理）。标准差 $=\\sqrt{4/3}\\cdot2^{n}$。\n\n**积木③（Borel–Cantelli 第一引理）**：若 $\\sum_n P(A_n)<\\infty$，则 $P(A_n\\ \\text{无穷多次})=0$（PR06.5，不需要独立性）。**注意**：这里只用「概率和可积 ⟹ 几乎不常发生」那一半，不要求独立。\n\n**步骤**：\n\n1. 对固定 $M>0$：$P(\\lvert D_n\\rvert\\le M)=\\mathrm{erf}\\!\\left(M\\sqrt{\\tfrac{h_n-h_{n+1}}{2}}\\right)\\le M\\sqrt{h_n-h_{n+1}}$\n（依据：正态尾部估计），而 $\\sqrt{h_n-h_{n+1}}=\\tfrac{\\sqrt3}{2}2^{-n}$，求和收敛。\n2. 由积木③，$\\lvert D_n\\rvert>M$ 最终几乎必然成立；$M$ 取遍正整数得 $\\lvert D_n\\rvert\\to\\infty$ a.s.\n3. 若 $W$ 在 $t$ 处可微且导数为 $L$，则每个 $D_n$ 是两个差商的加权平均，必 $\\to L$（有限）——与发散矛盾。故在 $t$ 处几乎必然不可微。\n\n**数值校核**：$h=10^{-2}$ 时差商标准差 $10$、$h=10^{-4}$ 时 $100$（brownian.nondifferentiable 的既有表）；本词条的序列给 $n=10$ 时 $\\sqrt{4/3}\\cdot2^{10}\\approx1182.4$【已核验:1182.4133513003537|2**10*sqrt(4/3)】——每退一层，离谱程度翻倍。\n\n**承重条件**：① **增量方差线性于时长**（公理三）——换成 $\\mathrm{Var}=t^{2}$ 的 $tW_1$，差商根本不发散；② 弦所在区间**不交**——若直接对嵌套区间 $[t,t+h_n]$ 用独立性，前提就错了（它们的增量不独立）。\n\n**证不出的部分**：「对一切 $t$ 同时不可微」要局部一致模（Lévy 的连续模定理），本词条只证固定 $t$、沿一条特殊序列的不存在性——这已足够排除「可微点」，但不够刻画例外集的零测性全貌。",
+      "links": [
+        "PR06.5",
+        "PR04.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted",
+      "tex_ref": {
+        "file": "notebook/C_partial.tex",
+        "line_start": 63,
+        "line_end": 69
+      }
+    },
+    {
       "id": "PR05.1:sde.statement",
       "type": "statement",
       "subject": "sde",

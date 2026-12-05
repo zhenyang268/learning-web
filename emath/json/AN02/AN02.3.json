@@ -132,6 +132,31 @@
       "status": "drafted"
     },
     {
+      "id": "AN02.3:parseval.proof",
+      "type": "proof",
+      "subject": "parseval",
+      "title": "Parseval 的来源：Bessel 不等式加完备性",
+      "keywords": [
+        "部分和是正交投影",
+        "Pythagoras 给 Bessel",
+        "完备性把 ≤ 修成 =",
+        "残差与所有基正交",
+        "极化恒等式"
+      ],
+      "tex_ref": {
+        "file": "notebook/A_analysis.tex",
+        "line_start": 223,
+        "line_end": 223
+      },
+      "content": "**入口**：先证 Bessel 不等式（投影不超过本体），再用「完备」把不等号修成等号。\n\n**积木一（部分和是投影）**：$S_Nf=\\sum_{n\\le N}\\langle f,e_n\\rangle e_n$。对每个 $n\\le N$，$\\langle f-S_Nf,e_n\\rangle=\\langle f,e_n\\rangle-\\langle f,e_n\\rangle=0$；所以 $f-S_Nf\\perp\\mathrm{span}\\{e_1,\\ldots,e_N\\}$。**依据**：内积线性 + 正交性 $\\langle e_m,e_n\\rangle=\\delta_{mn}$。\n\n**积木二（Pythagoras ⇒ Bessel）**：\n$$\\|f\\|^2=\\|S_Nf\\|^2+\\|f-S_Nf\\|^2=\\sum_{n\\le N}|\\langle f,e_n\\rangle|^2+\\|f-S_Nf\\|^2\\ge\\sum_{n\\le N}|\\langle f,e_n\\rangle|^2.$$\n令 $N\\to\\infty$ 得 $\\sum_{n=0}^\\infty|\\langle f,e_n\\rangle|^2\\le\\|f\\|^2$。**依据**：勾股定理（正交分解）+ 范数非负。\n\n**积木三（完备性把 $\\le$ 变 $=$）**：全空间只有零向量与所有 $e_n$ 正交（完备正交系的定义）。若 $\\sum|\\langle f,e_n\\rangle|^2<\\|f\\|^2$，则残差 $r=f-\\sum_n\\langle f,e_n\\rangle e_n\\ne0$ 且 $\\langle r,e_n\\rangle=0$ 对一切 $n$——矛盾。**依据**：部分和 $S_Nf\\to f$（完备正交系张满空间）。\n\n**步骤**：\n1. 积木一、二给 Bessel。\n2. 积木三给等号：$\\|f\\|^2=\\sum_n|\\langle f,e_n\\rangle|^2$。\n3. 内积版由极化恒等式得到：$\\langle f,g\\rangle=\\frac14(\\|f+g\\|^2-\\|f-g\\|^2)$，对四项分别用 Parseval。**依据**：极化恒等式 + 级数绝对收敛。\n4. 有限维核对：$\\mathbb R^2$ 中 $f=(1,2)$、标准基：分量平方和 $1^2+2^2=5$【已核验:5|1**2+2**2】。",
+      "generated_by": {
+        "model": "deepseek-v4.1-flash",
+        "date": "2026-09-24",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AN02.3:orthonormal-basis.intuition",
       "type": "intuition",
       "subject": "orthonormal-basis",

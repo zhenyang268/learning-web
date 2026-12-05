@@ -115,6 +115,31 @@
       "status": "drafted"
     },
     {
+      "id": "AG03.1:topology-space.proof",
+      "type": "proof",
+      "subject": "topology-space",
+      "title": "公理的合法性：为什么只保留任意并与有限交",
+      "keywords": [
+        "开球覆盖并集",
+        "两个正半径取最小",
+        "无限交反例 (-1/n,1/n)",
+        "正下界是有限性的实质",
+        "度量开集抽公理"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 39,
+        "line_end": 72
+      },
+      "content": "**入口**：公理不是凭空写的——把「度量空间里开球能做的封闭性」逐条抽出来，看哪一条能保留、哪一条不能。\n\n**积木一（任意并）**：设 $x\\in\\bigcup_\\alpha U_\\alpha$，则 $x\\in U_{\\alpha_0}$；$U_{\\alpha_0}$ 开 ⇒ 存在开球 $B(x,r)\\subseteq U_{\\alpha_0}\\subseteq\\bigcup_\\alpha U_\\alpha$。**依据**：并的定义 + 开集定义。逐点找到球，整个并就是开集。\n\n**积木二（有限交）**：只需证两个：$x\\in U\\cap V$ ⇒ 有 $B(x,r_U)\\subseteq U$、$B(x,r_V)\\subseteq V$；取 $r=\\min(r_U,r_V)>0$，则 $B(x,r)\\subseteq U\\cap V$。**依据**：两个正半径的最小值仍为正（这正是「有限」二字的全部内容）。多个开集用归纳。\n\n**积木三（无限交为什么不行）**：$\\bigcap_{n\\ge1}(-\\tfrac1n,\\tfrac1n)=\\{0\\}$。$0$ 的任何开球 $(-\\varepsilon,\\varepsilon)$ 都含某个 $|x|\\ge\\tfrac1N$ 的点（取 $N>\\tfrac1\\varepsilon$），于是跑出 $(-\\tfrac1N,\\tfrac1N)$。**依据**：阿基米德性。**数值核对**：取 $\\varepsilon=0.1$、$N=20$，点 $0.075$ 在 $(-0.1,0.1)$ 内，却不在 $(-0.05,0.05)$ 内【已核验:0.075|3/40】。\n\n**步骤**：\n1. 任意并：逐点选一个成员的开球（积木一）。\n2. 有限交：对有限个正半径取最小（积木二），归纳到 $n$ 个。\n3. 任意交：正半径没有正下界，积木三给出反例。\n**结论**：公理保留的正是「逐点还能找到同一个正半径」的两件事；「任意交」丢掉的就是这个正下界。",
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG03.1:topology-space.intuition",
       "type": "intuition",
       "subject": "topology-space",
