@@ -194,7 +194,7 @@
         "line_start": 101,
         "line_end": 105
       },
-      "fill_hint": "拓展词条：把切片的无滑移与 $\\delta$ 推成「边界层 → Kutta 条件 → 环量 → 升力」的完整因果链。",
+      "fill_hint": "拓展词条：把原文的无滑移与 $\\delta$ 推成「边界层 → Kutta 条件 → 环量 → 升力」的完整因果链。",
       "content": "**拓展：** 切片只给了 $\\delta$ 与无滑移。但这两个东西合起来能解释一个经典矛盾——**升力到底从哪里来**。\n\n**达朗贝尔佯谬（d'Alembert's paradox）**：用无粘势流算任意物体绕流，得到的阻力是**精确的零**。这与所有实验矛盾。历史上这个矛盾悬了 150 年（1752 达朗贝尔 → 1904 Prandtl 边界层）。\n\n**原因**：势流解在壁面**滑移**（`CG14.1:boundary-layer.no-slip-misuse` 那条反例），且没有机制决定环量大小。势流方程允许**任意**环量 $\\Gamma$ 的解（把 $\\Gamma$ 当自由参数），所以升力也任意——理论没有预测能力。\n\n**Kutta 条件（库塔条件）**：真实流动里，后缘处速度必须是**有限**的（流体不能绕过尖锐后缘——那要求无穷大速度）。这条要求**恰好定出唯一的 $\\Gamma$**。它是「粘性效应的无粘封装」：真实的机制是粘性使后缘附近的剪切层平滑（Kutta–Joukowski 极限），但结论可以只用一条无粘条件表达。\n\n**启动涡（starting vortex）**：机翼从静止加速的瞬间，会在后缘脱落一个与机翼环量**大小相等、方向相反**的涡。理由正是 Kelvin 定理（`CG12.1:kelvin.statement`）：**总环量守恒**——初始为零，故机翼的 $\\Gamma$ 与启动涡的 $-\\Gamma$ 之和为零。\n\n**这就是「无粘不能从静止启动」的解法**：粘性把环量「喂」进流体的方式，正是通过启动涡的脱落。**粘性 + 边界层 = 环量的来源**（见 `CG12.1:kelvin.intuition`）。\n\n**库塔–儒可夫斯基定理**（升力，单位展长）：\n\n$$L'=\\rho U\\Gamma.$$\n\n具体数：$U=50$ m/s、$\\rho=1.2$ kg/m^3、$\\Gamma=5$ m^2/s →\n\n$$L'=1.2\\times50\\times5=300\\ \\mathrm{N/m}$$\n\n**Kutta 条件的量化版本**：要求后缘处 $u$ 有限，等价于「后缘处 $\\gamma(\\text{后缘})=0$」（涡面强度在尖后缘退化为零）。不同实现（尖锐后缘、有限后缘半径）给出略微不同的 $\\Gamma$，这是「后缘小圆化」带来的偏差来源。\n\n**总结链**：\n\n$$\\underbrace{\\text{无滑移}}_{\\text{粘性}}\\ \\longrightarrow\\ \\underbrace{\\text{边界层}}_{\\delta\\sim L/\\sqrt{Re}}\\ \\longrightarrow\\ \\underbrace{\\text{Kutta 条件}}_{\\text{平后缘流动}}\\ \\longrightarrow\\ \\underbrace{\\Gamma}_{\\text{唯一确定}}\\ \\longrightarrow\\ \\underbrace{L'=\\rho U\\Gamma}_{\\text{升力}}$$\n\n**注意**：这是**拓展**内容——切片只给了 $\\delta$ 与无滑移两行；本节把「升力从哪来」这条完整链补上，用于建立边界层与升力的因果连接。",
       "links": [
         "CG12.1",

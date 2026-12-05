@@ -36,7 +36,11 @@ STATE = WEB / "build" / "state"
 # 全库代号以 **json/ 实际存在的文件** 为准（2026-10-30 代号重排后：
 # slices.json 记的是旧代号（A1.3），它属于生成线的派生物，不能反过来定义「合法代号」，
 # 否则重排后每一条 links 都会被误报为「不在全库清单」）。
-VALID_CODES = {p.stem for p in (WEB / "json").rglob("*.json")}
+VALID_CODES = {p.stem for root in (WEB / "json", WEB / "emath" / "json")
+               for p in root.rglob("*.json")}
+# 单元根：数学系与工程数学都是 entry-card 数据源（emath 里有 21 个 doc-card 由
+# build/verify_docs.py 校验，本脚本按 schema 显式跳过并打印计数）。
+UNIT_ROOTS = (WEB / "json", WEB / "emath" / "json")
 # 其他站点的代号：`links` 指向它们不是缺陷，是**跨站链接**（渲染成真 `<a>`，见
 # `src/subjects.ts` 的 `crossSiteLinkOf`）。数学站拆出工程数学（2026-11-17）后，
 # 这两根之间的 links 一直是跨站引用；原先只认 json/ 的代号，于是 1560 条假 CRIT。
@@ -318,9 +322,16 @@ def main() -> None:
     if out_path:
         args = [a for a in args if a != str(out_path)]
     if args:
-        files = [WEB / "json" / a.split(".")[0] / f"{a}.json" for a in args]
+        def resolve(a: str) -> Path:
+            ch = a.split(".")[0]
+            for root in UNIT_ROOTS:
+                p = root / ch / f"{a}.json"
+                if p.exists():
+                    return p
+            return UNIT_ROOTS[0] / ch / f"{a}.json"
+        files = [resolve(a) for a in args]
     else:
-        files = sorted(p for p in (WEB / "json").rglob("*.json")
+        files = sorted(p for root in UNIT_ROOTS for p in root.rglob("*.json")
                        if p.name != "A1.3.json")
     (STATE / "verify").mkdir(parents=True, exist_ok=True)
     corrections: list = []

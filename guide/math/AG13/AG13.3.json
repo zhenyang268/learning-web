@@ -26,7 +26,7 @@
   "connect": "往下，联络拼出曲率张量，缩并得到 Ricci 与标量曲率，其中的测地线距离直接支撑形状匹配与黎曼优化。物理一侧，把正定换成不定号就是时空的度量，联络成为规范势的雏形。",
   "source": {
     "unit": "json/AG13/AG13.3.json",
-    "unitSha": "58af5b73f26c",
+    "unitSha": "57bbc99b7424",
     "note": "notebook/math/B_algebra.tex",
     "noteSha": "3327710a3e0c"
   },

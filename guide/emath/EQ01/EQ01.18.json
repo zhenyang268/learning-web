@@ -21,7 +21,7 @@
   "connect": "四种求特解的路在这里排成一张分工表，前两种是 EQ01.7 与 EQ01.8。把响应按特征函数展开，就回到 EQ01.12 的谱语言，六族函数在那里被统一起来；偏微分方程的基本解与传播子是同一个构造的升级版。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.18.json",
-    "unitSha": "d0d13457943f",
+    "unitSha": "e8e574b5f3ba",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

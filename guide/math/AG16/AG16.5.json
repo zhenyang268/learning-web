@@ -26,7 +26,7 @@
   "connect": "破缺所需的补偿场来自前一节：局部对称性必须引入规范场（AG16.4）。往下，规范场的联络与曲率给出这套结构的几何写法（AG16.6）；守常量与生成元的来路仍在守恒量代数（AG16.11），覆盖群一侧的自旋留给 AG16.2。",
   "source": {
     "unit": "json/AG16/AG16.5.json",
-    "unitSha": "9a2866178dd0",
+    "unitSha": "5b1f01f5c150",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

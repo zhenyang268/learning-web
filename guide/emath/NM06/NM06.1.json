@@ -22,7 +22,7 @@
   "connect": "这个问题是 NM05.1 的约束最优性条件的特例，只是约束全为不等式、目标为二次。矩阵性质与条件数回到 NM03.1 的讨论；接触约束接着进入 NM07.1 的离散变分框架，与作用量的驻点条件并列。",
   "source": {
     "unit": "emath/json/NM06/NM06.1.json",
-    "unitSha": "4e41088aab8f",
+    "unitSha": "662584196156",
     "note": "notebook/math/M_addition.tex",
     "noteSha": "44aa083ef0df"
   },

@@ -26,7 +26,7 @@
   "connect": "往前是第一阶段的线与序（MP07.1），教材口径见对照清单（MP11.1）。往后几何接流形与曲率（AG13.2、AG13.3），力学接辛结构（PH03.1），泛函接谱定理（见分析册的算子谱理论），三者汇合到偏微分方程的弱形式。",
   "source": {
     "unit": "json/MP08/MP08.1.json",
-    "unitSha": "76996279915d",
+    "unitSha": "4f45ce67182e",
     "note": "notebook/math/partN.tex",
     "noteSha": "9782f4d884bc"
   },

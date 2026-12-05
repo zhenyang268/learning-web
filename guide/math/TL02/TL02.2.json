@@ -22,7 +22,7 @@
   "connect": "往前接 TL02.1 的平方公式，配方正是它反着用。往后 TL02.4 的部分分式要先看分母能否配方，TL06.3 的二次型正定性是它在多维的放大版，TL07.2 的积分技巧则靠配方后的标准形式把二次分母落到反正切与对数上。",
   "source": {
     "unit": "json/TL02/TL02.2.json",
-    "unitSha": "c81822681ad8",
+    "unitSha": "090eb1fff3e8",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

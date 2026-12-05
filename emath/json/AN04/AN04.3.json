@@ -121,8 +121,8 @@
         "line_start": 333,
         "line_end": 343
       },
-      "fill_hint": "切片定义与范数公式照抄；H₀^k 一行照抄；三件套各自有专属词条展开，此处一句定位",
-      "content": "**定义**（切片原文）：\n\n$$W^{k,p}(\\Omega)=\\Big\\{u\\in L^p(\\Omega):\\ \\partial^\\alpha u\\in L^p(\\Omega)\\ \\ \\text{对一切}\\ |\\alpha|\\le k\\Big\\}$$\n\n（$\\alpha$ 是多重指标，$\\partial^\\alpha$ 按**弱导数**理解，AN04.2）配备范数\n\n$$\\|u\\|_{W^{k,p}}=\\Big(\\sum_{|\\alpha|\\le k}\\|\\partial^\\alpha u\\|_{L^p}^{p}\\Big)^{1/p}\\qquad(p<\\infty)$$\n\n**特记**：$H^k(\\Omega):=W^{k,2}(\\Omega)$（$p=2$ 时范数来自内积，Hilbert 结构到手）；$H_0^k(\\Omega)$ 是 $C_c^\\infty(\\Omega)$ 在 $H^k$ 范数下的闭包——「零边界条件」的精确含义（h0-closure 词条拆解为何必须用闭包语言）。\n\n切片的三件套性质表（各配一个词条展开）：$W^{k,p}$ 完备（Banach，completeness 词条）；$H^k$ 是 Hilbert（可直接用 AN02 正交分解与投影，hilbert-structure 词条）；磨光稠密 $C_c^\\infty$ 在 $W^{k,p}$ 中稠密（$p<\\infty$，mollification 词条）——「光滑函数够用：先在光滑里证，再取极限」。",
+      "fill_hint": "原文定义与范数公式照抄；H₀^k 一行照抄；三件套各自有专属词条展开，此处一句定位",
+      "content": "**定义**：\n\n$$W^{k,p}(\\Omega)=\\Big\\{u\\in L^p(\\Omega):\\ \\partial^\\alpha u\\in L^p(\\Omega)\\ \\ \\text{对一切}\\ |\\alpha|\\le k\\Big\\}$$\n\n（$\\alpha$ 是多重指标，$\\partial^\\alpha$ 按**弱导数**理解，AN04.2）配备范数\n\n$$\\|u\\|_{W^{k,p}}=\\Big(\\sum_{|\\alpha|\\le k}\\|\\partial^\\alpha u\\|_{L^p}^{p}\\Big)^{1/p}\\qquad(p<\\infty)$$\n\n**特记**：$H^k(\\Omega):=W^{k,2}(\\Omega)$（$p=2$ 时范数来自内积，Hilbert 结构到手）；$H_0^k(\\Omega)$ 是 $C_c^\\infty(\\Omega)$ 在 $H^k$ 范数下的闭包——「零边界条件」的精确含义（h0-closure 词条拆解为何必须用闭包语言）。\n\n切片的三件套性质表（各配一个词条展开）：$W^{k,p}$ 完备（Banach，completeness 词条）；$H^k$ 是 Hilbert（可直接用 AN02 正交分解与投影，hilbert-structure 词条）；磨光稠密 $C_c^\\infty$ 在 $W^{k,p}$ 中稠密（$p<\\infty$，mollification 词条）——「光滑函数够用：先在光滑里证，再取极限」。",
       "links": [
         "AN04.2",
         "AN02.1",
@@ -153,7 +153,7 @@
         "line_start": 345,
         "line_end": 347
       },
-      "fill_hint": "四步各给理由；第3步是弱导数「闭性」的关键——等式在积分形式下对极限稳定，正是 AN04.2 设计的回报；结尾连切片表「所以能取极限」",
+      "fill_hint": "四步各给理由；第3步是弱导数「闭性」的关键——等式在积分形式下对极限稳定，正是 AN04.2 设计的回报；结尾连原文表「所以能取极限」",
       "content": "切片表格：$W^{k,p}$ 完备（Banach）——「所以能取极限、能套压缩映射、能谈存在唯一」。证明骨架：\n\n**第 1 步（分量柯西）**：设 $\\{u_n\\}$ 是 $W^{k,p}$ 中的柯西列。对每个多重指标 $|\\alpha|\\le k$，\n\n$$\\|\\partial^\\alpha u_n-\\partial^\\alpha u_m\\|_{L^p}\\le\\|u_n-u_m\\|_{W^{k,p}}\\to0$$\n\n（范数定义使每个导数分量被整体控制）——$\\{\\partial^\\alpha u_n\\}$ 都是 $L^p$ 中的柯西列。\n\n**第 2 步（借 L^p 的完备）**：由 Riesz–Fischer 定理（AN01.5，勒贝格积分的招牌成果），每个分量柯西列收敛：$\\partial^\\alpha u_n\\to u_\\alpha$ 于 $L^p$（$u_0$ 记函数本身的极限）。\n\n**第 3 步（闭性：极限保持弱导数关系）**：要证 $u_\\alpha=\\partial^\\alpha u_0$（弱导数意义）。对每个 $n$，弱导数定义给出积分恒等式；两边令 $n\\to\\infty$——积分号下取极限合法（$L^p$ 收敛 $\\Rightarrow$ 与固定测试函数的配对收敛，Hölder 控制）。极限等式恰是「$u_\\alpha$ 是 $u_0$ 的弱导数」的定义式。\n\n**第 4 步（收尾）**：$u_0$ 连同全部 $u_\\alpha\\in L^p$ 落在 $W^{k,p}$ 内，且 $k+1$ 层分量同时收敛 $\\Rightarrow$ $\\|u_n-u_0\\|_{W^{k,p}}\\to0$。$\\square$\n\n**依赖链**：AN01.5（$L^p$ 完备）+ AN04.2（弱导数的积分形式——**等式对极限稳定**，这一步经典导数做不到：逐点斜率不可传递，AN04.1 的教训在此兑现为反面）。**回报**：从此「取极限」合法——AN04.5 Lax–Milgram 的解、NM02.2 FEM 的网格加细极限、AN04.6 正则性链条的每一步，都站在这块地基上。",
       "links": [
         "AN01.5",
@@ -186,7 +186,7 @@
         "line_start": 347,
         "line_end": 349
       },
-      "fill_hint": "切片内积公式照抄；「能量内积」与标准内积的关系（Poincaré 桥）预告 AN04.4；落点两条各一句",
+      "fill_hint": "原文内积公式照抄；「能量内积」与标准内积的关系（Poincaré 桥）预告 AN04.4；落点两条各一句",
       "content": "**$H^k=W^{k,2}$ 的内积**（切片原式）：\n\n$$\\langle u,v\\rangle_{H^k}=\\sum_{|\\alpha|\\le k}\\langle\\partial^\\alpha u,\\ \\partial^\\alpha v\\rangle$$\n\n各分量都是 $L^2$ 内积，求和后诱导的范数恰是 $\\|u\\|_{H^k}=(\\sum_{|\\alpha|\\le k}\\|\\partial^\\alpha u\\|_{L^2}^2)^{1/2}$——$W^{k,2}$ 的范数来自内积，平行四边形法则自动成立（AN02.2 的判据通过），整套 Hilbert 机器可用。\n\n切片表原文：「可直接用 AN02 的正交分解与投影，$H_0^1$ 更是」。$H_0^1$ 特殊在哪：**能量内积** $\\langle u,v\\rangle_{\\text{energy}}=\\int\\nabla u\\cdot\\nabla v$——扔掉 $L^2$ 项只留梯度项。由 Poincaré 不等式（AN04.4），它在 $H_0^1$ 上与标准 $H^1$ 范数**等价**，于是能量内积自己就是合法内积——这正是 Poisson 弱形式（AN04.5）中双线性形式 $B(u,v)=\\int\\nabla u\\cdot\\nabla v$ 的身份：**它就是 $H_0^1$ 上的一个内积**，Lax–Milgram 的强制性与它一体。\n\n计算落点：FEM 的刚度矩阵 $K_{ij}=\\int\\nabla\\phi_i\\cdot\\nabla\\phi_j$（NM02.2）就是能量内积在分片线性基下的 Gram 矩阵——「解 PDE = 在 Hilbert 空间里做投影」的工业实现。",
       "links": [
         "AN02.2",
@@ -219,8 +219,8 @@
         "line_start": 351,
         "line_end": 353
       },
-      "fill_hint": "切片表第三行展开；与 AN04.1 的 mollify-then-limit 词条互指（那条是动机，本条是定理）；p<∞ 限制给一句反例方向",
-      "content": "**磨光（mollification）定理**（切片表）：$C_c^\\infty(\\Omega)$ 在 $W^{k,p}(\\Omega)$ 中稠密（$p<\\infty$）——**光滑函数够用：先在光滑里证，再取极限**。\n\n**构造**：磨光核 $\\eta_\\varepsilon(x)=\\varepsilon^{-n}\\eta(x/\\varepsilon)$（$\\eta\\ge0$、$C_c^\\infty$、$\\int\\eta_\\varepsilon=1$；缩放因子 $\\varepsilon^{-n}$ 保证归一化）。卷积\n\n$$u_\\varepsilon(x)=(u*\\eta_\\varepsilon)(x)=\\int u(y)\\,\\eta_\\varepsilon(x-y)\\,dy$$\n\n总是光滑的（光滑性来自 $\\eta_\\varepsilon$，与 $u$ 的正则性无关——积分把 $u$ 当权重用）。\n\n**为什么收敛**：两个关键事实。（a）卷积是平均：$u_\\varepsilon$ 是 $u$ 在尺度 $\\varepsilon$ 邻域内的加权平均，$\\varepsilon\\to0$ 时平均收敛回自身（$L^p$ 平移连续性）；（b）**求导换手**：$\\partial^\\alpha(u*\\eta_\\varepsilon)=(\\partial^\\alpha u)*\\eta_\\varepsilon$——把导数转到已光滑的核上（又一次「移导数」！），于是每个弱导数分量也被同样平均，逐分量收敛。\n\n**方法论地位**：这条定理把 AN04.1 的流水线（磨光→在光滑世界用经典定理→取极限）合法化。使用模式：对 $u\\in W^{k,p}$，先对 $u_\\varepsilon$（光滑）证恒等式/不等式，再令 $\\varepsilon\\to0$——TL09 能量法的极限步骤、AN04.5 弱解的逼近构造（Galerkin 法）全是这个模板。\n\n**边界注记**：内部逼近自动成立；要逼近到边界，需对 $u$ 做边界外延拓（或直接在 $H_0^k$ 里用 $C_c^\\infty$ 的闭包定义——两种说法在 $H_0^k$ 上会师）。$p=\\infty$ 时稠密失效（一致极限只能给连续函数，$W^{1,\\infty}$=Lipschitz 世界不能被光滑函数在范数下逼近满）。",
+      "fill_hint": "原文表第三行展开；与 AN04.1 的 mollify-then-limit 词条互指（那条是动机，本条是定理）；p<∞ 限制给一句反例方向",
+      "content": "**磨光（mollification）定理**：$C_c^\\infty(\\Omega)$ 在 $W^{k,p}(\\Omega)$ 中稠密（$p<\\infty$）——**光滑函数够用：先在光滑里证，再取极限**。\n\n**构造**：磨光核 $\\eta_\\varepsilon(x)=\\varepsilon^{-n}\\eta(x/\\varepsilon)$（$\\eta\\ge0$、$C_c^\\infty$、$\\int\\eta_\\varepsilon=1$；缩放因子 $\\varepsilon^{-n}$ 保证归一化）。卷积\n\n$$u_\\varepsilon(x)=(u*\\eta_\\varepsilon)(x)=\\int u(y)\\,\\eta_\\varepsilon(x-y)\\,dy$$\n\n总是光滑的（光滑性来自 $\\eta_\\varepsilon$，与 $u$ 的正则性无关——积分把 $u$ 当权重用）。\n\n**为什么收敛**：两个关键事实。（a）卷积是平均：$u_\\varepsilon$ 是 $u$ 在尺度 $\\varepsilon$ 邻域内的加权平均，$\\varepsilon\\to0$ 时平均收敛回自身（$L^p$ 平移连续性）；（b）**求导换手**：$\\partial^\\alpha(u*\\eta_\\varepsilon)=(\\partial^\\alpha u)*\\eta_\\varepsilon$——把导数转到已光滑的核上（又一次「移导数」！），于是每个弱导数分量也被同样平均，逐分量收敛。\n\n**方法论地位**：这条定理把 AN04.1 的流水线（磨光→在光滑世界用经典定理→取极限）合法化。使用模式：对 $u\\in W^{k,p}$，先对 $u_\\varepsilon$（光滑）证恒等式/不等式，再令 $\\varepsilon\\to0$——TL09 能量法的极限步骤、AN04.5 弱解的逼近构造（Galerkin 法）全是这个模板。\n\n**边界注记**：内部逼近自动成立；要逼近到边界，需对 $u$ 做边界外延拓（或直接在 $H_0^k$ 里用 $C_c^\\infty$ 的闭包定义——两种说法在 $H_0^k$ 上会师）。$p=\\infty$ 时稠密失效（一致极限只能给连续函数，$W^{1,\\infty}$=Lipschitz 世界不能被光滑函数在范数下逼近满）。",
       "links": [
         "AN04.1",
         "AN04.5",
@@ -283,8 +283,8 @@
         "line_start": 345,
         "line_end": 355
       },
-      "fill_hint": "切片表格照抄为骨架 + 每行展开一句「买到什么」；结尾对照 AN02.1 给出体系感",
-      "content": "切片的三件套表格（照抄为骨架，每行补「买到什么」）：\n\n| 空间/性质 | 要点（切片原文） | 买到什么 |\n|---|---|---|\n| $W^{k,p}$ 完备（Banach） | 所以能取极限、能套压缩映射、能谈存在唯一 | 存在性的许可证：近似解序列的极限不逃逸（completeness.proof） |\n| $H^k=W^{k,2}$ 是 Hilbert（内积 $\\sum_{\\vert\\alpha\\vert\\le k}\\langle\\partial^\\alpha u,\\partial^\\alpha v\\rangle$） | 可直接用 AN02 的正交分解与投影，$H_0^1$ 更是 | 几何机器：投影=最佳逼近、能量内积=Poisson 的双线性形式（hilbert-structure） |\n| 磨光（mollification）$C_c^\\infty$ 在 $W^{k,p}$ 中稠密（$p<\\infty$） | **光滑函数够用**：先在光滑里证，再取极限 | 方法论通行证：经典微积分的全部武备可移植到 W 空间（mollification.statement） |\n\n三件套各管一段：**完备**管极限（存在性）、**Hilbert**管结构（投影与变分）、**稠密**管方法（光滑世界的推理可传递）。三者合起来，弱解理论（AN04.5）的舞台搭好——AN02.1 讲的「赋范空间三例子」是空间性格论，本表是 Sobolev 空间的质检报告：三关全过，PDE 理论可以放心入驻。",
+      "fill_hint": "原文表格照抄为骨架 + 每行展开一句「买到什么」；结尾对照 AN02.1 给出体系感",
+      "content": "切片的三件套表格（照抄为骨架，每行补「买到什么」）：\n\n| 空间/性质 | 要点 | 买到什么 |\n|---|---|---|\n| $W^{k,p}$ 完备（Banach） | 所以能取极限、能套压缩映射、能谈存在唯一 | 存在性的许可证：近似解序列的极限不逃逸（completeness.proof） |\n| $H^k=W^{k,2}$ 是 Hilbert（内积 $\\sum_{\\vert\\alpha\\vert\\le k}\\langle\\partial^\\alpha u,\\partial^\\alpha v\\rangle$） | 可直接用 AN02 的正交分解与投影，$H_0^1$ 更是 | 几何机器：投影=最佳逼近、能量内积=Poisson 的双线性形式（hilbert-structure） |\n| 磨光（mollification）$C_c^\\infty$ 在 $W^{k,p}$ 中稠密（$p<\\infty$） | **光滑函数够用**：先在光滑里证，再取极限 | 方法论通行证：经典微积分的全部武备可移植到 W 空间（mollification.statement） |\n\n三件套各管一段：**完备**管极限（存在性）、**Hilbert**管结构（投影与变分）、**稠密**管方法（光滑世界的推理可传递）。三者合起来，弱解理论（AN04.5）的舞台搭好——AN02.1 讲的「赋范空间三例子」是空间性格论，本表是 Sobolev 空间的质检报告：三关全过，PDE 理论可以放心入驻。",
       "links": [
         "AN02.1",
         "AN02.2",

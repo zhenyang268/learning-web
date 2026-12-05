@@ -22,7 +22,7 @@
   "connect": "往前依赖 Cauchy 积分公式给出的系数积分（AN06.3）。往后留数只看负一次幂那一项，奇点分类直接决定留数的算法（AN08.1）；解析延拓与多值函数的处理也以环上的展开为工具。",
   "source": {
     "unit": "json/AN07/AN07.1.json",
-    "unitSha": "cac96df7f799",
+    "unitSha": "9d76aaf9effb",
     "note": "notebook/math/R_complex.tex",
     "noteSha": "e5a5263cec60"
   },

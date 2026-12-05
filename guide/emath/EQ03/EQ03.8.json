@@ -21,7 +21,7 @@
   "connect": "同一个问题的离散实现散在后面几节：差分与有限元、谱基分别见 EQ04.1 与 EQ04.4，边界条件的搬运在 EQ04.3；它的视角来源于 EQ03.5 的矩阵表示，重根引起的麻烦留给 EQ03.9。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.8.json",
-    "unitSha": "73c249740637",
+    "unitSha": "2ab1a1f76f14",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

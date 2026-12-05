@@ -30,7 +30,7 @@
         "line_start": 395,
         "line_end": 398
       },
-      "fill_hint": "切片给「换元公式 + 极坐标 J=r + 球坐标 J=r^2sinθ + 交换次序直觉→Fubini–Tonelli」；条件表补使用层限定，数值可复算。",
+      "fill_hint": "原文给「换元公式 + 极坐标 J=r + 球坐标 J=r^2sinθ + 交换次序直觉→Fubini–Tonelli」；条件表补使用层限定，数值可复算。",
       "content": "多重积分四件套的限定词逐行拆解（每行给失效数值）：\n\n| 条件 | 违反后的具体例子 | 误用后果 | 能否放宽 |\n|---|---|---|---|\n| 换元公式 $\\iint f\\,dx\\,dy=\\iint f\\,\\|J\\|\\,du\\,dv$ 要求变换**局部可逆**（$J\\ne0$） | 极坐标在原点 $r=0$ 处 $J=0$ | 原点被压成一条射线——但 $\\{0\\}$ 是测度零集，积分值不受影响 | 能放宽：$J=0$ 允许出现在**测度零**的点上，不破坏公式 |\n| $\\|J\\|$ 是**面积/体积缩放因子**，换元必须乘回 | 单位圆盘面积：正确 $\\iint_{x^2+y^2\\le1}dxdy=\\int_0^{2\\pi}\\!\\!\\int_0^1 r\\,dr\\,d\\theta=\\pi=3.1416$【已核验:3.14159265359|pi】；忘乘 $r$ 得 $\\int_0^{2\\pi}\\int_0^1dr\\,d\\theta=2\\pi=6.2832$【已核验:6.28318530718|2*pi】 | 面积整整大出一倍 | 不能：忘 $r$ 是极坐标第一杀手 |\n| 球坐标 $J=r^2\\sin\\theta$ 要求 $\\theta\\in[0,\\pi]$ | 把 $\\theta$ 范围错当 $[0,2\\pi]$，$\\sin\\theta$ 变号会把体积算成 0（正负半程相消） | 体积凭空消失一半甚至全部 | 不能乱扩：主值范围 $r\\ge0$、$\\theta\\in[0,\\pi]$、$\\varphi\\in[0,2\\pi)$ 保证 $J\\ge0$ |\n| 交换积分次序需要 **Fubini–Tonelli 条件** | 条件收敛经典反例 $\\int_0^1\\!\\!\\int_0^1\\frac{x^2-y^2}{(x^2+y^2)^2}dy\\,dx=\\frac\\pi4=0.7854$【已核验:0.785398163397|pi/4】，交换后 $=-\\frac\\pi4$【已核验:-0.785398163397|-pi/4】 | 两个次序给出**不同**数值，任取一个都是错 | 非负被积函数（Tonelli）可免查交换；变号函数必须先验 $\\iint\\|f\\|<\\infty$ |\n| 换元后**积分区域同步改写** | 圆盘写成 $r\\in[0,1],\\theta\\in[0,2\\pi]$ 是对的；把 $\\theta$ 写成 $[0,\\pi]$ | 只扫半圆，少一半区域 | 区域描述与新变量一一对应，不可省 |\n\n总结：多重积分的坑集中在「**缩放因子**」（$J$）与「**交换合法性**」（Fubini 条件）两点；前者是算错，后者是原理性翻车（见 links AN01.3）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -61,7 +61,7 @@
         "line_start": 395,
         "line_end": 397
       },
-      "fill_hint": "逐字转写切片三条；「用一次推一次」是切片对球坐标 J 的原始态度。",
+      "fill_hint": "逐字转写原文三条；「用一次推一次」是原文对球坐标 J 的原始态度。",
       "content": "换元公式（多重积分的骨架）：\n$$\\iint f(x,y)\\,dx\\,dy=\\iint f\\big(x(u,v),y(u,v)\\big)\\,\\big|J\\big|\\,du\\,dv,\\qquad J=\\frac{\\partial(x,y)}{\\partial(u,v)}$$\n$J$ 是 Jacobian 行列式——与 TL06 的行列式是同一条（见 links TL06.1）。\n\n**两个必背特例（切片标注：用一次推一次）：**\n- 极坐标：$x=r\\cos\\theta,\\ y=r\\sin\\theta\\Rightarrow J=r$；\n- 球坐标：$x=r\\sin\\theta\\cos\\varphi,\\ y=r\\sin\\theta\\sin\\varphi,\\ z=r\\cos\\theta\\Rightarrow J=r^2\\sin\\theta$。\n\n成立条件：变换在积分区域内连续可微且（除测度零集外）$J\\ne0$；换元后**区域与被积函数都要同步改写**。TL08.1 的高斯积分 $\\iint e^{-(x^2+y^2)}dxdy$ 正是靠 $J=r$ 一步落地（见 links TL08.1）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -91,7 +91,7 @@
         "line_start": 395,
         "line_end": 397
       },
-      "fill_hint": "切片给结论 J=r、J=r^2sinθ；推导骨架用 TL06.1 行列式展开，与切片「与 TL06 的行列式是同一条」呼应。",
+      "fill_hint": "原文给结论 J=r、J=r^2sinθ；推导骨架用 TL06.1 行列式展开，与原文「与 TL06 的行列式是同一条」呼应。",
       "content": "**极坐标 $J=r$ 的两行推导：**\n$$J=\\det\\begin{pmatrix}\\frac{\\partial x}{\\partial r}&\\frac{\\partial x}{\\partial\\theta}\\\\\\frac{\\partial y}{\\partial r}&\\frac{\\partial y}{\\partial\\theta}\\end{pmatrix}=\\det\\begin{pmatrix}\\cos\\theta&-r\\sin\\theta\\\\\\sin\\theta&r\\cos\\theta\\end{pmatrix}=r\\cos^2\\theta+r\\sin^2\\theta=r$$\n关键一步是 $\\cos^2\\theta+\\sin^2\\theta=1$（links TL05.1）。\n\n**球坐标 $J=r^2\\sin\\theta$ 的推导：** 对\n$$\\begin{pmatrix}\\sin\\theta\\cos\\varphi&r\\cos\\theta\\cos\\varphi&-r\\sin\\theta\\sin\\varphi\\\\\\sin\\theta\\sin\\varphi&r\\cos\\theta\\sin\\varphi&r\\sin\\theta\\cos\\varphi\\\\\\cos\\theta&-r\\sin\\theta&0\\end{pmatrix}$$\n按第三行（$\\cos\\theta$、$-r\\sin\\theta$、0）展开成三个 2×2 行列式，合并三角平方和（links TL05.1）得 $J=r^2\\sin\\theta$。\n\n**取值约定：** $r\\ge0$、$\\theta\\in[0,\\pi]$、$\\varphi\\in[0,2\\pi)$，使 $\\sin\\theta\\ge0$，于是 $|J|=J$ 无需绝对值处理。\n\n**易错点：** ①把 $J$ 写成 $\\frac{\\partial(r,\\theta)}{\\partial(x,y)}$（反向了——公式要求的是 $\\frac{\\partial(x,y)}{\\partial(u,v)}$）；②三维漏乘一个 $r$（$r^2$ 的一个因子来自纬线周长 $2\\pi r\\sin\\theta$，见 intuition 词条）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -122,7 +122,7 @@
         "line_start": 395,
         "line_end": 396
       },
-      "fill_hint": "切片给公式；直觉词条解释 |J| 在几何上是什么，假设（变换光滑）与结论（乘 |J| 补偿）分开写。",
+      "fill_hint": "原文给公式；直觉词条解释 |J| 在几何上是什么，假设（变换光滑）与结论（乘 |J| 补偿）分开写。",
       "content": "**假设给了什么：** 换元 $(u,v)\\mapsto(x,y)$ 是一个光滑的变形网——把 $(u,v)$ 平面上的均匀方格网，铺到 $(x,y)$ 平面上变成大小不匀的曲边格。\n\n**结论为什么因此成立：** 积分的本质是「数格子」。格子换了地方、也换了大小，每一点的格子被拉伸了 $|J(u_0,v_0)|$ 倍——数格时必须**按当地倍数补偿**，这正是\n$$dx\\,dy=|J|\\,du\\,dv$$\n的几何含义：$|J|$ 是两种坐标格子之间的**汇率**。\n\n**两个必背汇率的几何直读：**\n- 极坐标格子是「小环片」：弧长 $\\approx r\\,\\Delta\\theta$，径向厚度 $\\Delta r$，面积 $\\approx r\\,\\Delta r\\,\\Delta\\theta$——离原点越远同角度的格子越大，汇率就是 $r$；\n- 球坐标格子是「小瓦片」：纬线方向长度 $\\approx r\\sin\\theta\\,\\Delta\\varphi$，经线方向 $\\approx r\\,\\Delta\\theta$，径向 $\\Delta r$，体积 $\\approx r^2\\sin\\theta\\,\\Delta r\\,\\Delta\\theta\\,\\Delta\\varphi$——两极处格子缩成零（$\\sin\\theta\\to0$），赤道处最肥。\n\n忘乘 $|J|$ 的代偿直觉：格子被拉伸了却按原价数，必然算错（单位圆盘面积差一倍，见 quantifiers 表）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -148,7 +148,7 @@
         "line_start": 398,
         "line_end": 398
       },
-      "fill_hint": "切片一句话点出 Fubini–Tonelli；本条给一个「交换救场」的完整算例（e^{x^2} 无初等原函数是 TL07.2 quantifiers 已出场的事实）。",
+      "fill_hint": "原文一句话点出 Fubini–Tonelli；本条给一个「交换救场」的完整算例（e^{x^2} 无初等原函数是 TL07.2 quantifiers 已出场的事实）。",
       "content": "切片的直觉：**先积谁后积谁，本质是问「同一堆质量按行数还是按列数」**——理论上应当相等，这正是 Fubini–Tonelli 定理（AN01 收敛定理表的成员，见 links AN01.3）。\n\n**交换救场的完整算例：** $I=\\int_0^1\\!\\!\\int_y^1 e^{x^2}\\,dx\\,dy$。内层 $\\int e^{x^2}dx$ 没有初等原函数（links TL07.2 的凑微分条件不满足）——死局。画出区域 $\\{0\\le y\\le x\\le1\\}$ 交换次序：\n$$I=\\int_0^1\\!\\!\\int_0^x e^{x^2}\\,dy\\,dx=\\int_0^1 x\\,e^{x^2}\\,dx=\\frac{e-1}{2}=0.8591$$ 【已核验:0.85914091423|(exp(1)-1)/2】 内层对 $y$ 积分把 $e^{x^2}$ 当常数，白得一个 $x$，凑微分 $\\frac12(e^{x^2})'$ 恰好闭合。\n\n**合法性检查（这条算例免费通过）：** 被积函数 $e^{x^2}\\ge0$，Tonelli 定理直接允许交换、连绝对可积都不用查。**变号函数没有这个豁免**：条件收敛的反例里两个次序分别给出 $\\frac\\pi4$ 与 $-\\frac\\pi4$【已核验:0.785398163397|pi/4】【已核验:-0.785398163397|-pi/4】（见 quantifiers 表），先验 $\\iint|f|<\\infty$ 才许交换。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -206,7 +206,7 @@
         "line_start": 395,
         "line_end": 398
       },
-      "fill_hint": "切片无应用；links 给消费方。",
+      "fill_hint": "原文无应用；links 给消费方。",
       "content": "- **TL08.1（高斯积分）：** $\\iint e^{-(x^2+y^2)}dxdy\\xrightarrow{\\text{极坐标}}\\int_0^{2\\pi}\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta$——$J=r$ 是整个平方技巧能落地的原因。\n- **CG05.1（球谐函数）：** 单位球面上的归一化 $\\int|Y_l^m|^2\\,d\\Omega=1$，面积元 $\\sin\\theta\\,d\\theta\\,d\\varphi$ 正是球坐标 $J$ 去掉 $r^2$ 的版本。\n- **CG04.1（蒙特卡洛）：** 径向衰减的密度采样（如高斯）用极坐标分解时，$r$ 权重直接进入重要性分布的设计。\n- **PR03.1（多维分布）：** $E[h(X,Y)]=\\iint h\\,p\\,dxdy$ 的计算里换元（极坐标处理径向密度）是常规动作。\n- **CG09.1（守恒律）：** 柱/球几何里的质量、动量守恒体积分一律按相应 $J$ 改写。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",

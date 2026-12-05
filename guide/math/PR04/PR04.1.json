@@ -26,7 +26,7 @@
   "connect": "布朗运动把这套语言搬到连续时间：增量独立且零均值，于是当前值就是下一时刻的条件期望，鞅成为随机过程的基准（PR05.1）。往下鞅论的两个定理是收敛判据的来源，大数定律的轨道级版本与随机过程的极限分析都在这里取用（PR06.5、PR10.3）。",
   "source": {
     "unit": "json/PR04/PR04.1.json",
-    "unitSha": "deb88512f70e",
+    "unitSha": "ce81d4f3f93e",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

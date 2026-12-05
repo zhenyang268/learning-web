@@ -26,7 +26,7 @@
   "connect": "经典层面的这批关系，正是角动量单元那组对易关系的原型（AG16.1）；对称被破坏后守恒量如何缩水，在凝聚态单元有对照（AG16.8）。方程篇里，同一套对称为常微分方程给出降阶与守恒量（AG16.9）。",
   "source": {
     "unit": "json/AG16/AG16.11.json",
-    "unitSha": "f237b16672ce",
+    "unitSha": "44ac531e0009",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

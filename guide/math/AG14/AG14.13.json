@@ -26,7 +26,7 @@
   "connect": "往后，两对自旋标签直接给出旋量的分量数与场分类，相对论性渲染与粒子模拟都在那里用到（AG16.7）。同一套复合技巧在紧的情形下化成两份三维修旋转代数的和，拓扑差别留在群层面（AG14.12）。",
   "source": {
     "unit": "json/AG14/AG14.13.json",
-    "unitSha": "d62fe900e39c",
+    "unitSha": "71c9ab77d5e3",
     "note": "notebook/math/lie1.tex",
     "noteSha": "a312906cc05d"
   },

@@ -26,7 +26,7 @@
   "connect": "往后一步是把核摸去像写成 $H_k$，秩给出 Betti 数与 Euler 特征，闭曲面上的离散 Gauss--Bonnet 就在那里对接（AG10.2）。同调与同伦比对的账记在 AG10.3，连续一侧的对应物是微分形式的 $d^2=0$（AG11.1）。",
   "source": {
     "unit": "json/AG10/AG10.1.json",
-    "unitSha": "c7132f7ffaf0",
+    "unitSha": "a512b727c623",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

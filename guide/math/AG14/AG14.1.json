@@ -26,7 +26,7 @@
   "connect": "往下，单位元处的切空间配上由乘法展开得到的括号，就是李代数，Jacobi 恒等式由结合律逼出（AG14.8）。指数映射把它接回群，光滑性由级数收敛保证（AG14.10），姿态更新与刚体运动直接落在那里（AG16.15）。",
   "source": {
     "unit": "json/AG14/AG14.1.json",
-    "unitSha": "76c8305ec549",
+    "unitSha": "fdf538b41484",
     "note": "notebook/math/lie1.tex",
     "noteSha": "a312906cc05d"
   },

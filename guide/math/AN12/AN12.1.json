@@ -26,7 +26,7 @@
   "connect": "往前整条线依次是全纯与共形（AN09.1）、延拓与多值（AN10.1）、二维流场的接口（AN11.1）。往下极点与指数型解的对应在此收口（AN08.3），解析延拓那一侧的合法性则由唯一性保证（AN10.1），取系数的老办法仍在给幅度（AN08.2）。",
   "source": {
     "unit": "json/AN12/AN12.1.json",
-    "unitSha": "54cdaae86fc2",
+    "unitSha": "ea8f8aaeffe9",
     "note": "notebook/math/R_complex.tex",
     "noteSha": "e5a5263cec60"
   },

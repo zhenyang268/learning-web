@@ -26,7 +26,7 @@
   "connect": "曲率与拓扑同源：同一个场强配上对偶是动力学，不配对偶就是特征类（AG15.11），瞬子的拓扑荷也在那里定型（AG15.10）。括号项的非线性由结构常数带来（AG14.9），协变导数的伴随规则见（AG14.16）。无质量与纵向极化的进出由 Higgs 机制处理（AG16.5）。",
   "source": {
     "unit": "json/AG16/AG16.6.json",
-    "unitSha": "680a03a9de3c",
+    "unitSha": "e0bd49215335",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

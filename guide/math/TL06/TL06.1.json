@@ -3,7 +3,7 @@
   "code": "TL06.1",
   "site": "math",
   "scope": "unit",
-  "lead": "行列式是面积与体积的伸缩率，只是被写成了一张便于手算的代数式。",
+  "lead": "为什么行列式能当面积用？判据：换坐标后伸缩率不变，正负号只记定向。",
   "why": [
     {
       "h": "为什么手算规则到不了高阶",
@@ -26,7 +26,7 @@
   "connect": "往前，配方与消元的代数手法在 TL02.2 出现过。往后，可逆与主元在消元那一节接着讲（TL06.2），特征值与主方向伸缩率是同一读法的细化（TL06.3）。度量的那一路在 AN01.4 有独立处理。",
   "source": {
     "unit": "json/TL06/TL06.1.json",
-    "unitSha": "065a9a2e41fb",
+    "unitSha": "415d54f247f9",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

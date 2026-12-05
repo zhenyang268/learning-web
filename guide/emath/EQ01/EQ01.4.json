@@ -22,7 +22,7 @@
   "connect": "换自变量这一手在 EQ01.6 换个用法，把自变量取成对数，幂系数方程随之变成常系数；这里的对称性说法在 EQ02.4 变成系统的降阶入口。缺变量即存在平移对称，这条线索一路通到第二章的对称分析，与 EQ01.5 的常系数解法是两条并行的路。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.4.json",
-    "unitSha": "2e0424af7756",
+    "unitSha": "e0eddfeccc63",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

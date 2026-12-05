@@ -26,7 +26,7 @@
   "connect": "这些量的第一处落点是 CG02.1 的渲染方程，未知量与被积量都写在辐射度上；角向展开成系数后的预积分见 CG05.1。采样与噪声整形那一层的对照在 CG06.1。",
   "source": {
     "unit": "emath/json/CG07/CG07.1.json",
-    "unitSha": "efcea8ac0466",
+    "unitSha": "dab31241a123",
     "note": "notebook/math/H_cg.tex",
     "noteSha": "529e5ab57f95"
   },

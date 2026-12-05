@@ -22,7 +22,7 @@
   "connect": "往后接量子力学：把主函数换成一个复相位，取作用量远大于普朗克常数的极限，薛定谔方程退化为这一章的非线性方程（PH15.1）。另一路是路径积分，作用量重新作为相位出现（PH17.1）。相空间结构与守恒量的来源在 PH03.1。",
   "source": {
     "unit": "json/PH04/PH04.1.json",
-    "unitSha": "b2ddc9419927",
+    "unitSha": "3549ac0ddf69",
     "note": "notebook/math/D_classic.tex",
     "noteSha": "6d505194aaa1"
   },

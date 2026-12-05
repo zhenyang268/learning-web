@@ -22,7 +22,7 @@
   "connect": "把常数换成待定函数的做法在 EQ01.8 推到任意阶，二阶情形需要两个齐次解做底。齐次部分单独成题就是 EQ01.5 的常系数特征方程，再往下的稳定性只看根的实部，在 EQ01.11。这条套路移植到二阶方程时还常与 EQ01.7 的待定系数法并用。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.3.json",
-    "unitSha": "3cb0bcbfecd2",
+    "unitSha": "623952118748",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

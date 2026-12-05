@@ -26,7 +26,7 @@
   "connect": "支撑旋转那一半的是四元数与大圆插值（AG16.13、AG16.14）；把六个切空间坐标真正用起来，需要位姿的李代数与指数映射（AG16.16）。表示之间的分工在旋转表示单元已经铺开（AG16.12）。",
   "source": {
     "unit": "json/AG16/AG16.15.json",
-    "unitSha": "7b3d88c8983b",
+    "unitSha": "a7335140fea5",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

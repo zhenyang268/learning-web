@@ -26,7 +26,7 @@
   "connect": "往后需要看清每一块的骨架，于是引入根与 Dynkin 图，把代数换成组合数据（AG15.4、AG15.5）。例外代数与经典系列都靠这张图读出维度（AG15.2、AG15.3），表示的最高权也直接标在图上（AG15.6）。",
   "source": {
     "unit": "json/AG15/AG15.1.json",
-    "unitSha": "2231f671b990",
+    "unitSha": "71ebc5ee3345",
     "note": "notebook/math/lie2.tex",
     "noteSha": "af4d9fe82efb"
   },

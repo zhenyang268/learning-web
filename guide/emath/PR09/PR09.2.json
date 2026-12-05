@@ -3,7 +3,7 @@
   "code": "PR09.2",
   "site": "emath",
   "scope": "unit",
-  "lead": "六项减方差技术治的是六种不同的病，共同点只是都在改同一个方差常数。",
+  "lead": "为什么减方差的六项技术会各自翻车？判据：先看密度尾部、再看函数结构，最后查有没有引入偏差。",
   "why": [
     {
       "h": "为什么密度贴近形状最省",
@@ -26,7 +26,7 @@
   "connect": "它的记分板是 PR09.1 给的那条方差公式，每一项技术都在挪动式中某一块。落地场合在 CG03.1 的直接光照与 CG04.1 的噪声预算，CG06.1 的低差异序列则把速率往前推一步但受维数限制。",
   "source": {
     "unit": "emath/json/PR09/PR09.2.json",
-    "unitSha": "df8b78fb7dee",
+    "unitSha": "a1659cc3bff6",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

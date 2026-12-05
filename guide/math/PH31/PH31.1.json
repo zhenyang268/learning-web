@@ -22,7 +22,7 @@
   "connect": "往上是规范原理给出的场强与协变导数（PH08.1），权重函数的行列式本身来自线性代数的行列式定义（TL06.1）。往下，光子传播子在这里才被定义清楚，QED 的顶点与规则接得住（PH27.1、PH26.1）；重复计数的消除也是重整化算圈图的前提（PH30.1）。",
   "source": {
     "unit": "json/PH31/PH31.1.json",
-    "unitSha": "f798a9a56690",
+    "unitSha": "2f62bfc07d36",
     "note": "notebook/math/L_Feyman.tex",
     "noteSha": "f85248ddefe1"
   },

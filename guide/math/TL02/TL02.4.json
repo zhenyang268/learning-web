@@ -22,7 +22,7 @@
   "connect": "往前，把分母彻底拆成线性与不可约二次因子是 TL02.3 的活；二次块的内部处理走配方，见 TL02.2。往后，这一拆是有理函数积分的标准一刀（TL07.2），也是逆变换把极点摊成模态的工序（AN06.4）：每拆出一块，就对应一个指数型模态或一条衰减通道。",
   "source": {
     "unit": "json/TL02/TL02.4.json",
-    "unitSha": "06702858567a",
+    "unitSha": "b4dcd6bbbc3d",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

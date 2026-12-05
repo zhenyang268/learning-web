@@ -26,7 +26,7 @@
   "connect": "往前广义动量是拉格朗日形式的产出（PH01.1），守恒量那一步也从对称性来（PH02.1）。再往后括号换成对易子，就接上了量子化（PH15.1）。",
   "source": {
     "unit": "json/PH03/PH03.1.json",
-    "unitSha": "e8c92cf1feae",
+    "unitSha": "1107b4f12efe",
     "note": "notebook/math/D_classic.tex",
     "noteSha": "6d505194aaa1"
   },

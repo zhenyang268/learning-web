@@ -22,7 +22,7 @@
   "connect": "往前它是布朗运动四条性质的升级版，那些性质在随机过程一节里只是例子（PR05.1）。往后积分与引理的全部修正项都由本单元供给（PR10.2）；连续时间鞅的构造更是直接借这一套增量性质（PR04.1）。",
   "source": {
     "unit": "json/PR10/PR10.1.json",
-    "unitSha": "0a4bf9d418fe",
+    "unitSha": "0e77a8c820a9",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

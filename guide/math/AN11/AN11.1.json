@@ -26,7 +26,7 @@
   "connect": "往前的 C-R 方程与共形映射给出这一章的两个来源：导数不为零处的角度保持（AN09.1），以及绕洞走一圈值会变的多值现象（AN10.1）。往下极点与指数的对应关系在这里继续用（AN12.1），反演那一侧的分母零点也来自同一批工具（AN08.3）。",
   "source": {
     "unit": "json/AN11/AN11.1.json",
-    "unitSha": "74a1ded1999f",
+    "unitSha": "2d57bac89bfd",
     "note": "notebook/math/R_complex.tex",
     "noteSha": "e5a5263cec60"
   },

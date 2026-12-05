@@ -22,7 +22,7 @@
   "connect": "往前接 TL02.1 的正向展开，因式分解是它反着走；TL02.2 的配方给出顶点与判别式，那是另一种读系数的办法。往后 TL06.3 的特征多项式沿用的是同一套比较系数的写法，根与迹、行列式的关系也由此而来。",
   "source": {
     "unit": "json/TL02/TL02.3.json",
-    "unitSha": "12ea77557730",
+    "unitSha": "596b13175dff",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

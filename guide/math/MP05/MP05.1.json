@@ -26,7 +26,7 @@
   "connect": "往前是态与自伴算子（PH13.1、PH14.1），对易关系还能回看经典括号的对应（MP04.1）。往后是演化与酉性（PH15.1）、角动量与自旋（PH16.1），以及把演化改写成路径和的传播子（PH19.1）。同一条不等式在光学里以衍射极限现身。",
   "source": {
     "unit": "json/MP05/MP05.1.json",
-    "unitSha": "cd83447330fa",
+    "unitSha": "2dfb2369a302",
     "note": "notebook/math/partN.tex",
     "noteSha": "9782f4d884bc"
   },

@@ -22,7 +22,7 @@
   "connect": "重根现象在别的语言里有同样的外观：Laplace 一侧见 EQ03.4 的极点重数，矩阵一侧正是有限维的若尔当形，指数展开回到 EQ03.6；递推里出现重根时，生成函数的处理在 EQ03.10 收尾。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.9.json",
-    "unitSha": "bd24da90f477",
+    "unitSha": "177b6cb85e50",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

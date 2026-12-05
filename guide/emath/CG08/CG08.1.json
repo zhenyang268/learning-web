@@ -3,7 +3,7 @@
   "code": "CG08.1",
   "site": "emath",
   "scope": "unit",
-  "lead": "流体模拟可跑的一步，是把不可压约束从物理条件改写成一次压力泊松解。",
+  "lead": "为什么不可压约束不能当成事后修正？判据：先把已知项算尽，再把无散当成一个方程解出来。",
   "why": [
     {
       "h": "为什么必须拆成三步",
@@ -26,7 +26,7 @@
   "connect": "约束的物理出处是质量守恒，见 CG09.1，本构在 CG10.1；对流与扩散谁主导由 CG11.1 的雷诺数决定。离散层如何真正保持守恒，接 CG17.1 与 CG12.1 的涡量视角。",
   "source": {
     "unit": "emath/json/CG08/CG08.1.json",
-    "unitSha": "95deae7e55a0",
+    "unitSha": "180107df5e5c",
     "note": "notebook/math/H_cg.tex",
     "noteSha": "529e5ab57f95"
   },

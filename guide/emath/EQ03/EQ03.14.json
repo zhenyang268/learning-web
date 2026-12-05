@@ -22,7 +22,7 @@
   "connect": "一维到多维换了什么，对照 EQ03.1 里局部与全局的区分；核变奇异之后的构造见 EQ03.13。积分形式的重新表述在 EQ03.15，数值一侧的分岔则要看 EQ04.3 的选择。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.14.json",
-    "unitSha": "aef27545d9c9",
+    "unitSha": "664a2bcda4f1",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

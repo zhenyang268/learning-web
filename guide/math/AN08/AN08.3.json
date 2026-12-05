@@ -26,7 +26,7 @@
   "connect": "往前每个内部奇点都要用按阶数分好的公式取系数（AN08.2），再乘以对应的环路因子。往下变换那一侧的反演公式就是同一套闭合加取系数的做法，极点对着指数型解（AN12.1）；数零点与极点个数的工具也出自同一处。",
   "source": {
     "unit": "json/AN08/AN08.3.json",
-    "unitSha": "23cf810662ce",
+    "unitSha": "5c6fa2f92308",
     "note": "notebook/math/R_complex.tex",
     "noteSha": "e5a5263cec60"
   },

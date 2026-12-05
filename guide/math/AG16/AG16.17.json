@@ -22,7 +22,7 @@
   "connect": "下一步是把这条块状结构换成算力：截断到低阶后系数只有九个，光照与传输都能压进九个数字（AG16.18）；阶数标签本身来自旋转群的不可约表示，其代数来源在前一章（AG16.1）。球面之外，离散网格上同样的「不混合」会变成顶点角亏损（AG16.21）。",
   "source": {
     "unit": "json/AG16/AG16.17.json",
-    "unitSha": "2f896ffeef52",
+    "unitSha": "00a00ae3cf4b",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

@@ -167,7 +167,7 @@
         "line_start": 6,
         "line_end": 9
       },
-      "fill_hint": "以切片微分形式为准转写，补各符号量纲与积分形式来源；不可压缩退化只点到为止（推导归 matderiv.proof），激波 caveat 归 CG15.1",
+      "fill_hint": "以原文微分形式为准转写，补各符号量纲与积分形式来源；不可压缩退化只点到为止（推导归 matderiv.proof），激波 caveat 归 CG15.1",
       "content": "一句话：流体中没有任何一点会凭空产生或消灭质量——把这句话按「固定空间体积」逐点写下来，就是\n$$\\frac{\\partial \\rho}{\\partial t} + \\nabla \\cdot (\\rho \\mathbf{u}) = 0.$$\n\n逐符号拆解：\n- $\\rho(\\mathbf{x},t)$：密度（单位体积的质量）；\n- $\\mathbf{u}(\\mathbf{x},t)$：速度场；\n- $\\rho\\mathbf{u}$：质量通量（mass flux）——单位时间流过垂直于 $\\mathbf{u}$ 的单位面积的质量；\n- $\\nabla\\cdot(\\rho\\mathbf{u})$：该通量的散度 = 该点「净流出率」，大于 0 表示质量净漏走。\n\n读法：固定一点，密度的时间下降率（$\\partial_t\\rho<0$）恰好等于质量从这里净流走的速率（$\\nabla\\cdot(\\rho\\mathbf{u})>0$）。右端为 0 就是「无源」假设：没有化学反应、喷注或相变在局部制造质量。\n\n两个常用变形：\n1. 积分形式（对任意固定控制体 $V$）：$\\dfrac{d}{dt}\\int_V \\rho\\,dV = -\\oint_{\\partial V} \\rho\\mathbf{u}\\cdot\\mathbf{n}\\,dA$，即「体内质量变化 = 从边界净流入」。它不需要 $\\rho$ 可微，激波处仍成立（见 CG15.1）；\n2. 不可压缩（$\\nabla\\cdot\\mathbf{u}=0$）时化为随体密度守恒 $D\\rho/Dt = 0$（推导见 matderiv.proof）。\n\n谁是谁的基础：这是 I 篇一切方程的模板——「守恒量的密度 + 通量的散度 = 源」。动量守恒（见 momentum.statement）只是把标量 $\\rho$ 换成矢量动量 $\\rho\\mathbf{u}$；数值上直接离散这个积分形式的就是有限体积法（见 CG17.1）。",
       "links": [
         "CG15.1",
@@ -307,8 +307,8 @@
         "line_start": 16,
         "line_end": 19
       },
-      "fill_hint": "以切片定义为准；强调矢量情形对流项写作 (u·∇)a；三条主用法各给一句并指向 proof / local-vs-follow",
-      "content": "定义（切片原文）：对随流场 $\\mathbf{u}$ 运动的物质团，\n$$\\frac{D}{Dt} = \\frac{\\partial}{\\partial t} + \\mathbf{u} \\cdot \\nabla.$$\n\n作用在标量 $\\phi$ 上：$\\dfrac{D\\phi}{Dt} = \\partial_t\\phi + \\mathbf{u}\\cdot\\nabla\\phi$。作用在矢量 $\\mathbf{a}$ 上：$\\dfrac{D\\mathbf{a}}{Dt} = \\partial_t\\mathbf{a} + (\\mathbf{u}\\cdot\\nabla)\\mathbf{a}$——对流项是先构成标量算子 $\\mathbf{u}\\cdot\\nabla = \\sum_i u_i\\partial_i$、再作用于 $\\mathbf{a}$ 的每个分量，书写顺序有实质后果，不能随意挪括号。\n\n它度量什么：**跟着流体团一起运动时**看到的 $\\phi$ 变化率；与之相对，$\\partial_t\\phi$ 是站在固定点看到的读数。两者的混淆是最经典误用（完整反例见 matderiv.local-vs-follow）。\n\n三条主用法：\n1. 动量方程的非守恒形式 $\\rho\\dfrac{D\\mathbf{u}}{Dt} = \\nabla\\cdot\\boldsymbol{\\sigma}+\\rho\\mathbf{g}$——这才是字面的 $F=ma$，$D\\mathbf{u}/Dt$ 正是流体团的加速度；\n2. 连续性方程变形：$\\partial_t\\rho + \\nabla\\cdot(\\rho\\mathbf{u})=0 \\iff \\dfrac{D\\rho}{Dt} = -\\rho\\,\\nabla\\cdot\\mathbf{u}$（推导见 matderiv.proof）；\n3. 不可压缩（$\\nabla\\cdot\\mathbf{u}=0$）时 $D\\rho/Dt = 0$：密度斑被流场搬运而每个质点密度不变。\n\n依赖说明：物质导数本身只是沿轨迹求全导数的链式法则（见 matderiv.proof），不需要任何物理假设；全部物理内容都在它被代入的方程里。",
+      "fill_hint": "以原文定义为准；强调矢量情形对流项写作 (u·∇)a；三条主用法各给一句并指向 proof / local-vs-follow",
+      "content": "定义：对随流场 $\\mathbf{u}$ 运动的物质团，\n$$\\frac{D}{Dt} = \\frac{\\partial}{\\partial t} + \\mathbf{u} \\cdot \\nabla.$$\n\n作用在标量 $\\phi$ 上：$\\dfrac{D\\phi}{Dt} = \\partial_t\\phi + \\mathbf{u}\\cdot\\nabla\\phi$。作用在矢量 $\\mathbf{a}$ 上：$\\dfrac{D\\mathbf{a}}{Dt} = \\partial_t\\mathbf{a} + (\\mathbf{u}\\cdot\\nabla)\\mathbf{a}$——对流项是先构成标量算子 $\\mathbf{u}\\cdot\\nabla = \\sum_i u_i\\partial_i$、再作用于 $\\mathbf{a}$ 的每个分量，书写顺序有实质后果，不能随意挪括号。\n\n它度量什么：**跟着流体团一起运动时**看到的 $\\phi$ 变化率；与之相对，$\\partial_t\\phi$ 是站在固定点看到的读数。两者的混淆是最经典误用（完整反例见 matderiv.local-vs-follow）。\n\n三条主用法：\n1. 动量方程的非守恒形式 $\\rho\\dfrac{D\\mathbf{u}}{Dt} = \\nabla\\cdot\\boldsymbol{\\sigma}+\\rho\\mathbf{g}$——这才是字面的 $F=ma$，$D\\mathbf{u}/Dt$ 正是流体团的加速度；\n2. 连续性方程变形：$\\partial_t\\rho + \\nabla\\cdot(\\rho\\mathbf{u})=0 \\iff \\dfrac{D\\rho}{Dt} = -\\rho\\,\\nabla\\cdot\\mathbf{u}$（推导见 matderiv.proof）；\n3. 不可压缩（$\\nabla\\cdot\\mathbf{u}=0$）时 $D\\rho/Dt = 0$：密度斑被流场搬运而每个质点密度不变。\n\n依赖说明：物质导数本身只是沿轨迹求全导数的链式法则（见 matderiv.proof），不需要任何物理假设；全部物理内容都在它被代入的方程里。",
       "status": "drafted",
       "generated_by": {
         "model": "glm-5.3-flashx",

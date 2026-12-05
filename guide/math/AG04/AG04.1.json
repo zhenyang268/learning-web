@@ -22,7 +22,7 @@
   "connect": "往下，连续映射保持的两条性质分别展开：紧性成为取出收敛子列的依据（AG06.1），连通性给出介值定理，并与道路连通区分开（AG07.1）。再往后，想造新空间就得反过来要求投影连续，那是最细的一族开集（AG08.1）。",
   "source": {
     "unit": "json/AG04/AG04.1.json",
-    "unitSha": "975b6a029c09",
+    "unitSha": "0b0199844346",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

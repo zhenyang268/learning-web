@@ -22,7 +22,7 @@
   "connect": "这是 EQ01.12 正交框架在圆柱几何里的具体形态，指数从 EQ01.14 的指标方程来。球坐标下的对应物是 EQ01.16，两者的统一说法见 EQ01.17。分离变量里真正用到解族的场合在 EQ02.10；工程实现落在 CG05.1。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.15.json",
-    "unitSha": "af56c74f56e2",
+    "unitSha": "f0e2b26f0245",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

@@ -120,7 +120,7 @@
         "line_start": 251,
         "line_end": 257
       },
-      "fill_hint": "切片动机句+定义式照抄；「采样机」读法与函数嵌入各一段；导数一致性指向 distribution-derivative.statement",
+      "fill_hint": "原文动机句+定义式照抄；「采样机」读法与函数嵌入各一段；导数一致性指向 distribution-derivative.statement",
       "content": "**定义**：分布是测试函数空间 $\\mathcal D=C_c^\\infty$（紧支光滑函数）上的连续线性泛函：$T$ 吃一个测试函数 $\\varphi$，吐出一个数 $\\langle T,\\varphi\\rangle$，对 $\\varphi$ 线性且连续。\n\n切片的动机：狄拉克 δ 函数不是普通函数，但在物理中无处不在（点电荷、点光源、瞬时脉冲）。分布理论给这类对象合法身份——**不问 T 本身是什么，只问它对测试函数做什么**：\n\n$$\\langle\\delta,\\varphi\\rangle=\\varphi(0)$$\n\nδ 是一台「采样机」：喂它任何测试函数，它报出该函数在原点的值。\n\n同时，所有常规函数原封不动地搬进来：$f\\in L^1_{\\text{loc}}$ 对应分布 $\\varphi\\mapsto\\int f\\varphi\\,dx$。这个嵌入保持加法、数乘，也保持求导（分部积分把 $f'$ 转移给 $\\varphi'$ 后与经典导数一致）——所以分布理论是函数理论的**保守扩张**：旧居民全部留下，还接收了 δ、δ'、p.v.1/x 这些新居民（切片的关键分布清单）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -241,7 +241,7 @@
         "line_start": 264,
         "line_end": 265
       },
-      "fill_hint": "切片 CG 句展开：点光源/镜面 BRDF 各给一句机制；links 指向 CG02.1/CG07.1 与 AN04.2/TL09.1",
+      "fill_hint": "原文 CG 句展开：点光源/镜面 BRDF 各给一句机制；links 指向 CG02.1/CG07.1 与 AN04.2/TL09.1",
       "content": "切片的 CG 落点：「点光源的辐射度用 δ 函数建模，BRDF 中的镜面反射分量包含 δ 函数。」机制：\n\n- **点光源**：几何上是一个点，能量密度却有限——辐射亮度 $L$ 集中在一个零测集上，函数世界装不下，分布世界一行写完：$\\langle L,\\varphi\\rangle=$ 光源总功率 $\\times\\varphi$(光源位置)。\n- **镜面 BRDF**：完美镜面把入射方向 $\\omega_i$ 的光全部反射到镜面反射方向 $\\omega_r$——反射分布是方向空间上的 δ：$f_r\\propto\\delta(\\omega_r-\\text{mirror}(\\omega_i))$。渲染器里的「专门处理镜面光路」本质就是在给 δ 分量做解析特判（CG02.1、CG07.1）。\n- **数学侧的下游**：AN04.2 弱导数 =「分布导数恰好还是函数」的特例；AN04.5 弱解存在性在 $L^2$ 世界工作，但更一般的框架（右端项 $f$ 含 δ，如点源 Poisson 方程）必须回到分布。分部积分（TL09.1）是两个世界共用的那把搬运工具。",
       "links": [
         "CG02.1",

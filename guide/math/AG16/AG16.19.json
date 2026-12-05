@@ -22,7 +22,7 @@
   "connect": "通道的阶数标签来自球谐那一套表示（AG16.17），球面上卷积的对角化则是卷积层的原型（AG16.18）。坐标与姿态上的同类构造在刚体变换与四元数处已备好（AG16.16、AG16.13）。下一单元把对称性的要求从紧群换到曲面上（AG16.20）。",
   "source": {
     "unit": "json/AG16/AG16.19.json",
-    "unitSha": "226d8ee7be27",
+    "unitSha": "6bcec8029b7a",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

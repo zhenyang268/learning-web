@@ -26,7 +26,7 @@
   "connect": "往前，内积与投影的算法含义来自二次型的对称处理（TL06.3），配方的逐项消去在这里换了形式。往后，系数过滤与整圈正交的安排在 TL05.3 已经铺好，无穷维的版本才是解析一侧的落点（AN10.1）。",
   "source": {
     "unit": "json/TL06/TL06.4.json",
-    "unitSha": "4be8642c3bc4",
+    "unitSha": "92ea90cda6d4",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

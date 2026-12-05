@@ -22,7 +22,7 @@
   "connect": "向前是 EQ03.2 的级数形式与 EQ03.5 的移位矩阵，往后指数因子在 EQ03.7 用来逐行解递推，在 EQ03.9 借幂零块被算成有限和；数值一侧的落地见 EQ04.2，指数积分器直接取自这里。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.6.json",
-    "unitSha": "92dc629ac84e",
+    "unitSha": "b1738ef1a7e5",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

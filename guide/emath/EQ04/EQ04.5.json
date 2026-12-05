@@ -22,7 +22,7 @@
   "connect": "对流项这样处理之后，压力投影与不可压流体会在 EQ04.7 接上；推动力那一步的显式稳定限制见 EQ04.1，放大因子的分析框架来自 EQ04.2；特征线本身则回到 EQ02.11 的几何读法。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.5.json",
-    "unitSha": "5a7e8e3ff70e",
+    "unitSha": "89434390a9a9",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

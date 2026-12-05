@@ -22,7 +22,7 @@
   "connect": "它与 EQ01.15 是同一角色的两种几何：一个在圆柱上，一个在球面上。两者的共同来历由 EQ01.14 的指标方程给出，统一描述见 EQ01.17，正交性的普遍证明在 EQ01.12。球面上真正用到的一步在 CG05.1。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.16.json",
-    "unitSha": "ecdcdc496d52",
+    "unitSha": "a55e71c79848",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

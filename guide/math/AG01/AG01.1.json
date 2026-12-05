@@ -26,7 +26,7 @@
   "connect": "动手三件：算一次 AB 与 BA、给一个动作找逆、把奇数丢进加法试封闭。入口两条：从动作进，拿旋转与置换试复合；从公理进，先查四条再看谁满足。往下接李群与表示论（AG01.2、AG01.3）。",
   "source": {
     "unit": "json/AG01/AG01.1.json",
-    "unitSha": "033eab302879",
+    "unitSha": "7deac0c4cf97",
     "note": "notebook/math/B_algebra.tex",
     "noteSha": "3327710a3e0c"
   },

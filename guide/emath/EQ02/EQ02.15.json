@@ -22,7 +22,7 @@
   "connect": "上接三型判型（EQ02.5）与 Laplace 方程的极值原理（EQ02.8）；能量极小这一条与 Green 函数互为对偶（EQ02.14）。再往后 Sobolev 空间的完备性给强制常数提供地基（AN04.3），有限元把它离散成矩阵求解（EQ04.3）。",
   "source": {
     "unit": "emath/json/EQ02/EQ02.15.json",
-    "unitSha": "cb107f9e22cb",
+    "unitSha": "dc4ef4e7f92f",
     "note": "notebook/math/ode2.tex",
     "noteSha": "b71c71b169ad"
   },

@@ -26,7 +26,7 @@
   "connect": "与 EQ04.3 共用同一个投影框架，差别只在支撑是全局还是局部。EQ03.12 给出球面与柱面上的对应基，改从 EQ04.1 的网格尺度看，过冲与棋盘模式是同一类常见失明。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.4.json",
-    "unitSha": "aabda443c494",
+    "unitSha": "1adf210e4582",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

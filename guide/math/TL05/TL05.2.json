@@ -22,7 +22,7 @@
   "connect": "往前，和角公式在这里合成为一次复数乘法（TL05.1）。往后，单位根给出的频率骨架支撑三角正交性（TL05.3），级数展开的解析路线在 TL07.1 重排。更远的谱与保角，则分别在 TL06.3 与 AN09.1 各讲一层。",
   "source": {
     "unit": "json/TL05/TL05.2.json",
-    "unitSha": "18ac2c2790ad",
+    "unitSha": "e11669f39e82",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

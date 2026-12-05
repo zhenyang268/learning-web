@@ -22,7 +22,7 @@
   "connect": "与 NM02.2 的对比是精度换灵活：那边局部基、稀疏矩阵、任意几何，这边全局基、稠密矩阵、只认规则或周期区域。非周期区间改用 NM04.2 的多项式与节点分布，",
   "source": {
     "unit": "emath/json/NM02/NM02.3.json",
-    "unitSha": "0cb9aacecbf9",
+    "unitSha": "ee7351c1064a",
     "note": "notebook/math/G_numeric.tex",
     "noteSha": "63e2fa138564"
   },

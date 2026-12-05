@@ -26,7 +26,7 @@
   "connect": "往下走，Euler 特征把三个 Betti 数压成一个交替和，并与剖分的顶点减边加面相互印证（AG10.3）；绕洞的圈与绕洞变化的函数在通量积分上配对，上同调的维数因此与这里的 Betti 数相同（AG11.1）。更远处，圈与边界的差别在基本群那里变成同伦类（AG09.1）。",
   "source": {
     "unit": "json/AG10/AG10.2.json",
-    "unitSha": "4a4f6ae188e8",
+    "unitSha": "ebda042860b6",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

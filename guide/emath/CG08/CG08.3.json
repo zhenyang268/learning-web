@@ -3,7 +3,7 @@
   "code": "CG08.3",
   "site": "emath",
   "scope": "unit",
-  "lead": "布料模拟的两条路线，一条拿步长换稳定性，另一条拿迭代次数换约束满足。",
+  "lead": "为什么布料模拟的两条路线都要付代价？判据：一条怕刚度太高，一条怕迭代太少。",
   "why": [
     {
       "h": "为什么弹簧解法会炸",
@@ -25,7 +25,7 @@
   "connect": "约束弹簧的精确解原型是 EQ01.5 的阻尼振子；显式与保结构格式的稳定域对比见 NM01.2。软体与刚体的力矩接口在 CG08.2，与流体双向耦合的边界在 CG08.1。",
   "source": {
     "unit": "emath/json/CG08/CG08.3.json",
-    "unitSha": "95bd4126f12a",
+    "unitSha": "731b260fe90e",
     "note": "notebook/math/H_cg.tex",
     "noteSha": "529e5ab57f95"
   },
@@ -33,5 +33,6 @@
     "model": "coding-agent",
     "date": "2026-11-21",
     "reviewed": true
-  }
+  },
+  "principle": "先算一条路径最坏能在哪一步炸，再决定拿步长还是拿迭代次数去换。"
 }

@@ -22,7 +22,7 @@
   "connect": "上游是路径积分的紧凑写法：这里只负责把它展开成可以计算的连乘（PH17.1）。算出闭式以后，作用量的指数可以按虚时间改写，路径求和就变成配分函数那种加权求和，与统计力学那一章的形式接上（PH09.1）；权重由相位换成实数，对应的正是渲染一侧的估计式（PH18.1）。",
   "source": {
     "unit": "json/PH19/PH19.1.json",
-    "unitSha": "a6ec797f3ea8",
+    "unitSha": "3c560d46f15e",
     "note": "notebook/math/K_Feyman.tex",
     "noteSha": "a4099cec8902"
   },

@@ -22,7 +22,7 @@
   "connect": "往下，两条判据都靠连续映射保持：连续像把紧集与连通集各自送成同类集合（AG04.1）。再往后，把连通这一层的块数换成可算的量，就是零维同调与 Euler 特征的起点（AG10.2）；沿路绕行的方式另起一章（AG09.1）。",
   "source": {
     "unit": "json/AG07/AG07.1.json",
-    "unitSha": "2aca2eb88475",
+    "unitSha": "1b4186c0bf37",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

@@ -90,7 +90,7 @@
         "line_start": 269,
         "line_end": 272
       },
-      "fill_hint": "切片四行照抄成表；补「为什么止于 3：dx∧dy∧dz∧(任何)=0（三维里 4 个基方向必有重复）」一句",
+      "fill_hint": "原文四行照抄成表；补「为什么止于 3：dx∧dy∧dz∧(任何)=0（三维里 4 个基方向必有重复）」一句",
       "content": "三维空间中的 k-形式阶梯（切片原文的表）：\n\n| k | 形式 | 物理对应 |\n|---|---|---|\n| 0 | 标量函数 $f$ | 势、温度、密度场 |\n| 1 | $\\omega=P\\,dx+Q\\,dy+R\\,dz$ | 向量场（力场、速度场——沿线的量） |\n| 2 | $\\omega=P\\,dy\\wedge dz+Q\\,dz\\wedge dx+R\\,dx\\wedge dy$ | 通量（穿过面的量） |\n| 3 | $\\omega=f\\,dx\\wedge dy\\wedge dz$ | 体密度（占满体的量） |\n\n阶梯的层级 $k$ 回答「这个量沿什么维度的对象积累」：0-形式在点上取值，1-形式沿**曲线**积分（做功），2-形式沿**曲面**积分（通量），3-形式沿**立体**积分（总质量）。为什么止于 3：$dx\\wedge dy\\wedge dz\\wedge(\\text{任何基})=0$——三维空间里取 4 个基方向必有重复，而重复方向被反交换性消灭。\n\n同一物理对象可以换层登记：向量场既可以当 1-形式（做功视角）也可以当 2-形式（通量视角），两个视角由霍奇对偶连接——这正是 Maxwell 方程用形式语言写起来最短的原因（PH06.1）。",
       "links": [
         "PH05.1",
@@ -121,8 +121,8 @@
         "line_start": 274,
         "line_end": 281
       },
-      "fill_hint": "切片四个 item 照抄；1→2 的系数展开写全（(∂R/∂y−∂Q/∂z)dy∧dz 等三项）——这是三条对应里最值得手工验算的一条",
-      "content": "外微分 $d$ 是唯一的主角：它把 $k$-形式变成 $(k+1)$-形式，规则是逐系数求导再加楔积。在三维的阶梯上它呈现三副面孔（切片原文）：\n\n**0→1（梯度）**：$f\\mapsto df=\\dfrac{\\partial f}{\\partial x}dx+\\dfrac{\\partial f}{\\partial y}dy+\\dfrac{\\partial f}{\\partial z}dz$。\n\n**1→2（旋度）**：$\\omega=P\\,dx+Q\\,dy+R\\,dz$，则\n\n$$d\\omega=\\left(\\frac{\\partial R}{\\partial y}-\\frac{\\partial Q}{\\partial z}\\right)dy\\wedge dz+\\left(\\frac{\\partial P}{\\partial z}-\\frac{\\partial R}{\\partial x}\\right)dz\\wedge dx+\\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)dx\\wedge dy$$\n\n三个系数正是旋度 $\\nabla\\times(P,Q,R)$ 的三个分量。\n\n**2→3（散度）**：$\\eta=P\\,dy\\wedge dz+Q\\,dz\\wedge dx+R\\,dx\\wedge dy$，则\n\n$$d\\eta=\\left(\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z}\\right)dx\\wedge dy\\wedge dz$$\n\n系数即散度 $\\nabla\\cdot(P,Q,R)$。\n\n向量分析里三个「互不相干」的算子（grad/curl/div），在形式语言里是**同一个 d 站在阶梯的不同层**——这就是切片标题「微分学的高阶推广」的含义：不是发明新算子，而是把求导这件事本身推广到任何 $k$-形式上。",
+      "fill_hint": "原文四个 item 照抄；1→2 的系数展开写全（(∂R/∂y−∂Q/∂z)dy∧dz 等三项）——这是三条对应里最值得手工验算的一条",
+      "content": "外微分 $d$ 是唯一的主角：它把 $k$-形式变成 $(k+1)$-形式，规则是逐系数求导再加楔积。在三维的阶梯上它呈现三副面孔：\n\n**0→1（梯度）**：$f\\mapsto df=\\dfrac{\\partial f}{\\partial x}dx+\\dfrac{\\partial f}{\\partial y}dy+\\dfrac{\\partial f}{\\partial z}dz$。\n\n**1→2（旋度）**：$\\omega=P\\,dx+Q\\,dy+R\\,dz$，则\n\n$$d\\omega=\\left(\\frac{\\partial R}{\\partial y}-\\frac{\\partial Q}{\\partial z}\\right)dy\\wedge dz+\\left(\\frac{\\partial P}{\\partial z}-\\frac{\\partial R}{\\partial x}\\right)dz\\wedge dx+\\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)dx\\wedge dy$$\n\n三个系数正是旋度 $\\nabla\\times(P,Q,R)$ 的三个分量。\n\n**2→3（散度）**：$\\eta=P\\,dy\\wedge dz+Q\\,dz\\wedge dx+R\\,dx\\wedge dy$，则\n\n$$d\\eta=\\left(\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z}\\right)dx\\wedge dy\\wedge dz$$\n\n系数即散度 $\\nabla\\cdot(P,Q,R)$。\n\n向量分析里三个「互不相干」的算子（grad/curl/div），在形式语言里是**同一个 d 站在阶梯的不同层**——这就是切片标题「微分学的高阶推广」的含义：不是发明新算子，而是把求导这件事本身推广到任何 $k$-形式上。",
       "links": [
         "PH05.1"
       ],
@@ -151,7 +151,7 @@
         "line_start": 281,
         "line_end": 281
       },
-      "fill_hint": "切片一行（d^2=0 含两个经典化身）展开；「闭 vs 余闭」的一句对照连 AG11.1；手工验算放 d2-zero.proof",
+      "fill_hint": "原文一行（d^2=0 含两个经典化身）展开；「闭 vs 余闭」的一句对照连 AG11.1；手工验算放 d2-zero.proof",
       "content": "**陈述**：外微分满足 $d^2=0$——任何形式微分两次必然归零。切片指出它统一两条经典恒等式：\n\n- **梯度的旋度为零**：$\\nabla\\times(\\nabla f)=0$，即 $d(df)=0$（0-形式升两次）；\n- **旋度的散度为零**：$\\nabla\\cdot(\\nabla\\times F)=0$，即 $d(d\\omega)=0$（1-形式升两次）。\n\n**为什么成立（机制）**：展开 $d(d\\omega)$ 时出现形如 $\\frac{\\partial^2 f}{\\partial x\\,\\partial y}$ 的混合偏导成对出现，而偏导可交换（$\\frac{\\partial^2}{\\partial x\\partial y}=\\frac{\\partial^2}{\\partial y\\partial x}$，Clairaut 定理），楔积反交换（$dx\\wedge dy=-dy\\wedge dx$）——**对称遇上反对称，逐对抵消**（手工验算见 d2-zero.proof）。\n\n**术语与后门**：$d\\omega=0$ 称 $\\omega$ **闭**；$\\omega=d\\beta$ 称**余闭/恰当**（exact）。$d^2=0$ 说明恰当 ⟹ 闭；**反方向不总成立**——闭而不恰当的形式刻画了区域的拓扑洞（de Rham 上同调，AG11.1）。这一道缝隙是「分析的恒等式」通往「拓扑的不变量」的门。",
       "links": [
         "AG11.1",
@@ -239,7 +239,7 @@
         "line_start": 288,
         "line_end": 296
       },
-      "fill_hint": "切片四行兑换表照抄 + 每行标注「M 与 ω 各取什么」；结尾一句「语言升级换统一」",
+      "fill_hint": "原文四行兑换表照抄 + 每行标注「M 与 ω 各取什么」；结尾一句「语言升级换统一」",
       "content": "切片的四定理统一清单，逐行标明 $M$、$\\omega$ 各取什么：\n\n| 维数 | 定理 | $M$ | $\\omega$ | 等式的样子 |\n|---|---|---|---|---|\n| $n=1$ | 微积分基本定理 | 区间 $[a,b]$ | 0-形式 $F$ | $F(b)-F(a)=\\int_a^bF'dx$ |\n| $n=2$ | Green 公式 | 平面区域 $D$ | $\\omega=P\\,dx+Q\\,dy$ | $\\oint_{\\partial D}\\omega=\\iint_D(\\partial_xQ-\\partial_yP)\\,dxdy$ |\n| $n=2$（曲面） | 经典 Stokes 定理 | 三维中的曲面 $S$ | 1-形式 $\\mathbf F\\cdot d\\mathbf l$ | $\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf l=\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S$ |\n| $n=3$ | 散度定理（Gauss） | 立体 $V$ | 2-形式（通量型） | $\\oint_{\\partial V}\\mathbf F\\cdot d\\mathbf S=\\iiint_V(\\nabla\\cdot\\mathbf F)\\,dV$ |\n\n四行是**同一句话的四次兑付**：边界积累 = 内部旋源总和。历史上它们在不同年代、不同维数被独立发现，各自带着独立的名字与记号；形式语言（楔积+外微分）把「求导」统一成 $d$、把「积分对象」统一成形式、把「定理」统一成一条——代价是先学会一套新语言，回报是从此只有**一个**定理需要记，以及 $d^2=0$ 这样的深层结构自动浮现（上同调的入口，AG11.1）。\n\n物理侧（PH05.1/PH06.1）：Maxwell 四条方程在形式语言里压成两条（$dF=0$、$d{\\star}F=J$），就是这个统一在电磁学里的直接红利。",
       "links": [
         "PH05.1",
@@ -301,7 +301,7 @@
         "line_start": 296,
         "line_end": 296
       },
-      "fill_hint": "切片 CG 句展开：DEC 三件事各一句机制；d^2=0 离散版连 AG10.1（链与边界算子）；links 按清单",
+      "fill_hint": "原文 CG 句展开：DEC 三件事各一句机制；d^2=0 离散版连 AG10.1（链与边界算子）；links 按清单",
       "content": "切片的 CG 落点：「离散外微分（DEC）用于网格上的物理模拟、守恒律的离散保持、网格参数化。」机制：\n\n- **DEC 的核心构造**：不把函数塞在网格顶点上就完事，而是让 $k$-形式**各得其所**——0-形式住顶点、1-形式住棱（边上积分后的流量）、2-形式住面（通量）、3-形式住体（密度）。外微分 $d$ 变成**关联矩阵**（记录哪条棱属于哪个面、带什么符号），它正是拓扑学里的边界算子（AG10.1）。\n\n- **$d^2=0$ 免费获得**：边界算子满足「边的边界为零、面的边界是棱圈」，矩阵语言即 $\\partial^2=0$——连续世界的恒等式在网格上**精确**成立（不是近似），结构无漂移。\n\n- **守恒律的离散保持**：流体/电磁模拟里最怕数值格式自己制造或湮灭质量/能量。DEC 把 Stokes 定理逐格子**精确**兑现（边界流量 = 内部源），守恒律在离散层面恒等成立——「数值物理」与「物理」用同一套代数（CG08.1 流体模拟、CG17 有限体积法的天然守恒是同一哲学）。\n\n- **网格参数化**：参数化的可积性障碍（角度/面积畸变）用闭形式与 $d^2=0$ 的语言描述最干净；上同调类的离散版本（AG10.2 Betti 数）直接算出网格的洞结构（CG01.1）。\n\n专题条目：CG26.1（离散外微分）是 DEC 的完整展开；AG16.21 是群结构视角的补充。",
       "links": [
         "CG26.1",

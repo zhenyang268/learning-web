@@ -22,7 +22,7 @@
   "connect": "判型要先回到 EQ02.5 的判别式，有界规则几何那一行交给 EQ02.10，替换坐标系的扩展见 EQ03.12，把点源核算出来是 EQ03.13 的技术，维度提升后写法会改写见 EQ03.14。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.11.json",
-    "unitSha": "822eba81712d",
+    "unitSha": "8f09d1959e48",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

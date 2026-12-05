@@ -22,7 +22,7 @@
   "connect": "缩放因子的两个特例在 EQ01.3 变成一阶线性方程的标准解法，那一节的因子只依赖自变量。同样的构造在 EQ01.8 换成让常数变动，用于任意右端；第二章的 Laplace 变换提供第三条化代数的路（EQ02.13）。更一般的因子理论回到偏微分版本。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.2.json",
-    "unitSha": "3637d888743f",
+    "unitSha": "62a6d698c292",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

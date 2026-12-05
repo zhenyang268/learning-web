@@ -26,7 +26,7 @@
   "connect": "往下是标准模型：三个因子分别管色、左手同位旋与超荷，破缺只发生在电弱那一段（AG16.5）。往上是规范场的数学结构，联络与曲率落在纤维丛语言里（AG16.6）；守常量的来路仍回到对称变换的生成元（AG16.11）。",
   "source": {
     "unit": "json/AG16/AG16.4.json",
-    "unitSha": "baa32db1bb05",
+    "unitSha": "3c5edffcb00c",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

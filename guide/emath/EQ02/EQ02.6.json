@@ -22,7 +22,7 @@
   "connect": "前提是方程已判为双曲（EQ02.5）；边界条件的类型与延拓的奇偶一一对应（EQ02.9）。往后同一方程在有界区间上改用级数解法，两者靠延拓相接（EQ02.10）；特征线法的变系数推广是它的下一步（EQ02.11）。",
   "source": {
     "unit": "emath/json/EQ02/EQ02.6.json",
-    "unitSha": "71b31a355760",
+    "unitSha": "87b0c28c3f18",
     "note": "notebook/math/ode2.tex",
     "noteSha": "b71c71b169ad"
   },

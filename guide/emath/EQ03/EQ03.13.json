@@ -22,7 +22,7 @@
   "connect": "核的定义与吸收边界条件的方式在 EQ02.14，谱从哪来见 EQ03.8，曲线坐标系下该用哪个基由 EQ03.12 给；维度一升，核的奇异性还会变强，EQ03.14 会接着讲这一点。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.13.json",
-    "unitSha": "527ba639a7b4",
+    "unitSha": "87dfab6d4045",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

@@ -30,8 +30,8 @@
         "line_start": 52,
         "line_end": 55
       },
-      "fill_hint": "以切片 52-55 行定义为准；骰子示范的两条积分等式数值带【待核验】。",
-      "content": "**定义（切片原文）**：$E[X\\mid\\mathcal{G}]$ 是关于子 σ-代数 $\\mathcal{G}\\subseteq\\mathcal{F}$ 可测的随机变量，满足 $\\int_A E[X\\mid\\mathcal{G}]\\,dP=\\int_A X\\,dP$ 对一切 $A\\in\\mathcal{G}$。两个限定词拆开拷问：\n\n| 限定词 | 去掉后的具体反例 | 结论如何失效 | 能否放宽 |\n|---|---|---|---|\n| $Y=E[X\\mid\\mathcal{G}]$ 关于 $\\mathcal{G}$ 可测 | 掷骰子 $X$、$\\mathcal{G}=\\sigma(\\text{奇偶})$：$Y\\equiv 3.5$（处处常数）与 $Y'=\\text{偶}4\\text{奇}3$ 同均值 | 两个候选都过 $A=\\Omega$ 的检验，条件期望不唯一，定义塌掉 | 不可去：可测性钉住唯一性 |\n| 积分等式对**一切** $A\\in\\mathcal{G}$ | 上例在 $A=\\{\\text{偶}\\}$ 上分出真假：$\\int_A Y\\,dP=\\frac{4+4+4}{6}=2$【已核验:2|(4+4+4)/6】$=\\int_A X\\,dP=\\frac{2+4+6}{6}$【已核验:2|(2+4+6)/6】对 $Y'$ 成立、对 $Y\\equiv3.5$ 得 $\\frac{3.5\\times3}{6}=1.75$【已核验:1.75|3.5*3/6】$\\ne 2$ 不成立 | 弱化成「部分事件」后任何同均值函数都合格 | 不能少验：「一切」正是定义的强制力 |\n| $\\mathcal{G}\\subseteq\\mathcal{F}$（子 σ-代数） | $\\mathcal{G}\\not\\subseteq\\mathcal{F}$ 时存在 $A\\in\\mathcal{G}$ 不可测 | $\\int_A X\\,dP$ 无定义 | 必须是子代数 |\n| $X\\in L^1$ | Cauchy 型 $X$：$E[X^+]=E[X^-]=\\infty$ | 积分 $\\pm\\infty$ 相减无意义 | 可放宽到 $X\\ge0$（允许 $+\\infty$） |\n\n数值示范（骰子，$\\mathcal{G}=\\{\\varnothing,\\text{偶},\\text{奇},\\Omega\\}$）：唯一解是偶数取 $\\frac{2+4+6}{3}=4$【已核验:4|(2+4+6)/3】、奇数取 $\\frac{1+3+5}{3}=3$【已核验:3|(1+3+5)/3】——「每个信息块内部各自做平均」的化身。定义是性质式的：不告诉你怎么算，只规定必须满足什么；唯一性让「猜一个候选再验证」成为合法算法。",
+      "fill_hint": "以原文 52-55 行定义为准；骰子示范的两条积分等式数值带【待核验】。",
+      "content": "**定义**：$E[X\\mid\\mathcal{G}]$ 是关于子 σ-代数 $\\mathcal{G}\\subseteq\\mathcal{F}$ 可测的随机变量，满足 $\\int_A E[X\\mid\\mathcal{G}]\\,dP=\\int_A X\\,dP$ 对一切 $A\\in\\mathcal{G}$。两个限定词拆开拷问：\n\n| 限定词 | 去掉后的具体反例 | 结论如何失效 | 能否放宽 |\n|---|---|---|---|\n| $Y=E[X\\mid\\mathcal{G}]$ 关于 $\\mathcal{G}$ 可测 | 掷骰子 $X$、$\\mathcal{G}=\\sigma(\\text{奇偶})$：$Y\\equiv 3.5$（处处常数）与 $Y'=\\text{偶}4\\text{奇}3$ 同均值 | 两个候选都过 $A=\\Omega$ 的检验，条件期望不唯一，定义塌掉 | 不可去：可测性钉住唯一性 |\n| 积分等式对**一切** $A\\in\\mathcal{G}$ | 上例在 $A=\\{\\text{偶}\\}$ 上分出真假：$\\int_A Y\\,dP=\\frac{4+4+4}{6}=2$【已核验:2|(4+4+4)/6】$=\\int_A X\\,dP=\\frac{2+4+6}{6}$【已核验:2|(2+4+6)/6】对 $Y'$ 成立、对 $Y\\equiv3.5$ 得 $\\frac{3.5\\times3}{6}=1.75$【已核验:1.75|3.5*3/6】$\\ne 2$ 不成立 | 弱化成「部分事件」后任何同均值函数都合格 | 不能少验：「一切」正是定义的强制力 |\n| $\\mathcal{G}\\subseteq\\mathcal{F}$（子 σ-代数） | $\\mathcal{G}\\not\\subseteq\\mathcal{F}$ 时存在 $A\\in\\mathcal{G}$ 不可测 | $\\int_A X\\,dP$ 无定义 | 必须是子代数 |\n| $X\\in L^1$ | Cauchy 型 $X$：$E[X^+]=E[X^-]=\\infty$ | 积分 $\\pm\\infty$ 相减无意义 | 可放宽到 $X\\ge0$（允许 $+\\infty$） |\n\n数值示范（骰子，$\\mathcal{G}=\\{\\varnothing,\\text{偶},\\text{奇},\\Omega\\}$）：唯一解是偶数取 $\\frac{2+4+6}{3}=4$【已核验:4|(2+4+6)/3】、奇数取 $\\frac{1+3+5}{3}=3$【已核验:3|(1+3+5)/3】——「每个信息块内部各自做平均」的化身。定义是性质式的：不告诉你怎么算，只规定必须满足什么；唯一性让「猜一个候选再验证」成为合法算法。",
       "links": [
         "AN01.2"
       ],
@@ -91,7 +91,7 @@
         "line_start": 52,
         "line_end": 55
       },
-      "fill_hint": "切片 52-55 行原文转写；存在唯一性与三大性质为切片外补充，已在正文标注。",
+      "fill_hint": "原文 52-55 行原文转写；存在唯一性与三大性质为原文外补充，已在正文标注。",
       "content": "**切片原文**：$E[X\\mid\\mathcal{G}]$ 是关于子 σ-代数 $\\mathcal{G}$ 可测的随机变量，满足\n\n$$\\int_A E[X\\mid\\mathcal{G}]\\,dP=\\int_A X\\,dP,\\qquad\\forall A\\in\\mathcal{G}$$\n\n存在唯一性（Radon--Nikodym 定理保证，切片外补充）：$X\\in L^1$ 时 $E[X\\mid\\mathcal{G}]$ 在 a.e. 意义下存在且唯一。定义是「性质式」而非「构造式」——不告诉你怎么算，只规定必须满足什么；唯一性让「验证候选」成为合法算法（用法见 cond-exp.quantifiers 的骰子示范）。\n\n三个日用性质（切片外补充）：线性（$E[aX+bY\\mid\\mathcal{G}]=aE[X\\mid\\mathcal{G}]+bE[Y\\mid\\mathcal{G}]$）；$\\mathcal{G}=\\{\\varnothing,\\Omega\\}$ 时 $E[X\\mid\\mathcal{G}]=E[X]$（一无所知则退化为普通期望）；$X$ 关于 $\\mathcal{G}$ 可测时 $E[X\\mid\\mathcal{G}]=X$（全知则保持原样）。塔性质单列一条（cond-exp.tower）。\n\n与初等版本的关系：$\\mathcal{G}=\\sigma(Y)$、$Y$ 离散时，$E[X\\mid Y]$ 逐段取常数值——初等「条件平均」是其特例（cond-exp.quantifiers 的骰子数值示范）。",
       "links": [
         "AN01.2"
@@ -120,7 +120,7 @@
         "line_start": 52,
         "line_end": 55
       },
-      "fill_hint": "直觉词条，假设与结论分开写；投影视角为切片外拓展，引 AN02.2 与 PR09.1。",
+      "fill_hint": "直觉词条，假设与结论分开写；投影视角为原文外拓展，引 AN02.2 与 PR09.1。",
       "content": "**假设给了什么**：$\\mathcal{G}$ 是「当前信息水平」——你知道哪些事件的答案。$\\mathcal{G}$ 越粗知道得越少（极端 $\\{\\varnothing,\\Omega\\}$ 一无所知），越细知道得越多（$\\mathcal{F}$ 全知）。\n\n**结论为什么因此成立**：$E[X\\mid\\mathcal{G}]$ 是「在每个信息块内部各自做平均」：$\\mathcal{G}$ 把 $\\Omega$ 切成若干不可分辨的块，可测性强制 $Y$ 在块内取常数，积分等式强制这个常数等于 $X$ 的块内平均。骰子例（cond-exp.quantifiers）：知道奇偶后，最优预测就是「偶数块均值 4、奇数块均值 3」。\n\n几何视角（拓展，切片外）：在 $L^2$ 中，$E[X\\mid\\mathcal{G}]$ 是 $X$ 到「$\\mathcal{G}$-可测函数子空间」的**正交投影**（AN02.2 的 Hilbert 投影）——积分等式恰好等价于误差与子空间正交。这解释了「最优预测」的精确含义：均方误差 $E[(X-Y)^2]$ 在所有 $\\mathcal{G}$-可测 $Y$ 中于 $Y=E[X\\mid\\mathcal{G}]$ 处取最小。「给定信息求最优估计」的数学本体就在这里，PR09.1 的估计量理论在此生根。",
       "links": [
         "AN02.2",
@@ -151,7 +151,7 @@
         "line_start": 52,
         "line_end": 55
       },
-      "fill_hint": "切片外补充（title 带「拓展：」）；骰子数值例带【待核验】，与 rr.application 的引用保持一致。",
+      "fill_hint": "原文外补充（title 带「拓展：」）；骰子数值例带【待核验】，与 rr.application 的引用保持一致。",
       "content": "**塔性质（切片外补充）**：$\\mathcal{H}\\subseteq\\mathcal{G}\\subseteq\\mathcal{F}$ 时\n\n$$E\\big[E[X\\mid\\mathcal{G}]\\mid\\mathcal{H}\\big]=E[X\\mid\\mathcal{H}]$$\n\n直觉：先在丰富信息上平均、再在粗信息上平均 = 直接在粗信息上平均——中间多知道的信息被粗层平均洗掉。$\\mathcal{H}=\\{\\varnothing,\\Omega\\}$ 的特例是全期望公式 $E\\big[E[X\\mid\\mathcal{G}]\\big]=E[X]$。\n\n数值例（骰子）：$\\mathcal{G}=\\sigma(\\text{奇偶})$。$E[X\\mid\\mathcal{G}]$ 偶 4 奇 3，再取全期望 $\\frac{3}{6}\\cdot4+\\frac{3}{6}\\cdot3=\\frac{4+3}{2}=3.5=E[X]$【已核验:3.5|(4+3)/2】——期望守恒。\n\nCG 落点（服务 rr.application）：俄罗斯轮盘的无偏性证明就是一次塔性质——轮盘决策在某信息层下做，权重补偿后条件期望不变，再全期望展开收尾；方差缩减的条件技巧（PR09.2）同样逐层套塔。",
       "links": [
         "PR09.2",
@@ -182,7 +182,7 @@
         "line_start": 57,
         "line_end": 57
       },
-      "fill_hint": "切片 57 行原文转写 + 完整假设（切片外补充）；随机游走正反例与 probe 词条共用。",
+      "fill_hint": "原文 57 行原文转写 + 完整假设（原文外补充）；随机游走正反例与 probe 词条共用。",
       "content": "**切片原文**：$E[X_{n+1}\\mid\\mathcal{F}_n]=X_n$。\n\n完整假设（切片外补充，缺一不可）：$(\\mathcal{F}_n)$ 是 filtration（$\\mathcal{F}_0\\subseteq\\mathcal{F}_1\\subseteq\\cdots$，信息只增不减）；$X_n$ 关于 $\\mathcal{F}_n$ 可测（适应——$X_n$ 在时刻 $n$ 已知）；$E[|X_n|]<\\infty$（可积——条件期望才有定义）。合起来：$X_n$ 是「公平赌本」——已知全部历史 $\\mathcal{F}_n$ 时，对下一时刻的最优预测恰是当前值 $X_n$，不多不少。\n\n等价改写：$E[X_{n+1}-X_n\\mid\\mathcal{F}_n]=0$（增量条件零均值）。由塔性质立刻得 $E[X_n]=E[X_0]$ 对一切 $n$——期望全程守恒，这是「无系统性漂移」的精确含义。\n\n最基本正例：对称随机游走 $X_n=\\sum_{i=1}^n\\xi_i$，$\\xi_i$ 独立取 $\\pm1$ 各半（验证计算见 martingale.probe1）。反例：$\\xi_i$ 取 $+1$ 概率 0.6 时 $E[X_{n+1}\\mid\\mathcal{F}_n]=X_n+0.2\\ne X_n$——带漂移的不公平赌局不是鞅。",
       "links": [
         "CG04.1"
@@ -242,7 +242,7 @@
         "line_start": 59,
         "line_end": 59
       },
-      "fill_hint": "切片 59 行「俄罗斯轮盘和分裂的无偏性证明」的展开；方差代价一句点到 PR09.1，不展开推导。",
+      "fill_hint": "原文 59 行「俄罗斯轮盘和分裂的无偏性证明」的展开；方差代价一句点到 PR09.1，不展开推导。",
       "content": "切片原文点名的两个 CG 应用，无偏性各一行证明。\n\n**俄罗斯轮盘（Russian Roulette）**：路径追踪为砍掉长路径开销，以概率 $p$ 让路径存活继续、概率 $1-p$ 终止，并把幸存贡献乘 $\\frac{1}{p}$ 补偿。设贡献 $C$、存活指示 $B$（$P(B=1)=p$，与 $C$ 独立），估计量 $\\tilde C=\\frac{1}{p}BC$：\n\n$$E[\\tilde C]=\\tfrac{1}{p}\\,E[B]\\,E[C]=\\tfrac{1}{p}\\cdot p\\cdot E[C]=E[C]$$\n\n数值例：$p=0.5$、$E[C]=7$，则 $E[\\tilde C]=\\frac{1}{0.5}\\cdot0.5\\cdot7=7$【已核验:7|(1/0.5)*0.5*7】——期望不变。代价是方差增大（切片外补充：「轮盘换时间、方差买单」，偏差-方差语言见 PR09.1）。\n\n**分裂（Splitting）**：对高贡献区域把一条路径复制 $k$ 份、权重各乘 $\\frac{1}{k}$——同样的守恒论证：$E\\big[\\tfrac{1}{k}\\sum_{i=1}^k C_i\\big]=\\tfrac{1}{k}\\cdot k\\,E[C]=E[C]$。\n\n鞅视角：权重补偿后的累积贡献过程关于路径信息流是鞅——期望在每一步操作下守恒，正是 martingale.statement 的「无漂移」。落点：CG04.1 蒙特卡洛积分、PR08.2 Metropolis 光传输（接受-拒绝同样期望守恒）、PR09.1 估计量偏差分析。",
       "links": [
         "CG04.1",

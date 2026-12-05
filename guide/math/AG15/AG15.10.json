@@ -26,7 +26,7 @@
   "connect": "往后把「扭曲地粘起来」的对象本身变成主角，进入纤维丛与特征类（AG15.11）。再往后用微分形式把这些整数重算一遍（AG15.12），流形一侧则回到 Euler 示性数这类整体不变量（AG15.13）。",
   "source": {
     "unit": "json/AG15/AG15.10.json",
-    "unitSha": "a40b43581601",
+    "unitSha": "bbe5cec1a7cb",
     "note": "notebook/math/lie2.tex",
     "noteSha": "af4d9fe82efb"
   },

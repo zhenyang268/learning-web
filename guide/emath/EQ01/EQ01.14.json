@@ -22,7 +22,7 @@
   "connect": "Bessel 方程在原点正属于这一类，指数方程给出两根，见 EQ01.15；Legendre 方程在端点的情形是 EQ01.16。常点的对应做法在 EQ01.13。这样得到的族随后进入 EQ01.12 的正交框架。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.14.json",
-    "unitSha": "02aca9bfd6d5",
+    "unitSha": "18ce08aa8a14",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

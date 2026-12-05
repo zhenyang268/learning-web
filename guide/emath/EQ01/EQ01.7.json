@@ -21,7 +21,7 @@
   "connect": "这里只负责右端是那四类的情形，其余交给 EQ01.8 的让常数变动；两者都以 EQ01.5 的齐次解为底。共振的乘幂修正与线性方程组里的同类现象相呼应，读到 EQ01.10。若右端形状复杂到猜不出，路只剩 EQ03.3 的变换与 EQ04.1 的数值格式。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.7.json",
-    "unitSha": "b04999375b5a",
+    "unitSha": "322d7d25d69d",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

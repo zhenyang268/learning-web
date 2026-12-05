@@ -26,7 +26,7 @@
   "connect": "理论依据在 EQ02.15，那里给出双线性形式的连续与强制，保证离散系统可逆。同样一批节点值在差分里得到同一副模板（EQ04.1），再往后刚度矩阵与质量矩阵合成广义特征值问题（EQ03.8）。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.3.json",
-    "unitSha": "4f33b698c7d5",
+    "unitSha": "d8cb2a2c71ab",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

@@ -22,7 +22,7 @@
   "connect": "往下先把这族开集要满足的封闭性写成公理，并分清任意并与有限交这一处不对称（AG03.1）；紧接着连续性的定义改成开集的原像仍开，度量里的画法随之成为特例（AG04.1）。再往后，紧性在函数空间上换成弱收敛的语言（AG06.1）。",
   "source": {
     "unit": "json/AG02/AG02.1.json",
-    "unitSha": "b59c727a440c",
+    "unitSha": "4bf94900b322",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

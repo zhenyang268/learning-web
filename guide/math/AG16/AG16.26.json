@@ -26,7 +26,7 @@
   "connect": "表里的行在这一篇里逐行有出处：群与代数之接在三条主线的交汇（AG16.25），表示那一行在角动量（AG16.1），覆盖那一行在自旋（AG16.2）。往下，各行按依赖排成一条可执行的路径（AG16.27）。",
   "source": {
     "unit": "json/AG16/AG16.26.json",
-    "unitSha": "db9c48b94ee5",
+    "unitSha": "e46cd8089cda",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

@@ -26,7 +26,7 @@
   "connect": "读哪一本取决于站在路径的哪一级，顺序与验收标准在 AG16.27，跨领域记号的统一靠核心对应表（AG16.26）。抽象一层的书涉及覆盖与特征类，落点在纤维丛那一节（AG15.11），回头再读时不会觉得是另一门课。",
   "source": {
     "unit": "json/AG16/AG16.28.json",
-    "unitSha": "ea9e45c4fdd7",
+    "unitSha": "1f3457a1051c",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

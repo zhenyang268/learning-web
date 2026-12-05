@@ -26,7 +26,7 @@
   "connect": "往后紧跟的是 EQ04.2 的放大因子分析：同一批格式换成时间推进，精度还在、稳定却可能丢。再往后有限元在均匀网格上给出同一副三对角模板（EQ04.3），谱方法把模板换成全局基（EQ04.4）。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.1.json",
-    "unitSha": "df85ff0ffa4d",
+    "unitSha": "ca80a97a8d49",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },
