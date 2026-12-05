@@ -61,6 +61,11 @@
     "kp": "408-OS-0104",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "OS01.0",
+      "seq": 4,
+      "title": "体系结构"
+    },
     "header": [
       "章：OS-01 操作系统概述",
       "档位：掌握",

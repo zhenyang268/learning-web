@@ -59,6 +59,11 @@
     "kp": "M1-LA-0603",
     "requirement": "B 理解",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "LA06.0",
+      "seq": 3,
+      "title": "合同变换"
+    },
     "header": [
       "章：LA-06 二次型",
       "档位：掌握",

@@ -59,6 +59,11 @@
     "kp": "M1-PS-0104",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "PS01.0",
+      "seq": 4,
+      "title": "独立性"
+    },
     "header": [
       "章：PS-01 随机事件与概率",
       "档位：掌握",

@@ -70,6 +70,11 @@
     "kp": "408-NET-0601",
     "requirement": "C 了解",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "NT06.0",
+      "seq": 1,
+      "title": "模型"
+    },
     "header": [
       "章：NET-06 应用层",
       "档位：掌握",

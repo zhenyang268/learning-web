@@ -38,6 +38,11 @@
     "kp": "408-DS-0201",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS02.0",
+      "seq": 1,
+      "title": "定义与基本操作"
+    },
     "header": [
       "章：DS-02 线性表",
       "档位：掌握",

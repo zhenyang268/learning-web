@@ -77,6 +77,11 @@
     "kp": "408-DS-0302",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS03.0",
+      "seq": 2,
+      "title": "队列"
+    },
     "header": [
       "章：DS-03 栈、队列和数组",
       "档位：掌握",

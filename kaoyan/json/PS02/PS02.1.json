@@ -59,6 +59,11 @@
     "kp": "M1-PS-0201",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "PS02.0",
+      "seq": 1,
+      "title": "分布函数与密度"
+    },
     "header": [
       "章：PS-02 一维随机变量及其分布",
       "档位：掌握",

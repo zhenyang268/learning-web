@@ -79,6 +79,32 @@
       "dropped": [
         "一、本章考点与档位",
         "三、真题落点"
+      ],
+      "sections": [
+        {
+          "seq": 1,
+          "title": "模型",
+          "code": "NT06.1",
+          "kp": "408-NET-0601"
+        },
+        {
+          "seq": 2,
+          "title": "DNS",
+          "code": "NT06.2",
+          "kp": "408-NET-0602"
+        },
+        {
+          "seq": 3,
+          "title": "FTP 与电子邮件",
+          "code": "NT06.3",
+          "kp": "408-NET-0603"
+        },
+        {
+          "seq": 4,
+          "title": "WWW 与 HTTP",
+          "code": "NT06.4",
+          "kp": "408-NET-0604"
+        }
       ]
     }
   }

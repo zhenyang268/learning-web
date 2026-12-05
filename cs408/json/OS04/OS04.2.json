@@ -131,6 +131,11 @@
     "kp": "408-OS-0402",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "OS04.0",
+      "seq": 2,
+      "title": "文件系统实现"
+    },
     "header": [
       "章：OS-04 文件管理",
       "档位：掌握",

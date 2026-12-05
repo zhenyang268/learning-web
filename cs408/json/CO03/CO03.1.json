@@ -61,6 +61,11 @@
     "kp": "408-CO-0301",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO03.0",
+      "seq": 1,
+      "title": "存储器概述"
+    },
     "header": [
       "章：CO-03 存储系统",
       "档位：掌握",

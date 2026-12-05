@@ -68,6 +68,11 @@
     "kp": "408-OS-0102",
     "requirement": "B 理解",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "OS01.0",
+      "seq": 2,
+      "title": "发展与分类"
+    },
     "header": [
       "章：OS-01 操作系统概述",
       "档位：掌握",

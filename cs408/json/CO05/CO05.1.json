@@ -79,6 +79,11 @@
     "kp": "408-CO-0501",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO05.0",
+      "seq": 1,
+      "title": "CPU 结构与功能"
+    },
     "header": [
       "章：CO-05 中央处理器",
       "档位：理解",

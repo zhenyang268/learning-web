@@ -54,6 +54,11 @@
     "kp": "408-DS-0502",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS05.0",
+      "seq": 2,
+      "title": "存储结构"
+    },
     "header": [
       "章：DS-05 图",
       "档位：掌握",

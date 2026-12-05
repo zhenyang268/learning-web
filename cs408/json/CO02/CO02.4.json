@@ -97,6 +97,11 @@
     "kp": "408-CO-0204",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "CO02.0",
+      "seq": 4,
+      "title": "定点运算与溢出"
+    },
     "header": [
       "章：CO-02 数据的表示和运算",
       "档位：掌握",

@@ -59,6 +59,11 @@
     "kp": "M1-HS-0402",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "HS04.0",
+      "seq": 2,
+      "title": "平面与直线"
+    },
     "header": [
       "章：HS-04 向量代数与空间解析几何",
       "档位：掌握",

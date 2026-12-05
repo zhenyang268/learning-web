@@ -66,6 +66,11 @@
     "kp": "M1-HS-0304",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "HS03.0",
+      "seq": 4,
+      "title": "定积分应用"
+    },
     "header": [
       "章：HS-03 一元函数积分学",
       "档位：掌握",

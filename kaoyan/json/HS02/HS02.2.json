@@ -66,6 +66,11 @@
     "kp": "M1-HS-0202",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "HS02.0",
+      "seq": 2,
+      "title": "微分中值定理"
+    },
     "header": [
       "章：HS-02 一元函数微分学",
       "档位：掌握",

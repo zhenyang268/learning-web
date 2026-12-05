@@ -115,6 +115,11 @@
     "kp": "408-NET-0303",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "NT03.0",
+      "seq": 3,
+      "title": "流量控制与可靠传输"
+    },
     "header": [
       "章：NET-03 数据链路层",
       "档位：掌握",

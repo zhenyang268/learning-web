@@ -22,7 +22,7 @@
   "connect": "取证据的那条链在调试（EG02.1）；把测出来的数变成量级与结构取舍在系统设计（EG04.1）；锁竞争、排队与边界机制的成因在陷阱与边界（EG05.1），三处用的是同一套口径。",
   "source": {
     "unit": "projects/json/EG03/EG03.1.json",
-    "unitSha": "c26180d0eb47",
+    "unitSha": "a146a1705ff3",
     "note": "notebook/projects/eng/perf-engineering/OUTLINE.md",
     "noteSha": "aee5dd6557a8"
   },

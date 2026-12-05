@@ -104,6 +104,11 @@
     "kp": "408-DS-0708",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "DS07.0",
+      "seq": 8,
+      "title": "算法比较"
+    },
     "header": [
       "章：DS-07 排序",
       "档位：掌握",

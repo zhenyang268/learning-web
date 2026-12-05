@@ -45,6 +45,11 @@
     "kp": "408-CO-0203",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO02.0",
+      "seq": 3,
+      "title": "校验码"
+    },
     "header": [
       "章：CO-02 数据的表示和运算",
       "档位：掌握",

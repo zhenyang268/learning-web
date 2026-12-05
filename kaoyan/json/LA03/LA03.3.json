@@ -59,6 +59,11 @@
     "kp": "M1-LA-0303",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "LA03.0",
+      "seq": 3,
+      "title": "内积与正交"
+    },
     "header": [
       "章：LA-03 向量",
       "档位：掌握",

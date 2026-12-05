@@ -102,6 +102,11 @@
     "kp": "408-CO-0305",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "CO03.0",
+      "seq": 5,
+      "title": "Cache"
+    },
     "header": [
       "章：CO-03 存储系统",
       "档位：掌握",

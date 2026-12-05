@@ -84,6 +84,11 @@
     "kp": "408-NET-0604",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "NT06.0",
+      "seq": 4,
+      "title": "WWW 与 HTTP"
+    },
     "header": [
       "章：NET-06 应用层",
       "档位：掌握",

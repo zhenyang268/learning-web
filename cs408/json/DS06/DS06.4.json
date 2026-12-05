@@ -61,6 +61,11 @@
     "kp": "408-DS-0604",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "DS06.0",
+      "seq": 5,
+      "title": "平衡二叉树 AVL"
+    },
     "header": [
       "章：DS-06 查找",
       "档位：掌握",

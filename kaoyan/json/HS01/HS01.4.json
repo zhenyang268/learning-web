@@ -66,6 +66,11 @@
     "kp": "M1-HS-0104",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "HS01.0",
+      "seq": 4,
+      "title": "连续与间断"
+    },
     "header": [
       "章：HS-01 函数、极限、连续",
       "档位：掌握",

@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-HS-0804.md",
     "talkSha": "312efefb19c7",
     "unit": "kaoyan/json/HS08/HS08.4.json",
-    "unitSha": "aa35bbda6095"
+    "unitSha": "92bc185dc084"
   },
   "fixes": [
     "talk 的「二阶项是两个算子相减」改成 unit 考法 2 的 $x^2y''=D(D-1)y$，$-Dy$ 一项写进正文，避免只留模糊说法"

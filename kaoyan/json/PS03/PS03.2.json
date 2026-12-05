@@ -52,6 +52,11 @@
     "kp": "M1-PS-0302",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "PS03.0",
+      "seq": 2,
+      "title": "条件分布与独立性"
+    },
     "header": [
       "章：PS-03 多维随机变量及其分布",
       "档位：掌握",

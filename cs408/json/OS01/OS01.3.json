@@ -186,6 +186,11 @@
     "kp": "408-OS-0103",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "OS01.0",
+      "seq": 3,
+      "title": "运行环境"
+    },
     "header": [
       "章：OS-01 操作系统概述",
       "档位：掌握",

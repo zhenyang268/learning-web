@@ -59,6 +59,11 @@
     "kp": "M1-LA-0601",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "LA06.0",
+      "seq": 1,
+      "title": "标准形与惯性定理"
+    },
     "header": [
       "章：LA-06 二次型",
       "档位：掌握",

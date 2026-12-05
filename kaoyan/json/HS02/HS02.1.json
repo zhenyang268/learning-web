@@ -66,6 +66,11 @@
     "kp": "M1-HS-0201",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "HS02.0",
+      "seq": 1,
+      "title": "导数与微分"
+    },
     "header": [
       "章：HS-02 一元函数微分学",
       "档位：掌握",

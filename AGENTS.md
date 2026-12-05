@@ -360,6 +360,8 @@ npm run audit:guide
   （`buildIndex(jsonDir, graphDir, relPrefix = 'json/')`），数学侧老调用方零改动。
 - 两站**互不加载对方数据**：`cs408.html` 只 fetch `cs408/json/*`，
   数学站首屏的请求数不因 408 新增而增加（`--subject` 参数化闸门即为此而设）。
+  `links` 的目标若属于另一站点，渲染成**真链接**（`subjects.ts` 的 `crossSiteLinkOf`，
+  整页跳到对方入口 + `#/代号`），不内联、不预取对方数据（2026-12-05，DESIGN D29）。
 
 ### 分层与代号（D22）
 

@@ -68,6 +68,11 @@
     "kp": "408-CO-0304",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO03.0",
+      "seq": 4,
+      "title": "外部存储器"
+    },
     "header": [
       "章：CO-03 存储系统",
       "档位：掌握",

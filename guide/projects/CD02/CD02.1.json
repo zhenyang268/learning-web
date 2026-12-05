@@ -22,9 +22,9 @@
   "connect": "往下接 associate：序列容器是点查与范围查询的底子（CD03.1）。图的遍历与最短路要靠堆与并查集，堆的实现细节留在本章（CD04.1）。策略层的 DP 与贪心示例也复用这些结构（CD05.1）。",
   "source": {
     "unit": "projects/json/CD02/CD02.1.json",
-    "unitSha": "b61c97c20510",
+    "unitSha": "d28b02a458a6",
     "note": "notebook/projects/codedesign/sequence/OUTLINE.md",
-    "noteSha": "4f007c7078a0"
+    "noteSha": "50c6c855c84f"
   },
   "generated": {
     "model": "coding-agent",

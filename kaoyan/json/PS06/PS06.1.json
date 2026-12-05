@@ -66,6 +66,11 @@
     "kp": "M1-PS-0601",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "PS06.0",
+      "seq": 1,
+      "title": "总体、样本、统计量"
+    },
     "header": [
       "章：PS-06 数理统计的基本概念",
       "档位：掌握",

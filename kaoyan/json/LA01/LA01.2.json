@@ -66,6 +66,11 @@
     "kp": "M1-LA-0102",
     "requirement": "A 掌握",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "LA01.0",
+      "seq": 2,
+      "title": "计算技巧"
+    },
     "header": [
       "章：LA-01 行列式",
       "档位：掌握",

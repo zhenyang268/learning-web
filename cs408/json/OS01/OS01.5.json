@@ -38,6 +38,11 @@
     "kp": "408-OS-0105",
     "requirement": "C 了解",
     "tag": "可能不考",
+    "lecture_section": {
+      "unit": "OS01.0",
+      "seq": 5,
+      "title": "引导与虚拟机"
+    },
     "header": [
       "章：OS-01 操作系统概述",
       "档位：掌握",

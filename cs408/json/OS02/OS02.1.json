@@ -156,6 +156,11 @@
     "kp": "408-OS-0201",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "OS02.0",
+      "seq": 1,
+      "title": "进程与线程"
+    },
     "header": [
       "章：OS-02 进程与线程",
       "档位：掌握",

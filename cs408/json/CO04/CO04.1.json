@@ -129,6 +129,11 @@
     "kp": "408-CO-0401",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "CO04.0",
+      "seq": 1,
+      "title": "指令格式与数据存放"
+    },
     "header": [
       "章：CO-04 指令系统",
       "档位：掌握",

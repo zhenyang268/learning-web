@@ -52,6 +52,11 @@
     "kp": "M1-PS-0403",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "PS04.0",
+      "seq": 3,
+      "title": "矩与常用数字特征"
+    },
     "header": [
       "章：PS-04 数字特征",
       "档位：掌握",

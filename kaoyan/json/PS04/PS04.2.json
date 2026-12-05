@@ -52,6 +52,11 @@
     "kp": "M1-PS-0402",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "PS04.0",
+      "seq": 2,
+      "title": "方差与协方差"
+    },
     "header": [
       "章：PS-04 数字特征",
       "档位：掌握",

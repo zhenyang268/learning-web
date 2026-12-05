@@ -61,6 +61,11 @@
     "kp": "408-CO-0701",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO07.0",
+      "seq": 1,
+      "title": "I/O 系统概述"
+    },
     "header": [
       "章：CO-07 输入/输出系统",
       "档位：掌握",

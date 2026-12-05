@@ -59,6 +59,11 @@
     "kp": "M1-LA-0201",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "LA02.0",
+      "seq": 1,
+      "title": "运算与转置"
+    },
     "header": [
       "章：LA-02 矩阵",
       "档位：掌握",

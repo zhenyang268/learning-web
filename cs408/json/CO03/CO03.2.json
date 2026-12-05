@@ -93,6 +93,11 @@
     "kp": "408-CO-0302",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO03.0",
+      "seq": 2,
+      "title": "主存储器"
+    },
     "header": [
       "章：CO-03 存储系统",
       "档位：掌握",

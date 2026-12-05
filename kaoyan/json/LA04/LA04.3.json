@@ -59,6 +59,11 @@
     "kp": "M1-LA-0403",
     "requirement": "B 理解",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "LA04.0",
+      "seq": 3,
+      "title": "同解与公共解"
+    },
     "header": [
       "章：LA-04 线性方程组",
       "档位：掌握",

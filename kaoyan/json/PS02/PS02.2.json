@@ -66,6 +66,11 @@
     "kp": "M1-PS-0202",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "PS02.0",
+      "seq": 2,
+      "title": "常见分布"
+    },
     "header": [
       "章：PS-02 一维随机变量及其分布",
       "档位：掌握",

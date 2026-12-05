@@ -1,6 +1,6 @@
 import { escapeHtml } from '../renderers/markdown';
 import { attrEscape } from '../modules/attr';
-import type { SiteLink } from '../subjects';
+import { snapshotMissing, type SiteLink } from '../subjects';
 
 /**
  * 顶栏的一个入口块。
@@ -162,11 +162,8 @@ function siteItemHtml(s: SiteLink, extraClass: string, markCurrent: boolean): st
  * dev / vite build 没有这个变量 → 一律 false（正常入口都在，不需要降级）。
  */
 function missingSnapshot(s: SiteLink): boolean {
-  if (s.current) return false; // 当前页自己总是「存在」的
-  const present = (globalThis as { __kbSnapshots?: string[] }).__kbSnapshots;
-  if (!Array.isArray(present)) return false;
-  const name = s.href.replace(/^\.\//, '');
-  return !present.includes(name);
+  // 判定统一在 subjects.ts（跨站 chip 用同一份），当前页自己总是「存在」。
+  return s.current ? false : snapshotMissing(s.href);
 }
 
 /**

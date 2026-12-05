@@ -66,6 +66,11 @@
     "kp": "M1-LA-0101",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "LA01.0",
+      "seq": 1,
+      "title": "定义与性质"
+    },
     "header": [
       "章：LA-01 行列式",
       "档位：掌握",

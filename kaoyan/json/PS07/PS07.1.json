@@ -66,6 +66,11 @@
     "kp": "M1-PS-0701",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "PS07.0",
+      "seq": 1,
+      "title": "矩估计与最大似然"
+    },
     "header": [
       "章：PS-07 参数估计",
       "档位：掌握",

@@ -59,6 +59,11 @@
     "kp": "M1-HS-0802",
     "requirement": "A 掌握",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "HS08.0",
+      "seq": 2,
+      "title": "可降阶的高阶方程"
+    },
     "header": [
       "章：HS-08 常微分方程",
       "档位：掌握",

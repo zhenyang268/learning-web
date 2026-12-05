@@ -59,6 +59,11 @@
     "kp": "M1-LA-0301",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "LA03.0",
+      "seq": 1,
+      "title": "线性相关与秩"
+    },
     "header": [
       "章：LA-03 向量",
       "档位：掌握",

@@ -77,6 +77,11 @@
     "kp": "408-OS-0501",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "OS05.0",
+      "seq": 1,
+      "title": "概述与控制方式"
+    },
     "header": [
       "章：OS-05 输入/输出管理",
       "档位：理解",

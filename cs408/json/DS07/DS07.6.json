@@ -61,6 +61,11 @@
     "kp": "408-DS-0706",
     "requirement": "B 理解",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "DS07.0",
+      "seq": 6,
+      "title": "基数排序"
+    },
     "header": [
       "章：DS-07 排序",
       "档位：掌握",

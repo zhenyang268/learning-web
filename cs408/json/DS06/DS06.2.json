@@ -79,6 +79,11 @@
     "kp": "408-DS-0602",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "DS06.0",
+      "seq": 3,
+      "title": "折半查找"
+    },
     "header": [
       "章：DS-06 查找",
       "档位：掌握",

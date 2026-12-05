@@ -45,6 +45,11 @@
     "kp": "408-CO-0702",
     "requirement": "C 了解",
     "tag": "可能不考",
+    "lecture_section": {
+      "unit": "CO07.0",
+      "seq": 2,
+      "title": "外部设备"
+    },
     "header": [
       "章：CO-07 输入/输出系统",
       "档位：掌握",

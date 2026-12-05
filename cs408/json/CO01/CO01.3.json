@@ -104,6 +104,11 @@
     "kp": "408-CO-0103",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO01.0",
+      "seq": 3,
+      "title": "性能指标"
+    },
     "header": [
       "章：CO-01 计算机系统概述",
       "档位：掌握",

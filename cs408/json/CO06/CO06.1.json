@@ -95,6 +95,11 @@
     "kp": "408-CO-0601",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO06.0",
+      "seq": 1,
+      "title": "总线概述"
+    },
     "header": [
       "章：CO-06 总线",
       "档位：理解",

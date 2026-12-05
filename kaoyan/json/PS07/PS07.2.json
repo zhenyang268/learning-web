@@ -66,6 +66,11 @@
     "kp": "M1-PS-0702",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "PS07.0",
+      "seq": 2,
+      "title": "估计量的评价"
+    },
     "header": [
       "章：PS-07 参数估计",
       "档位：掌握",

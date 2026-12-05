@@ -88,6 +88,11 @@
     "kp": "408-CO-0102",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO01.0",
+      "seq": 2,
+      "title": "层次结构"
+    },
     "header": [
       "章：CO-01 计算机系统概述",
       "档位：掌握",

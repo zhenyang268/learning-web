@@ -22,7 +22,7 @@
   "connect": "组内两版按同一份判据表分工：课堂版走最短路径把共识骨架跑通（DF01.1），工程版在真约束下被故障打（DF02.1）。协议层的定义与失效点只在总纲出现，跨版引用必须重新验证。",
   "source": {
     "unit": "projects/json/DF00/DF00.1.json",
-    "unitSha": "071b6ce2fc31",
+    "unitSha": "01a1403e3387",
     "note": "notebook/projects/raft/OUTLINE.md",
     "noteSha": "cbdd3b8486d9"
   },

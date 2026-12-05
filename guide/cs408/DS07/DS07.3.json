@@ -28,7 +28,7 @@
     "talk": "build/reading/talk/408-kp-0703.md",
     "talkSha": "9e2629bca487",
     "unit": "cs408/json/DS07/DS07.3.json",
-    "unitSha": "7c39463ecaf0"
+    "unitSha": "b6370f9afd89"
   },
   "fixes": [
     "talk 未点出「一趟划分不改变同一侧元素之间的相对次序」这条性质；按 notebook 源考法 2 的思路补入 why 第二条。",

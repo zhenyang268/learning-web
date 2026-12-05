@@ -19,7 +19,7 @@ import {
   SYLLABUS_PROJECTS_TITLE,
   SYLLABUS_PROJECTS_VERSION,
 } from './content/syllabus-projects';
-import { DOMAINS, type Domain, type GroupId } from './modules/taxonomy';
+import { DOMAINS, lineOfChapter, type Domain, type GroupId } from './modules/taxonomy';
 
 export interface Subject {
   /** 站点 id，只用于日志与入口区分 */
@@ -343,6 +343,39 @@ export function siteLinksOf(currentId: Subject['id']): SiteLink[] {
     href: siteHrefOf(s),
     current: s.id === currentId,
   }));
+}
+
+/** 某份快照文件在**本目录**是否存在（判据来自 shim 的 `__kbSnapshots`；dev 下恒 true） */
+export function snapshotMissing(href: string): boolean {
+  const present = (globalThis as { __kbSnapshots?: string[] }).__kbSnapshots;
+  if (!Array.isArray(present)) return false;
+  const name = href.replace(/^\.\//, '').split('#')[0];
+  return !present.includes(name);
+}
+
+/** 跨站指向：目标代号在**另一个**站点里 */
+export interface CrossSiteLink {
+  href: string;
+  label: string;
+  missing: boolean;
+}
+
+/**
+ * 代号 → 另一站的入口链接（`./emath.html#/CG08.2`；快照里是 `./knowledge-emath.html#/…`）。
+ *
+ * 为什么放这里：`content-map.json` 的 `lines[].site` 本来就是「章落在哪个数据根」的唯一
+ * 真源（拆分判据见 `docs/content-map.md`），渲染器不该再判学科。当前站 / 未登记返回 null。
+ *
+ * 为什么链接而不是内联：两站数据根互不加载（D18），跨站只能整页跳转；
+ * 目标站没有那份快照时由调用方降级为不可点（`missing`）。
+ */
+export function crossSiteLinkOf(code: string, currentId: Subject['id']): CrossSiteLink | null {
+  const site = lineOfChapter(code)?.site ?? 'math';
+  if (site === currentId) return null;
+  const subj = SUBJECTS.find((s) => s.id === site);
+  if (!subj) return null;
+  const href = `${siteHrefOf(subj)}#/${code}`;
+  return { href, label: subj.shortLabel, missing: snapshotMissing(href) };
 }
 
 /**

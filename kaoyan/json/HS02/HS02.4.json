@@ -66,6 +66,11 @@
     "kp": "M1-HS-0204",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "HS02.0",
+      "seq": 4,
+      "title": "单调、极值、凹凸与曲率"
+    },
     "header": [
       "章：HS-02 一元函数微分学",
       "档位：掌握",

@@ -145,6 +145,11 @@
     "kp": "408-OS-0302",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "OS03.0",
+      "seq": 2,
+      "title": "虚拟内存管理"
+    },
     "header": [
       "章：OS-03 内存管理",
       "档位：掌握",

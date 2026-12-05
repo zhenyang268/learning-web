@@ -70,6 +70,11 @@
     "kp": "408-DS-0501",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS05.0",
+      "seq": 1,
+      "title": "基本概念"
+    },
     "header": [
       "章：DS-05 图",
       "档位：掌握",

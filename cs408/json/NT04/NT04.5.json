@@ -68,6 +68,11 @@
     "kp": "408-NET-0405",
     "requirement": "B 理解",
     "tag": "可能不考",
+    "lecture_section": {
+      "unit": "NT04.0",
+      "seq": 5,
+      "title": "IPv6、组播与移动 IP"
+    },
     "header": [
       "章：NET-04 网络层",
       "档位：掌握",

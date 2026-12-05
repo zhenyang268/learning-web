@@ -66,6 +66,11 @@
     "kp": "M1-HS-0701",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "HS07.0",
+      "seq": 1,
+      "title": "数项级数判敛"
+    },
     "header": [
       "章：HS-07 无穷级数",
       "档位：掌握",

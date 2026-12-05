@@ -59,6 +59,11 @@
     "kp": "M1-LA-0401",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "LA04.0",
+      "seq": 1,
+      "title": "齐次方程组"
+    },
     "header": [
       "章：LA-04 线性方程组",
       "档位：掌握",

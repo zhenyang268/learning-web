@@ -38,6 +38,11 @@
     "kp": "408-CO-0404",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO04.0",
+      "seq": 4,
+      "title": "CISC 与 RISC"
+    },
     "header": [
       "章：CO-04 指令系统",
       "档位：掌握",

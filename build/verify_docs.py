@@ -445,6 +445,32 @@ def check_coverage() -> None:
             got = (d.get("meta") or {}).get("kps")
             if got != want_kps.get(chap, []):
                 crit(f"{name}/{chap}.0: meta.kps 与现行考纲不一致（重跑导入）")
+        # 考点 → 讲义节（2026-12-05）：章首记 sections，考点记 lecture_section，
+        # 两处必须指同一节。考点页顶部按 `seq` 从章首单元里取本节正文，
+        # 错位会让「本节讲解」静默显示成别的考点 —— 所以这里必须对账，不能只信导入器。
+        for _, d in docs:
+            if (d.get("meta") or {}).get("kind") != "chapter":
+                continue
+            chap = d.get("chapter", "")
+            lec = ((d.get("meta") or {}).get("lecture") or {})
+            secs = lec.get("sections") if isinstance(lec, dict) else None
+            want = want_kps.get(chap, [])
+            if not isinstance(secs, list) or len(secs) != len(want):
+                crit(f"{name}/{chap}.0: meta.lecture.sections 缺失或条数不等于考点数（重跑导入）")
+            elif [s.get("code") for s in secs] != [w["code"] for w in want]:
+                crit(f"{name}/{chap}.0: meta.lecture.sections 的 code 与考纲顺序不一致")
+        for _, d in docs:
+            if (d.get("meta") or {}).get("kind") != "kaoyan-kp":
+                continue
+            ls = (d.get("meta") or {}).get("lecture_section")
+            code = d.get("code", "")
+            chap = code.split(".")[0]
+            want = want_kps.get(chap, [])
+            seq = next((i for i, w in enumerate(want, 1) if w["code"] == code), None)
+            if not isinstance(ls, dict) or ls.get("unit") != f"{chap}.0" or ls.get("seq") != seq:
+                crit(f"{name}/{code}: meta.lecture_section 与考纲的节号不一致（重跑导入）")
+            elif ls.get("title") != want[seq - 1]["title"]:
+                crit(f"{name}/{code}: meta.lecture_section.title 与考纲节名不一致")
         # note 文件一一对应
         want_files = {(NB / "kaoyan" / r["file"]).resolve() for r in rows}
         got_files = {

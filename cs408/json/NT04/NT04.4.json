@@ -75,6 +75,11 @@
     "kp": "408-NET-0404",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "NT04.0",
+      "seq": 4,
+      "title": "分片与配套协议"
+    },
     "header": [
       "章：NET-04 网络层",
       "档位：掌握",

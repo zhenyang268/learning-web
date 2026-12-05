@@ -66,6 +66,11 @@
     "kp": "M1-PS-0802",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "PS08.0",
+      "seq": 2,
+      "title": "正态总体的检验"
+    },
     "header": [
       "章：PS-08 假设检验",
       "档位：掌握",

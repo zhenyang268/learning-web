@@ -3089,3 +3089,59 @@ body.nav-collapsed #sidebar {
     font-size: 14px;
   }
 }
+
+/* 考点页顶部的「本节讲解」（2026-12-05）
+ * 数据来自章讲义正文里对应的那一节（`meta.lecture_section`），正文只有一份；
+ * 默认展开 —— 读者点进考点先要看到「这节讲什么」，再往下才是考法。
+ * `summary` 整行可点：长讲义（3000–6000 字）折叠后仍留一行标题，不挡考法。 */
+details.doclecture {
+  margin: 16px 0 20px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 26%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cyan) 5%, transparent);
+}
+
+details.doclecture > summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: var(--tx);
+  font-size: 13.5px;
+}
+
+details.doclecture > summary b {
+  color: var(--cyan);
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+
+details.doclecture .dlsub {
+  color: var(--tx);
+}
+
+details.doclecture .dlhint {
+  color: var(--tx-soft);
+  font-size: 12px;
+}
+
+details.doclecture > .docbody {
+  padding: 0 14px 10px;
+}
+
+/* 跨站 chip（数学 ↔ 工程数学）：真链接，用下划线而不是按钮的悬停态区分 */
+.chip.xsite {
+  text-decoration: none;
+  border-color: color-mix(in srgb, var(--violet) 36%, transparent);
+}
+
+.chip.xsite:hover {
+  color: var(--violet);
+  border-color: var(--violet);
+}
+
+a.ref.cross {
+  color: var(--violet);
+}

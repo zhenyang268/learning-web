@@ -61,6 +61,11 @@
     "kp": "408-DS-0403",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS04.0",
+      "seq": 3,
+      "title": "线索二叉树"
+    },
     "header": [
       "章：DS-04 树与二叉树",
       "档位：掌握",

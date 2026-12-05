@@ -122,6 +122,11 @@
     "kp": "408-CO-0506",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "CO05.0",
+      "seq": 6,
+      "title": "指令流水线"
+    },
     "header": [
       "章：CO-05 中央处理器",
       "档位：掌握",

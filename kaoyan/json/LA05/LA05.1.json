@@ -52,6 +52,11 @@
     "kp": "M1-LA-0501",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "LA05.0",
+      "seq": 1,
+      "title": "特征值与特征向量"
+    },
     "header": [
       "章：LA-05 特征值与特征向量",
       "档位：掌握",

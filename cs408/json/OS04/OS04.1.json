@@ -97,6 +97,11 @@
     "kp": "408-OS-0401",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "OS04.0",
+      "seq": 1,
+      "title": "文件系统基础"
+    },
     "header": [
       "章：OS-04 文件管理",
       "档位：掌握",

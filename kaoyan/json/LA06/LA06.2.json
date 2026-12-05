@@ -59,6 +59,11 @@
     "kp": "M1-LA-0602",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "LA06.0",
+      "seq": 2,
+      "title": "正定判定"
+    },
     "header": [
       "章：LA-06 二次型",
       "档位：掌握",

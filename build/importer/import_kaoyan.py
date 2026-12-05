@@ -168,6 +168,21 @@ def lecture_parts(rel: str) -> tuple[list[tuple[int, str, str]], str, list[str]]
     return kept, sha256_text(body), dropped
 
 
+def lecture_sections(kept: list[tuple[int, str, str]], kps: list[dict]) -> list[dict]:
+    """讲义「二、正文」的 `###` 小节 → 考点映射（2026-12-05）。
+
+    判据：第 i 个 `###` 的标题必须一字不差是 `i. <考纲节名>`。对不上直接退出 ——
+    正文小节与考点错位会让「考点页顶部挂哪一节」静默挂错，比导入失败危险得多。
+    顺序一致才能让 `kp_unit` 只记 `seq`、前端按 `seq` 取节（不搬第二份正文）。
+    """
+    body = next((c for lv, t, c in kept if lv == 2 and t.strip().startswith("二、正文")), "")
+    heads = [m.group(1).strip() for m in re.finditer(r"(?m)^### (.+)$", body)]
+    want = [f"{i}. {k['title']}" for i, k in enumerate(kps, 1)]
+    if heads != want:
+        raise SystemExit(f"讲义正文小节与考纲考点不一致：\n  讲义 {heads[:3]}\n  考纲 {want[:3]}")
+    return [{"seq": i, "title": k["title"], "code": k["code"], "kp": k["kp"]} for i, k in enumerate(kps, 1)]
+
+
 def chapter_unit(
     ch: dict,
     rel: str,
@@ -184,6 +199,7 @@ def chapter_unit(
         own = build_entries(code, [(2, "章首", "（本章暂无落点与陷阱条目）")])
 
     kept, body_sha, dropped = lecture_parts(lecture_rel)
+    sections = lecture_sections(kept, kps)
     lec_entries = build_entries(code, kept)
     for e in lec_entries:
         # 讲义词条 id 加 `lec-` 前缀，避免与章首自己的 body.sNN 撞号；
@@ -217,12 +233,14 @@ def chapter_unit(
                 "body_sha256": body_sha,
                 "entries": len(lec_entries),
                 "dropped": dropped,
+                # 考点 → 节（seq 即 `### i.` 的序号）：考点页顶部按它取本节讲解
+                "sections": sections,
             },
         },
     )
 
 
-def kp_unit(row: dict) -> Unit:
+def kp_unit(row: dict, seq: int) -> Unit:
     kp = row["kp"]
     code = row["code"]
     chapter = code.split(".")[0]
@@ -237,6 +255,8 @@ def kp_unit(row: dict) -> Unit:
         "kp": kp,
         "requirement": row["requirement"],
         "tag": row["tag"],
+        # 本节在章讲义正文里的位置（只记指针，正文仍在章首单元里，不复制）
+        "lecture_section": {"unit": f"{chapter}.0", "seq": seq, "title": row["section"]},
         **parse_note_header(text),
     }
     return Unit(
@@ -312,7 +332,8 @@ def import_book(book: str, syllabus_rel: str, root, commit: str, dirty: bool) ->
         report["units"] += 1
 
     for row in rows:
-        write_unit(root, kp_unit(row), commit, dirty)
+        seq = next(i for i, k in enumerate(by_chapter[row["chapter"]], 1) if k["code"] == row["code"])
+        write_unit(root, kp_unit(row, seq), commit, dirty)
         report["kp"] += 1
         report["units"] += 1
 

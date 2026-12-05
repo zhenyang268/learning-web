@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0401.md",
     "talkSha": "f99fcc6f665f",
     "unit": "kaoyan/json/LA04/LA04.1.json",
-    "unitSha": "506e3bfa2308"
+    "unitSha": "50aa596374bd"
   },
   "fixes": [
     "talk 的「列数减秩就是没被钉死的列」按 unit 考法 2 补上须先化为行最简形再按自由未知量轮换取值的做法",

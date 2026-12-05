@@ -227,6 +227,11 @@
     "kp": "408-NET-0201",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "NT02.0",
+      "seq": 1,
+      "title": "通信基础"
+    },
     "header": [
       "章：NET-02 物理层",
       "档位：掌握",

@@ -86,6 +86,11 @@
     "kp": "408-CO-0503",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "CO05.0",
+      "seq": 3,
+      "title": "数据通路"
+    },
     "header": [
       "章：CO-05 中央处理器",
       "档位：掌握",

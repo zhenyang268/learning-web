@@ -86,6 +86,11 @@
     "kp": "408-DS-0707",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS07.0",
+      "seq": 7,
+      "title": "外部排序"
+    },
     "header": [
       "章：DS-07 排序",
       "档位：掌握",

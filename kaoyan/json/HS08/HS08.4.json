@@ -59,6 +59,11 @@
     "kp": "M1-HS-0804",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "HS08.0",
+      "seq": 4,
+      "title": "欧拉方程与应用"
+    },
     "header": [
       "章：HS-08 常微分方程",
       "档位：掌握",

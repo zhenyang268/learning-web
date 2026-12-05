@@ -104,6 +104,11 @@
     "kp": "408-DS-0405",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS04.0",
+      "seq": 5,
+      "title": "哈夫曼树与编码"
+    },
     "header": [
       "章：DS-04 树与二叉树",
       "档位：掌握",

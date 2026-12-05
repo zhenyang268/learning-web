@@ -37,6 +37,16 @@ STATE = WEB / "build" / "state"
 # slices.json 记的是旧代号（A1.3），它属于生成线的派生物，不能反过来定义「合法代号」，
 # 否则重排后每一条 links 都会被误报为「不在全库清单」）。
 VALID_CODES = {p.stem for p in (WEB / "json").rglob("*.json")}
+# 其他站点的代号：`links` 指向它们不是缺陷，是**跨站链接**（渲染成真 `<a>`，见
+# `src/subjects.ts` 的 `crossSiteLinkOf`）。数学站拆出工程数学（2026-11-17）后，
+# 这两根之间的 links 一直是跨站引用；原先只认 json/ 的代号，于是 1560 条假 CRIT。
+OTHER_SITE_CODES = {
+    p.stem
+    for root in ("emath/json", "cs408/json", "kaoyan/json", "projects/json", "english1/json")
+    for p in (WEB / root).rglob("*.json")
+    if p.name != "index.json"
+}
+CROSS_LINK_HITS = 0
 
 # slices.json 是生成线的派生物、**不入库**（.gitignore: build/state/）。
 # 换台机器 clone 下来它就不存在 —— 原先在模块级直接 read_text 会直接崩，
@@ -219,8 +229,13 @@ def verify_file(path: Path) -> list[str]:
             if bad in ent:
                 errs.append(f"CRIT {code} {eid}: 模型不许写 {bad}")
         for lk in ent.get("links", []):
-            if lk not in VALID_CODES:
-                errs.append(f"CRIT {code} {eid}: link 不在全库清单 {lk}")
+            if lk in VALID_CODES:
+                continue
+            if lk in OTHER_SITE_CODES:
+                global CROSS_LINK_HITS
+                CROSS_LINK_HITS += 1
+                continue
+            errs.append(f"CRIT {code} {eid}: link 不在全库清单 {lk}")
         viz = ent.get("viz")
         if viz is not None:
             if not isinstance(viz, dict):
@@ -336,6 +351,9 @@ def main() -> None:
     n_bad = sum(len(c["mismatches"]) for c in corrections)
     if skipped_docs:
         print(f"SKIP {len(skipped_docs)} 个 doc-card/v1（由 build/verify_docs.py 校验）")
+    if CROSS_LINK_HITS:
+        # 跨站 links 不计错，但要**打印**：静默放过 = 以后分不清「本来就跨站」与「代号打错、另一站碰巧有」
+        print(f"跨站 links {CROSS_LINK_HITS} 条（目标在 emath / cs408 / kaoyan / projects / english1 等根，按设计不算 CRIT）")
     print(f"\n== {len(files)} 文件：CRIT {len(crit)} · MAJ {len(maj)} · 数值回填 {n_mark} 处"
           f"（其中不一致 {n_bad}）{'  [dry-run 未写回]' if dry else ''} ==")
     if out_path:

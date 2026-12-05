@@ -88,6 +88,11 @@
     "kp": "408-OS-0502",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "OS05.0",
+      "seq": 2,
+      "title": "设备独立软件"
+    },
     "header": [
       "章：OS-05 输入/输出管理",
       "档位：理解",

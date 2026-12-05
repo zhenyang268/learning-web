@@ -70,6 +70,11 @@
     "kp": "408-NET-0501",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "NT05.0",
+      "seq": 1,
+      "title": "服务与端口"
+    },
     "header": [
       "章：NET-05 传输层",
       "档位：掌握",

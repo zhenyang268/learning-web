@@ -86,6 +86,11 @@
     "kp": "408-NET-0504",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "NT05.0",
+      "seq": 4,
+      "title": "可靠传输与流量控制"
+    },
     "header": [
       "章：NET-05 传输层",
       "档位：掌握",

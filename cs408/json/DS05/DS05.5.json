@@ -86,6 +86,11 @@
     "kp": "408-DS-0505",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "DS05.0",
+      "seq": 5,
+      "title": "最短路径"
+    },
     "header": [
       "章：DS-05 图",
       "档位：掌握",

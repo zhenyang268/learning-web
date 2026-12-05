@@ -52,6 +52,11 @@
     "kp": "M1-LA-0502",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "LA05.0",
+      "seq": 2,
+      "title": "相似对角化"
+    },
     "header": [
       "章：LA-05 特征值与特征向量",
       "档位：掌握",

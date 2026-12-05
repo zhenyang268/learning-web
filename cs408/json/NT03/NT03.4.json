@@ -129,6 +129,11 @@
     "kp": "408-NET-0304",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "NT03.0",
+      "seq": 4,
+      "title": "介质访问控制"
+    },
     "header": [
       "章：NET-03 数据链路层",
       "档位：掌握",

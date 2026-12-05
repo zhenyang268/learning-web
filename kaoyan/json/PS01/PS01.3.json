@@ -59,6 +59,11 @@
     "kp": "M1-PS-0103",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "PS01.0",
+      "seq": 3,
+      "title": "条件概率与贝叶斯"
+    },
     "header": [
       "章：PS-01 随机事件与概率",
       "档位：掌握",

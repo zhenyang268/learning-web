@@ -95,6 +95,11 @@
     "kp": "408-CO-0602",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO06.0",
+      "seq": 2,
+      "title": "总线事务与定时"
+    },
     "header": [
       "章：CO-06 总线",
       "档位：理解",

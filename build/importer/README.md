@@ -42,6 +42,11 @@
 **章首 `.0` 的合并契约（2026-11-18）**：`meta.lecture` 记录讲义源
 （`file` / `sha256` / 保留正文的 `body_sha256` / 条目数 / 丢弃的小节），
 `meta.kps` 记录本章考点的 `code/title/kp`（按现行 syllabus 生成）。
+
+**考点 → 本节讲解的指针（2026-12-05）**：`meta.lecture.sections[i]` 是章讲义「二、正文」里
+第 i 个 `###` 的 `{seq, title, code, kp}`（标题必须一字不差是 `i. <考纲节名>`，对不上导入直接失败）；
+考点单元记 `meta.lecture_section = {unit: '<章>.0', seq, title}`。考点页顶部按它从章首单元里
+切出这一节，**不复制正文**；两处指针的一致性由 `verify_docs.py` 检查。
 Web 只搬讲义「二、正文」与「四、易错清单」；「一、本章考点与档位」与
 「三、真题落点」不搬（前者重复 syllabus，后者是旧版枚举、会与 note 落点漂移）。
 章页顶部仍有 syllabus 的当前真题落点，页尾的考点导航来自 `meta.kps`。

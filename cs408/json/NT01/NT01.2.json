@@ -111,6 +111,11 @@
     "kp": "408-NET-0102",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "NT01.0",
+      "seq": 2,
+      "title": "分层与参考模型"
+    },
     "header": [
       "章：NET-01 体系结构",
       "档位：掌握",

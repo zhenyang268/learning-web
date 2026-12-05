@@ -45,6 +45,11 @@
     "kp": "408-DS-0406",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS04.0",
+      "seq": 6,
+      "title": "并查集"
+    },
     "header": [
       "章：DS-04 树与二叉树",
       "档位：掌握",

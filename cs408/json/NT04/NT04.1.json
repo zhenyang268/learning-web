@@ -93,6 +93,11 @@
     "kp": "408-NET-0401",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "NT04.0",
+      "seq": 1,
+      "title": "功能与路由算法"
+    },
     "header": [
       "章：NET-04 网络层",
       "档位：掌握",

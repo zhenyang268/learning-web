@@ -77,6 +77,11 @@
     "kp": "408-NET-0402",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "NT04.0",
+      "seq": 2,
+      "title": "路由协议"
+    },
     "header": [
       "章：NET-04 网络层",
       "档位：掌握",

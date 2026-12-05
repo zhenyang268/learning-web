@@ -45,6 +45,11 @@
     "kp": "408-CO-0101",
     "requirement": "C 了解",
     "tag": "可能不考",
+    "lecture_section": {
+      "unit": "CO01.0",
+      "seq": 1,
+      "title": "发展历程"
+    },
     "header": [
       "章：CO-01 计算机系统概述",
       "档位：掌握",

@@ -26,7 +26,7 @@
   "connect": "往下的调试与性能两章接在这里：失败定位见 EG02.1，耗时与分位口径见 EG03.1。共识与并发侧的同类判据可对照 DF02.1，不变量检查与契约反向验证是同一套做法。",
   "source": {
     "unit": "projects/json/EG01/EG01.1.json",
-    "unitSha": "f9bb0281badc",
+    "unitSha": "d107aa82fa10",
     "note": "notebook/projects/eng/testing/OUTLINE.md",
     "noteSha": "da170cae5eac"
   },

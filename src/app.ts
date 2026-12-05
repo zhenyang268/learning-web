@@ -42,15 +42,18 @@ import { renderContent, escapeHtml, renderInline } from './renderers/markdown';
 import { renderGuideEl } from './renderers/guide';
 import {
   answeredText,
+  lectureRefOf,
+  lectureSectionMarkdown,
   levelText,
   projectRoutesPlanHtml,
   renderDocHtml,
   schemaLabel,
   selftestNextText,
+  type LectureSection,
 } from './renderers/doc';
 import { jobPriorityOfUnit, routeMotivation } from './content/project-routes';
 import { displayCode, titleWithoutCode } from './modules/codes';
-import { MATH, siteLinksOf, type Subject } from './subjects';
+import { crossSiteLinkOf, MATH, siteLinksOf, type Subject } from './subjects';
 import { activeDomains, chapterOf, cmpCode, domainOf, useDomains } from './modules/taxonomy';
 
 /**
@@ -894,6 +897,13 @@ function renderReader(
   // 分页会把「考法 → 题」的上下文切断，也会把 4 万字的 NOTES 切碎。
   if ((file as unknown as { schema?: string }).schema === 'doc-card/v1') {
     beginRender();
+    // 考点页顶部挂本章讲义里对应的那一节（2026-12-05）。章首单元由 `ensure` 一次并行取回，
+    // 所以这里通常已在 `loaded` 里；万一没到，先不出这一块（增强层，不为它挡住正文）。
+    const lecRef = lectureRefOf(file);
+    const lecChapter = lecRef ? loaded.get(lecRef.unit) : undefined;
+    const lecMd = lecRef && lecChapter ? lectureSectionMarkdown(lecChapter, lecRef.seq, lecRef.title) : null;
+    const lecture: LectureSection | null =
+      lecRef && lecMd ? { ...lecRef, markdown: lecMd } : null;
     // 路线卡要显示「已达标 / 当前位置」：判定状态来自同一份掌握度口径，不新增存储
     elReader.innerHTML = renderDocHtml(
       file,
@@ -905,6 +915,7 @@ function renderReader(
       },
       childNavOf(file),
       guide,
+      lecture,
     );
     mountCrumb(unitCode);
     mountPager(unitCode);
@@ -948,7 +959,10 @@ function renderReader(
     elReader.dataset.ready = '1';
     return;
   }
-  const index: KbIndex = { codes: new Set(graph.codes) };
+  const index: KbIndex = {
+    codes: new Set(graph.codes),
+    siteLinkOf: (c) => crossSiteLinkOf(c, current.id),
+  };
   // 自测型单元：掌握度只由自测写，卡片徽标降级为派生显示（不可点写）。
   // 徽标**显示值**必须由这里传入（`derivedLevel`），不能让它自己读 `masteryOf(group.key)`：
   // 那是旧手动值，会让正文写 L3、侧栏写 L0（2026-11-15 独立复核发现的不一致）。
@@ -1078,7 +1092,12 @@ async function ensure(code: string): Promise<void> {
   if (!meta || loaded.has(code) || inflight.has(code) || failed.has(code)) return;
   inflight.add(code);
   const guidePath = meta.hasGuide ? `${current.guideRoot}${meta.chapter}/${code}.json` : null;
-  const [res, guide] = await Promise.all([
+  // 考点页要挂「本节讲解」：章首单元与正文**并行**取（串行会让讲解块晚一拍出现、撑动正文）。
+  // 章首取不到只少一块增强内容，不影响考点本身。
+  const lecUnit = meta.kind === 'kaoyan-kp' ? `${meta.chapter}.0` : null;
+  const lecMeta = lecUnit ? metaOf(lecUnit) : undefined;
+  const needLecture = lecMeta && !loaded.has(lecMeta.code) && !inflight.has(lecMeta.code);
+  const [res, guide, lec] = await Promise.all([
     loadUnit(meta.path),
     guidePath
       ? loadGuide(guidePath, (issue) => {
@@ -1086,8 +1105,10 @@ async function ensure(code: string): Promise<void> {
           issues.push(issue);
         })
       : Promise.resolve(null),
+    needLecture && lecMeta ? loadUnit(lecMeta.path) : Promise.resolve(null),
   ]);
   inflight.delete(code);
+  if (lec?.file && lecMeta) loaded.set(lecMeta.code, lec.file);
   if (guidePath) guides.set(code, guide);
   if (res.file) {
     loaded.set(code, res.file);

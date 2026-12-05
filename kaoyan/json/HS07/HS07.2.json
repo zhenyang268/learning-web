@@ -59,6 +59,11 @@
     "kp": "M1-HS-0702",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "HS07.0",
+      "seq": 2,
+      "title": "幂级数"
+    },
     "header": [
       "章：HS-07 无穷级数",
       "档位：掌握",

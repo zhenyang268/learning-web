@@ -140,6 +140,11 @@
     "kp": "408-CO-0505",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO05.0",
+      "seq": 5,
+      "title": "异常与中断"
+    },
     "header": [
       "章：CO-05 中央处理器",
       "档位：掌握",

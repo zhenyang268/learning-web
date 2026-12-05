@@ -66,6 +66,11 @@
     "kp": "M1-HS-0103",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "HS01.0",
+      "seq": 3,
+      "title": "函数极限与无穷小"
+    },
     "header": [
       "章：HS-01 函数、极限、连续",
       "档位：掌握",

@@ -118,6 +118,11 @@
     "kp": "408-DS-0402",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "DS04.0",
+      "seq": 2,
+      "title": "二叉树"
+    },
     "header": [
       "章：DS-04 树与二叉树",
       "档位：掌握",

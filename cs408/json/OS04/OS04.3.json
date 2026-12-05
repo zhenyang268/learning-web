@@ -79,6 +79,11 @@
     "kp": "408-OS-0403",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "OS04.0",
+      "seq": 3,
+      "title": "磁盘与 SSD"
+    },
     "header": [
       "章：OS-04 文件管理",
       "档位：掌握",

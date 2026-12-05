@@ -79,6 +79,11 @@
     "kp": "408-NET-0505",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "NT05.0",
+      "seq": 5,
+      "title": "拥塞控制"
+    },
     "header": [
       "章：NET-05 传输层",
       "档位：掌握",

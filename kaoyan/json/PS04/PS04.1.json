@@ -52,6 +52,11 @@
     "kp": "M1-PS-0401",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "PS04.0",
+      "seq": 1,
+      "title": "数学期望"
+    },
     "header": [
       "章：PS-04 数字特征",
       "档位：掌握",

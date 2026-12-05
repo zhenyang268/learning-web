@@ -66,6 +66,11 @@
     "kp": "M1-LA-0204",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "LA02.0",
+      "seq": 4,
+      "title": "初等变换与分块"
+    },
     "header": [
       "章：LA-02 矩阵",
       "档位：掌握",

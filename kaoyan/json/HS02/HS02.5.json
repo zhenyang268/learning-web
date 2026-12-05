@@ -66,6 +66,11 @@
     "kp": "M1-HS-0205",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "HS02.0",
+      "seq": 5,
+      "title": "不等式与方程根"
+    },
     "header": [
       "章：HS-02 一元函数微分学",
       "档位：掌握",

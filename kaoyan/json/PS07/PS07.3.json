@@ -73,6 +73,11 @@
     "kp": "M1-PS-0703",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "PS07.0",
+      "seq": 3,
+      "title": "区间估计"
+    },
     "header": [
       "章：PS-07 参数估计",
       "档位：掌握",

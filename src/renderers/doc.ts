@@ -37,6 +37,69 @@ export interface DocRouteState {
 }
 
 /**
+ * 考点页顶部的「本节讲解」（2026-12-05）。
+ *
+ * 背景：`note/` 按 `BOUNDARY.md` 只写「考法 / 思路 / 坑」，知识讲解只在章讲义里。
+ * 读者点进某个考点时看到的是纯考法，得自己回章首页找对应那一节 —— 这就是
+ * 「考点只有考点、没有讲解」的观感来源。这里把章讲义里**对应的那一节**放到考点页顶部。
+ *
+ * 数据侧只存指针：考点 json 的 `meta.lecture_section = {unit, seq, title}`，
+ * 章首 json 的 `meta.lecture.sections[i]` 是 `i. 节名` 的清单；正文仍只有章
+ * 讲义一份（`id` 以 `:lec-body` 开头的词条），**不复制**。两处对账由
+ * `verify_docs.py` 的 `meta.lecture_section` 检查负责。
+ */
+export interface LectureSection {
+  unit: string;
+  seq: number;
+  title: string;
+  markdown: string;
+}
+
+/** 从考点单元里读「本节在章讲义的位置」；不是考点或没有指针 → null */
+export function lectureRefOf(file: EntryFile): { unit: string; seq: number; title: string } | null {
+  const m = ((file as unknown as { meta?: Record<string, unknown> }).meta ?? {}) as Record<string, unknown>;
+  const raw = m.lecture_section;
+  if (!raw || typeof raw !== 'object') return null;
+  const ls = raw as Record<string, unknown>;
+  const unit = typeof ls.unit === 'string' ? ls.unit : '';
+  const seq = typeof ls.seq === 'number' ? ls.seq : 0;
+  const title = typeof ls.title === 'string' ? ls.title : '';
+  return unit && seq > 0 && title ? { unit, seq, title } : null;
+}
+
+/**
+ * 从章首单元的正文里切出 `seq. title` 那一节（到下一个 `###` 为止）。
+ *
+ * 切分规则与导入器 `lecture_sections()` 同一判据（第 i 个 `###` 即 `i. 节名`），
+ * 所以这里按**标题精确匹配**取节；找不到返回 null（宁可不出这块，也不挂错节）。
+ */
+export function lectureSectionMarkdown(chapter: EntryFile, seq: number, title: string): string | null {
+  const body = chapter.entries
+    .filter((e) => typeof e.id === 'string' && e.id.includes(':lec-body'))
+    .map((e) => e.content ?? '')
+    .join('\n\n');
+  if (!body.trim()) return null;
+  const want = `${seq}. ${title}`;
+  const chunks = body.split(/^### /m).slice(1);
+  for (const chunk of chunks) {
+    const nl = chunk.indexOf('\n');
+    const head = (nl < 0 ? chunk : chunk.slice(0, nl)).trim();
+    if (head === want) return (nl < 0 ? '' : chunk.slice(nl + 1)).trim();
+  }
+  return null;
+}
+
+function lectureBlock(lec: LectureSection): string {
+  const bare = lec.title.replace(/^\d+\.\s*/, '');
+  return `<details class="doclecture" open>
+  <summary><b>知识讲解</b><span class="dlsub">本章讲义 第 ${lec.seq} 节「${escapeHtml(bare)}」</span><span class="dlhint">读完可直接往下看这个考点怎么考；整章在 ${escapeHtml(
+    lec.unit,
+  )}</span></summary>
+  <div class="docbody">${renderContent(lec.markdown)}</div>
+</details>`;
+}
+
+/**
  * 章首 `.0` 的「本章考点」导航（2026-11-18）。
  *
  * 数据来自导入器写入的 `meta.kps`（按现行 syllabus 生成），**不解析正文**：
@@ -63,7 +126,7 @@ function chapterKpsNav(file: EntryFile, route?: DocRouteState): string {
   if (!rows) return '';
   return `<nav class="chapkps" aria-label="本章考点">
   <h2>本章考点 · ${kps.length}</h2>
-  <p class="stnote">点任一考点进入该考点的考法、思路、坑与真题；本页上方是本章讲义。</p>
+  <p class="stnote">点任一考点进入该考点的考法、思路、坑与真题；每个考点页顶部也带本节讲解。</p>
   <ul>${rows}</ul>
   </nav>`;
 }
@@ -138,6 +201,7 @@ export function renderDocHtml(
   route?: DocRouteState,
   childNav?: ReadonlyArray<{ code: string; title: string }>,
   guide?: GuideCard | null,
+  lecture?: LectureSection | null,
 ): string {
   const code = file.code ?? '';
   const meta = docMeta(file);
@@ -166,6 +230,8 @@ export function renderDocHtml(
 
   // 导语插在页头之后、正文之前：先回答「为什么有它」，再进考法与真题。
   if (guide) parts.push(renderGuideHtml(guide));
+  // 考点页：本节讲解（章讲义里对应的那一节）——先看讲解，再看考法。
+  if (lecture) parts.push(lectureBlock(lecture));
   const toc = docTocNav(file);
   if (toc) parts.push(toc);
 

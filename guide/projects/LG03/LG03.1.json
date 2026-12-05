@@ -26,7 +26,7 @@
   "connect": "加速比的测量口径回到并行课（PA01.1），方法层面归测量与性能工程（EG03.1）。GPU 内存层次与 CPU 缓存层次对照看体系结构（CP02.1），执行模型在分组总览（LG00.1）。",
   "source": {
     "unit": "projects/json/LG03/LG03.1.json",
-    "unitSha": "99b4051d64a7",
+    "unitSha": "566a7da44844",
     "note": "notebook/projects/parallel/cuda/OUTLINE.md",
     "noteSha": "e6db04ed15ea"
   },

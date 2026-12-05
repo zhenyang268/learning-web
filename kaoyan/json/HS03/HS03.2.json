@@ -52,6 +52,11 @@
     "kp": "M1-HS-0302",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "HS03.0",
+      "seq": 2,
+      "title": "定积分与性质"
+    },
     "header": [
       "章：HS-03 一元函数积分学",
       "档位：掌握",

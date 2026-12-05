@@ -66,6 +66,11 @@
     "kp": "M1-HS-0803",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "HS08.0",
+      "seq": 3,
+      "title": "常系数线性方程"
+    },
     "header": [
       "章：HS-08 常微分方程",
       "档位：掌握",

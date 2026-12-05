@@ -61,6 +61,11 @@
     "kp": "408-NET-0502",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "NT05.0",
+      "seq": 2,
+      "title": "UDP"
+    },
     "header": [
       "章：NET-05 传输层",
       "档位：掌握",

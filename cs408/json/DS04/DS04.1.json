@@ -86,6 +86,11 @@
     "kp": "408-DS-0401",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS04.0",
+      "seq": 1,
+      "title": "树的基本概念"
+    },
     "header": [
       "章：DS-04 树与二叉树",
       "档位：掌握",

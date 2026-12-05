@@ -52,6 +52,11 @@
     "kp": "M1-HS-0401",
     "requirement": "A 掌握",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "HS04.0",
+      "seq": 1,
+      "title": "向量运算"
+    },
     "header": [
       "章：HS-04 向量代数与空间解析几何",
       "档位：掌握",

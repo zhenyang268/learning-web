@@ -66,6 +66,11 @@
     "kp": "M1-HS-0503",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "HS05.0",
+      "seq": 3,
+      "title": "方向导数与梯度"
+    },
     "header": [
       "章：HS-05 多元函数微分学",
       "档位：掌握",

@@ -68,6 +68,11 @@
     "kp": "408-CO-0502",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "CO05.0",
+      "seq": 2,
+      "title": "指令执行过程"
+    },
     "header": [
       "章：CO-05 中央处理器",
       "档位：掌握",

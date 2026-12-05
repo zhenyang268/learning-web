@@ -22,7 +22,7 @@
   "connect": "同一场景的第二条路径逐像素发射光线，与本份互证（GX02.1）；顶点从哪来交给几何（GX03.1）；一帧怎么分配预算在引擎（GX04.1）；通用工程素养留在 EG01.1。",
   "source": {
     "unit": "projects/json/GX01/GX01.1.json",
-    "unitSha": "400312a73fad",
+    "unitSha": "bd7e28e49493",
     "note": "notebook/projects/cg/rasterizer/OUTLINE.md",
     "noteSha": "525f3a1587c3"
   },

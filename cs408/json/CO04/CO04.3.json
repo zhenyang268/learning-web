@@ -45,6 +45,11 @@
     "kp": "408-CO-0403",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO04.0",
+      "seq": 3,
+      "title": "机器级代码表示"
+    },
     "header": [
       "章：CO-04 指令系统",
       "档位：掌握",

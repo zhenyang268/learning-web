@@ -59,6 +59,11 @@
     "kp": "M1-LA-0302",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "LA03.0",
+      "seq": 2,
+      "title": "极大无关组与向量空间"
+    },
     "header": [
       "章：LA-03 向量",
       "档位：掌握",

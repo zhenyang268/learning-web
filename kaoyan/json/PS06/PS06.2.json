@@ -66,6 +66,11 @@
     "kp": "M1-PS-0602",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "PS06.0",
+      "seq": 2,
+      "title": "三大抽样分布"
+    },
     "header": [
       "章：PS-06 数理统计的基本概念",
       "档位：掌握",

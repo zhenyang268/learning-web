@@ -120,6 +120,11 @@
     "kp": "408-NET-0503",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "NT05.0",
+      "seq": 3,
+      "title": "TCP 连接管理"
+    },
     "header": [
       "章：NET-05 传输层",
       "档位：掌握",

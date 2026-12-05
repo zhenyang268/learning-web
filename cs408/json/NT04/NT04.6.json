@@ -61,6 +61,11 @@
     "kp": "408-NET-0406",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "NT04.0",
+      "seq": 6,
+      "title": "网络层设备"
+    },
     "header": [
       "章：NET-04 网络层",
       "档位：掌握",

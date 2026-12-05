@@ -59,6 +59,11 @@
     "kp": "M1-HS-0101",
     "requirement": "B 理解",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "HS01.0",
+      "seq": 1,
+      "title": "函数与初等性质"
+    },
     "header": [
       "章：HS-01 函数、极限、连续",
       "档位：掌握",

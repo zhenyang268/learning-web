@@ -66,6 +66,11 @@
     "kp": "M1-PS-0203",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "PS02.0",
+      "seq": 3,
+      "title": "随机变量函数的分布"
+    },
     "header": [
       "章：PS-02 一维随机变量及其分布",
       "档位：掌握",

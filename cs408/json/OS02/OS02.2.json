@@ -167,6 +167,11 @@
     "kp": "408-OS-0202",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "OS02.0",
+      "seq": 2,
+      "title": "CPU 调度"
+    },
     "header": [
       "章：OS-02 进程与线程",
       "档位：掌握",

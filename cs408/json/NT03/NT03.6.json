@@ -70,6 +70,11 @@
     "kp": "408-NET-0306",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "NT03.0",
+      "seq": 6,
+      "title": "链路层设备"
+    },
     "header": [
       "章：NET-03 数据链路层",
       "档位：掌握",

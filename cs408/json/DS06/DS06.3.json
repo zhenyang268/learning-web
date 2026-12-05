@@ -79,6 +79,11 @@
     "kp": "408-DS-0603",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "DS06.0",
+      "seq": 4,
+      "title": "二叉排序树 BST"
+    },
     "header": [
       "章：DS-06 查找",
       "档位：掌握",

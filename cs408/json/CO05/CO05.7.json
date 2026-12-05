@@ -68,6 +68,11 @@
     "kp": "408-CO-0507",
     "requirement": "C 了解",
     "tag": "可能不考",
+    "lecture_section": {
+      "unit": "CO05.0",
+      "seq": 7,
+      "title": "多处理器概念"
+    },
     "header": [
       "章：CO-05 中央处理器",
       "档位：了解",

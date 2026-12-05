@@ -68,6 +68,11 @@
     "kp": "408-CO-0205",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO02.0",
+      "seq": 5,
+      "title": "乘除运算与 ALU"
+    },
     "header": [
       "章：CO-02 数据的表示和运算",
       "档位：掌握",

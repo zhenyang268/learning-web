@@ -1,6 +1,7 @@
 import type { Entry, EntryFile } from '../types';
 import { isVizFrontend, slotOf, subjectOf } from '../types';
 import { escapeHtml, renderContent, renderInline, type RenderCtx } from './markdown';
+import type { CrossSiteLink } from '../subjects';
 import { mountViz, type VizHandle } from '../viz';
 import { masteryOf, setMastery } from '../modules/state';
 import { attrEscape } from '../modules/attr';
@@ -21,6 +22,11 @@ export interface RenderedCard {
 /** 全库上下文：判断跨代号引用是否落在已生成的数据里 */
 export interface KbIndex {
   codes: Set<string>;
+  /**
+   * 跨站指向：目标代号属于**另一个**站点（数学 ↔ 工程数学 ↔ 工程线）时给入口链接。
+   * 判定在 `subjects.ts`（`content-map.json` 的 `lines[].site`），渲染器不判学科。
+   */
+  siteLinkOf?(code: string): CrossSiteLink | null;
 }
 
 /**
@@ -168,14 +174,35 @@ function texLabel(entry: Entry): string {
     : `${file}:${t.line_start}`;
 }
 
-/** links → chip。目标单元**尚未生成**时标 pending（不静默跳到一个不存在的位置）。 */
-function linkChips(entry: Entry, codes: Set<string>): string {
+/**
+ * links → chip，三档（2026-12-05）：
+ *   · 本站在索引里   → 站内跳转按钮；
+ *   · 属于另一站点   → **跨站链接**（真 `<a href>`，整页跳到那个站的 `#/代号`）；
+ *     目标站的快照不在本目录时（单站重建）降级为不可点，不造坏链接；
+ *   · 两边都没有     → pending（不静默跳到一个不存在的位置）。
+ */
+function linkChips(
+  entry: Entry,
+  codes: Set<string>,
+  siteLinkOf?: (code: string) => CrossSiteLink | null,
+): string {
   return (entry.links ?? [])
-    .map((l) =>
-      codes.has(l)
-        ? `<button class="chip" data-goto="${escapeHtml(l)}">${escapeHtml(l)}</button>`
-        : `<button class="chip pending" data-goto="${escapeHtml(l)}" title="该单元尚未生成（json 里还没有 ${escapeHtml(l)}）">${escapeHtml(l)} ·待生成</button>`,
-    )
+    .map((l) => {
+      if (codes.has(l)) {
+        return `<button class="chip" data-goto="${escapeHtml(l)}">${escapeHtml(l)}</button>`;
+      }
+      const cross = siteLinkOf?.(l);
+      if (cross) {
+        return cross.missing
+          ? `<span class="chip pending" title="跨站单元 ${escapeHtml(l)}：${escapeHtml(
+              cross.label,
+            )}站的快照不在本目录（单独重建那一站即可）">${escapeHtml(l)} ·跨站</span>`
+          : `<a class="chip xsite" href="${escapeHtml(cross.href)}" title="跨站：${escapeHtml(
+              cross.label,
+            )}站的 ${escapeHtml(l)}（整页跳转）">${escapeHtml(l)} ·${escapeHtml(cross.label)} ↗</a>`;
+      }
+      return `<button class="chip pending" data-goto="${escapeHtml(l)}" title="该单元尚未生成（json 里还没有 ${escapeHtml(l)}）">${escapeHtml(l)} ·待生成</button>`;
+    })
     .join('');
 }
 
@@ -257,7 +284,15 @@ function makeRefTools(file: EntryFile, index: KbIndex): RefTools {
         return isEntry(id) ? refChip(id, whole) : whole;
       }
       if (p5) {
-        return p5 !== code && isCode(p5) ? gotoChip(p5, whole) : whole;
+        if (p5 === code) return whole;
+        if (isCode(p5)) return gotoChip(p5, whole);
+        const cross = index.siteLinkOf?.(p5);
+        if (cross && !cross.missing) {
+          return `<a class="ref cross" href="${escapeHtml(cross.href)}" title="跨站：${escapeHtml(
+            cross.label,
+          )}站的 ${escapeHtml(p5)}">${whole}</a>`;
+        }
+        return whole;
       }
       return whole;
     });
@@ -267,7 +302,12 @@ function makeRefTools(file: EntryFile, index: KbIndex): RefTools {
 
 /* ------------------------------------------------------------------ 卡片 */
 
-function entryBlock(entry: Entry, ctx: RenderCtx, codes: Set<string>): string {
+function entryBlock(
+  entry: Entry,
+  ctx: RenderCtx,
+  codes: Set<string>,
+  siteLinkOf?: (code: string) => CrossSiteLink | null,
+): string {
   const g = entry.generated_by;
   const gen = g ? `${g.model ?? '?'}${g.date ? ` · ${g.date}` : ''}${g.reviewed ? ' · 已审' : ''}` : '';
   const tex = texLabel(entry);
@@ -289,7 +329,7 @@ function entryBlock(entry: Entry, ctx: RenderCtx, codes: Set<string>): string {
           // 后面跟 ` onmouseover=...` 就能跳出属性（tex_ref.file 是数据字段，不可信）。
           tex ? `<span class="dim mono trace" title="${escapeHtml(tex)}">⌾</span>` : ''
         }
-        ${linkChips(entry, codes)}
+        ${linkChips(entry, codes, siteLinkOf)}
       </div>
       ${entry.seed ? `<blockquote class="seed">${renderInline(entry.seed, ctx)}</blockquote>` : ''}
       <div class="body">${body}</div>
@@ -436,7 +476,7 @@ export function renderCard(
 
   function paneBody(entries: Entry[]): string {
     return (
-      entries.map((e) => entryBlock(e, ctx, index.codes)).join('') ||
+      entries.map((e) => entryBlock(e, ctx, index.codes, index.siteLinkOf)).join('') ||
       '<p class="dim">该类型暂无词条</p>'
     );
   }
@@ -459,7 +499,7 @@ export function renderCard(
 
   enhanceQuantTable(card, group.entries.find(isQuantifiers), tools);
   wireTabs(card);
-  wireRefs(card, file, ctx, index.codes);
+  wireRefs(card, file, ctx, index.codes, index.siteLinkOf);
   wireMastery(card, group, derived);
   // 记录「这张卡属于哪个单元」：自测作答后 `patchCardMastery` 靠它重算派生徽标
   if (derived) derivedCards.set(card, opts?.unitCode ?? file.code ?? '');
@@ -548,15 +588,21 @@ function wireTabs(card: HTMLElement): void {
 }
 
 /** 同文件词条引用 → 卡内定位；若引用出现在限定词表某行，则在该行下**就地展开**词条 */
-function wireRefs(card: HTMLElement, file: EntryFile, ctx: RenderCtx, codes: Set<string>): void {
+function wireRefs(
+  card: HTMLElement,
+  file: EntryFile,
+  ctx: RenderCtx,
+  codes: Set<string>,
+  siteLinkOf?: (code: string) => CrossSiteLink | null,
+): void {
   const activate = (target: HTMLElement) => {
     const node = target.closest<HTMLElement>('[data-ref]');
     if (node?.dataset.ref) {
-      openRef(card, file, ctx, codes, node);
+      openRef(card, file, ctx, codes, node, siteLinkOf);
       return;
     }
     const row = target.closest<HTMLTableRowElement>('tr.qrow');
-    if (row?.dataset.cx) expandRow(file, ctx, codes, row);
+    if (row?.dataset.cx) expandRow(file, ctx, codes, row, siteLinkOf);
   };
   card.addEventListener('click', (ev) => activate(ev.target as HTMLElement));
   card.addEventListener('keydown', (ev) => {
@@ -569,7 +615,12 @@ function wireRefs(card: HTMLElement, file: EntryFile, ctx: RenderCtx, codes: Set
 }
 
 /** 展开体（反例词条）用与卡片同一套 ctx 渲染，它内部的引用同样可点 */
-function entryHtml(entry: Entry, ctx: RenderCtx, codes: Set<string>): string {
+function entryHtml(
+  entry: Entry,
+  ctx: RenderCtx,
+  codes: Set<string>,
+  siteLinkOf?: (code: string) => CrossSiteLink | null,
+): string {
   return `
     <div class="entry" data-id="${escapeHtml(entry.id)}">
       <div class="emeta">
@@ -580,7 +631,7 @@ function entryHtml(entry: Entry, ctx: RenderCtx, codes: Set<string>): string {
             ? `<span class="tag">viz · ${escapeHtml(entry.viz.module)}</span>`
             : ''
         }
-        ${linkChips(entry, codes)}
+        ${linkChips(entry, codes, siteLinkOf)}
       </div>
       <div class="body">${
         entry.content?.trim()
@@ -595,6 +646,7 @@ function expandRow(
   ctx: RenderCtx,
   codes: Set<string>,
   row: HTMLTableRowElement,
+  siteLinkOf?: (code: string) => CrossSiteLink | null,
 ): void {
   const next = row.nextElementSibling as HTMLElement | null;
   if (next?.classList.contains('detail')) {
@@ -612,7 +664,7 @@ function expandRow(
   const tr = document.createElement('tr');
   tr.className = 'detail';
   const cols = row.querySelectorAll('td').length || 4;
-  tr.innerHTML = `<td colspan="${cols}"><div class="in">${entryHtml(entry, ctx, codes)}</div></td>`;
+  tr.innerHTML = `<td colspan="${cols}"><div class="in">${entryHtml(entry, ctx, codes, siteLinkOf)}</div></td>`;
   row.after(tr);
 }
 
@@ -639,11 +691,12 @@ function openRef(
   ctx: RenderCtx,
   codes: Set<string>,
   node: HTMLElement,
+  siteLinkOf?: (code: string) => CrossSiteLink | null,
 ): void {
   const id = node.dataset.ref ?? '';
   const row = node.closest<HTMLTableRowElement>('tr.qrow');
   if (row) {
-    expandRow(file, ctx, codes, row);
+    expandRow(file, ctx, codes, row, siteLinkOf);
     return;
   }
   // 目标可能躺在别的 tab 里，而且那个面板可能还没渲染（懒加载）：

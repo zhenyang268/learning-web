@@ -107,6 +107,11 @@
     "kp": "408-NET-0202",
     "requirement": "C 了解",
     "tag": "低频",
+    "lecture_section": {
+      "unit": "NT02.0",
+      "seq": 2,
+      "title": "传输介质与设备"
+    },
     "header": [
       "章：NET-02 物理层",
       "档位：掌握",

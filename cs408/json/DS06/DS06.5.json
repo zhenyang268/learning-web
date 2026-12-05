@@ -45,6 +45,11 @@
     "kp": "408-DS-0605",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS06.0",
+      "seq": 6,
+      "title": "红黑树"
+    },
     "header": [
       "章：DS-06 查找",
       "档位：掌握",

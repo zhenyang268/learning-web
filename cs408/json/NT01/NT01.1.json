@@ -84,6 +84,11 @@
     "kp": "408-NET-0101",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "NT01.0",
+      "seq": 1,
+      "title": "概述与性能指标"
+    },
     "header": [
       "章：NET-01 体系结构",
       "档位：掌握",

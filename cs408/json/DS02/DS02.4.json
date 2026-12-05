@@ -68,6 +68,11 @@
     "kp": "408-DS-0204",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS02.0",
+      "seq": 4,
+      "title": "串与模式匹配"
+    },
     "header": [
       "章：DS-02 线性表",
       "档位：掌握",

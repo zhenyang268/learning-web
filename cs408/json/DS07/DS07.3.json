@@ -70,6 +70,11 @@
     "kp": "408-DS-0703",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "DS07.0",
+      "seq": 3,
+      "title": "交换排序"
+    },
     "header": [
       "章：DS-07 排序",
       "档位：掌握",

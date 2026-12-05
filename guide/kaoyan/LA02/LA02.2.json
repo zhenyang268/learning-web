@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0202.md",
     "talkSha": "2fb20d796383",
     "unit": "kaoyan/json/LA02/LA02.2.json",
-    "unitSha": "ad983337ff6a"
+    "unitSha": "7e482265fe5f"
   },
   "fixes": [
     "talk 的「伴随的秩分档」只写满秩与差一秩两档，补上 $r(A)$ 更低一档伴随为零矩阵，依据 unit 考法 2"

@@ -104,6 +104,11 @@
     "kp": "408-DS-0203",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS02.0",
+      "seq": 3,
+      "title": "链表"
+    },
     "header": [
       "章：DS-02 线性表",
       "档位：掌握",

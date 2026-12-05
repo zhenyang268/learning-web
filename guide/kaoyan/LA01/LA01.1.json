@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/math1-LA-0101.md",
     "talkSha": "b16c06dbb1e3",
     "unit": "kaoyan/json/LA01/LA01.1.json",
-    "unitSha": "85feb8756082"
+    "unitSha": "6992f3c18a4e"
   },
   "fixes": [
     "talk 的「行列式是特征值的乘积」只作后续方向，公式表按 unit 考法 5 的五条写，不掺特征值那条"

@@ -81,6 +81,11 @@
     "kp": "408-DS-0704",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "DS07.0",
+      "seq": 4,
+      "title": "选择排序与堆"
+    },
     "header": [
       "章：DS-07 排序",
       "档位：掌握",

@@ -77,6 +77,11 @@
     "kp": "408-DS-0102",
     "requirement": "A 掌握",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS01.0",
+      "seq": 2,
+      "title": "算法与算法评价"
+    },
     "header": [
       "章：DS-01 绪论",
       "档位：掌握",

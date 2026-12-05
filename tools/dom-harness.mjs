@@ -312,6 +312,18 @@ async function runUnit(bundleJs, code) {
   p('分页不指向当前单元', pagerCodes.every((g) => g !== code), pagerCodes.join(','));
   p('分页最多两项且互不相同', pagerCodes.length <= 2 && new Set(pagerCodes).size === pagerCodes.length,
     pagerCodes.join(','));
+  // ── 跨站链接（2026-12-05）：links 的目辬若属于另一站点，必须渲染成真 `<a href>`（整页跳转），
+  //    而不是「待生成」的死按钮；且目标代号不能在本站索引里（否则该走 data-goto）。
+  const xsites = [...reader.querySelectorAll('a.chip.xsite')];
+  if (xsites.length) {
+    const hrefs = xsites.map((a) => a.getAttribute('href') ?? '');
+    p('跨站链接是真链接（指向站点入口 + hash 路由）',
+      hrefs.every((h) => /\.html#\/[A-Z]{2}\d{2}\.\d+$/.test(h)),
+      hrefs.slice(0, 3).join(' '));
+    p('跨站目标不冒充站内单元（不在本站索引里）',
+      xsites.every((a) => !ALL_CODES.includes((a.getAttribute('href') ?? '').split('#/')[1] ?? '')),
+      xsites.slice(0, 3).map((a) => a.textContent).join(' '));
+  }
 
   // ── 导读层（guide-card/v1）：有 hasGuide 就必须渲染，且位置在页头之后、正文之前
   const guideEl = reader.querySelector('.guide');
@@ -370,6 +382,28 @@ async function runUnit(bundleJs, code) {
     p('镜像指针指向真题单元',
       [...mirrors].every((a) => /^EX\d{2}\.\d$/.test(a.getAttribute('data-goto') ?? '')),
       [...mirrors].slice(0, 3).map((a) => a.getAttribute('data-goto')).join(','));
+    // ── 考点页顶部的「本节讲解」（2026-12-05）：数据侧是 `meta.lecture_section`，
+    //    正文从章首单元的 `:lec-body` 里按 seq 切出来。三件事必须成立：
+    //    块在、节号对、位置在考法之前。
+    const lecRef = unit.meta?.lecture_section;
+    if (unit.meta?.kind === 'kaoyan-kp' && lecRef) {
+      const lec = reader.querySelector('.doclecture');
+      p('考点页顶部渲染本节讲解（.doclecture）', !!lec, lec ? '' : '缺 .doclecture');
+      const sum = textOf(lec?.querySelector('summary') ?? null);
+      p('讲解标题带节号与本节目录名',
+        sum.includes(`第 ${lecRef.seq} 节`) && sum.includes(String(lecRef.title).replace(/^\d+\.\s*/, '')),
+        sum.slice(0, 60));
+      const lecBody = textOf(lec?.querySelector('.docbody') ?? null);
+      p('讲解正文非空（≥800 字）', lecBody.length >= 800, `${lecBody.length} 字`);
+      p('讲解里公式全部渲染（无 katex-error）', !!lec && !lec.querySelector('.katex-error'));
+      const firstSec = reader.querySelector(
+        '.docsec:not(.selftest):not(.interviewq):not(.projchildren):not(.doclecture)',
+      );
+      const before = !!(lec && firstSec) && (lec.compareDocumentPosition(firstSec) & 4) !== 0;
+      p('讲解排在考法之前', before, before ? '' : '顺序不对');
+    } else if (unit.meta?.kind === 'kaoyan-kp') {
+      p('考点页带本节讲解指针（meta.lecture_section）', false, '重跑导入');
+    }
     // 章首页的「本章考点」导航（2026-11-18）：数据来自 meta.kps，必须与索引里的考点一一对应。
     // 只对 chapter 单元生效；KP/真题/速学页没有 meta.kps，不产生这条断言。
     const kps = Array.isArray(unit.meta?.kps) ? unit.meta.kps : [];
@@ -764,11 +798,18 @@ async function runUnit(bundleJs, code) {
     const fetchedUnits = new Set(
       reqs().filter((u) => u !== INDEX_URL && u.startsWith(DATA_ROOT)),
     );
+    // 2026-12-05：考点页要挂「本节讲解」，会额外并行取一次**章首单元** `<章>.0`。
+    // 它是契约内的新加载路径（不是回归），所以按「非章首文件」计数保持上界不放水：
+    // 章首最多 5 条 = 三条路径各带自己的章首（3，若当前单元本身就是章首则更少）
+    // + 预取邻居跨章时撞上的下一章章首（idx+1/idx+2，至多 2）。
+    // 实测全库最大 4（如 CO02.7：本章 CO02.0 + 预取撞到的 CO03.0 等）。
+    const chapterPulls = [...fetchedUnits].filter((u) => /\/[A-Z]{2}\d{2}\.0\.json$/.test(u));
+    const plainPulls = fetchedUnits.size - chapterPulls.length;
     const quarterLib = Math.floor(INDEX.units.length / 4);
     p('全程拉过的单元文件数在预取契约上界内，且远小于全库（未退化成全量）',
-      fetchedUnits.size <= PREFETCH_BOUND && fetchedUnits.size <= quarterLib,
-      `拉过 ${fetchedUnits.size} / 全库 ${INDEX.units.length}` +
-        `（契约上界 ${PREFETCH_BOUND}，全库 1/4 = ${quarterLib}）`);
+      plainPulls <= PREFETCH_BOUND && chapterPulls.length <= 5 && fetchedUnits.size <= quarterLib,
+      `拉过 ${fetchedUnits.size}（含章首 ${chapterPulls.length}）/ 全库 ${INDEX.units.length}` +
+        `（非章首上界 ${PREFETCH_BOUND}，全库 1/4 = ${quarterLib}）`);
 
     // 切回：原单元已在内存，不该重新请求它的文件
     const n1 = reqs().length;

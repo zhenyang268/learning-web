@@ -45,6 +45,11 @@
     "kp": "408-CO-0202",
     "requirement": "B 理解",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "CO02.0",
+      "seq": 2,
+      "title": "字符与字符串"
+    },
     "header": [
       "章：CO-02 数据的表示和运算",
       "档位：掌握",

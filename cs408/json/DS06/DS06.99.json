@@ -45,6 +45,11 @@
     "kp": "408-DS-0600",
     "requirement": "— 导览",
     "tag": "常考",
+    "lecture_section": {
+      "unit": "DS06.0",
+      "seq": 1,
+      "title": "章导览"
+    },
     "header": [
       "章：DS-06 查找",
       "档位：掌握",

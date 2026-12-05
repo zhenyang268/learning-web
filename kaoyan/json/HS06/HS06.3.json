@@ -59,6 +59,11 @@
     "kp": "M1-HS-0603",
     "requirement": "A 掌握",
     "tag": "高频",
+    "lecture_section": {
+      "unit": "HS06.0",
+      "seq": 3,
+      "title": "曲线积分"
+    },
     "header": [
       "章：HS-06 多元函数积分学",
       "档位：掌握",
