@@ -3,7 +3,7 @@
   "code": "EQ03.15",
   "site": "emath",
   "scope": "unit",
-  "lead": "三种写法是同一个逆算子的三张面孔：局部规则、全局影响、抽象求逆。",
+  "lead": "为什么同一个问题要写成三种方程？判据：看你要局部规则还是全局影响。",
   "why": [
     {
       "h": "为什么换形式值得做",
@@ -22,7 +22,7 @@
   "connect": "核的定义与边界条件如何被吸收在 EQ02.14，怎么算出来看 EQ03.13；级数何时收敛与 EQ01.9 的迭代同源。这一套写法直接对上 CG03.1 里逐次累加的那种积分方程。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.15.json",
-    "unitSha": "62187e50e520",
+    "unitSha": "f94df7b16456",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

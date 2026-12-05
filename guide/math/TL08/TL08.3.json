@@ -3,7 +3,7 @@
   "code": "TL08.3",
   "site": "math",
   "scope": "unit",
-  "lead": "Beta 把「单位区间上幂次积分穷举」换成「形状与尺度分离的一次换元」。",
+  "lead": "为什么单位区间上的积分要换成两个函数之比？判据：看两个端点是否各有一个参数守住。",
   "why": [
     {
       "h": "为什么两个参数管两端",
@@ -22,7 +22,7 @@
   "connect": "两个参数的乘积之比这一关系靠 TL08.2 的递推求值，换元与缩放因子回到 TL07.4。往后 PR02.1 的分布归一化、AN01.3 的次序可换判据都与它配套使用。",
   "source": {
     "unit": "json/TL08/TL08.3.json",
-    "unitSha": "14728dc8716e",
+    "unitSha": "19487509dec0",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

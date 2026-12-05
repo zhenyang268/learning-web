@@ -63,6 +63,17 @@ CODE_RE = re.compile(r"\b(?:AG|AN|CG|PH|TL|NL|CS|KY|EM|PR|EN|RS)\d{1,2}\.\d{1,3}
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 # 延伸变路线图（v8.13 §4.6 第 13 条）：只许换一个词，不许换一个科目
 ROADMAP_RE = re.compile(r"建议先学|先学.{0,12}再学|学习顺序|后续方向|推荐书单")
+# 公式段：$$...$$ 或 $...$。代号落进公式，说明生成时把「见 XXX」插进了下标/分子
+MATH_SEG_RE = re.compile(r"\$\$(.+?)\$\$|\$([^$\n]+?)\$", re.S)
+
+
+def code_in_math(content: str):
+    for m in MATH_SEG_RE.finditer(content):
+        seg = m.group(1) or m.group(2) or ""
+        hit = CODE_RE.search(seg)
+        if hit:
+            return hit.group(0), seg.strip()[:48]
+    return None
 
 
 SAFE = {
@@ -151,6 +162,10 @@ def check_text(content: str, add, where: str):
     if LITERAL_NL_RE.search(content):
         add("CRIT", "literal-backslash-n",
             f"{where}: 数据里是字面反斜杠 n，前端会原样显示")
+    bad_math = code_in_math(content)
+    if bad_math:
+        add("CRIT", "code-inside-formula",
+            f"{where}: {bad_math[0]} 落在公式里（…{bad_math[1]}…）")
     for m in ROADMAP_RE.finditer(content):
         s = max(0, m.start() - 12)
         add("WARN", "extension-roadmap",

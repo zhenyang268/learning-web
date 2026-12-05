@@ -26,7 +26,7 @@
   "connect": "往后围道积分要先有全纯这个前提（AN06.1），Cauchy 定理要求域单连通（AN06.2），留数展开在圆环内做（AN07.1）。调和共轭配不出单值函数的障碍，正是上同调那一侧记的洞（AG11.1）。",
   "source": {
     "unit": "json/AN05/AN05.1.json",
-    "unitSha": "f3ac5019aaa1",
+    "unitSha": "6f74ee380e8a",
     "note": "notebook/math/R_complex.tex",
     "noteSha": "e5a5263cec60"
   },

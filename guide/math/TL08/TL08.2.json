@@ -3,7 +3,7 @@
   "code": "TL08.2",
   "site": "math",
   "scope": "unit",
-  "lead": "Γ 把「阶乘只在整数上有定义」换成「递推撑起一个连续参数」。",
+  "lead": "为什么阶乘能在整数之间取值？判据：看参数是否在正半平面，其余靠递推挪过去。",
   "why": [
     {
       "h": "为什么要把定义域当主角",
@@ -22,7 +22,7 @@
   "connect": "半整数值靠 TL08.1 的换算得到，比值形式的搭档是 TL08.3 的 Beta，阶乘连续化之后还接上 TL08.4 的渐近。往后 PR02.1 的分布密度归一化里，前面那个常数基本就是它。",
   "source": {
     "unit": "json/TL08/TL08.2.json",
-    "unitSha": "70bf1e9fe636",
+    "unitSha": "f62e87b19683",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

@@ -3,7 +3,7 @@
   "code": "EQ03.14",
   "site": "emath",
   "scope": "unit",
-  "lead": "维度提升解决的是：边界从点变成面之后，条件、核与奇性一起改写。",
+  "lead": "为什么多加一个自变量就换了一类现象？判据：看边界从几个点变成一整条曲线，核是否开始发散。",
   "why": [
     {
       "h": "为什么条件变成整个边界",
@@ -22,7 +22,7 @@
   "connect": "一维到多维换了什么，对照 EQ03.1 里局部与全局的区分；核变奇异之后的构造见 EQ03.13。积分形式的重新表述在 EQ03.15，数值一侧的分岔则要看 EQ04.3 的选择。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.14.json",
-    "unitSha": "664a2bcda4f1",
+    "unitSha": "8aa8097bdec8",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

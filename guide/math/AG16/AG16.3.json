@@ -3,7 +3,7 @@
   "code": "AG16.3",
   "site": "math",
   "scope": "unit",
-  "lead": "氢能级按 $n^2$ 简并，是因为势里多藏了一个不随演化改变的向量。",
+  "lead": "为什么氢的能级只认主量子数、不认角量子数？判据：看有没有多出的守恒量能同时取定。",
   "why": [
     {
       "h": "为什么旋转群不够用",
@@ -26,7 +26,7 @@
   "connect": "往上，$\\mathfrak{so}(4)$ 的两份 $\\mathfrak{su}(2)$ 就是角动量代数，单值性如何筛出整数已在角动量与自旋两处交代（AG16.1、AG16.2）。往下，同一套守恒量论证在谐振子里换成 $\\mathfrak{su}(3)$，与规范场里「对称性决定相互作用」是同一思路（AG16.4）。",
   "source": {
     "unit": "json/AG16/AG16.3.json",
-    "unitSha": "1d147f51bd88",
+    "unitSha": "06d49a63afd9",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

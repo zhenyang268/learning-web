@@ -22,7 +22,7 @@
   "connect": "往后，渐近记号的写法在这里有了标准样板，锁定比值才敢做等价替换（TL09.3）；概率一侧的局部估计要的就是这条公式给出的速率（PR06.5）。上游是 Gamma 的递推与半整数取值（TL08.2）。",
   "source": {
     "unit": "json/TL08/TL08.4.json",
-    "unitSha": "a66083050242",
+    "unitSha": "b969aad6be91",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

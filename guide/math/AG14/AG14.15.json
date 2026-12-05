@@ -3,7 +3,7 @@
   "code": "AG14.15",
   "site": "math",
   "scope": "unit",
-  "lead": "Killing 形式把括号本身当成度量，一次读数就分出半单与紧致两件事。",
+  "lead": "为什么用括号就能给代数定义内积？判据：看这个量是否随表示改变。",
   "why": [
     {
       "h": "为什么不用现成内积",
@@ -22,7 +22,7 @@
   "connect": "往下，半单的代数的结构往根与 Dynkin 图展开（AG15.1、AG15.5），把它摆成负定的那一支称作紧实型。不变量一侧，它给出二次 Casimir 与量子数的记号（AG15.8）；物理上规范场的动能项与二次不变量都靠它定型（AG16.6）。",
   "source": {
     "unit": "json/AG14/AG14.15.json",
-    "unitSha": "75dfbea87f60",
+    "unitSha": "b6540629baf4",
     "note": "notebook/math/lie1.tex",
     "noteSha": "a312906cc05d"
   },

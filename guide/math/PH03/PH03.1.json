@@ -3,7 +3,7 @@
   "code": "PH03.1",
   "site": "math",
   "scope": "unit",
-  "lead": "哈密顿力学把速度换成广义动量，二阶方程拆成一阶方程组，轨迹变成相空间里的等高线。",
+  "lead": "为什么位置与速度要换成位置与动量？判据：看方程是否从二阶降成两组一阶。",
   "why": [
     {
       "h": "为什么换成动量",
@@ -26,7 +26,7 @@
   "connect": "往前广义动量是拉格朗日形式的产出（PH01.1），守恒量那一步也从对称性来（PH02.1）。再往后括号换成对易子，就接上了量子化（PH15.1）。",
   "source": {
     "unit": "json/PH03/PH03.1.json",
-    "unitSha": "1107b4f12efe",
+    "unitSha": "cd7efa48e464",
     "note": "notebook/math/D_classic.tex",
     "noteSha": "6d505194aaa1"
   },

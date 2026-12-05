@@ -3,7 +3,7 @@
   "code": "PH12.1",
   "site": "math",
   "scope": "unit",
-  "lead": "朗之万方程把确定性的运动方程拆成两半：可见的摩擦拖曳，与看不见的随机踢动。",
+  "lead": "为什么水里的小球会自己走开？判据：看噪声与摩擦是否由同一个系数给出。",
   "why": [
     {
       "h": "为什么要加随机项",
@@ -25,7 +25,7 @@
   "connect": "上游是配分函数与 Boltzmann 分布：平衡分布由它给出，噪声强度也由它配平（PH09.1）。下游同一张表要分两处用：扩散系数进入连续介质的输运计算（PR10.3），欧拉‑丸山的单步更新与路径样本的方差估计接在时间积分那一章（PR10.3）。",
   "source": {
     "unit": "json/PH12/PH12.1.json",
-    "unitSha": "bdec9be8bdd4",
+    "unitSha": "f74158a05d5d",
     "note": "notebook/math/M_addition.tex",
     "noteSha": "44aa083ef0df"
   },

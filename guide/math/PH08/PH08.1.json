@@ -3,7 +3,7 @@
   "code": "PH08.1",
   "site": "math",
   "scope": "unit",
-  "lead": "把相位从整体降成逐点的，相互作用就不是外加的东西，而是补齐导数所必需的那个补偿场。",
+  "lead": "为什么相位一旦逐点变化，就必须多出一个场？判据：看导数在局部变换下是否还协变。",
   "why": [
     {
       "h": "为什么要换协变导数",
@@ -27,7 +27,7 @@
   },
   "source": {
     "unit": "json/PH08/PH08.1.json",
-    "unitSha": "13d18a33acfc",
+    "unitSha": "ffcddffae4bf",
     "note": "notebook/math/E_Field.tex",
     "noteSha": "15537df14f06"
   }

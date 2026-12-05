@@ -3,7 +3,7 @@
   "code": "AG10.2",
   "site": "math",
   "scope": "unit",
-  "lead": "同调群把「数洞」换成算核与像，能这样换的前提是边界的边界为零。",
+  "lead": "为什么数洞可以只用代数？判据：看闭链是否恰好是某个边界。",
   "why": [
     {
       "h": "为什么要取这个商",
@@ -26,7 +26,7 @@
   "connect": "往下走，Euler 特征把三个 Betti 数压成一个交替和，并与剖分的顶点减边加面相互印证（AG10.3）；绕洞的圈与绕洞变化的函数在通量积分上配对，上同调的维数因此与这里的 Betti 数相同（AG11.1）。更远处，圈与边界的差别在基本群那里变成同伦类（AG09.1）。",
   "source": {
     "unit": "json/AG10/AG10.2.json",
-    "unitSha": "ebda042860b6",
+    "unitSha": "086e737a4255",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

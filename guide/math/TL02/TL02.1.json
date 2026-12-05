@@ -3,7 +3,7 @@
   "code": "TL02.1",
   "site": "math",
   "scope": "unit",
-  "lead": "乘法公式的唯一麻烦不是记住它，而是记住交叉项为什么躲不掉。",
+  "lead": "五条公式看着零散，凭什么说它们是同一件事？判据：看能不能都由二项式定理生成。",
   "why": [
     {
       "h": "为什么交叉项必然出现",
@@ -22,7 +22,7 @@
   "connect": "往前接 TL01.4 的裂项：拆分母用的正是平方差与立方差。往后 TL02.2 的配方把平方公式反过来用，TL02.3 的因式分解是同一族公式的逆向走法，TL06.3 的行列式性质也借重平方差的结构。",
   "source": {
     "unit": "json/TL02/TL02.1.json",
-    "unitSha": "0c07ca22afba",
+    "unitSha": "71cd65b9fa5f",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

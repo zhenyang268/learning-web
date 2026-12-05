@@ -3,7 +3,7 @@
   "code": "EQ04.1",
   "site": "emath",
   "scope": "unit",
-  "lead": "差分格式的那几个 $O(h^2)$ 是条件成立时才有的结论，条件写在公式之外。",
+  "lead": "为什么几个差分公式都号称二阶精度？判据：看解在那一小段够不够光滑。",
   "why": [
     {
       "h": "为什么精度要带前提",
@@ -26,7 +26,7 @@
   "connect": "往后紧跟的是 EQ04.2 的放大因子分析：同一批格式换成时间推进，精度还在、稳定却可能丢。再往后有限元在均匀网格上给出同一副三对角模板（EQ04.3），谱方法把模板换成全局基（EQ04.4）。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.1.json",
-    "unitSha": "ca80a97a8d49",
+    "unitSha": "7f5bc9fb6ae8",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

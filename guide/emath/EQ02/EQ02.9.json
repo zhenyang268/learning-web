@@ -3,7 +3,7 @@
   "code": "EQ02.9",
   "site": "emath",
   "scope": "unit",
-  "lead": "边界条件解决的是：内部规律定不出的自由度，从边界一次钉死还是留着待定。",
+  "lead": "为什么方程写完了仍然定不出唯一的解？判据：数边界上每点给的条件是否恰好一个。",
   "why": [
     {
       "h": "为什么给值给通量代价不同",
@@ -26,7 +26,7 @@
   "connect": "三型分类与初值个数的配合在 EQ02.5，边界值齐次化之后才能进入 EQ02.10 的级数解法；Green 函数把条件吸进核里（EQ02.14），弱形式则把给值当成本质条件、把给通量当成自然条件（EQ02.15）。",
   "source": {
     "unit": "emath/json/EQ02/EQ02.9.json",
-    "unitSha": "d9ed984a186b",
+    "unitSha": "7f2ba98f70cf",
     "note": "notebook/math/ode2.tex",
     "noteSha": "b71c71b169ad"
   },

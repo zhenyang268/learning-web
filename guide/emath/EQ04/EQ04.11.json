@@ -3,7 +3,7 @@
   "code": "EQ04.11",
   "site": "emath",
   "scope": "unit",
-  "lead": "三条路径都在把局部或离散的数据编码成全局对象，三种读法共用一套奇点信息。",
+  "lead": "为什么一段局部数据能决定整个函数？判据：看奇点位置是否挡住继续延拓。",
   "why": [
     {
       "h": "为什么局部数据够用",
@@ -22,7 +22,7 @@
   "connect": "系数定位奇点这一手在 EQ03.10 里已经用过，Laplace 的算子视角见 EQ03.3，横标的判据接 EQ02.12 的 Fourier 变换。生成函数那一端把离散指标换成变量，正是 EQ04.10 里幂级数那条箭头的机制。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.11.json",
-    "unitSha": "0f643416e815",
+    "unitSha": "84c1d7fb9d1c",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

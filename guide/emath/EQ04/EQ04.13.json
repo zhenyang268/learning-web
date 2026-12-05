@@ -3,7 +3,7 @@
   "code": "EQ04.13",
   "site": "emath",
   "scope": "unit",
-  "lead": "五条策略把 $Lu=f$ 的解法收成一套：先看 $L$ 的结构，再挑走哪条路。",
+  "lead": "为什么解方程之前要先看算子的结构？判据：看特征基、逆、对称、泛函、收缩哪几条成立。",
   "why": [
     {
       "h": "为什么解方程要先降维",
@@ -22,7 +22,7 @@
   "connect": "第④条策略在 EQ04.3 里铺开成五步流程，第③条接 EQ02.4 的降阶步骤，第②条回到 EQ01.18 的核写法。整个 EQ 篇的算式与技巧在这里收束，往上由 EQ03.15 的算子视角统一。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.13.json",
-    "unitSha": "3825bc00fcf5",
+    "unitSha": "93d38dd62728",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

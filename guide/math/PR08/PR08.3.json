@@ -22,7 +22,7 @@
   "connect": "往前它是马尔可夫链那套对象的朴素实例（PR08.1），往后采样算法正是往这条游走上加一层接受拒绝，把它从零常返升级成正常返（PR08.2）。它的连续对应物是布朗运动（PR05.1），而平方根尺度来自中心极限定理（PR07.3）。",
   "source": {
     "unit": "json/PR08/PR08.3.json",
-    "unitSha": "c60030c9dbb9",
+    "unitSha": "0367d64c9a50",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

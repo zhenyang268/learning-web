@@ -62,7 +62,7 @@
         "line_end": 397
       },
       "fill_hint": "逐字转写原文三条；「用一次推一次」是原文对球坐标 J 的原始态度。",
-      "content": "换元公式（多重积分的骨架）：\n$$\\iint f(x,y)\\,dx\\,dy=\\iint f\\big(x(u,v),y(u,v)\\big)\\,\\big|J\\big|\\,du\\,dv,\\qquad J=\\frac{\\partial(x,y)}{\\partial(u,v)}$$\n$J$ 是 Jacobian 行列式——与 TL06 的行列式是同一条（见 links TL06.1）。\n\n**两个必背特例（切片标注：用一次推一次）：**\n- 极坐标：$x=r\\cos\\theta,\\ y=r\\sin\\theta\\Rightarrow J=r$；\n- 球坐标：$x=r\\sin\\theta\\cos\\varphi,\\ y=r\\sin\\theta\\sin\\varphi,\\ z=r\\cos\\theta\\Rightarrow J=r^2\\sin\\theta$。\n\n成立条件：变换在积分区域内连续可微且（除测度零集外）$J\\ne0$；换元后**区域与被积函数都要同步改写**。TL08.1 的高斯积分 $\\iint e^{-(x^2+y^2)}dxdy$ 正是靠 $J=r$ 一步落地（见 links TL08.1）。",
+      "content": "为什么换元不能直接把 $dx\\,dy$ 换成 $du\\,dv$？\n\n换元公式（多重积分的骨架）：\n$$\\iint f(x,y)\\,dx\\,dy=\\iint f\\big(x(u,v),y(u,v)\\big)\\,\\big|J\\big|\\,du\\,dv,\\qquad J=\\frac{\\partial(x,y)}{\\partial(u,v)}$$\n$J$ 是 Jacobian 行列式——与 TL06 的行列式是同一条（见 links TL06.1）。\n\n**两个必背特例（球坐标那个宁可每次现推一次）：**\n- 极坐标：$x=r\\cos\\theta,\\ y=r\\sin\\theta\\Rightarrow J=r$；\n- 球坐标：$x=r\\sin\\theta\\cos\\varphi,\\ y=r\\sin\\theta\\sin\\varphi,\\ z=r\\cos\\theta\\Rightarrow J=r^2\\sin\\theta$。\n\n成立条件：变换在积分区域内连续可微且（除测度零集外）$J\\ne0$；换元后**区域与被积函数都要同步改写**。TL08.1 的高斯积分 $\\iint e^{-(x^2+y^2)}dxdy$ 正是靠 $J=r$ 一步落地（见 links TL08.1）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -123,7 +123,7 @@
         "line_end": 396
       },
       "fill_hint": "原文给公式；直觉词条解释 |J| 在几何上是什么，假设（变换光滑）与结论（乘 |J| 补偿）分开写。",
-      "content": "**假设给了什么：** 换元 $(u,v)\\mapsto(x,y)$ 是一个光滑的变形网——把 $(u,v)$ 平面上的均匀方格网，铺到 $(x,y)$ 平面上变成大小不匀的曲边格。\n\n**结论为什么因此成立：** 积分的本质是「数格子」。格子换了地方、也换了大小，每一点的格子被拉伸了 $|J(u_0,v_0)|$ 倍——数格时必须**按当地倍数补偿**，这正是\n$$dx\\,dy=|J|\\,du\\,dv$$\n的几何含义：$|J|$ 是两种坐标格子之间的**汇率**。\n\n**两个必背汇率的几何直读：**\n- 极坐标格子是「小环片」：弧长 $\\approx r\\,\\Delta\\theta$，径向厚度 $\\Delta r$，面积 $\\approx r\\,\\Delta r\\,\\Delta\\theta$——离原点越远同角度的格子越大，汇率就是 $r$；\n- 球坐标格子是「小瓦片」：纬线方向长度 $\\approx r\\sin\\theta\\,\\Delta\\varphi$，经线方向 $\\approx r\\,\\Delta\\theta$，径向 $\\Delta r$，体积 $\\approx r^2\\sin\\theta\\,\\Delta r\\,\\Delta\\theta\\,\\Delta\\varphi$——两极处格子缩成零（$\\sin\\theta\\to0$），赤道处最肥。\n\n忘乘 $|J|$ 的代偿直觉：格子被拉伸了却按原价数，必然算错（单位圆盘面积差一倍，见 quantifiers 表）。",
+      "content": "**你已经有**：一次坐标换元——把 $x,y$ 写成 $u,v$ 的函数，代进去重算。**缺的是**：$dx\\,dy$ 换成 $du\\,dv$ 时该补的那个倍数从哪来。**所以**：把换元看成一张会变形的格网，按当地格子被拉伸的倍数补回来。\n\n**假设给了什么：** 换元 $(u,v)\\mapsto(x,y)$ 是一个光滑的变形网——把 $(u,v)$ 平面上的均匀方格网，铺到 $(x,y)$ 平面上变成大小不匀的曲边格。\n\n**结论为什么因此成立：** 积分的本质是「数格子」。格子换了地方、也换了大小，每一点的格子被拉伸了 $|J(u_0,v_0)|$ 倍——数格时必须**按当地倍数补偿**，这正是\n$$dx\\,dy=|J|\\,du\\,dv$$\n的几何含义：$|J|$ 是两种坐标格子之间的**汇率**。\n\n**两个必背汇率的几何直读：**\n- 极坐标格子是「小环片」：弧长 $\\approx r\\,\\Delta\\theta$，径向厚度 $\\Delta r$，面积 $\\approx r\\,\\Delta r\\,\\Delta\\theta$——离原点越远同角度的格子越大，汇率就是 $r$；\n- 球坐标格子是「小瓦片」：纬线方向长度 $\\approx r\\sin\\theta\\,\\Delta\\varphi$，经线方向 $\\approx r\\,\\Delta\\theta$，径向 $\\Delta r$，体积 $\\approx r^2\\sin\\theta\\,\\Delta r\\,\\Delta\\theta\\,\\Delta\\varphi$——两极处格子缩成零（$\\sin\\theta\\to0$），赤道处最肥。\n\n忘乘 $|J|$ 的代偿直觉：格子被拉伸了却按原价数，必然算错（单位圆盘面积差一倍，见 quantifiers 表）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -137,7 +137,7 @@
       "subject": "mult-int",
       "title": "交换积分次序：直觉与 Fubini–Tonelli 的接口",
       "keywords": [
-        "切片原话：交换次序的直觉 → Fubini–Tonelli（A1 收敛定理表成员）",
+        "交换次序的直觉来自 Fubini–Tonelli（A1 收敛定理表成员）",
         "算例：∫₀^1∫_y^1 e^{x^2} dxdy 原次序积不出",
         "交换后 ∫₀^1 x e^{x^2} dx = (e−1)/2",
         "交换能救「积不出」的死局",
@@ -149,7 +149,7 @@
         "line_end": 398
       },
       "fill_hint": "原文一句话点出 Fubini–Tonelli；本条给一个「交换救场」的完整算例（e^{x^2} 无初等原函数是 TL07.2 quantifiers 已出场的事实）。",
-      "content": "切片的直觉：**先积谁后积谁，本质是问「同一堆质量按行数还是按列数」**——理论上应当相等，这正是 Fubini–Tonelli 定理（AN01 收敛定理表的成员，见 links AN01.3）。\n\n**交换救场的完整算例：** $I=\\int_0^1\\!\\!\\int_y^1 e^{x^2}\\,dx\\,dy$。内层 $\\int e^{x^2}dx$ 没有初等原函数（links TL07.2 的凑微分条件不满足）——死局。画出区域 $\\{0\\le y\\le x\\le1\\}$ 交换次序：\n$$I=\\int_0^1\\!\\!\\int_0^x e^{x^2}\\,dy\\,dx=\\int_0^1 x\\,e^{x^2}\\,dx=\\frac{e-1}{2}=0.8591$$ 【已核验:0.85914091423|(exp(1)-1)/2】 内层对 $y$ 积分把 $e^{x^2}$ 当常数，白得一个 $x$，凑微分 $\\frac12(e^{x^2})'$ 恰好闭合。\n\n**合法性检查（这条算例免费通过）：** 被积函数 $e^{x^2}\\ge0$，Tonelli 定理直接允许交换、连绝对可积都不用查。**变号函数没有这个豁免**：条件收敛的反例里两个次序分别给出 $\\frac\\pi4$ 与 $-\\frac\\pi4$【已核验:0.785398163397|pi/4】【已核验:-0.785398163397|-pi/4】（见 quantifiers 表），先验 $\\iint|f|<\\infty$ 才许交换。",
+      "content": "**先积谁后积谁，本质是问「同一堆质量按行数还是按列数」**——理论上应当相等，这正是 Fubini–Tonelli 定理（AN01 收敛定理表的成员，见 links AN01.3）。\n\n**交换救场的完整算例：** $I=\\int_0^1\\!\\!\\int_y^1 e^{x^2}\\,dx\\,dy$。内层 $\\int e^{x^2}dx$ 没有初等原函数（links TL07.2 的凑微分条件不满足）——死局。画出区域 $\\{0\\le y\\le x\\le1\\}$ 交换次序：\n$$I=\\int_0^1\\!\\!\\int_0^x e^{x^2}\\,dy\\,dx=\\int_0^1 x\\,e^{x^2}\\,dx=\\frac{e-1}{2}=0.8591$$ 【已核验:0.85914091423|(exp(1)-1)/2】 内层对 $y$ 积分把 $e^{x^2}$ 当常数，白得一个 $x$，凑微分 $\\frac12(e^{x^2})'$ 恰好闭合。\n\n**合法性检查（这条算例免费通过）：** 被积函数 $e^{x^2}\\ge0$，Tonelli 定理直接允许交换、连绝对可积都不用查。**变号函数没有这个豁免**：条件收敛的反例里两个次序分别给出 $\\frac\\pi4$ 与 $-\\frac\\pi4$【已核验:0.785398163397|pi/4】【已核验:-0.785398163397|-pi/4】（见 quantifiers 表），先验 $\\iint|f|<\\infty$ 才许交换。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",

@@ -22,7 +22,7 @@
   "connect": "往前是把和变成乘积的性质（PR07.1）与正态那一格的算例（PR07.2），往后它的正确性解释与相依样本的版本由遍历定理给出（PR08.1）。相邻的位置型结论（PR06.5）只说平均收敛到均值，不说形状。",
   "source": {
     "unit": "json/PR07/PR07.3.json",
-    "unitSha": "1f258edfa89d",
+    "unitSha": "cba2544bed29",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

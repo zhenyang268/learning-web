@@ -3,7 +3,7 @@
   "code": "AG15.13",
   "site": "math",
   "scope": "unit",
-  "lead": "Euler 示性数把「抓不烂」的拓扑量算成一个整数，Gauss-Bonnet 说曲率积分只认它。",
+  "lead": "为什么揉不烂的形状能用一个整数记住？判据：看连续变形后这个数变不变。",
   "why": [
     {
       "h": "为什么要求交错和",
@@ -26,7 +26,7 @@
   "connect": "上溯一层，这个整数的分层来源是上同调的维数（AG15.12）。再往上，特征类的整数与 Euler 类共用同一套判定手法（AG15.11），工程侧则由网格拓扑分析与参数化直接取用（AG16.22）。",
   "source": {
     "unit": "json/AG15/AG15.13.json",
-    "unitSha": "b26f1b115b1f",
+    "unitSha": "ad821682d293",
     "note": "notebook/math/lie2.tex",
     "noteSha": "af4d9fe82efb"
   },

@@ -3,7 +3,7 @@
   "code": "EQ04.4",
   "site": "emath",
   "scope": "unit",
-  "lead": "谱方法用全局基换来指数收敛，代价是局部特征会把 $L^\\infty$ 误差钉住。",
+  "lead": "为什么换一组全局基就能指数收敛？判据：看系数衰减是否随光滑性加快。",
   "why": [
     {
       "h": "为什么收敛快慢差这么多",
@@ -26,7 +26,7 @@
   "connect": "与 EQ04.3 共用同一个投影框架，差别只在支撑是全局还是局部。EQ03.12 给出球面与柱面上的对应基，改从 EQ04.1 的网格尺度看，过冲与棋盘模式是同一类常见失明。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.4.json",
-    "unitSha": "1adf210e4582",
+    "unitSha": "8c6f0104ed2a",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

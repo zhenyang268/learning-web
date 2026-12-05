@@ -3,7 +3,7 @@
   "code": "AG15.11",
   "site": "math",
   "scope": "unit",
-  "lead": "纤维丛把局部平凡与整体平凡分开，判别差别的那把尺子是特征类。",
+  "lead": "为什么局部一模一样的空间要算不同对象？判据：看绕一圈回来是否还落在原处。",
   "why": [
     {
       "h": "为什么局部平凡不等于整体",
@@ -26,7 +26,7 @@
   "connect": "往后用微分形式把特征类的整数重算成闭形式与恰当形式之比，这就是 de Rham 上同调（AG15.12）。往下游走，丛上的联络正是规范场，瞬子数落在同伦群的整数值上（AG15.10）。",
   "source": {
     "unit": "json/AG15/AG15.11.json",
-    "unitSha": "f4bff8c72ad0",
+    "unitSha": "bb2860b84c5d",
     "note": "notebook/math/lie2.tex",
     "noteSha": "af4d9fe82efb"
   },

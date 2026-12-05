@@ -3,7 +3,7 @@
   "code": "TL07.1",
   "site": "math",
   "scope": "unit",
-  "lead": "这张表把「超越函数只能查表」换成「在半径内用多项式代算」。",
+  "lead": "为什么展开式能代替函数？判据：看自变量是否落在半径内，不看展开了几项。",
   "why": [
     {
       "h": "为什么不能直接代值",
@@ -26,7 +26,7 @@
   "connect": "公式本身靠 TL05.2 的指数展开拆出实虚部，逐项积分与求导的合法性来自 AN07.1 的幂级数理论。往后 TL04.2 的展开法和 TL04.3 的常见极限都以这些系数为原料。",
   "source": {
     "unit": "json/TL07/TL07.1.json",
-    "unitSha": "37765be63db1",
+    "unitSha": "ae3312bcc75f",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

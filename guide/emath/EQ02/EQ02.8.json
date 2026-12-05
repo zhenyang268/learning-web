@@ -3,7 +3,7 @@
   "code": "EQ02.8",
   "site": "emath",
   "scope": "unit",
-  "lead": "没有源项就没有内部极值，内部值全由边界加权决定。",
+  "lead": "为什么没有源项就足以管住整片区域？判据：看每点的值是否等于周围一圈的平均。",
   "why": [
     {
       "h": "为什么限定在球上",
@@ -22,7 +22,7 @@
   "connect": "作为椭圆型的标准例，它与波、热并列（EQ02.5）。边界条件的三种类型主要服务这一类问题（EQ02.9）；再往后能量极小化给出同一个解的变分刻画（EQ02.15），基本解与镜像法构成 Green 函数的二维推广（EQ02.14）。",
   "source": {
     "unit": "emath/json/EQ02/EQ02.8.json",
-    "unitSha": "f3efbd7a65da",
+    "unitSha": "2393629beffc",
     "note": "notebook/math/ode2.tex",
     "noteSha": "b71c71b169ad"
   },
