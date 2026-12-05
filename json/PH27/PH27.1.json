@@ -216,6 +216,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "PH27.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：重整化与非阿贝尔推广",
+      "keywords": [
+        "耦合只由协变导数进入",
+        "U(1) 阿贝尔：无对易子、无鬼场",
+        "跑动耦合在具体拉氏量上算出",
+        "精细结构常数是截面展开参数"
+      ],
+      "tex_ref": {
+        "file": "notebook/L_Feyman.tex",
+        "line_start": 36,
+        "line_end": 43
+      },
+      "content": "本单元给出一个可算的完整场论：拉氏量、顶点、耦合强度与适用边界一次交齐，下游要么在它上面算，要么把它推广。\n\n- **PH30.1（重整化）**：QED 是第一个被重整化驯服的理论，跑动耦合与 $\\beta$ 函数都在这个具体拉氏量上算出来。\n- **PH31.1（规范固定与鬼场）**：QED 是 $U(1)$ 阿贝尔情形，场强里没有对易子，Faddeev–Popov 行列式与规范场无关，所以鬼场不出现；非阿贝尔推广才需要它。\n- **PH29.1（S 矩阵）**：$\\alpha$ 是截面展开的参数，本单元给的顶点与传播子直接进入振幅的每一阶。\n\n这三个下游共用一条：耦合以协变导数 $D_\\mu=\\partial_\\mu-ieA_\\mu$ 进入，强度只有一个数 $\\alpha$。",
+      "links": [
+        "PH30.1",
+        "PH31.1",
+        "PH29.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

@@ -179,6 +179,37 @@
       "status": "drafted"
     },
     {
+      "id": "AG10.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "∂ 的去处：同调与 Euler 特征",
+      "keywords": [
+        "下游 AG10.2 同调：商 ker ∂ 除以 im ∂",
+        "下游 AG10.3 Euler 特征：V−E+F 是链维数的交替和",
+        "下游 AG11.1 de Rham：$d^{2}=0$ 是同一恒等式",
+        "共用一句：∂ 平方为零"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 250,
+        "line_end": 258
+      },
+      "content": "**这一单元在链条里的位置**：它把「边界」写成线性算子，交出去的是 $\\partial^{2}=0$ 这条让「闭模去边界」有定义的恒等式。\n\n- **AG10.2（同调群与 Betti 数）**：$H_k=\\ker\\partial_k/\\mathrm{im}\\,\\partial_{k+1}$，分子分母都来自本单元的 ∂；没有 $\\partial^{2}=0$，这个商就无定义。\n- **AG10.3（Euler 特征）**：本单元把链群按维度分成 0、1、2 三档，V−E+F 就是这三档维数的交替和；AG10.3 证明这个和换剖分不变。\n- **AG11.1（de Rham 上同调）**：$d^{2}=0$ 是 $\\partial^{2}=0$ 的连续版，同一张「闭模去恰当」的表，只换了一个算子。\n- **CG26.1（DEC）**：离散外微分把 ∂ 写成网格上的矩阵，DEC 的复形就是本单元的矩阵形式。\n\n**共同底座**：四条下游共用一句——$\\partial^{2}=0$（等价地 $d^{2}=0$），它把边界的像塞进边界的核里，商才商得出群。",
+      "links": [
+        "AG10.1",
+        "AG10.2",
+        "AG10.3",
+        "AG11.1",
+        "CG26.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG10.1:general.viz",
       "type": "viz",
       "subject": "general",

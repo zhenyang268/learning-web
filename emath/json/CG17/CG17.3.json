@@ -299,6 +299,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG17.3:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：界面流、涡量路线与兼容离散",
+      "keywords": [
+        "压力是约束的 Lagrange 乘子",
+        "Helmholtz 分解唯一",
+        "棋盘模态 = 算子不配对",
+        "流函数自动满足无散"
+      ],
+      "tex_ref": {
+        "file": "notebook/I_fluid.tex",
+        "line_start": 138,
+        "line_end": 144
+      },
+      "content": "本单元把「速度必须无散」这条约束交给压力去守，交出的是每步一次的 Poisson 求解：谁要不可压，谁就得解它。\n\n本单元是「隐函数定理」这条枢纽的一次应用：不可压约束把速度限制在一张流形上，压力就是那个约束的乘子，投影就是往流形上的一次正交回落。\n\n- **CG16.1（自由表面与多相流）**：界面两侧密度跳变让 Poisson 变系数，投影必须处理系数间断而不产生伪流。\n- **CG12.1（涡量动力学）**：约束可以用乘子维持，也可以换变量（流函数）自动满足——两条路线解的是同一个约束。\n- **CG26.1（离散外微分）**：棋盘模态的根源是离散散度与梯度不配对，DEC 的复形让 $d^{2}=0$ 精确成立，零空间才干净。\n\n这三个下游共用一条：无散约束没有自己的时间导数，只能每步重解一个 Poisson。",
+      "links": [
+        "CG16.1",
+        "CG12.1",
+        "CG26.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

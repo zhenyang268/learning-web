@@ -191,6 +191,37 @@
       "status": "drafted"
     },
     {
+      "id": "AG09.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "π1 的去处：同调、de Rham、覆盖",
+      "keywords": [
+        "下游 AG10.2 同调：H1 是 π1 的阿贝尔化",
+        "下游 AG11.1 de Rham：绕洞积分不为零",
+        "下游 AG14.7 覆盖：双覆盖由 π1 分类",
+        "共用一句：π1 在同伦等价下不变"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 209,
+        "line_end": 243
+      },
+      "content": "**这一单元在链条里的位置**：它把「洞」变成可计算的群，交出去的是 $\\pi_1$ 这个同伦不变量和它的函子性。\n\n- **AG10.2（同调群与 Betti 数）**：$\\pi_1$ 的阿贝尔化就是 $H_1$，同调是非交换的 $\\pi_1$ 线性化之后的下一步。\n- **AG11.1（de Rham 上同调）**：绕洞积分不为零等价于闭形式不恰当，判断有没有洞的两种语言在这里对接。\n- **AG14.7（李群的同态与覆盖）**：覆盖空间由 $\\pi_1$ 分类，SU(2) 到 SO(3) 的双覆盖就是本单元给出 $\\pi_1=\\mathbb{Z}/2$ 的直接后果。\n- **AG13.1（曲线与曲面）**：闭曲面的亏格等于 $H_1$ 秩的一半，分类的第一刀砍在 $\\pi_1$ 上。\n\n**共同底座**：四条下游都依赖同一句——$\\pi_1$ 在同伦等价下不变，所以它是「洞」的合法计数器。",
+      "links": [
+        "AG09.1",
+        "AG10.2",
+        "AG11.1",
+        "AG14.7",
+        "AG13.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG09.1:general.viz",
       "type": "viz",
       "subject": "general",

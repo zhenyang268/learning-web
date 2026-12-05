@@ -274,6 +274,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "NM02.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：FEM、谱方法与 FVM",
+      "keywords": [
+        "差商精度阶 = Taylor 余项首项",
+        "中心差里奇次项相消",
+        "迎风靠单侧差保稳定",
+        "FDM 弱化方程，FEM 弱化解"
+      ],
+      "tex_ref": {
+        "file": "notebook/G_numeric.tex",
+        "line_start": 34,
+        "line_end": 41
+      },
+      "content": "本单元把导数换成差商，交出的是最便宜的离散化：下游要么直接用它，要么拿它当「弱形式路线」的对照组。\n\n本单元是「Taylor」这条枢纽的直接产物：差商的精度阶就是 Taylor 余项的第一个非零项，二阶中心差靠奇次项相消。\n\n- **NM02.2（有限元法）**：同一方程的两个入口——差分离散方程（点值近似），有限元离散解（基函数展开，靠分部积分）。\n- **NM02.3（谱方法）**：把局部差商换成全局基，精度从 $h^{p}$ 变成谱收敛，代价是几何适应性。\n- **CG17.1（有限体积法）**：差分的守恒要专门设计，有限体积天生守恒——这是同一方程两套记账的分界。\n\n这三个下游共用一条：$h\\to0$ 时差商趋于导数，误差阶由 Taylor 余项定。",
+      "links": [
+        "NM02.2",
+        "NM02.3",
+        "CG17.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "pending",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

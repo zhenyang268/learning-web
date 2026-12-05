@@ -241,6 +241,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "PH28.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：传播子与 S 矩阵元",
+      "keywords": [
+        "完全收缩数 (n−1)!! 定图的条数",
+        "收缩值就是传播子",
+        "正规序项真空期望为零",
+        "把时间序乘积算成有限个图"
+      ],
+      "tex_ref": {
+        "file": "notebook/L_Feyman.tex",
+        "line_start": 45,
+        "line_end": 52
+      },
+      "content": "本单元把「时间序乘积的真空期望值」算成「有限个收缩之和」：它交出去的不是公式，是一条把算子表达式变成数配对的通路。\n\n- **PH26.1（Feynman 规则）**：每条完全收缩就是一个传播子，规则表里的内线直接由收缩值给出。\n- **PH29.1（S 矩阵）**：S 矩阵元正是时间序乘积的真空期望值，Wick 定理是把它算成图之和的唯一入口。\n- **PH27.1（QED）**：换成 Dirac 场后收缩变成矩阵值传播子，配对规则不变，只是每条收缩多带一个 $\\gamma$ 结构。\n\n这三个下游共用一条组合事实：$n$ 个场只有 $(n-1)!!$ 种完全收缩（$n=4$ 给 $3$、$n=6$ 给 $15$），图的条数由它定。",
+      "links": [
+        "PH26.1",
+        "PH29.1",
+        "PH27.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

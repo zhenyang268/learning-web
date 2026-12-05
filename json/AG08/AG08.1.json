@@ -225,6 +225,37 @@
       "status": "drafted"
     },
     {
+      "id": "AG08.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "粘点之后：Euler 特征、曲面、网格",
+      "keywords": [
+        "下游 AG10.3 Euler 特征：V−E+F 就是这张粘合表",
+        "下游 AG13.1 曲面：环面与射影平面都是商",
+        "下游 CG01.1 网格：边界粘合即商映射",
+        "共用一句：商上的对象由等价类上取常值定"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 180,
+        "line_end": 207
+      },
+      "content": "**这一单元在链条里的位置**：它把「把点粘起来」变成构造新空间的正规手续，交出去的是泛性质，以及按胞腔数算 Euler 特征的办法。\n\n- **AG10.3（Euler 特征）**：本单元的六行表按 V−E+F 给出各商空间的 χ，AG10.3 把这三个数升级成与剖分无关的不变量。\n- **AG13.1（曲线与曲面）**：环面、射影平面、Klein 瓶都是商空间，曲面分类的候选对象从这里造出来。\n- **CG01.1（离散微分几何）**：网格的边界粘合就是商映射，切割图与参数化的缝合线要按本单元的开集规则判定。\n- **CG26.1（DEC）**：离散外微分在商结构上讲周期与边界条件，DEC 的复形离不开这张粘合表。\n\n**共同底座**：四条下游共用一句——商空间上的连续对象，由 X 上「在等价类上取常值」的对象唯一决定，这就是泛性质。",
+      "links": [
+        "AG08.1",
+        "AG10.3",
+        "AG13.1",
+        "CG01.1",
+        "CG26.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG08.1:general.viz",
       "type": "viz",
       "subject": "general",

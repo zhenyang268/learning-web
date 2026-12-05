@@ -267,6 +267,34 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG19.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：近场修正与焦散",
+      "keywords": [
+        "远场 = 孔径的傅里叶变换",
+        "频率坐标 f = sinθ/λ",
+        "小角度 θ ≈ sinθ 是近似",
+        "Airy 斑：孔径越小斑越大"
+      ],
+      "tex_ref": {
+        "file": "notebook/J_rtx.tex",
+        "line_start": 28,
+        "line_end": 33
+      },
+      "content": "本单元把孔径的遮光图案换成方向的谱，交出的是「孔径决定图案」这条对偶关系：下游拿它反推孔径、也拿它造图案。\n\n本单元是「谱分解」这条枢纽在孔径上的实例：孔径函数展开成平面波谱，衍射图案就是那组谱系数。\n\n- **CG19.2（菲涅尔衍射）**：远场扔掉二次相位，近场必须留——两者的全部差别就是扔不扔那一项。\n- **CG25.1（焦散与灾变理论）**：焦散处的衍射积分是同一个傅里叶核在退化驻点上取极限，Airy 函数是它的局部模型。\n\n这两个下游共用一条：振幅正比于孔径的傅里叶变换，频率坐标是 $\\sin\\theta/\\lambda$，小角度才能换成 $\\theta/\\lambda$。",
+      "links": [
+        "CG19.2",
+        "CG25.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

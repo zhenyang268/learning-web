@@ -22,7 +22,7 @@
   "connect": "上游是本征分解与内积：可观测量就是把那套语言加上自伴这个条件（PH13.1）。往下，能量这个特殊的可观测量的演化被写成薛定谔方程（PH15.1），动量与位置的方差不向外延伸到角动量的对易关系（PH16.1）。渲染一侧的不确定性对应时频分辨率的权衡（PH18.1）。",
   "source": {
     "unit": "json/PH14/PH14.1.json",
-    "unitSha": "992a9beb69f1",
+    "unitSha": "8451ff9bd414",
     "note": "notebook/math/F_quantum.tex",
     "noteSha": "3a8bb362cef9"
   },

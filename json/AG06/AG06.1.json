@@ -191,6 +191,36 @@
       "status": "drafted"
     },
     {
+      "id": "AG06.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "紧性流向：可积、商空间、紧嵌入",
+      "keywords": [
+        "下游 AN01.1 可积：有限覆盖给一致小振幅",
+        "下游 AG08.1 商空间：紧空间的商仍紧",
+        "下游 AN04.4 紧嵌入：Rellich 靠全有界",
+        "共用一句：开覆盖必有有限子覆盖"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 128,
+        "line_end": 161
+      },
+      "content": "**这一单元在链条里的位置**：它把「有限」从集合大小换成覆盖性质，交给分析的是「取极限不跑出集合」的保证。\n\n- **AN01.1（黎曼积分的本质与局限）**：紧集加有限覆盖给出「一致小振幅」，Heine–Cantor 的一致连续正是 Darboux 判据的输入。\n- **AG08.1（商空间）**：紧空间的商仍紧，粘合不会把覆盖性质丢掉；粘完是否还紧，判据在本单元。\n- **AN04.4（嵌入定理）**：有界区域上的 Sobolev 嵌入是紧嵌入，全有界性让弱收敛升成强收敛，Rellich 定理的临界指数问题卡的就是紧性。\n\n**共同底座**：三条下游都借同一句——紧等价于任一开覆盖有有限子覆盖，所以「有限」这个量词可以从覆盖搬到结论上。",
+      "links": [
+        "AG06.1",
+        "AN01.1",
+        "AG08.1",
+        "AN04.4"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG06.1:general.viz",
       "type": "viz",
       "subject": "general",

@@ -249,6 +249,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "PH30.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：非阿贝尔 β 函数与临界现象",
+      "keywords": [
+        "发散吸收进参数重定义",
+        "表观发散度 ω = 4L − 2I",
+        "跑动耦合给能标依赖",
+        "渐近级数靠重求和才可用"
+      ],
+      "tex_ref": {
+        "file": "notebook/L_Feyman.tex",
+        "line_start": 62,
+        "line_end": 69
+      },
+      "content": "本单元把「圈图算出无穷」这件事变成一套流程：截断、吸收、取极限，交出的是「有限预言从哪来」的答案。\n\n- **PH31.1（规范固定与鬼场）**：非阿贝尔理论的 $\\beta$ 函数系数里鬼场圈占一项，不固定规范就算不出这个系数。\n- **PH09.1（统计力学）**：临界现象的重整化群是同一套思想——把截断吸收进参数，只是耦合换成温度与标度。\n- **NM04.1（Padé 近似）**：展开本身不收敛，Padé 重求和是把它变成可用数的一条数值出路。\n\n这三个下游共用一条：发散不是算错，是截断没被吸收；吸收之后只剩可观测的差。",
+      "links": [
+        "PH31.1",
+        "PH09.1",
+        "NM04.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

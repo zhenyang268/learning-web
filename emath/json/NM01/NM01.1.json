@@ -269,6 +269,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "NM01.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：PDE 时间推进与稳定域",
+      "keywords": [
+        "四个级匹配 Taylor 到 h^4",
+        "权重 1:2:2:1 来自 Simpson",
+        "显式稳定域限住步长",
+        "长时程能量单向漂移"
+      ],
+      "tex_ref": {
+        "file": "notebook/G_numeric.tex",
+        "line_start": 6,
+        "line_end": 14
+      },
+      "content": "本单元给出一个「四次采样换四阶精度」的推进器，交出的是通用的时间积分：下游所有半离散化的方程都拿它当默认推进。\n\n本单元是「Taylor」这条枢纽的一次应用：四阶是让四个级与 Taylor 展开匹配到 $h^{4}$，权重 $1:2:2:1$ 就是 Simpson 的权重。\n\n- **CG17.1（有限体积法）**：面通量把守恒律半离散成一族 ODE，RK4 是这族方程最常用的时间推进。\n- **CG17.4（时间步长约束）**：显式步长上限由稳定域定，$|\\lambda|h$ 的边界就是对流约束在 ODE 侧的化身。\n- **NM01.2（辛积分器）**：同阶不同命的对照——四阶但在长时程上能量单调漂移，二阶辛格式反而有界。\n\n这三个下游共用一条：阶数只保证短时误差，长时行为由保不保结构决定。",
+      "links": [
+        "CG17.1",
+        "CG17.4",
+        "NM01.2"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "pending",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

@@ -236,6 +236,34 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG23.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：路径采样与退偏",
+      "keywords": [
+        "出射点可以不等于入射点",
+        "双重积分（方向 + 面积）",
+        "扩散长度与面尺度可比才换模型",
+        "偶极近似给解析核"
+      ],
+      "tex_ref": {
+        "file": "notebook/J_rtx.tex",
+        "line_start": 73,
+        "line_end": 77
+      },
+      "content": "本单元把反射函数扩成「进哪、出哪」的四点函数，交出的是位置分离的权重：下游要为此多一层面积采样。\n\n- **CG24.1（路径采样策略）**：对面积的双重积分意味着采样器要同时选出射点与方向，核的形状直接决定采样效率。\n- **CG20.1（偏振）**：多次散射让偏振按指数衰减，退偏长度与扩散长度同量级——厚度本身就是偏振的过滤器。\n\n这两个下游共用一条：$x_i\\neq x_o$ 允许，这是它和 BRDF 的全部区别；判断该不该换模型，看扩散长度与面尺度是否可比。",
+      "links": [
+        "CG24.1",
+        "CG20.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

@@ -215,6 +215,36 @@
       "status": "drafted"
     },
     {
+      "id": "AG05.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "分离与可数性：极限唯一的下游",
+      "keywords": [
+        "下游 AG06.1 紧：T2 是紧加 Hausdorff 的一半",
+        "下游 AN01.1 测度：可分让可数层够用",
+        "下游 AG08.1 商：粘合一般不保 Hausdorff",
+        "共用一句：T2 给极限唯一，可分给可数稠密"
+      ],
+      "tex_ref": {
+        "file": "notebook/Q_topology.tex",
+        "line_start": 94,
+        "line_end": 126
+      },
+      "content": "**这一单元在链条里的位置**：它给拓扑空间排「分辨能力」的等级，交出去的是极限唯一（T2）与可数稠密集存在（可分）这两条分析要用的前提。\n\n- **AG06.1（紧性）**：紧加 Hausdorff 推出正规，于是紧集必闭、连续函数足够多；本单元的 T2 是那条定理的一半条件。\n- **AN01.1（黎曼积分的本质与局限）**：R 可分，所以 Borel σ-代数只需可数层就能生成，「可数就够了」的论证从这里取。\n- **AG08.1（商空间）**：商映射一般不保 Hausdorff，粘完还是不是好空间，要回到本单元的判据。\n\n**共同底座**：三条下游都靠同一句——T2 让极限唯一，可分让可数多个基元素足以逼近整个空间。",
+      "links": [
+        "AG05.1",
+        "AG06.1",
+        "AN01.1",
+        "AG08.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AG05.1:general.viz",
       "type": "viz",
       "subject": "general",

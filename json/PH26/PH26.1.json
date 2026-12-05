@@ -250,6 +250,37 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "PH26.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：QED 振幅与圈图发散",
+      "keywords": [
+        "图 = 积分的图形写法",
+        "内线即传播子（Wick 收缩值）",
+        "顶点即耦合常数",
+        "圈数 L = I − V + 1",
+        "振幅交给 S 矩阵，发散交给重整化"
+      ],
+      "tex_ref": {
+        "file": "notebook/L_Feyman.tex",
+        "line_start": 25,
+        "line_end": 34
+      },
+      "content": "本单元把「一串积分」翻译成「一张图加六条读法」，是整条微扰计算链的编译器：下游拿到的是可数、可算的图形对象。\n\n- **PH27.1（QED）**：QED 只是给这套规则填上具体顶点与费米子传播子，规则骨架不变，换的是耦合与自旋结构。\n- **PH29.1（S 矩阵）**：散射振幅 $\\mathcal{M}$ 就是「图算出来的那个数」，S 矩阵元等于图乘上整体动量守恒的 $\\delta$。\n- **PH30.1（重整化）**：环路积分 $\\int d^{4}k$ 是发散的源头——发散不在某条规则里，在「规则允许闭合回路」这件事里。\n- **PH28.1（Wick 定理）**：内线取值 $i/(p^{2}-m^{2}+i\\epsilon)$ 正是收缩值，规则表与收缩表是同一张表。\n\n这四个下游共用三条：内线是传播子、顶点是耦合、圈数由 $L=I-V+1$ 数出来。",
+      "links": [
+        "PH27.1",
+        "PH29.1",
+        "PH30.1",
+        "PH28.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

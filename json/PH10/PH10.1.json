@@ -179,6 +179,34 @@
       "status": "drafted"
     },
     {
+      "id": "PH10.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "黑体谱流向：光子 Fock 空间、渲染",
+      "keywords": [
+        "下游 PH24.1 二次量子化：光子是多模玻色子",
+        "下游 CG22.1 参与介质：发射项用黑体辐射",
+        "共用一句：分母的减一来自玻色统计"
+      ],
+      "tex_ref": {
+        "file": "notebook/M_addition.tex",
+        "line_start": 15,
+        "line_end": 21
+      },
+      "content": "**这一单元在链条里的位置**：它把「能量按频率怎么分」算成一条显式谱，交出去的是 Wien 位移与 Stefan–Boltzmann 这两条由同一公式导出的定律。\n它是「谱分解」这条枢纽的实例：把场按频率分解，每个模式独立配一个占据数，谱的形状就是「态密度乘占据数」。\n\n- **PH24.1（二次量子化）**：光子是可数多模的玻色子，Planck 谱里每个频率的占据数来自 Fock 空间的玻色统计，分母那个减一就是玻色统计的记号。\n- **CG22.1（参与介质）**：体积散射的发射项用黑体辐射作源，Kirchhoff 定律「好吸收体是好发射体」把本单元的谱接进渲染方程。\n\n**共同底座**：两条下游共用一句——每个模式的能量由指数减一的分母定，那个减一就是玻色统计。",
+      "links": [
+        "PH10.1",
+        "PH24.1",
+        "CG22.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH10.1:general.viz",
       "type": "viz",
       "subject": "general",

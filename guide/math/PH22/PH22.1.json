@@ -22,7 +22,7 @@
   "connect": "前一章已备好两个精确传播子，虚时间下谐振子直接给出配分函数（PH21.2）。往后这套权重是格点与非微扰计算的入口，也与渲染那侧非负权重的处境形成对照（PH23.1）。",
   "source": {
     "unit": "json/PH22/PH22.1.json",
-    "unitSha": "15a80dd85e8a",
+    "unitSha": "862061b1779e",
     "note": "notebook/math/K_Feyman.tex",
     "noteSha": "a4099cec8902"
   },

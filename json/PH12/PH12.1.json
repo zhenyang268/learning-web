@@ -182,6 +182,36 @@
       "status": "drafted"
     },
     {
+      "id": "PH12.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "朗之万下游：SDE、布朗运动、湍流",
+      "keywords": [
+        "下游 PR10.3 SDE：过阻尼形式加 Fokker–Planck",
+        "下游 PR05.1 随机过程：布朗运动是原型",
+        "下游 CG13.1 湍流：小尺度脉动当随机力",
+        "共用一句：噪声强度由摩擦系数定"
+      ],
+      "tex_ref": {
+        "file": "notebook/M_addition.tex",
+        "line_start": 42,
+        "line_end": 48
+      },
+      "content": "**这一单元在链条里的位置**：它把「摩擦加随机踢」写成一条方程，交出去的是涨落耗散定理这条把两者绑死的约束。\n\n- **PR10.3（SDE 与 Fokker–Planck）**：过阻尼朗之万方程就是一条随机微分方程，对应的 Fokker–Planck 方程给出概率密度的演化。\n- **PR05.1（随机过程）**：布朗运动是连续时间随机过程的原型，本单元给出它的物理参数化与扩散系数。\n- **CG13.1（湍流）**：小尺度速度脉动被当成随机力，亚格子模型与本单元同型，只是摩擦换成了涡粘性。\n\n**共同底座**：三条下游共用一句——噪声强度由摩擦系数定，涨落与耗散不能各自调，这就是 FDT。",
+      "links": [
+        "PH12.1",
+        "PR10.3",
+        "PR05.1",
+        "CG13.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH12.1:general.viz",
       "type": "viz",
       "subject": "general",

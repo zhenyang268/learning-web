@@ -219,6 +219,36 @@
       "status": "drafted"
     },
     {
+      "id": "AN08.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "留数流向：实积分、Laplace 反演",
+      "keywords": [
+        "下游 AN08.2 算留数：极点阶数与无穷远点的公式",
+        "下游 AN08.3 实积分：三类套路靠这条定理",
+        "下游 EQ03.1 Laplace 反演：极点留数给指数解",
+        "共用一句：围道积分等于 2πi 乘留数和"
+      ],
+      "tex_ref": {
+        "file": "notebook/R_complex.tex",
+        "line_start": 133,
+        "line_end": 140
+      },
+      "content": "**这一单元在链条里的位置**：它把围道积分压成奇点处的系数，交出去的是「只数 c 下标负一」这条算法入口。\n它是「对偶空间」这条枢纽的实例：留数是把函数映成数的线性泛函，取的是 Laurent 展开里那一个系数。\n\n- **AN08.2（怎么算留数）**：本单元给定义与定理，那一单元给一阶极点、m 阶极点、无穷远点的可用公式。\n- **AN08.3（三类实积分的标准套路）**：有理函数、三角有理式、无穷区间的实积分都靠选围道加算留数，套路的定理依据在这里。\n- **EQ03.1（两种把微分方程化为代数的方法）**：Laplace 反演是沿竖线积 e 的 st 次方乘 F(s)，极点处的留数直接给出指数型解。\n\n**共同底座**：三条下游共用一句——围道积分等于 2πi 乘内部留数之和。",
+      "links": [
+        "AN08.1",
+        "AN08.2",
+        "AN08.3",
+        "EQ03.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "AN08.1:general.viz",
       "type": "viz",
       "subject": "general",

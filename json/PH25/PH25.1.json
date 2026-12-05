@@ -246,6 +246,37 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "PH25.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：Feynman 图与 S 矩阵",
+      "keywords": [
+        "级数每一阶 = 一张 Feynman 图",
+        "S 矩阵是同一个指数的整体写法",
+        "Wick 收缩把 T 乘积算成数",
+        "高阶项是圈图发散的直接来源",
+        "枢纽：Taylor 展开（指数 → 逐阶）"
+      ],
+      "tex_ref": {
+        "file": "notebook/L_Feyman.tex",
+        "line_start": 17,
+        "line_end": 23
+      },
+      "content": "本单元把「演化算子的时间排序指数」拆成逐阶可算的项，交给所有按阶数算散射的下游。\n\n本单元是「Taylor」这条枢纽在算子上的实例：$e^{-iHt}$ 的展开就是逐阶散射，只是 $H$ 不对易，每阶要补一个时间排序 $T$。\n\n- **PH26.1（Feynman 规则）**：第 $n$ 阶那个 $n$ 重积分就是「散射 $n$ 次」的积分，规则表只是把这个积分逐项画成图——图不是新对象，是级数的图形写法。\n- **PH29.1（S 矩阵）**：S 矩阵是这个指数本身（不展开），振幅 $\\mathcal{M}$ 由某一阶的图算出，两者是同一对象展开前后的两面。\n- **PH28.1（Wick 定理）**：级数里最难的 $T$ 乘积靠 Wick 收缩换成场的配对，这是把每阶从算子表达式变成数的一条通道。\n- **PH30.1（重整化）**：高阶项不是「更小就完事」——圈图的环路积分在高阶发散，重整化处理的正是这些项的有限性。\n\n这四个下游共用一条结论：一阶对应一次散射，阶数就是图与圈数的来源。",
+      "links": [
+        "PH26.1",
+        "PH29.1",
+        "PH28.1",
+        "PH30.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

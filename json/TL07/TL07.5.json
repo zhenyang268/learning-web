@@ -59,7 +59,7 @@
         "line_end": 405
       },
       "fill_hint": "逐条转写原文清单并补公式本体；条件（可微、F_y≠0、f>0、处处半正定）为使用层补充。",
-      "content": "**一元（要求熟练）：**\n$$(uv)'=u'v+uv',\\qquad \\Big(\\frac uv\\Big)'=\\frac{u'v-uv'}{v^2}\\ (v\\ne0),\\qquad (f\\circ g)'(a)=f'(g(a))\\,g'(a)$$\n\n**隐函数求导与对数求导（【熟】）：**\n- $F(x,y)=0$ 且 $F_y\\ne0$ 时 $\\dfrac{dy}{dx}=-\\dfrac{F_x}{F_y}$（隐函数定理的求导版）；\n- 对数求导：对 $y=f(x)$ 取 $\\ln$ 后两边求导，$\\dfrac{y'}{y}=(\\ln f)'$，专治幂指函数 $x^x$ 与连乘结构。\n\n**多变量：**\n- 梯度 $\\nabla f=\\Big(\\frac{\\partial f}{\\partial x_1},\\cdots,\\frac{\\partial f}{\\partial x_n}\\Big)$；\n- 方向导数（$f$ 可微时）$D_e f=\\nabla f\\cdot e$（$e$ 为单位向量）；\n- 全微分 $df=\\nabla f\\cdot dx=\\sum_i\\frac{\\partial f}{\\partial x_i}dx_i$（线性化）；\n- Hessian $H_f=\\Big(\\frac{\\partial^2 f}{\\partial x_i\\partial x_j}\\Big)$；凸性判定（【熟】）：$C^2$ 函数在凸集上凸 $\\iff$ $H_f$ **处处**半正定。",
+      "content": "**问句**：给你一个没见过的式子，凭什么判断该套哪条法则、哪条不许套？\n\n**一元（要求熟练）：**\n$$(uv)'=u'v+uv',\\qquad \\Big(\\frac uv\\Big)'=\\frac{u'v-uv'}{v^2}\\ (v\\ne0),\\qquad (f\\circ g)'(a)=f'(g(a))\\,g'(a)$$\n\n**隐函数求导与对数求导（【熟】）：**\n- $F(x,y)=0$ 且 $F_y\\ne0$ 时 $\\dfrac{dy}{dx}=-\\dfrac{F_x}{F_y}$（隐函数定理的求导版）；\n- 对数求导：对 $y=f(x)$ 取 $\\ln$ 后两边求导，$\\dfrac{y'}{y}=(\\ln f)'$，专治幂指函数 $x^x$ 与连乘结构。\n\n**多变量：**\n- 梯度 $\\nabla f=\\Big(\\frac{\\partial f}{\\partial x_1},\\cdots,\\frac{\\partial f}{\\partial x_n}\\Big)$；\n- 方向导数（$f$ 可微时）$D_e f=\\nabla f\\cdot e$（$e$ 为单位向量）；\n- 全微分 $df=\\nabla f\\cdot dx=\\sum_i\\frac{\\partial f}{\\partial x_i}dx_i$（线性化）；\n- Hessian $H_f=\\Big(\\frac{\\partial^2 f}{\\partial x_i\\partial x_j}\\Big)$；凸性判定（【熟】）：$C^2$ 函数在凸集上凸 $\\iff$ $H_f$ **处处**半正定。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",

@@ -586,6 +586,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG01.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：DEC、布料与界面曲率",
+      "keywords": [
+        "余切权 = 有限元 + Green 恒等式",
+        "曲率估计对噪声敏感（H 正比 h/ℓ^2）",
+        "Laplacian 拆成 d 与 Hodge 星",
+        "钝角三角形给负权"
+      ],
+      "tex_ref": {
+        "file": "notebook/H_cg.tex",
+        "line_start": 4,
+        "line_end": 25
+      },
+      "content": "本单元把连续曲面上的 Laplacian 与两类曲率变成三角网格上的可算量，交出的是几何处理的底层算子。\n\n本单元是「分部积分」这条枢纽在三角网格上的实例：Green 恒等式把 Laplacian 的强形式换成弱形式，余切权就是那一步的离散产物。\n\n- **CG26.1（离散外微分）**：余切 Laplacian 在 DEC 里被拆成 $*d*d$ 三段，权重来自 Hodge 星，拓扑部分不含几何。\n- **CG08.3（布料与软体）**：布料的弯曲能量要用离散平均曲率，顶点上的 $H$ 估计直接决定布料有多硬。\n- **CG16.1（自由表面与多相流）**：水平集的曲率 $\\kappa=\\nabla\\cdot(\\nabla\\phi/|\\nabla\\phi|)$ 与网格曲率是同一个离散算子的两种载体，曲率噪声的处理也一样。\n\n这三个下游共用一条：邻域只到一环、权重只用对角余切——全部几何信息压在这组权里，权错了下游全错。",
+      "links": [
+        "CG26.1",
+        "CG08.3",
+        "CG16.1"
+      ],
+      "generated_by": {
+        "model": "deepseek-v4.1-flash",
+        "date": "2026-09-24",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

@@ -272,6 +272,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG17.4:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：显式推进与稳定域",
+      "keywords": [
+        "四类约束：对流 / 粘性 / 毛细 / 重力",
+        "Δt 由最快的信号定",
+        "显式稳定域是它的 ODE 版本",
+        "只查 CFL 会紧上千倍"
+      ],
+      "tex_ref": {
+        "file": "notebook/I_fluid.tex",
+        "line_start": 146,
+        "line_end": 158
+      },
+      "content": "本单元给出「一步最多能走多远」的四条上限，交出的是一个可算的 $\\Delta t$：下游的每个显式推进都要先过这道闸。\n\n- **CG16.1（自由表面与多相流）**：毛细波约束在这里出现，表面张力大、网格细时它比对流约束紧几个量级。\n- **CG17.1（有限体积法）**：面通量推进是显式的，上限直接由最快的面通量速度定，与网格形状无关。\n- **NM01.1（经典 RK4）**：同一件事的 ODE 版本——显式格式的稳定域把 $|\\lambda|h$ 圈在有限区域里，对流约束是它在 PDE 上的化身。\n\n这三个下游共用一条：$\\Delta t$ 由最快的信号定，不由看起来最大的流速定。",
+      "links": [
+        "CG16.1",
+        "CG17.1",
+        "NM01.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

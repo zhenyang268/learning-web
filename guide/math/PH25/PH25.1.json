@@ -22,7 +22,7 @@
   "connect": "前一章已经把波函数升格为算子，这里才有可展开的相互作用项（PH24.1）。往后这些逐阶项被翻译成图形与计数规则（PH26.1），收缩与期望值的计算交给另一支（PH28.1），散射矩阵则是它的直接产物（PH29.1）。",
   "source": {
     "unit": "json/PH25/PH25.1.json",
-    "unitSha": "013399156fa7",
+    "unitSha": "68df99f2ca09",
     "note": "notebook/math/L_Feyman.tex",
     "noteSha": "f85248ddefe1"
   },

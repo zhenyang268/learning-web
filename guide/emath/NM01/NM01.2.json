@@ -26,7 +26,7 @@
   "connect": "与 RK4 的对照是这一对的主线：那边追局部误差阶，这边守相空间结构（NM01.1）。偏微分方程离散后每一步的时间推进都要在这里二选一（NM02.1），更系统的变分视角则在变分积分器那一支延伸（NM07.1）。",
   "source": {
     "unit": "emath/json/NM01/NM01.2.json",
-    "unitSha": "3d834c0b9b3d",
+    "unitSha": "ce7dfb1de587",
     "note": "notebook/math/G_numeric.tex",
     "noteSha": "63e2fa138564"
   },

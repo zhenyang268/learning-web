@@ -238,6 +238,34 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "NM05.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：接触 LCP 与能量最小化",
+      "keywords": [
+        "一阶看斜率，二阶看曲率",
+        "条件数 κ = L/μ 定步数",
+        "KKT：不等式约束 + 互补松弛",
+        "牛顿步 = 一次线性求解"
+      ],
+      "tex_ref": {
+        "file": "notebook/G_numeric.tex",
+        "line_start": 91,
+        "line_end": 97
+      },
+      "content": "本单元给出「往哪个方向走、走多远」的两套办法，交出的是带约束的最优性条件：下游凡是要解最小能量，都落在这组条件上。\n\n本单元是「隐函数定理」这条枢纽的一次应用：约束把可行点限制在一张流形上，KKT 的乘子就是那张流形的法向。\n\n- **NM06.1（线性互补问题）**：接触是「不等式约束加互补松弛」的最小实例，LCP 就是 KKT 在二次型上的具体形式。\n- **NM02.2（有限元法）**：离散后的最小势能就是一个优化问题，求解器直接吃这里的梯度与 Hessian。\n\n这两个下游共用一条：一阶方法看斜率、二阶方法看曲率，选哪个由条件数 $\\kappa=L/\\mu$ 定。",
+      "links": [
+        "NM06.1",
+        "NM02.2"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "pending",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

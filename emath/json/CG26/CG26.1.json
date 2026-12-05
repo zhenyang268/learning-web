@@ -216,6 +216,34 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG26.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：离散曲率与兼容离散",
+      "keywords": [
+        "d^2 = 0 在离散层面精确",
+        "Hodge 星承担全部几何",
+        "上边界算子 = 关联矩阵",
+        "1-形式赋在边上表示线积分"
+      ],
+      "tex_ref": {
+        "file": "notebook/M_addition.tex",
+        "line_start": 50,
+        "line_end": 66
+      },
+      "content": "本单元把连续外微分搬到网格上，交出的是「拓扑部分精确、几何部分集中在星算子」这张分工表：下游据此判断哪个算子是结构性的。\n\n- **CG01.1（离散微分几何）**：余切 Laplacian 在 DEC 里被拆成 $*d*d$ 三段，权重的几何含义与拓扑含义分开放。\n- **CG17.3（散度自由条件的保持）**：$d^{2}=0$ 精确成立意味着离散梯度的像落在离散散度的核里，棋盘模态不可能是零空间。\n\n这两个下游共用一条：$d^{2}=0$ 是恒等式、Hodge 星是近似——把所有误差归到星算子上，才知道该改哪一段。",
+      "links": [
+        "CG01.1",
+        "CG17.3"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

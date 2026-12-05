@@ -147,6 +147,36 @@
       "status": "drafted"
     },
     {
+      "id": "PH21.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "自由传播子：谐振子、热核、涡量",
+      "keywords": [
+        "下游 PH21.2 谐振子：自由传播子是其极限",
+        "下游 PH22.1 Wick：高斯核变成热核",
+        "下游 CG12.1 涡量：扩散方程与本单元同型",
+        "共用一句：模方是宽 √(ħT/m) 的高斯"
+      ],
+      "tex_ref": {
+        "file": "notebook/K_Feyman.tex",
+        "line_start": 32,
+        "line_end": 36
+      },
+      "content": "**这一单元在链条里的位置**：它交出第一个能算到底的传播子，用来检验相位、幅度、扩散三个标度。\n\n- **PH21.2（谐振子）**：自由传播子是有势情形的极限，也是微扰展开里的裸传播子。\n- **PH22.1（Wick 转动与统计力学）**：传播子的模方经虚时间替换变成热核，正是扩散方程的基本解。\n- **CG12.1（涡量动力学）**：涡量扩散与自由粒子的概率密度解同一个热核方程，数学上同型，边界条件各自不同。\n\n**共同底座**：三条下游共用一句——模方是不依赖位置的宽高斯，宽度随时间开方增长，幅度按时间的负二分之一次方衰减。",
+      "links": [
+        "PH21.1",
+        "PH21.2",
+        "PH22.1",
+        "CG12.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH21.1:general.viz",
       "type": "viz",
       "subject": "general",

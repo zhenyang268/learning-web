@@ -26,7 +26,7 @@
   "connect": "路径中每一级的内容都在前文有对应：旋转入门在角动量与自旋（AG16.1、AG16.2），抽象一级落在纤维丛与特征类（AG15.11）。整条路是核心对应表的依赖顺序的直接结果，读法与取向见 AG16.26。",
   "source": {
     "unit": "json/AG16/AG16.27.json",
-    "unitSha": "04c491d55e2e",
+    "unitSha": "bba04c48dd2a",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

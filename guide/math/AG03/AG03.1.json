@@ -22,7 +22,7 @@
   "connect": "往下，开集定了，连续性就是开集的原像仍开，公理里那个不对称直接决定了连续映射把紧集送到紧集（AG04.1）；同一条开集反过来又用最细的方式粘出新空间（AG08.1）。再往后，紧性作为唯一一条对任意并敏感的性质登场（AG06.1）。",
   "source": {
     "unit": "json/AG03/AG03.1.json",
-    "unitSha": "1a2da64cbbd8",
+    "unitSha": "4228e5c6fa09",
     "note": "notebook/math/Q_topology.tex",
     "noteSha": "ede6b229a475"
   },

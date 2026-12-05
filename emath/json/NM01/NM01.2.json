@@ -267,6 +267,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "NM01.2:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：变分积分与刚体长时程",
+      "keywords": [
+        "det J = 1（保相空间面积）",
+        "能量在环上摆动，不单向漂移",
+        "Verlet 是变分积分器的特例",
+        "保结构不换更大的步长"
+      ],
+      "tex_ref": {
+        "file": "notebook/G_numeric.tex",
+        "line_start": 16,
+        "line_end": 29
+      },
+      "content": "本单元把「相空间面积」当硬约束来离散，交出的是长时程可用的二阶格式：下游凡是跑几千步的模拟都要它。\n\n- **NM07.1（变分积分器）**：Verlet 是「最简离散拉氏量」的离散 Euler–Lagrange 方程，变分积分器把这一步变成可推广的构造法。\n- **CG08.2（刚体模拟）**：刚体要跑几千步，能量单向漂移会变成可见的自己往上飘，辛性是可用性的前提。\n- **CG17.4（时间步长约束）**：辛格式仍有显式稳定性上限，保结构不换来更大的 $\\Delta t$。\n\n这三个下游共用一条：$\\det J=1$ 令能量只能在环上摆动，不能单向漂移。",
+      "links": [
+        "NM07.1",
+        "CG08.2",
+        "CG17.4"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "pending",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

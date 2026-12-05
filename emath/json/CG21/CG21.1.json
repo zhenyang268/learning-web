@@ -239,6 +239,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG21.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：偏振、体积散射与 SSS",
+      "keywords": [
+        "Γ 是场样本的 Gram 矩阵",
+        "相干度是归一化内积",
+        "γ = 1 加振幅，γ = 0 加强度",
+        "多次散射把 γ 打到 0"
+      ],
+      "tex_ref": {
+        "file": "notebook/J_rtx.tex",
+        "line_start": 51,
+        "line_end": 60
+      },
+      "content": "本单元给出「两束光叠加时加振幅还是加强度」的判据，交出的是二阶相关函数：下游据此决定用相干还是非相干的账本。\n\n本单元是「J^T J」这条枢纽的一次实例：互相干函数就是场样本的 Gram 矩阵，相干度是归一化后的内积。\n\n- **CG20.1（偏振）**：偏振度与相干矩阵是同一个二阶统计的两种读法，把两个分量放进 $\\Gamma$ 就是偏振的相干矩阵。\n- **CG22.1（参与介质）**：多次散射把相位打乱，$\\gamma\\to0$，所以体积渲染只能叠加亮度，不能叠加振幅。\n- **CG23.1（次表面散射）**：扩散近似是完全失去相干的极端，进去的光连相位都不记得。\n\n这三个下游共用一条判据：$|\\gamma|=1$ 时加振幅、$|\\gamma|=0$ 时加强度，下标不同结论就不同。",
+      "links": [
+        "CG20.1",
+        "CG22.1",
+        "CG23.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

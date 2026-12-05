@@ -332,6 +332,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG16.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：FVM 输运、CFL 与投影",
+      "keywords": [
+        "守恒 / 曲率 / 拓扑 三选二",
+        "VOF 必须写守恒形式",
+        "表面张力给毛细波约束",
+        "界面密度跳变让压力变系数"
+      ],
+      "tex_ref": {
+        "file": "notebook/I_fluid.tex",
+        "line_start": 113,
+        "line_end": 121
+      },
+      "content": "本单元把「两种流体的分界面」变成可输运的标量场，交出的是「界面在哪里、曲率多大、体积丢没丢」三件事。\n\n- **CG17.1（有限体积法）**：体积分数与水平集的输运必须写成守恒形式，面通量的进出记账是「体积不丢」的唯一保证。\n- **CG17.4（时间步长约束）**：表面张力给出一条独立的毛细波约束，$\\Delta t$ 随 $\\Delta x^{3/2}$ 缩小，只查对流约束会漏掉它。\n- **CG17.3（散度自由条件的保持）**：界面两侧密度差让压力方程变成变系数，投影步必须在系数跳变处仍守住无散。\n\n这三个下游共用一条：界面的一切都靠守恒量在面通量上记账，曲率只是源项。",
+      "links": [
+        "CG17.1",
+        "CG17.4",
+        "CG17.3"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

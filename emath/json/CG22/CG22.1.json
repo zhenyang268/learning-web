@@ -239,6 +239,35 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG22.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：SSS 与体积采样",
+      "keywords": [
+        "RTE 三项：衰减 / 发射 / 内散射",
+        "发射用 σ_a，衰减用 σ_t",
+        "光学厚度 = 系数的线积分",
+        "delta tracking 用 σ_max 做包络"
+      ],
+      "tex_ref": {
+        "file": "notebook/J_rtx.tex",
+        "line_start": 62,
+        "line_end": 71
+      },
+      "content": "本单元把「光穿过一团雾还剩多少」写成一条守恒等式，交出的是三个系数与一个沿程积分：下游的所有体积计算都从这三项拆。\n\n- **CG23.1（次表面散射）**：扩散方程是它的 P1 近似，把方向积分掉只留标量通量，BSSRDF 的核从这里解出来。\n- **CG24.1（路径采样策略）**：距离采样直接对应指数衰减项，采样分布就是那一项的反函数；delta tracking 是这一步在非均匀介质里的实现。\n- **CG25.1（焦散与灾变理论）**：介质里的聚焦与界面折射叠加，光要折两次才有可见的亮线。\n\n这三个下游共用一条：衰减项与内散射项的一进一出配平，近似都在这两项上做。",
+      "links": [
+        "CG23.1",
+        "CG24.1",
+        "CG25.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

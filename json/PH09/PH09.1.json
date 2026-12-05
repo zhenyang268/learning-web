@@ -241,6 +241,37 @@
       "status": "drafted"
     },
     {
+      "id": "PH09.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "Z 的去处：黑体、朗之万、熵",
+      "keywords": [
+        "下游 PH10.1 黑体：光子气体的 Z 是几何级数",
+        "下游 PH12.1 朗之万：平衡分布仍是 Boltzmann",
+        "下游 PH11.1 熵：Gibbs 熵与 ln Z 是同一个量",
+        "共用一句：概率是 e 的负 βE 除以 Z"
+      ],
+      "tex_ref": {
+        "file": "notebook/M_addition.tex",
+        "line_start": 4,
+        "line_end": 13
+      },
+      "content": "**这一单元在链条里的位置**：它把温度换成 β，交出去的是一个配分函数 Z 装下全部热力学量。\n它是「迹」这条枢纽的实例：$Z$ 是 $e^{-\\beta\\hat H}$ 的迹，换一组基不改变它，本单元是这个迹在能量本征基下的展开。\n\n- **PH10.1（黑体辐射）**：光子气体的 Z 是玻色统计的几何级数，Planck 谱由它对频率求和后取极限得到。\n- **PH12.1（朗之万方程）**：涨落耗散定理里摩擦与噪声同源，靠的是平衡态分布仍是本单元的 Boltzmann 分布。\n- **PH11.1（信息论与熵）**：熵的两张写法——$k_B\\ln Z$ 加上平均能量除以 $T$，和 $-k_B\\sum p\\ln p$——是同一个量，Z 是两边的桥。\n- **PH22.1（Wick 转动与统计力学）**：虚时间路径积分给出的 Z 与本单元的求和是同一个对象，两套算法。\n\n**共同底座**：四条下游共用一句——$P_i=e^{-\\beta E_i}/Z$，所有热力学量都是这条分布的矩。",
+      "links": [
+        "PH09.1",
+        "PH10.1",
+        "PH12.1",
+        "PH11.1",
+        "PH22.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH09.1:general.viz",
       "type": "viz",
       "subject": "general",

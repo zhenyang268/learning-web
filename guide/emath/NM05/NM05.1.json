@@ -22,7 +22,7 @@
   "connect": "每步的线性系统由 NM03.1 提供，那边讨论的条件数在这里决定锯齿的严重程度。LCP 的互补条件正是只有不等式约束时的特例，见 NM06.1；辛积分器在离散层面把变分条件直接抄下来，见 NM07.1。",
   "source": {
     "unit": "emath/json/NM05/NM05.1.json",
-    "unitSha": "db389a44ce81",
+    "unitSha": "25d8263fb82b",
     "note": "notebook/math/G_numeric.tex",
     "noteSha": "63e2fa138564"
   },

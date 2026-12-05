@@ -266,6 +266,34 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "CG19.2:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：焦散与远场极限",
+      "keywords": [
+        "二次相位核是唯一差别",
+        "菲涅尔数 F 判远近场",
+        "分步 FFT（BPM）的基础",
+        "近场不是单调变暗"
+      ],
+      "tex_ref": {
+        "file": "notebook/J_rtx.tex",
+        "line_start": 35,
+        "line_end": 39
+      },
+      "content": "本单元保留住相位里的二次项，交出的是近场的传播算子：下游要么在它上面做分步传播，要么把它当焦散局部模型。\n\n- **CG25.1（焦散与灾变理论）**：焦散附近做一致渐近用的正是这个二次核，条纹宽度由它定，几何光学给不出这个宽度。\n- **CG19.1（夫琅禾费衍射）**：菲涅尔数远大于 $1$ 时二次相位可扔，积分退化回傅里叶变换——远场是它的一个极限。\n\n这两个下游共用一条：$e^{ik(x-x')^{2}/2z}$ 这一项留不留，就是近场与远场的全部分界。",
+      "links": [
+        "CG25.1",
+        "CG19.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

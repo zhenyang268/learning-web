@@ -206,6 +206,34 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "NM06.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：接触动画与变分不等式",
+      "keywords": [
+        "接触力与穿透不能同时为正",
+        "接触 / 分离 / 刚接触三态",
+        "P-矩阵 ⇔ 解唯一",
+        "PGS 是实时引擎的默认解法"
+      ],
+      "tex_ref": {
+        "file": "notebook/M_addition.tex",
+        "line_start": 31,
+        "line_end": 40
+      },
+      "content": "本单元把接触写成一组不等式加一条互补条件，交出的是接触力的代数形式：下游的刚体接触求解直接吃这个形式。\n\n- **CG08.3（布料与软体）**：PBD 的约束投影每步解的就是一组「有力则压、无力则松」的互补关系，投影 Gauss–Seidel 与这里的迭代是同一个。\n- **NM07.1（变分积分器）**：接触约束进离散作用量得到离散变分不等式，LCP 是它线性化后的代数形式。\n\n这两个下游共用一条：$z\\ge0$、$w\\ge0$、$z^{T}w=0$——接触、分离、刚接触三态穷尽了局部可能。",
+      "links": [
+        "CG08.3",
+        "NM07.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

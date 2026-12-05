@@ -242,6 +242,34 @@
         "reviewed": false
       },
       "status": "drafted"
+    },
+    {
+      "id": "PH29.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "应用：截面、重整化与鬼场",
+      "keywords": [
+        "剥掉整体 δ 才得物理振幅",
+        "幺正性 ⇒ 光学定理",
+        "断面是振幅模方除以通量",
+        "鬼场只进内部线"
+      ],
+      "tex_ref": {
+        "file": "notebook/L_Feyman.tex",
+        "line_start": 54,
+        "line_end": 60
+      },
+      "content": "本单元把整条散射链收口成一个可测的量：从初态到末态的整体映射，下游拿它去算截面、去吸收发散、去数自由度。\n\n- **PH30.1（重整化）**：振幅由圈图算出，发散就出在这里；重整化把无穷吸收进参数，留下的才是可观测的振幅。\n- **PH31.1（规范固定与鬼场）**：鬼场只出现在内部线，它对振幅的贡献是圈图里的一项，外线态里没有它；鬼场抵消之后振幅才与极化计数对得上。\n\n这两个下游共用一条：先剥掉 $(2\\pi)^{4}\\delta^{4}(p_f-p_i)$，剩下的振幅才有物理意义。",
+      "links": [
+        "PH30.1",
+        "PH31.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-09-25",
+        "reviewed": false
+      },
+      "status": "drafted"
     }
   ]
 }

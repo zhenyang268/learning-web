@@ -217,6 +217,37 @@
       "status": "drafted"
     },
     {
+      "id": "PH24.1:general.apps",
+      "type": "application",
+      "subject": "general",
+      "title": "算子语言：Dyson 与费曼图",
+      "keywords": [
+        "下游 PH25.1 Dyson 级数：时序乘积展开",
+        "下游 PH26.1 Feynman 规则：外线即产生湮灭",
+        "下游 PH28.1 Wick 定理：正规序靠交换关系",
+        "共用一句：两套代数定统计与态计数"
+      ],
+      "tex_ref": {
+        "file": "notebook/L_Feyman.tex",
+        "line_start": 4,
+        "line_end": 15
+      },
+      "content": "**这一单元在链条里的位置**：它把波函数升成算子，交出去的是 Fock 空间与两套对易关系。\n\n- **PH25.1（Dyson 级数）**：微扰展开的每一项都是产生湮灭算子的时序乘积，字母表在本单元。\n- **PH26.1（Feynman 规则）**：外线是产生或湮灭，内线是传播子，规则从本单元的对易关系读出。\n- **PH28.1（Wick 定理）**：把时序乘积化成正规序乘积，靠的正是本单元的交换关系。\n- **PH09.1（统计力学基础）**：量子统计的态计数来自 Fock 空间的维数，玻色与费米两条公式的差别在交换子还是反对易子。\n\n**共同底座**：四条下游共用一句——交换子与反对易子两套代数，决定统计类型与态计数。",
+      "links": [
+        "PH24.1",
+        "PH25.1",
+        "PH26.1",
+        "PH28.1",
+        "PH09.1"
+      ],
+      "generated_by": {
+        "model": "glm-5.3-flashx",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH24.1:general.viz",
       "type": "viz",
       "subject": "general",
