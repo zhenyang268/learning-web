@@ -65,7 +65,7 @@
         "line_end": 34
       },
       "fill_hint": "陈述本体（E-L + Poisson 括号）+ 「$L=T-V$ 的符号」两行对照 + 三行括号数值 + 「三条基本括号 = 辛结构」+ 教材定位。",
-      "content": "**Speedy reference：这一格是「力学」篇的核心。**\n\n**Euler–Lagrange 方程（切片）**：\n\n$$\\delta S=0\\ \\Longrightarrow\\ \\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}=\\frac{\\partial L}{\\partial q}$$\n\n**注意符号（最常错的一处）**：**$L=T-V$（动能减势能）**。**实测**：\n\n| $L$ | E-L 给出的运动 | 物理 |\n|---|---|---|\n| $\\frac12m\\dot q^{2}-mgq$ | $\\ddot q=-g$ | **自由落体** ✅ |\n| $\\frac12m\\dot q^{2}+mgq$ | $\\ddot q=+g$ | **加速上升（非物理）** ❌ |\n\n**所以「$T-V$」不是约定，是「让方程给出正确符号」的唯一选择。**\n\n**Poisson 括号（切片）**：\n\n$$\\{f,H\\}=\\dot f,\\qquad \\{f,g\\}=\\sum_i\\left(\\frac{\\partial f}{\\partial q_i}\\frac{\\partial g}{\\partial p_i}-\\frac{\\partial f}{\\partial p_i}\\frac{\\partial g}{\\partial q_i}\\right)$$\n\n**数值核对（谐振子 $H=\\frac12(p^{2}+q^{2})$、$q=1.3$、$p=0.7$）**：\n\n| 括号 | 值 |\n|---|---|\n| $\\{q,H\\}$ | $p=0.7$【已核验:0.7|0.7】 |\n| $\\{p,H\\}$ | $-q=-1.3$【已核验:-1.3|-1.3】 |\n| $\\{H,H\\}$ | $0$【已核验:0|0】 |\n\n**「$\\dot q=p$、$\\dot p=-q$、$\\dot H=0$」** ✅——**三条正是 Hamilton 方程 + 能量守恒**。\n\n**基本括号**：\n\n$$\\{q_i,q_j\\}=0,\\qquad\\{p_i,p_j\\}=0,\\qquad\\{q_i,p_j\\}=\\delta_{ij}$$\n\n**「这三条就是辛结构」**——**它们定义了「正则坐标」**（**`PH03.1`**）⇒ **辛积分器要保的就是它们**（**`NM01.2`/`NM07.1`**）。\n\n**「为什么不退化为 E-L」**：**Poisson 括号的写法更紧凑**（**一个式子代替 $2n$ 个方程**），**且直接暴露对称性与守恒量**（**`PH02.1` 的 Noether**）✅。\n\n**教材定位**：**Arnold《Mathematical Methods of Classical Mechanics》Ch.1–3**（**含 Noether 定理**）。\n\n**它依赖什么 / 谁依赖它**：`PH01.1` 的变分原理、`PH03.1` 的哈密顿形式。下游：`PH02.1` 的 Noether、`NM01.2` 的辛积分器、`NM07.1` 的变分积分器、`PH20.1`/`PH22.1` 的路径积分（**作用量**）。",
+      "content": "**Speedy reference：这一格是「力学」篇的核心。**\n\n**Euler–Lagrange 方程（切片）**：\n\n$$\\delta S=0\\ \\Longrightarrow\\ \\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}=\\frac{\\partial L}{\\partial q}$$\n\n**注意符号（最常错的一处）**：**$L=T-V$（动能减势能）**。**实测**：\n\n| $L$ | E-L 给出的运动 | 物理 |\n|---|---|---|\n| $\\frac12m\\dot q^{2}-mgq$ | $\\ddot q=-g$ | **自由落体** ✅ |\n| $\\frac12m\\dot q^{2}+mgq$ | $\\ddot q=+g$ | **加速上升（非物理）** ❌ |\n\n**所以「$T-V$」不是约定，是「让方程给出正确符号」的唯一选择。**\n\n**Poisson 括号（切片）**：\n\n$$\\{f,H\\}=\\dot f,\\qquad \\{f,g\\}=\\sum_i\\left(\\frac{\\partial f}{\\partial q_i}\\frac{\\partial g}{\\partial p_i}-\\frac{\\partial f}{\\partial p_i}\\frac{\\partial g}{\\partial q_i}\\right)$$\n\n**数值核对（谐振子 $H=\\frac12(p^{2}+q^{2})$、$q=1.3$、$p=0.7$）**：\n\n| 括号 | 值 |\n|---|---|\n| $\\{q,H\\}$ | $p=0.7$ |\n| $\\{p,H\\}$ | $-q=-1.3$ |\n| $\\{H,H\\}$ | $0$ |\n\n**「$\\dot q=p$、$\\dot p=-q$、$\\dot H=0$」** ✅——**三条正是 Hamilton 方程 + 能量守恒**。\n\n**基本括号**：【已核验:0.7|0.7】 【已核验:-1.3|-1.3】 【已核验:0|0】\n\n$$ \\{q_i,q_j\\}=0,\\qquad\\{p_i,p_j\\}=0,\\qquad\\{q_i,p_j\\}=\\delta_{ij}$$\n\n**「这三条就是辛结构」**——**它们定义了「正则坐标」**（**`PH03.1`**）⇒ **辛积分器要保的就是它们**（**`NM01.2`/`NM07.1`**）。\n\n**「为什么不退化为 E-L」**：**Poisson 括号的写法更紧凑**（**一个式子代替 $2n$ 个方程**），**且直接暴露对称性与守恒量**（**`PH02.1` 的 Noether**）✅。\n\n**教材定位**：**Arnold《Mathematical Methods of Classical Mechanics》Ch.1–3**（**含 Noether 定理**）。\n\n**它依赖什么 / 谁依赖它**：`PH01.1` 的变分原理、`PH03.1` 的哈密顿形式。下游：`PH02.1` 的 Noether、`NM01.2` 的辛积分器、`NM07.1` 的变分积分器、`PH20.1`/`PH22.1` 的路径积分（**作用量**）。",
       "links": [
         "PH01.1",
         "PH02.1",
@@ -212,10 +212,10 @@
       "subject": "probe1",
       "title": "检验题：这个系统的 Poisson 括号是多少？",
       "keywords": [
-        "可算题：谐振子 H=½(p²+q²)、q=1.3、p=0.7，求 {q,H} 与 {p,H}",
+        "可算题：谐振子 H=½(p^2+q^2)、q=1.3、p=0.7，求 {q,H} 与 {p,H}",
         "答案：{q,H} = p = 0.7；{p,H} = −q = −1.3",
         "追问：{H,H} 呢？（0——能量守恒）",
-        "再问：换成 H=p²/2m + kq²/2 呢？（{q,H}=p/m）",
+        "再问：换成 H=p^2/2m + kq^2/2 呢？（{q,H}=p/m）",
         "陷阱：忘 {p,q}=−1 的符号；把 {f,H} 写成 H 对 f 的括号"
       ],
       "tex_ref": {
@@ -224,7 +224,7 @@
         "line_end": 34
       },
       "fill_hint": "从 Poisson 括号变来的检验题；三问给 0.7 / −1.3 / 0；延伸给一般 Hamiltonian 的括号（给出 Newton 方程）。",
-      "content": "**题**：谐振子 $H=\\dfrac12(p^{2}+q^{2})$，取 $q=1.3$、$p=0.7$。\n\n1. 求 $\\{q,H\\}$。\n2. 求 $\\{p,H\\}$。\n3. 求 $\\{H,H\\}$，并解释它的物理含义。\n\n**答案**：\n\n1. **由定义**（**$H=\\frac12(p^{2}+q^{2})$**）：\n\n$$\\{q,H\\}=\\frac{\\partial q}{\\partial q}\\frac{\\partial H}{\\partial p}-\\frac{\\partial q}{\\partial p}\\frac{\\partial H}{\\partial q}=1\\cdot p-0\\cdot q=p=0.7$$【已核验:0.7|0.7】 ✅\n\n2.\n\n$$\\{p,H\\}=0\\cdot p-1\\cdot q=-q=-1.3$$【已核验:-1.3|-1.3】 ✅\n\n3.\n\n$$\\{H,H\\}=0$$【已核验:0|0】 ✅\n\n**物理含义**：**$\\dot H=\\{H,H\\}=0$** ⇒ **能量守恒** ✅——**这正是 Noether 定理的一个实例**（**时间平移不变 ⇒ 能量守恒**，`PH02.1`）。\n\n**易错点**：\n\n- **忘 $\\{p,q\\}=-1$ 的符号**：**$\\{q,p\\}=+1$、$\\{p,q\\}=-1$**（**反交换**）；\n- **把 $\\{f,H\\}$ 的方向搞反**：**是 $\\{f,H\\}=\\dot f$**（**不是 $\\{H,f\\}$**，**后者给 $-\\dot f$**）；\n- **以为「$H$ 自己和自己」要给 $2H$**：**括号反交换 ⇒ $\\{H,H\\}=0$**。\n\n**延伸（一般 Hamiltonian 的括号）**：**$H=\\dfrac{p^{2}}{2m}+\\dfrac{kq^{2}}{2}$**：\n\n$$\\{q,H\\}=\\frac{\\partial H}{\\partial p}=\\frac{p}{m},\\qquad\\{p,H\\}=-\\frac{\\partial H}{\\partial q}=-kq$$\n\n**所以「$\\dot q=p/m$、$\\dot p=-kq$」** ✅——**这就是 Newton 方程的哈密顿形式**。",
+      "content": "**题**：谐振子 $H=\\dfrac12(p^{2}+q^{2})$，取 $q=1.3$、$p=0.7$。\n\n1. 求 $\\{q,H\\}$。\n2. 求 $\\{p,H\\}$。\n3. 求 $\\{H,H\\}$，并解释它的物理含义。\n\n**答案**：\n\n1. **由定义**（**$H=\\frac12(p^{2}+q^{2})$**）：\n\n$$\\{q,H\\}=\\frac{\\partial q}{\\partial q}\\frac{\\partial H}{\\partial p}-\\frac{\\partial q}{\\partial p}\\frac{\\partial H}{\\partial q}=1\\cdot p-0\\cdot q=p=0.7$$ ✅\n\n2.【已核验:0.7|0.7】\n\n$$ \\{p,H\\}=0\\cdot p-1\\cdot q=-q=-1.3$$ ✅\n\n3.【已核验:-1.3|-1.3】\n\n$$ \\{H,H\\}=0$$ ✅\n\n**物理含义**：**$\\dot H=\\{H,H\\}=0$** ⇒ **能量守恒** ✅——**这正是 Noether 定理的一个实例**（**时间平移不变 ⇒ 能量守恒**，`PH02.1`）。\n\n**易错点**：\n\n- **忘 $\\{p,q\\}=-1$ 的符号**：**$\\{q,p\\}=+1$、$\\{p,q\\}=-1$**（**反交换**）；\n- **把 $\\{f,H\\}$ 的方向搞反**：**是 $\\{f,H\\}=\\dot f$**（**不是 $\\{H,f\\}$**，**后者给 $-\\dot f$**）；\n- **以为「$H$ 自己和自己」要给 $2H$**：**括号反交换 ⇒ $\\{H,H\\}=0$**。\n\n**延伸（一般 Hamiltonian 的括号）**：**$H=\\dfrac{p^{2}}{2m}+\\dfrac{kq^{2}}{2}$**：【已核验:0|0】\n\n$$ \\{q,H\\}=\\frac{\\partial H}{\\partial p}=\\frac{p}{m},\\qquad\\{p,H\\}=-\\frac{\\partial H}{\\partial q}=-kq$$\n\n**所以「$\\dot q=p/m$、$\\dot p=-kq$」** ✅——**这就是 Newton 方程的哈密顿形式**。",
       "links": [
         "MP04.1",
         "PH02.1",

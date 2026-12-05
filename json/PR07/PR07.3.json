@@ -21,7 +21,7 @@
         "① iid：去掉独立性，完全相关时标准化量的标准差是 √n = 10 而不是 1",
         "② 同分布：不同分布需改走 Lindeberg 三角阵列（拓展条目）",
         "③ E X = μ 有限：均值不存在时连「中心化」都无从谈起",
-        "④ 0 < Var = σ² < ∞：Cauchy 的标准化和不收敛，P(|·|≤1) 只有 0.0634510",
+        "④ 0 < Var = σ^2 < ∞：Cauchy 的标准化和不收敛，P(|·|≤1) 只有 0.0634510",
         "⑤ 缩放是 √n 不是 n：误用 n 缩放，P(|·|≤1) 从 0.682689 掉到 0.0796557",
         "⑥ 结论是依分布收敛（不是依概率、更不是 a.s.）",
         "⑦ 极限在 0 处连续（Lévy 连续性定理的唯一付费项，C7.1）"
@@ -49,7 +49,7 @@
       ],
       "viz": {
         "status": "planned-backend",
-        "rationale": "需要对 n=10..10⁵ 跑大量样本并画标准化和的经验分布 vs N(0,1) 的叠加（含重尾/相关两种失效对照），属长时程蒙特卡洛对拍。",
+        "rationale": "需要对 n=10..10^5 跑大量样本并画标准化和的经验分布 vs N(0,1) 的叠加（含重尾/相关两种失效对照），属长时程蒙特卡洛对拍。",
         "params_hint": {
           "modes": [
             "hist-vs-normal",
@@ -81,7 +81,7 @@
         "构造：X_i ≡ Z（同一个 Bernoulli(1/2)），μ = 0.5、σ = 0.5",
         "真值：√n(X̄−μ)/σ = √n(Z−0.5)/0.5 只取 ±√n 两值，n=100 即 ±10",
         "CLT 预测：标准正态 ⟹ P(|·| ≤ 1) ≈ 0.682689，真值是 0",
-        "机制：Var(X̄) = σ² 而不是 σ²/n，因为协方差项全在",
+        "机制：Var(X̄) = σ^2 而不是 σ^2/n，因为协方差项全在",
         "现实现场：同一噪声源驱动的数据、时间序列相邻项、MCMC 的样本（C8.1）"
       ],
       "tex_ref": {
@@ -90,7 +90,7 @@
         "line_end": 222
       },
       "fill_hint": "对应 quantifiers 表第①行；失效数值聚焦「标准差 √n=10 vs 1」与「P(|·|≤1) 0 vs 0.682689」，方差展开说明协方差吃掉了 √n。",
-      "content": "**误用现场**：看到「$n$ 个样本求平均」就套 $\\sqrt n(\\bar X_n-\\mu)/\\sigma\\approx N(0,1)$，却没检查这 $n$ 个样本**是否独立**。切片定理的第一个词就是「独立同分布」。\n\n**构造**：令 $X_1=X_2=\\cdots=X_n\\equiv Z$，其中 $Z\\sim\\mathrm{Bernoulli}(1/2)$（$\\mu=0.5$，$\\sigma=0.5$）。则 $\\bar X_n=Z$，于是\n\n$$\\sqrt n\\,\\frac{\\bar X_n-\\mu}{\\sigma}=\\sqrt n\\,\\frac{Z-0.5}{0.5}=\\pm\\sqrt n .$$\n\n**具体数值（$n=100$）**：\n\n| 量 | 真值 | CLT 预测 | 失效数值 |\n|---|---|---|---|\n| 标准化量的标准差 | $\\sqrt{100}=10$【已核验:10|sqrt(100)】 | $1$ | 高估/被高估 $10$ 倍 |\n| 取值集合 | $\\{-10,\\ +10\\}$（各 $1/2$） | 全实轴（连续密度） | 离散 vs 连续，形态完全不同 |\n| $\\mathbb P(\\lvert\\cdot\\rvert\\le1)$ | $0$ | $\\mathrm{erf}(1/\\sqrt2)\\approx0.682689$【已核验:0.682689492137|erf(1/sqrt(2))】 | 差 $0.682689$【已核验:0.682689492137|erf(1/sqrt(2))-0】 |\n| $\\mathbb P(\\lvert\\cdot\\rvert\\le1.96)$ | $0$ | $\\approx0.950004$【已核验:0.950004209704|erf(1.96/sqrt(2))】 | 差 $0.950004$ |\n\n**机制（方差算给你看）**：\n\n$$\\mathrm{Var}(\\bar X_n)=\\frac1{n^{2}}\\Bigl[\\sum_i\\mathrm{Var}(X_i)+2\\sum_{i<j}\\mathrm{Cov}(X_i,X_j)\\Bigr].$$\n\n独立时协方差全为 $0$，得 $\\sigma^{2}/n$；本例 $X_i\\equiv Z$ 时 $\\mathrm{Cov}(X_i,X_j)=\\mathrm{Var}(Z)=\\sigma^{2}$，故\n\n$$\\mathrm{Var}(\\bar X_n)=\\frac1{n^{2}}\\bigl[n\\sigma^{2}+n(n-1)\\sigma^{2}\\bigr]=\\sigma^{2}\\quad(\\text{不是 }\\sigma^{2}/n).$$\n\n**$\\sqrt n$ 的加速完全被协方差吃掉了**——$n$ 个「样本」其实只携带 $1$ 个样本的信息，方差压根不下降。这就是「$\\sqrt n$ 缩放」的全部来处，也是它失效的方式。\n\n**为什么这条在渲染与统计里最常见**：\n\n1. **MCMC 样本**（`PR08.1`、`PR08.2`）：样本强相关，方差是 $\\sigma^{2}\\tau_{\\rm int}/n$ 而不是 $\\sigma^{2}/n$；把 $N$ 步 MCMC 当 $N$ 个独立样本报误差，会**低估方差 $\\tau_{\\rm int}$ 倍**；\n2. **时间序列相邻项**、**同一随机数种子驱动的多次估计**、**同一张贴图的相邻像素**（空间相关）——都不是独立样本。\n\n**修补动作**：\n\n- 能用独立样本就用（重要性采样、`CG04.1` 的蒙特卡洛）；不能就**估自相关时间** $\\tau_{\\rm int}$，把 $n$ 换成 $n/\\tau_{\\rm int}$（即「有效样本量」）；\n- 弱相关情形有 CLT 的 mixing 版本与鞅差 CLT，但每次都要另付条件（`PR07.3:clt.extension`）。",
+      "content": "**误用现场**：看到「$n$ 个样本求平均」就套 $\\sqrt n(\\bar X_n-\\mu)/\\sigma\\approx N(0,1)$，却没检查这 $n$ 个样本**是否独立**。切片定理的第一个词就是「独立同分布」。\n\n**构造**：令 $X_1=X_2=\\cdots=X_n\\equiv Z$，其中 $Z\\sim\\mathrm{Bernoulli}(1/2)$（$\\mu=0.5$，$\\sigma=0.5$）。则 $\\bar X_n=Z$，于是\n\n$$\\sqrt n\\,\\frac{\\bar X_n-\\mu}{\\sigma}=\\sqrt n\\,\\frac{Z-0.5}{0.5}=\\pm\\sqrt n .$$\n\n**具体数值（$n=100$）**：\n\n| 量 | 真值 | CLT 预测 | 失效数值 |\n|---|---|---|---|\n| 标准化量的标准差 | $\\sqrt{100}=10$ | $1$ | 高估/被高估 $10$ 倍 |\n| 取值集合 | $\\{-10,\\ +10\\}$（各 $1/2$） | 全实轴（连续密度） | 离散 vs 连续，形态完全不同 |\n| $\\mathbb P(\\lvert\\cdot\\rvert\\le1)$ | $0$ | $\\mathrm{erf}(1/\\sqrt2)\\approx0.682689$ | 差 $0.682689$ |\n| $\\mathbb P(\\lvert\\cdot\\rvert\\le1.96)$ | $0$ | $\\approx0.950004$ | 差 $0.950004$ |\n\n**机制（方差算给你看）**：【已核验:10|sqrt(100)】 【已核验:0.682689492137|erf(1/sqrt(2))】 【已核验:0.682689492137|erf(1/sqrt(2))-0】 【已核验:0.950004209704|erf(1.96/sqrt(2))】\n\n$$ \\mathrm{Var}(\\bar X_n)=\\frac1{n^{2}}\\Bigl[\\sum_i\\mathrm{Var}(X_i)+2\\sum_{i<j}\\mathrm{Cov}(X_i,X_j)\\Bigr].$$\n\n独立时协方差全为 $0$，得 $\\sigma^{2}/n$；本例 $X_i\\equiv Z$ 时 $\\mathrm{Cov}(X_i,X_j)=\\mathrm{Var}(Z)=\\sigma^{2}$，故\n\n$$\\mathrm{Var}(\\bar X_n)=\\frac1{n^{2}}\\bigl[n\\sigma^{2}+n(n-1)\\sigma^{2}\\bigr]=\\sigma^{2}\\quad(\\text{不是 }\\sigma^{2}/n).$$\n\n**$\\sqrt n$ 的加速完全被协方差吃掉了**——$n$ 个「样本」其实只携带 $1$ 个样本的信息，方差压根不下降。这就是「$\\sqrt n$ 缩放」的全部来处，也是它失效的方式。\n\n**为什么这条在渲染与统计里最常见**：\n\n1. **MCMC 样本**（`PR08.1`、`PR08.2`）：样本强相关，方差是 $\\sigma^{2}\\tau_{\\rm int}/n$ 而不是 $\\sigma^{2}/n$；把 $N$ 步 MCMC 当 $N$ 个独立样本报误差，会**低估方差 $\\tau_{\\rm int}$ 倍**；\n2. **时间序列相邻项**、**同一随机数种子驱动的多次估计**、**同一张贴图的相邻像素**（空间相关）——都不是独立样本。\n\n**修补动作**：\n\n- 能用独立样本就用（重要性采样、`CG04.1` 的蒙特卡洛）；不能就**估自相关时间** $\\tau_{\\rm int}$，把 $n$ 换成 $n/\\tau_{\\rm int}$（即「有效样本量」）；\n- 弱相关情形有 CLT 的 mixing 版本与鞅差 CLT，但每次都要另付条件（`PR07.3:clt.extension`）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -160,7 +160,7 @@
       "subject": "clt",
       "title": "反例：把 √n 记成 n（置信区间被放大 √n 倍）",
       "keywords": [
-        "正确：Var(X̄_n) = σ²/n ⟹ 标准差 σ/√n ⟹ 缩放因子 √n",
+        "正确：Var(X̄_n) = σ^2/n ⟹ 标准差 σ/√n ⟹ 缩放因子 √n",
         "误用 n：n(X̄−μ)/σ 的标准差 = √n，n=100 时是 10（不是 1）",
         "数值：P(|·| ≤ 1) 真值 0.682689，误用 n 缩放后只有 0.0796557",
         "工程后果：误差条被放大 10 倍 ⟹ 采样预算被高估 100 倍",
@@ -172,7 +172,7 @@
         "line_end": 243
       },
       "fill_hint": "对应 quantifiers 表第⑤行；核心数值是 P(|·|≤1) 的 0.682689 vs 0.0796557，以及「翻四倍减半」的切片原话数值化。",
-      "content": "**误用现场**：记住了「CLT 说样本均值近似正态」，但记错了缩放——把 $\\sqrt n(\\bar X_n-\\mu)/\\sigma$ 写成 $n(\\bar X_n-\\mu)/\\sigma$。这个错在代码里表现为「置信区间宽了 $\\sqrt n$ 倍」，因为不会报错，所以特别难查。\n\n**正确的推导**：由独立性，$\\mathrm{Var}(\\bar X_n)=\\frac1{n^{2}}\\sum_i\\mathrm{Var}(X_i)=\\frac{n\\sigma^{2}}{n^{2}}=\\frac{\\sigma^{2}}n$，故标准差\n\n$$\\mathrm{sd}(\\bar X_n)=\\frac{\\sigma}{\\sqrt n}.$$\n\n要让 $\\bar X_n-\\mu$ 的波动是 $O(1)$ 量级（即不随 $n$ 塌缩也不发散），必须乘 $\\sqrt n$——**这就是缩放因子的唯一来源**。\n\n**失效数值（$\\mu=0,\\ \\sigma=1,\\ n=100$，问 $\\mathbb P(\\lvert\\cdot\\rvert\\le1)$）**：\n\n| 写法 | 该量的标准差 | $\\mathbb P(\\lvert\\cdot\\rvert\\le1)$ |\n|---|---|---|\n| **正确** $\\sqrt n(\\bar X_n-\\mu)/\\sigma$ | $1$ | $\\mathrm{erf}(1/\\sqrt2)\\approx0.682689$【已核验:0.682689492137|erf(1/sqrt(2))】 |\n| **误用** $n(\\bar X_n-\\mu)/\\sigma$ | $\\sqrt n=10$【已核验:10|sqrt(100)】 | $\\mathrm{erf}\\bigl(1/\\sqrt{2n}\\bigr)=\\mathrm{erf}(1/\\sqrt{200})\\approx0.0796557$【已核验:0.0796556745541|erf(1/sqrt(200))】 |\n\n**差 $8.57$ 倍**【已核验:8.57050669596|erf(1/sqrt(2))/erf(1/sqrt(200))】——而且方向是「看起来**更不**集中」，容易被误读成「样本质量差」。\n\n**工程后果（这是本条最贵的地方）**：误差条 $\\pm1.96\\,\\sigma/\\sqrt n$ 若写成 $\\pm1.96\\,\\sigma/n$，在 $n=100$ 时被放大 $10$ 倍；反过来说，**为了达到同一精度所需的样本数**被高估 $n$ 倍（$100$ 倍）。对渲染而言就是把采样预算算错两个数量级。\n\n**记忆锚（切片 243-244 行的原话）**：蒙特卡洛估计量的误差 $\\lvert\\bar X_n-I\\rvert\\lesssim\\sigma/\\sqrt n$ 意味着\n\n$$\\frac{\\sigma/\\sqrt{4n}}{\\sigma/\\sqrt n}=\\frac12\\quad\\text{【已核验:0.5|sqrt(100)/sqrt(4*100)】},$$\n\n即**采样数翻 $4$ 倍、噪声才减半**——这就是路径追踪里那条经验法则的出处，也同时是 $\\sqrt n$（而不是 $n$）的最好记忆锚：若是 $1/n$ 速率，翻 $2$ 倍就够了。\n\n**修补动作**：\n\n1. 永远先算 $\\mathrm{sd}(\\bar X_n)=\\sigma/\\sqrt n$，再决定缩放；\n2. 数值自检：把 $n=100$、$\\sigma=1$ 代进去，看你的置信区间半宽是不是 $0.196$（即 $1.96\\times0.1$）——若给出 $0.0196$，就是用了 $n$ 而不是 $\\sqrt n$；\n3. 与 `PR06.5` 对账：大数律只说 $\\bar X_n\\xrightarrow{\\mathbb P}\\mu$，**给不出速率**；CLT 给的正是不带速率信息的那部分——$\\sqrt n$ 这个因子说明**速率恰好是 $1/\\sqrt n$**。",
+      "content": "**误用现场**：记住了「CLT 说样本均值近似正态」，但记错了缩放——把 $\\sqrt n(\\bar X_n-\\mu)/\\sigma$ 写成 $n(\\bar X_n-\\mu)/\\sigma$。这个错在代码里表现为「置信区间宽了 $\\sqrt n$ 倍」，因为不会报错，所以特别难查。\n\n**正确的推导**：由独立性，$\\mathrm{Var}(\\bar X_n)=\\frac1{n^{2}}\\sum_i\\mathrm{Var}(X_i)=\\frac{n\\sigma^{2}}{n^{2}}=\\frac{\\sigma^{2}}n$，故标准差\n\n$$\\mathrm{sd}(\\bar X_n)=\\frac{\\sigma}{\\sqrt n}.$$\n\n要让 $\\bar X_n-\\mu$ 的波动是 $O(1)$ 量级（即不随 $n$ 塌缩也不发散），必须乘 $\\sqrt n$——**这就是缩放因子的唯一来源**。\n\n**失效数值（$\\mu=0,\\ \\sigma=1,\\ n=100$，问 $\\mathbb P(\\lvert\\cdot\\rvert\\le1)$）**：\n\n| 写法 | 该量的标准差 | $\\mathbb P(\\lvert\\cdot\\rvert\\le1)$ |\n|---|---|---|\n| **正确** $\\sqrt n(\\bar X_n-\\mu)/\\sigma$ | $1$ | $\\mathrm{erf}(1/\\sqrt2)\\approx0.682689$ |\n| **误用** $n(\\bar X_n-\\mu)/\\sigma$ | $\\sqrt n=10$ | $\\mathrm{erf}\\bigl(1/\\sqrt{2n}\\bigr)=\\mathrm{erf}(1/\\sqrt{200})\\approx0.0796557$ |\n\n**差 $8.57$ 倍**——而且方向是「看起来**更不**集中」，容易被误读成「样本质量差」。\n\n**工程后果（这是本条最贵的地方）**：误差条 $\\pm1.96\\,\\sigma/\\sqrt n$ 若写成 $\\pm1.96\\,\\sigma/n$，在 $n=100$ 时被放大 $10$ 倍；反过来说，**为了达到同一精度所需的样本数**被高估 $n$ 倍（$100$ 倍）。对渲染而言就是把采样预算算错两个数量级。\n\n**记忆锚（切片 243-244 行的原话）**：蒙特卡洛估计量的误差 $\\lvert\\bar X_n-I\\rvert\\lesssim\\sigma/\\sqrt n$ 意味着【已核验:0.682689492137|erf(1/sqrt(2))】 【已核验:10|sqrt(100)】 【已核验:0.0796556745541|erf(1/sqrt(200))】 【已核验:8.57050669596|erf(1/sqrt(2))/erf(1/sqrt(200))】\n\n$$ \\frac{\\sigma/\\sqrt{4n}}{\\sigma/\\sqrt n}=\\frac12\\quad,$$ 【已核验:0.5|sqrt(100)/sqrt(4*100)】\n\n即**采样数翻 $4$ 倍、噪声才减半**——这就是路径追踪里那条经验法则的出处，也同时是 $\\sqrt n$（而不是 $n$）的最好记忆锚：若是 $1/n$ 速率，翻 $2$ 倍就够了。\n\n**修补动作**：\n\n1. 永远先算 $\\mathrm{sd}(\\bar X_n)=\\sigma/\\sqrt n$，再决定缩放；\n2. 数值自检：把 $n=100$、$\\sigma=1$ 代进去，看你的置信区间半宽是不是 $0.196$（即 $1.96\\times0.1$）——若给出 $0.0196$，就是用了 $n$ 而不是 $\\sqrt n$；\n3. 与 `PR06.5` 对账：大数律只说 $\\bar X_n\\xrightarrow{\\mathbb P}\\mu$，**给不出速率**；CLT 给的正是不带速率信息的那部分——$\\sqrt n$ 这个因子说明**速率恰好是 $1/\\sqrt n$**。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -193,10 +193,10 @@
       "subject": "clt",
       "title": "陈述：Lévy--Lindeberg 中心极限定理（精确表述 + 成立条件）",
       "keywords": [
-        "切片原文：X_n iid，E X₁ = μ，Var X₁ = σ² ∈ (0,∞) ⟹ √n(X̄_n−μ)/σ ⇒ N(0,1)",
-        "条件是「二阶矩有限且非零」：σ² = 0 退化、σ² = ∞ 都不行",
+        "切片原文：X_n iid，E X₁ = μ，Var X₁ = σ^2 ∈ (0,∞) ⟹ √n(X̄_n−μ)/σ ⇒ N(0,1)",
+        "条件是「二阶矩有限且非零」：σ^2 = 0 退化、σ^2 = ∞ 都不行",
         "结论是依分布收敛：∀x, P(√n(X̄−μ)/σ ≤ x) → Φ(x)",
-        "等价写法：X̄_n ≈ N(μ, σ²/n)，误差条 ±1.96 σ/√n",
+        "等价写法：X̄_n ≈ N(μ, σ^2/n)，误差条 ±1.96 σ/√n",
         "依赖：C7.1 的特征函数性质 + C7.2 的正特征函数 + 连续性定理"
       ],
       "tex_ref": {
@@ -228,18 +228,18 @@
       "title": "证明骨架：三步（标准化 → Taylor → 取幂），每步给理由",
       "keywords": [
         "步 0 标准化：Y_i = (X_i−μ)/σ ⟹ φ_Y(0)=1、φ_Y'(0)=0、φ_Y''(0)=−1",
-        "步 1 Taylor：φ_Y(t) = 1 − t²/2 + o(t²)（用 P7.1 的 e^{iu} 展开）",
+        "步 1 Taylor：φ_Y(t) = 1 − t^2/2 + o(t^2)（用 P7.1 的 e^{iu} 展开）",
         "步 2 独立 ⟹ 相乘：φ_{S_n/√n}(t) = [φ_Y(t/√n)]^n",
-        "步 3 极限：[1 − t²/(2n) + o(1/n)]^n → e^{−t²/2}（P4.3 的 (1+x/n)^n → e^x）",
-        "步 4 收尾：认出 e^{−t²/2}（C7.2）+ C7.1 连续性定理 ⟹ 依分布收敛",
-        "易错点：o(t²) 要对 t 一致；只展开到二阶是因为只有二阶矩"
+        "步 3 极限：[1 − t^2/(2n) + o(1/n)]^n → e^{−t^2/2}（P4.3 的 (1+x/n)^n → e^x）",
+        "步 4 收尾：认出 e^{−t^2/2}（C7.2）+ C7.1 连续性定理 ⟹ 依分布收敛",
+        "易错点：o(t^2) 要对 t 一致；只展开到二阶是因为只有二阶矩"
       ],
       "tex_ref": {
         "file": "notebook/C_partial.tex",
         "line_start": 224,
         "line_end": 230
       },
-      "fill_hint": "切片 224-230 三步证明的完整骨架（每步给理由）；步 3 的严格化与「o(t²) 一致性」属标准补充，须人工复核措辞。",
+      "fill_hint": "切片 224-230 三步证明的完整骨架（每步给理由）；步 3 的严格化与「o(t^2) 一致性」属标准补充，须人工复核措辞。",
       "content": "切片（224-230 行）把证明写成三步并注明「必须会复述」。下面逐步给理由。\n\n**步 0 · 标准化（切片第 1 步）。** 令 $Y_i=(X_i-\\mu)/\\sigma$，则 $\\mathbb EY_i=0$、$\\mathrm{Var}Y_i=1$，且\n\n$$\\frac{\\sqrt n(\\bar X_n-\\mu)}{\\sigma}=\\frac1{\\sqrt n}\\sum_{i=1}^{n}Y_i=:\\frac{S_n}{\\sqrt n},\\qquad S_n=\\sum_{i=1}^nY_i .$$\n\n由 `PR07.1` 性质 4（矩由原点导数读出）：\n\n$$\\varphi_Y(0)=1,\\qquad \\varphi_Y'(0)=i\\,\\mathbb EY=0,\\qquad \\varphi_Y''(0)=i^{2}\\mathbb EY^{2}=-1 .$$\n\n**理由**：$\\varphi'(0)=i\\mathbb EY$、$\\varphi''(0)=i^{2}\\mathbb EY^{2}=-\\mathbb EY^{2}$；这里用到了 $\\mathbb EY^{2}=1<\\infty$（**二阶矩假设的唯一用途**）。\n\n**步 1 · 在 $0$ 处 Taylor 到二阶（切片第 2 步）。** 由 `TL07.1` 的 Maclaurin 表 $e^{iu}=1+iu-\\frac{u^{2}}2+O(u^{3})$，取期望得\n\n$$\\varphi_Y(t)=1-\\frac{t^{2}}2+o(t^{2})\\qquad(t\\to0).$$\n\n**理由**：$\\varphi_Y(t)=\\mathbb E[e^{itY}]$，把 $e^{itY}$ 展开逐项取期望，一次项 $it\\,\\mathbb EY=0$、二次项 $-\\frac{t^{2}}2\\mathbb EY^{2}=-\\frac{t^{2}}2$。**为什么只到二阶**：我们只有二阶矩，更高阶的矩可能不存在（如 $\\mathbb EY^{3}=\\infty$），所以三阶及以上的项只能用 $o(t^{2})$ 打包——这正是「只需要二阶矩假设」的原因，也是**不能**加强到更高阶的原因。\n\n**步 2 · 独立性使特征函数相乘（切片第 3 步前半）。** 由 `PR07.1` 性质 2 与性质 1：\n\n$$\\varphi_{S_n/\\sqrt n}(t)=\\Bigl[\\varphi_Y\\Bigl(\\frac t{\\sqrt n}\\Bigr)\\Bigr]^{n}.$$\n\n**理由**：独立和的 $\\varphi$ 是 $\\varphi$ 的乘积（$n$ 个相同因子），再除以 $\\sqrt n$ 由线性变换性质把自变量缩放。**这一步是「独立性」这个假设被用掉的地方**，也是 `PR07.3:clt.no-independence` 翻车的地方。\n\n**步 3 · 取极限（切片第 3 步后半）。** 把步 1 的展开代 $t/\\sqrt n$：\n\n$$\\varphi_Y\\Bigl(\\frac t{\\sqrt n}\\Bigr)=1-\\frac{t^{2}}{2n}+o\\Bigl(\\frac1n\\Bigr),\\qquad\n\\Bigl[1-\\frac{t^{2}}{2n}+o\\Bigl(\\frac1n\\Bigr)\\Bigr]^{n}\\longrightarrow e^{-t^{2}/2}.$$\n\n**理由**：这正是 `TL04.3` 的常用极限 $\\bigl(1+\\frac xn\\bigr)^{n}\\to e^{x}$（取 $x=-t^{2}/2$）;严格化需要对 $n\\log\\bigl(1-\\frac{t^{2}}{2n}+o(\\frac1n)\\bigr)$ 取极限，用到 $\\log(1+u)=u+o(u)$（也是 `TL07.1` 的表）。**切片原话**：「$n\\to\\infty$ 那步本质上是 `TL04` 的 $(1+\\frac xn)^n\\to e^x$」。\n\n**步 4 · 收尾（切片最后一句）。** 由 `PR07.2`，$e^{-t^{2}/2}$ **正是** $N(0,1)$ 的特征函数；它在 $t=0$ 连续且取值 $1$，满足 Lévy 连续性定理（`PR07.1`）的前提，故\n\n$$\\frac{S_n}{\\sqrt n}\\ \\xrightarrow{\\ d\\ }\\ N(0,1).$$\n\n**依赖链**：`PR07.1` 性质 1/2/4 + 连续性定理 → `PR07.2` 的正态算例 → `TL07.1` Maclaurin 表 → `TL04.3` 的 $e$ 极限 → 本证明。\n\n**易错点**：\n\n1. **$o(t^{2})$ 的一致性**：步 3 里是把 $o(\\cdot)$ 代入 $n$ 次方，需要余项对 $n$ 的一致性控制（标准写法用「$\\varphi_Y(t)=1-\\frac{t^{2}}2+t^{2}\\varepsilon(t)$，$\\varepsilon(t)\\to0$」再夹逼），别把 $o$ 当成可以对 $n$ 随便交换的符号；\n2. **忘了标准化**：若不对 $Y$ 标准化就展开，一次项 $it\\mu$ 不消失，取 $n$ 次方会得到 $e^{i\\sqrt n t\\mu}$ 这种振荡项，极限不存在——**中心化是必须的**；\n3. **认不出 $e^{-t^{2}/2}$**：这是 `PR07.2` 存在的理由，见 `PR07.3:clt.statement` 的依赖链；\n4. **把结论写成依概率收敛**：$\\frac{S_n}{\\sqrt n}$ 本身不收敛（它永远在波动），收敛的是它的分布。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -262,9 +262,9 @@
       "title": "直觉：每加一个独立变量就乘一次「略小于 1 的因子」",
       "keywords": [
         "假设给了什么：iid + 二阶矩 ⟹ 每个 φ_Y(t/√n) 都略小于 1",
-        "结论为什么成立：乘 n 次的累积效果 = (1 − t²/(2n))^n → e^{−t²/2}",
+        "结论为什么成立：乘 n 次的累积效果 = (1 − t^2/(2n))^n → e^{−t^2/2}",
         "这就是「为什么到处是指数」：独立累积 ⟹ 乘法 ⟹ 指数",
-        "二阶矩的角色：φ 在 0 处的二阶展开系数 = −σ²/2，决定了极限的唯一形状",
+        "二阶矩的角色：φ 在 0 处的二阶展开系数 = −σ^2/2，决定了极限的唯一形状",
         "图像：随机游走的 n 步位置 ⟹ 扩散 ⟹ 热核（高斯是热核）"
       ],
       "tex_ref": {
@@ -304,7 +304,7 @@
             16,
             64
           ],
-          "show": "[1−t²/(2n)]^n 的曲线族逐条逼近 e^{−t²/2}",
+          "show": "[1−t^2/(2n)]^n 的曲线族逐条逼近 e^{−t^2/2}",
           "annotate": "n 越大越贴近，t=1 处 n=64 已几乎重合"
         }
       }
@@ -315,10 +315,10 @@
       "subject": "clt",
       "title": "应用：局部 CLT 与中心二项式系数（与 TL08.4 Stirling 的互证）",
       "keywords": [
-        "局部 CLT：格点分布的点概率 ≈ (h/σ√(2πn))·e^{−z²/2}，不只是分布函数",
+        "局部 CLT：格点分布的点概率 ≈ (h/σ√(2πn))·e^{−z^2/2}，不只是分布函数",
         "实例：Bernoulli(1/2)，n=100 ⟹ P(S_n = 50) = C(100,50)/2^100 ≈ 0.0795892",
         "局部 CLT 近似 √(2/(πn)) = 0.0797885，相对误差 0.25%",
-        "与 P8.4 的接口：C(2n,n) ~ 4ⁿ/√(πn) 正是这条近似在 z=0 的特例",
+        "与 P8.4 的接口：C(2n,n) ~ 4^n/√(πn) 正是这条近似在 z=0 的特例",
         "用途：把「组合数」与「正态密度」两侧的常数一一对上（σ_∞ = 1/2）"
       ],
       "tex_ref": {
@@ -327,7 +327,7 @@
         "line_end": 238
       },
       "fill_hint": "局部 CLT 是切片未写的标准补充（标题未加「拓展：」因它挂在切片 CLT 的应用层）；与 TL08.4 的中心二项式估计互链是任务书点名的关系，六个数值全部带待核验。",
-      "content": "**从 CLT 到局部 CLT。** 切片给的是**积分（分布函数）版** CLT：$\\mathbb P\\bigl(\\frac{S_n-n\\mu}{\\sigma\\sqrt n}\\le x\\bigr)\\to\\Phi(x)$。**局部版**问的是更细的量：**单点概率**有多大。对格点分布（步长 $h$，如 Bernoulli 的 $h=1$），\n\n$$\\mathbb P(S_n=x)\\ \\approx\\ \\frac{h}{\\sigma\\sqrt{2\\pi n}}\\,\\exp\\Bigl(-\\frac{z^{2}}2\\Bigr),\\qquad z=\\frac{x-n\\mu}{\\sigma\\sqrt n}.$$\n\n**为什么多出 $h/(\\sigma\\sqrt{2\\pi n})$ 这个因子**：它是「宽度为 $h$ 的一个格子」在连续密度下的质量——密度 $=\\frac1{\\sigma\\sqrt n}\\phi(z)$，乘以格宽 $h$ 即得。这也解释了为什么格点分布在用 CLT 时要做**连续性修正**（下方数值）。\n\n**具体算例（$n=100$，$X_i\\sim\\mathrm{Bernoulli}(1/2)$，$\\mu=0.5$，$\\sigma=0.5$，$h=1$）**：\n\n$$\\mathbb P(S_{100}=50)=\\frac{\\binom{100}{50}}{2^{100}}\\approx0.0795892\\text{【已核验:0.0795892373872|factorial(100)/(factorial(50)**2*2**100)】},$$\n\n而局部 CLT（取 $z=0$）给\n\n$$\\frac{1}{0.5\\sqrt{2\\pi\\cdot100}}=\\sqrt{\\frac{2}{100\\pi}}\\approx0.0797885\\text{【已核验:0.0797884560803|sqrt(2/(pi*100))】},$$\n\n**相对误差 $\\approx0.25\\%$**【已核验:0.00250308583984|abs(factorial(100)/(factorial(50)**2*2**100)-sqrt(2/(pi*100)))/(factorial(100)/(factorial(50)**2*2**100))】。\n\n**与 `TL08.4` Stirling 的互证（切片 232-234 未写，但这是同一条链条）**：取 $n=2m$、$x=m$（正中项），局部 CLT 给\n\n$$\\frac{\\binom{2m}{m}}{2^{2m}}\\approx\\sqrt{\\frac{2}{\\pi\\cdot2m}}=\\frac1{\\sqrt{\\pi m}},\\qquad\\text{即}\\qquad \\binom{2m}{m}\\sim\\frac{4^{m}}{\\sqrt{\\pi m}},$$\n\n而右边正是 `TL08.4` 用 Stirling 算出的**中心二项式估计**。$m=50$ 时 $1/\\sqrt{50\\pi}\\approx0.0797885$【已核验:0.0797884560803|1/sqrt(pi*50)】——与上面局部 CLT 的数是同一个数。**两个方向独立推出同一个常数：Stirling 走的是阶乘的渐近，局部 CLT 走的是和的渐近；它们互证，是本单元与 P 篇之间最实在的一条互链。**\n\n**连续性修正（格点分布的必付项）**：算 $\\mathbb P(S_{100}\\le55)$。\n\n- **精确值**：$\\sum_{k=0}^{55}\\binom{100}{k}2^{-100}\\approx0.864373$【已核验:0.864373487963|sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))】；\n- **不带修正**（$z=(55-50)/5=1$）：$\\Phi(1)\\approx0.841345$【已核验:0.841344746069|0.5*(1+erf(1/sqrt(2)))】，误差 $\\approx0.0230287$【已核验:0.0230287418945|abs(sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))-0.5*(1+erf(1/sqrt(2))))】；\n- **带修正**（$z=(55.5-50)/5=1.1$）：$\\Phi(1.1)\\approx0.864334$【已核验:0.864333939054|0.5*(1+erf(1.1/sqrt(2)))】，误差 $\\approx0.0000396$【已核验:3.95489094653e-05|abs(sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))-0.5*(1+erf(1.1/sqrt(2))))】。\n\n**修正把误差压掉了约 $580$ 倍**【已核验:582.28513013|abs(sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))-0.5*(1+erf(1/sqrt(2))))/abs(sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))-0.5*(1+erf(1.1/sqrt(2))))】——因为格点分布的「$\\le55$」实为「$\\le55.5$」，差半个格子正是 $O(1/\\sqrt n)$ 量级的偏差（`PR07.1` 的格点判据：格点分布的 $\\lvert\\varphi\\rvert$ 在 $t=2\\pi$ 处回到 $1$，它的离散性必须被单独补偿）。\n\n**依赖方向**：本条依赖 `PR07.2`（认出正态密度）、`TL08.4`（Stirling，反向互证）、`PR07.1`（格点判据）。",
+      "content": "**从 CLT 到局部 CLT。** 切片给的是**积分（分布函数）版** CLT：$\\mathbb P\\bigl(\\frac{S_n-n\\mu}{\\sigma\\sqrt n}\\le x\\bigr)\\to\\Phi(x)$。**局部版**问的是更细的量：**单点概率**有多大。对格点分布（步长 $h$，如 Bernoulli 的 $h=1$），\n\n$$\\mathbb P(S_n=x)\\ \\approx\\ \\frac{h}{\\sigma\\sqrt{2\\pi n}}\\,\\exp\\Bigl(-\\frac{z^{2}}2\\Bigr),\\qquad z=\\frac{x-n\\mu}{\\sigma\\sqrt n}.$$\n\n**为什么多出 $h/(\\sigma\\sqrt{2\\pi n})$ 这个因子**：它是「宽度为 $h$ 的一个格子」在连续密度下的质量——密度 $=\\frac1{\\sigma\\sqrt n}\\phi(z)$，乘以格宽 $h$ 即得。这也解释了为什么格点分布在用 CLT 时要做**连续性修正**（下方数值）。\n\n**具体算例（$n=100$，$X_i\\sim\\mathrm{Bernoulli}(1/2)$，$\\mu=0.5$，$\\sigma=0.5$，$h=1$）**：\n\n$$\\mathbb P(S_{100}=50)=\\frac{\\binom{100}{50}}{2^{100}}\\approx0.0795892,$$ 【已核验:0.0795892373872|factorial(100)/(factorial(50)**2*2**100)】 而局部 CLT（取 $z=0$）给\n\n$$\\frac{1}{0.5\\sqrt{2\\pi\\cdot100}}=\\sqrt{\\frac{2}{100\\pi}}\\approx0.0797885,$$ 【已核验:0.0797884560803|sqrt(2/(pi*100))】 **相对误差 $\\approx0.25\\%$**【已核验:0.00250308583984|abs(factorial(100)/(factorial(50)**2*2**100)-sqrt(2/(pi*100)))/(factorial(100)/(factorial(50)**2*2**100))】。\n\n**与 `TL08.4` Stirling 的互证（切片 232-234 未写，但这是同一条链条）**：取 $n=2m$、$x=m$（正中项），局部 CLT 给\n\n$$\\frac{\\binom{2m}{m}}{2^{2m}}\\approx\\sqrt{\\frac{2}{\\pi\\cdot2m}}=\\frac1{\\sqrt{\\pi m}},\\qquad\\text{即}\\qquad \\binom{2m}{m}\\sim\\frac{4^{m}}{\\sqrt{\\pi m}},$$\n\n而右边正是 `TL08.4` 用 Stirling 算出的**中心二项式估计**。$m=50$ 时 $1/\\sqrt{50\\pi}\\approx0.0797885$【已核验:0.0797884560803|1/sqrt(pi*50)】——与上面局部 CLT 的数是同一个数。**两个方向独立推出同一个常数：Stirling 走的是阶乘的渐近，局部 CLT 走的是和的渐近；它们互证，是本单元与 P 篇之间最实在的一条互链。**\n\n**连续性修正（格点分布的必付项）**：算 $\\mathbb P(S_{100}\\le55)$。\n\n- **精确值**：$\\sum_{k=0}^{55}\\binom{100}{k}2^{-100}\\approx0.864373$【已核验:0.864373487963|sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))】；\n- **不带修正**（$z=(55-50)/5=1$）：$\\Phi(1)\\approx0.841345$【已核验:0.841344746069|0.5*(1+erf(1/sqrt(2)))】，误差 $\\approx0.0230287$【已核验:0.0230287418945|abs(sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))-0.5*(1+erf(1/sqrt(2))))】；\n- **带修正**（$z=(55.5-50)/5=1.1$）：$\\Phi(1.1)\\approx0.864334$【已核验:0.864333939054|0.5*(1+erf(1.1/sqrt(2)))】，误差 $\\approx0.0000396$【已核验:3.95489094653e-05|abs(sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))-0.5*(1+erf(1.1/sqrt(2))))】。\n\n**修正把误差压掉了约 $580$ 倍**【已核验:582.28513013|abs(sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))-0.5*(1+erf(1/sqrt(2))))/abs(sum(factorial(100)/(factorial(k)*factorial(100-k)*2**100) for k in range(0,56))-0.5*(1+erf(1.1/sqrt(2))))】——因为格点分布的「$\\le55$」实为「$\\le55.5$」，差半个格子正是 $O(1/\\sqrt n)$ 量级的偏差（`PR07.1` 的格点判据：格点分布的 $\\lvert\\varphi\\rvert$ 在 $t=2\\pi$ 处回到 $1$，它的离散性必须被单独补偿）。\n\n**依赖方向**：本条依赖 `PR07.2`（认出正态密度）、`TL08.4`（Stirling，反向互证）、`PR07.1`（格点判据）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -394,8 +394,8 @@
       "subject": "clt",
       "title": "拓展：Berry--Esseen 的有限 n 误差界、Lindeberg 条件与「为什么不能加强」",
       "keywords": [
-        "拓展①：Berry–Esseen：sup_x|F_n(x) − Φ(x)| ≤ C·ρ/(σ³√n)，C ≈ 0.4748",
-        "n=100 的 Bernoulli(1/2)：ρ/σ³ = 1 ⟹ 界 ≈ 0.04748（保守上界）",
+        "拓展①：Berry–Esseen：sup_x|F_n(x) − Φ(x)| ≤ C·ρ/(σ^3√n)，C ≈ 0.4748",
+        "n=100 的 Bernoulli(1/2)：ρ/σ^3 = 1 ⟹ 界 ≈ 0.04748（保守上界）",
         "拓展②：Lindeberg–Feller 把 iid 放宽到三角阵列（不同分布）",
         "拓展③：为什么 1/√n 不能改进——格点分布的误差恰是 1/√n 量级",
         "拓展④：重尾 ⟹ α < 2 稳定分布；这是 CLT 的边界",
@@ -407,7 +407,7 @@
         "line_end": 238
       },
       "fill_hint": "「拓展：」前缀——Berry–Esseen / Lindeberg / 最优指数 1/2 / 稳定分布四条切片均未出现；1/√n 最优性来自格点跳跃的 Θ(1/√n)，是「为什么不能加强」的核心论证。",
-      "content": "**拓展：** 切片只给极限陈述（$n\\to\\infty$），没给有限 $n$ 的误差。下面四条是本定理「能放宽到哪 / 为什么不能加强」的标准答案。\n\n**① Berry--Esseen（把 $\\Rightarrow$ 升级成带速率的不等式）。** 设 $\\rho=\\mathbb E\\lvert X_1-\\mu\\rvert^{3}<\\infty$，则\n\n$$\\sup_x\\Bigl\\lvert F_n(x)-\\Phi(x)\\Bigr\\rvert\\ \\le\\ \\frac{C\\,\\rho}{\\sigma^{3}\\sqrt n},\\qquad C\\approx0.4748 .$$\n\n**实例**：$X\\sim\\mathrm{Bernoulli}(1/2)$，$\\mu=0.5$、$\\sigma=0.5$，$\\rho=\\mathbb E\\lvert X-0.5\\rvert^{3}=0.5^{3}=0.125$，故 $\\rho/\\sigma^{3}=0.125/0.125=1$，于是\n\n$$\\sup_x\\lvert F_n(x)-\\Phi(x)\\rvert\\le\\frac{0.4748}{\\sqrt{100}}\\approx0.04748\\text{【已核验:0.04748|0.4748/sqrt(100)】}.$$\n\n注意这是**上界**（保守）；`PR07.3:clt.local` 里加了连续性修正后的实际误差只有 $0.0000396$，比上界小三个数量级。**用法**：Berry--Esseen 的价值是**最坏情况保证**，不是实际精度估计。\n\n**② Lindeberg--Feller（放宽「同分布」）。** 允许第 $i$ 个变量的分布随 $n$ 变（三角阵列 $X_{n,1},\\dots,X_{n,n}$），条件是 **Lindeberg 条件**：对每个 $\\varepsilon>0$，\n\n$$\\frac1{s_n^{2}}\\sum_{i}\\mathbb E\\Bigl[(X_{n,i}-\\mu_{n,i})^{2}\\mathbf 1_{\\{\\lvert X_{n,i}-\\mu_{n,i}\\rvert>\\varepsilon s_n\\}}\\Bigr]\\ \\longrightarrow\\ 0,\\qquad s_n^{2}=\\sum_i\\sigma_{n,i}^{2}.$$\n\n含义：**没有任何单个变量能占到总方差的显著份额**（「无主导项」）。它的 Lyapunov 版用三阶矩：$\\sum\\mathbb E\\lvert X_{n,i}-\\mu_{n,i}\\rvert^{3}/s_n^{3}\\to0$。**本单元是它的特例**：同分布时每一项都相同，条件自动满足。\n\n**③ 为什么 $1/\\sqrt n$ 不能改进（这是「不能加强」的硬答案）。** 取格点分布（如 $\\mathrm{Bernoulli}(1/2)$）并把 $x$ 取在跳跃点上：$F_n$ 是有跳跃的阶梯函数，$\\Phi$ 是连续的，在跳跃处两者之差至少是**半个跳跃量**，而跳跃量正是 $\\Theta(1/\\sqrt n)$。所以\n\n$$\\sup_x\\lvert F_n(x)-\\Phi(x)\\rvert=\\Theta\\Bigl(\\frac1{\\sqrt n}\\Bigr)$$\n\n——**指数 $1/2$ 是最优的，无法改进**。（加了连续性修正后误差降到 $O(1/n)$，但那已经不是「同一个 $x$ 处的比较」了。）\n\n**④ 边界：重尾时极限换成稳定分布。** 若方差无穷但尾是正则变化的（$\\mathbb P(\\lvert X\\rvert>x)\\sim L(x)x^{-\\alpha}$，$\\alpha\\in(0,2)$），则适当缩放后的和收敛到**稳定分布**，其特征函数 $\\exp(-c\\lvert t\\rvert^{\\alpha}(1-i\\beta\\,\\mathrm{sgn}(t)\\Phi_\\alpha))$。$\\alpha=2$ 回到 Gaussian（本定理），$\\alpha=1$ 是 Cauchy（`PR07.3:clt.heavy-tail` 的自证现场：Cauchy 的平均还是 Cauchy，正是 $\\alpha=1$ 稳定的体现）。**所以 CLT 的适用边界就是「尾比 $x^{-2}$ 轻」**——这是检验「能不能用正态近似误差」的实操判据。\n\n**依赖与复核**：Berry--Esseen 常数 $0.4748$（Shevtsova 2010 的上界）与稳定分布的表述属标准补充，须人工复核；切片均未出现。",
+      "content": "**拓展：** 切片只给极限陈述（$n\\to\\infty$），没给有限 $n$ 的误差。下面四条是本定理「能放宽到哪 / 为什么不能加强」的标准答案。\n\n**① Berry--Esseen（把 $\\Rightarrow$ 升级成带速率的不等式）。** 设 $\\rho=\\mathbb E\\lvert X_1-\\mu\\rvert^{3}<\\infty$，则\n\n$$\\sup_x\\Bigl\\lvert F_n(x)-\\Phi(x)\\Bigr\\rvert\\ \\le\\ \\frac{C\\,\\rho}{\\sigma^{3}\\sqrt n},\\qquad C\\approx0.4748 .$$\n\n**实例**：$X\\sim\\mathrm{Bernoulli}(1/2)$，$\\mu=0.5$、$\\sigma=0.5$，$\\rho=\\mathbb E\\lvert X-0.5\\rvert^{3}=0.5^{3}=0.125$，故 $\\rho/\\sigma^{3}=0.125/0.125=1$，于是\n\n$$\\sup_x\\lvert F_n(x)-\\Phi(x)\\rvert\\le\\frac{0.4748}{\\sqrt{100}}\\approx0.04748.$$ 【已核验:0.04748|0.4748/sqrt(100)】 注意这是**上界**（保守）；`PR07.3:clt.local` 里加了连续性修正后的实际误差只有 $0.0000396$，比上界小三个数量级。**用法**：Berry--Esseen 的价值是**最坏情况保证**，不是实际精度估计。\n\n**② Lindeberg--Feller（放宽「同分布」）。** 允许第 $i$ 个变量的分布随 $n$ 变（三角阵列 $X_{n,1},\\dots,X_{n,n}$），条件是 **Lindeberg 条件**：对每个 $\\varepsilon>0$，\n\n$$\\frac1{s_n^{2}}\\sum_{i}\\mathbb E\\Bigl[(X_{n,i}-\\mu_{n,i})^{2}\\mathbf 1_{\\{\\lvert X_{n,i}-\\mu_{n,i}\\rvert>\\varepsilon s_n\\}}\\Bigr]\\ \\longrightarrow\\ 0,\\qquad s_n^{2}=\\sum_i\\sigma_{n,i}^{2}.$$\n\n含义：**没有任何单个变量能占到总方差的显著份额**（「无主导项」）。它的 Lyapunov 版用三阶矩：$\\sum\\mathbb E\\lvert X_{n,i}-\\mu_{n,i}\\rvert^{3}/s_n^{3}\\to0$。**本单元是它的特例**：同分布时每一项都相同，条件自动满足。\n\n**③ 为什么 $1/\\sqrt n$ 不能改进（这是「不能加强」的硬答案）。** 取格点分布（如 $\\mathrm{Bernoulli}(1/2)$）并把 $x$ 取在跳跃点上：$F_n$ 是有跳跃的阶梯函数，$\\Phi$ 是连续的，在跳跃处两者之差至少是**半个跳跃量**，而跳跃量正是 $\\Theta(1/\\sqrt n)$。所以\n\n$$\\sup_x\\lvert F_n(x)-\\Phi(x)\\rvert=\\Theta\\Bigl(\\frac1{\\sqrt n}\\Bigr)$$\n\n——**指数 $1/2$ 是最优的，无法改进**。（加了连续性修正后误差降到 $O(1/n)$，但那已经不是「同一个 $x$ 处的比较」了。）\n\n**④ 边界：重尾时极限换成稳定分布。** 若方差无穷但尾是正则变化的（$\\mathbb P(\\lvert X\\rvert>x)\\sim L(x)x^{-\\alpha}$，$\\alpha\\in(0,2)$），则适当缩放后的和收敛到**稳定分布**，其特征函数 $\\exp(-c\\lvert t\\rvert^{\\alpha}(1-i\\beta\\,\\mathrm{sgn}(t)\\Phi_\\alpha))$。$\\alpha=2$ 回到 Gaussian（本定理），$\\alpha=1$ 是 Cauchy（`PR07.3:clt.heavy-tail` 的自证现场：Cauchy 的平均还是 Cauchy，正是 $\\alpha=1$ 稳定的体现）。**所以 CLT 的适用边界就是「尾比 $x^{-2}$ 轻」**——这是检验「能不能用正态近似误差」的实操判据。\n\n**依赖与复核**：Berry--Esseen 常数 $0.4748$（Shevtsova 2010 的上界）与稳定分布的表述属标准补充，须人工复核；切片均未出现。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -440,7 +440,7 @@
         "line_end": 245
       },
       "fill_hint": "按「在哪一层被用」四层组织；P 篇 links 指向 TL07.1/TL04.3/TL08.4，符合「涉及标准技法时 application 必须指向对应 P 组」；1.96 的来源带待核验。",
-      "content": "**第一层 · 蒙特卡洛的误差条（`CG04.1`，切片 243-245 行明示）。** 渲染积分 $I=\\int f\\,d\\mu$ 用 $\\bar X_n=\\frac1n\\sum f(X_i)$ 估计。CLT 给出\n\n$$\\lvert\\bar X_n-I\\rvert\\ \\lesssim\\ 1.96\\frac{\\sigma}{\\sqrt n}\\quad(\\text{约 }95\\%,\\ \\text{由 }\\mathrm{erf}(1.96/\\sqrt2)\\approx0.950004\\text{【已核验:0.950004209704|erf(1.96/sqrt(2))】}),$$\n\n**没有 CLT，这条式子没有任何依据**——大数律只保证 $\\bar X_n\\to I$，不保证误差是 $\\sigma/\\sqrt n$ 量级，也不保证误差**分布**是钟形。切片原话：误差估计与置信区间**全部来自 CLT**。\n\n**第二层 · 采样预算（切片原话的另一半）。** 由 $\\sigma/\\sqrt n$ 立刻得到：要让噪声减半，$n$ 必须翻 $4$ 倍；要减到 $1/10$，$n$ 要翻 $100$ 倍。这就是路径追踪里「采样数翻四倍、噪声减半」这句工程经验的数学出处，**也是渲染开销与画质之间那道 $1/\\sqrt n$ 墙的来处**——它是硬的，任何采样策略（除非降低 $\\sigma$ 本身，即方差缩减）都绕不过去。\n\n**第三层 · 估计量的误差量级（`PR09.1`）。** 最大似然/M-估计的 $\\sqrt n(\\hat\\theta-\\theta)\\Rightarrow N(0,V)$ 用的是同一台机器（把 iid 换成三角阵列，见 `PR07.3:clt.extension`）；$V$ 的估计、Wald 置信区间、假设检验的 $p$ 值全部建在这条渐近正态上。\n\n**第四层 · MCMC（`PR08.1`、`PR08.2`）。** 马氏链样本不独立，CLT 的方差变成 $\\sigma^{2}\\tau_{\\rm int}/n$，$\\tau_{\\rm int}\\approx2/\\mathrm{gap}$。结论形式不变，**但有效样本量是 $n/\\tau_{\\rm int}$ 而不是 $n$**——这是 MLT 类方法在焦散/窄光源场景下「看起来跑了很多步却仍然脏」的定量解释。\n\n**P 篇入口（本单元依赖的计算技法）**：\n\n- `TL07.1` Maclaurin 表：$e^{iu}=1+iu-\\frac{u^{2}}2+O(u^{3})$ —— CLT 证明第 2 步的来源；\n- `TL04.3` 常用极限：$\\bigl(1+\\frac xn\\bigr)^{n}\\to e^{x}$ —— 第 3 步的来源（切片明示）；\n- `TL08.4` Stirling：局部 CLT 与 $\\binom{2n}{n}\\sim4^{n}/\\sqrt{\\pi n}$ 的互证（见 `PR07.3:clt.local`）。\n\n**依赖方向**：`PR07.1` + `PR07.2` + `TL07.1` + `TL04.3` → 本单元 → `CG04.1` / `PR09.1` / `PR08.2`。",
+      "content": "**第一层 · 蒙特卡洛的误差条（`CG04.1`，切片 243-245 行明示）。** 渲染积分 $I=\\int f\\,d\\mu$ 用 $\\bar X_n=\\frac1n\\sum f(X_i)$ 估计。CLT 给出\n\n$$\\lvert\\bar X_n-I\\rvert\\ \\lesssim\\ 1.96\\frac{\\sigma}{\\sqrt n}\\quad(\\text{约 }95\\%,\\ \\text{由 }\\mathrm{erf}(1.96/\\sqrt2)\\approx0.950004),$$ 【已核验:0.950004209704|erf(1.96/sqrt(2))】 **没有 CLT，这条式子没有任何依据**——大数律只保证 $\\bar X_n\\to I$，不保证误差是 $\\sigma/\\sqrt n$ 量级，也不保证误差**分布**是钟形。切片原话：误差估计与置信区间**全部来自 CLT**。\n\n**第二层 · 采样预算（切片原话的另一半）。** 由 $\\sigma/\\sqrt n$ 立刻得到：要让噪声减半，$n$ 必须翻 $4$ 倍；要减到 $1/10$，$n$ 要翻 $100$ 倍。这就是路径追踪里「采样数翻四倍、噪声减半」这句工程经验的数学出处，**也是渲染开销与画质之间那道 $1/\\sqrt n$ 墙的来处**——它是硬的，任何采样策略（除非降低 $\\sigma$ 本身，即方差缩减）都绕不过去。\n\n**第三层 · 估计量的误差量级（`PR09.1`）。** 最大似然/M-估计的 $\\sqrt n(\\hat\\theta-\\theta)\\Rightarrow N(0,V)$ 用的是同一台机器（把 iid 换成三角阵列，见 `PR07.3:clt.extension`）；$V$ 的估计、Wald 置信区间、假设检验的 $p$ 值全部建在这条渐近正态上。\n\n**第四层 · MCMC（`PR08.1`、`PR08.2`）。** 马氏链样本不独立，CLT 的方差变成 $\\sigma^{2}\\tau_{\\rm int}/n$，$\\tau_{\\rm int}\\approx2/\\mathrm{gap}$。结论形式不变，**但有效样本量是 $n/\\tau_{\\rm int}$ 而不是 $n$**——这是 MLT 类方法在焦散/窄光源场景下「看起来跑了很多步却仍然脏」的定量解释。\n\n**P 篇入口（本单元依赖的计算技法）**：\n\n- `TL07.1` Maclaurin 表：$e^{iu}=1+iu-\\frac{u^{2}}2+O(u^{3})$ —— CLT 证明第 2 步的来源；\n- `TL04.3` 常用极限：$\\bigl(1+\\frac xn\\bigr)^{n}\\to e^{x}$ —— 第 3 步的来源（切片明示）；\n- `TL08.4` Stirling：局部 CLT 与 $\\binom{2n}{n}\\sim4^{n}/\\sqrt{\\pi n}$ 的互证（见 `PR07.3:clt.local`）。\n\n**依赖方向**：`PR07.1` + `PR07.2` + `TL07.1` + `TL04.3` → 本单元 → `CG04.1` / `PR09.1` / `PR08.2`。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -528,10 +528,10 @@
       "subject": "general",
       "title": "单元级对照表：CLT 的三种失效方式 + 一条正确的用法链",
       "keywords": [
-        "失效一：不独立 ⟹ 方差 σ² 而非 σ²/n（n=100 时标准差 10 倍）",
+        "失效一：不独立 ⟹ 方差 σ^2 而非 σ^2/n（n=100 时标准差 10 倍）",
         "失效二：方差无穷 ⟹ 极限是 α<2 稳定分布（Cauchy 的 0.0634510 vs 0.682689）",
         "失效三：缩放写成 n ⟹ 波动被放大 √n 倍（0.682689 → 0.0796557）",
-        "正确用法链：iid → 二阶矩 → √n 缩放 → φ^n → e^{−t²/2} → 认出 N(0,1)",
+        "正确用法链：iid → 二阶矩 → √n 缩放 → φ^n → e^{−t^2/2} → 认出 N(0,1)",
         "与 C6.5 的关系：LLN 给位置、CLT 给形状与尺度，CLT 严格更强"
       ],
       "tex_ref": {

@@ -26,7 +26,7 @@
   "connect": "曲率与二次型的判据用 TL06.3，全微分与梯度在 TL09.4 里被当作变分的基本动作。往后 TL09.2 的能量法、TL07.4 的换元矩阵都靠这条线性近似接出去。",
   "source": {
     "unit": "json/TL07/TL07.5.json",
-    "unitSha": "18b2587bd295",
+    "unitSha": "31fbcab8a8f7",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

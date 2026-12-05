@@ -22,7 +22,7 @@
   "connect": "部分分式的分块依据在 TL02.4，凑微分的产物靠 TL07.3 的小表回收，三角幂次与换元则接 TL08.3。往后 TL09.1 的能量法就是分部积分搬导数的高维版。",
   "source": {
     "unit": "json/TL07/TL07.2.json",
-    "unitSha": "a908da125e7e",
+    "unitSha": "329c79030922",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

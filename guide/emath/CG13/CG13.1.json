@@ -22,7 +22,7 @@
   "connect": "级联的驱动来自涡量方程里的拉伸项，回到 CG12.1；区分大尺度与建模尺度的判据仍由雷诺数给，见 CG11.1；耗散尺度同时卡住网格与时间步，落到 CG17.4。",
   "source": {
     "unit": "emath/json/CG13/CG13.1.json",
-    "unitSha": "50d3cf9cb788",
+    "unitSha": "dc7a5a1de249",
     "note": "notebook/math/I_fluid.tex",
     "noteSha": "d99e28833f42"
   },

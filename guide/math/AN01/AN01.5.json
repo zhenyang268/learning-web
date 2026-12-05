@@ -26,7 +26,7 @@
   "connect": "往后是赋范空间与巴拿赫空间的公理化处理，本章只给 $L^p$ 这个实例；二维与三维位势问题里取 $L^2$ 与 Sobolev 型空间（AN11.1）。同章 $L^2$ 的完备性靠可数并的极限操作补上。",
   "source": {
     "unit": "json/AN01/AN01.5.json",
-    "unitSha": "8349f04b0e97",
+    "unitSha": "9d91811ffe35",
     "note": "notebook/math/A_analysis.tex",
     "noteSha": "514939e36b8e"
   },

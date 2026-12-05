@@ -51,7 +51,7 @@
       "keywords": [
         "v = x∂_x + y∂_y 下 v x = x ≠ 1",
         "dr/ds = (f(r) − r)/x 仍含 x",
-        "取 f(u)=u² 给出两个不同值 2 与 1",
+        "取 f(u)=u^2 给出两个不同值 2 与 1",
         "换 s = ln x 后恒为 2"
       ],
       "tex_ref": {
@@ -59,8 +59,8 @@
         "line_start": 55,
         "line_end": 67
       },
-      "fill_hint": "反例：v=x∂_x+y∂_y 下 r=y/x 合格（算得 0），但取 s=x 给 v x=x（x=1 时 1、x=2 时 2）⇒ dr/ds=(f(r)−r)/x 残留 x；取 f(u)=u²、r=2 得 2 与 1 两个值 ⇒ 失败；换 s=ln x 后恒为 2；解释「乘性流的自然时间是 ln x」。",
-      "content": "**限定词③是「$\\mathbf{v}s=1$」。** 直觉上「$r$ 已选好，$s$ 随便配一个就行」——**错**。\n\n**第一步：写下 $\\mathbf{v}$ 与 $r$。**\n\n$$\\mathbf{v}=x\\,\\partial_x+y\\,\\partial_y,\\qquad r=\\frac yx$$\n\n$r$ 合格：$\\mathbf{v}(y/x)=x\\cdot(-y/x^2)+y\\cdot(1/x)=0$ ✅（取 $x=2,y=3$ 算得 0【已核验:0|-3/2+2*3/4】）\n\n**第二步：错误地取 $s=x$。**\n\n$$\\mathbf{v}(x)=x\\cdot1+y\\cdot0=x$$\n\n**在 $x=1$ 处算得 1【已核验:1|1】，在 $x=2$ 处算得 2【已核验:2|2】——不是常数 $1$** ⇒ $s$ 不合格。\n\n**第三步：看后果（残留 $x$，未降阶）。**\n\n$s=x$ 时 $ds/dx=1$，于是\n\n$$\\frac{dr}{ds}=\\frac{dr/dx}{ds/dx}=\\frac{(y/x)'}{1}=x\\cdot\\frac{d}{dx}\\Bigl(\\frac yx\\Bigr)=y'-\\frac yx=f(r)-r$$\n\n**注意最后一步没除以 $x$：因为 $ds/dx=1$，而不是 $1/x$。** 展开写成「对 $x$ 的显式依赖」：\n\n$$\\frac{dr}{ds}=\\frac{f(r)-r}{x}$$\n\n**右边显含 $x$ ⇒ 这不是一个只含 $r$ 的方程 ⇒ 降阶失败。**\n\n**第四步：给具体数值。**\n\n取 $f(u)=u^2$（即 $y'=(y/x)^2$）、$r=2$：\n\n- 在 $x=1$ 处：$dr/ds=(4-2)/1$，算得 2【已核验:2|(2**2-2)/1】\n- 在 $x=2$ 处：$dr/ds=(4-2)/2$，算得 1【已核验:1|(2**2-2)/2】\n\n**同一个 $r$ 给出两个不同的 $dr/ds$ ⇒ 右边不是 $r$ 的函数** ✅（这就是「失败」的判据。）\n\n**第五步：换 $s=\\ln x$ 立刻成功。**\n\n$$\\mathbf{v}(\\ln x)=x\\cdot\\frac1x=1\\ \\ ✅$$\n\n此时 $ds/dx=1/x$，\n\n$$\\frac{dr}{ds}=\\frac{dr/dx}{1/x}=x\\cdot\\frac{d}{dx}\\Bigl(\\frac yx\\Bigr)=y'-r=f(r)-r$$\n\n取 $f(r)-r=r^2-r$ 在 $r=2$ 处，算得 2【已核验:2|2**2-2】，**恒为 2（与 $x$ 无关）** ⇒ **降阶成功** ✅\n\n**第六步：为什么 $\\ln x$ 是「正确的时间」。**\n\n因为 $\\mathbf{v}=x\\partial_x+y\\partial_y$ 的流是**乘性缩放** $x\\mapsto e^\\varepsilon x$。要让「走过的时间」与流参数 $\\varepsilon$ 一致，需要 $s=e^{\\varepsilon}x$ 型 —— 即 $s=\\ln x$（因为 $\\ln(e^\\varepsilon x)=\\ln x+\\varepsilon$，**恰好以单位速度前进**）。**乘性流的自然时间是 $\\ln x$，这是 $s$ 的选择规则。**",
+      "fill_hint": "反例：v=x∂_x+y∂_y 下 r=y/x 合格（算得 0），但取 s=x 给 v x=x（x=1 时 1、x=2 时 2）⇒ dr/ds=(f(r)−r)/x 残留 x；取 f(u)=u^2、r=2 得 2 与 1 两个值 ⇒ 失败；换 s=ln x 后恒为 2；解释「乘性流的自然时间是 ln x」。",
+      "content": "**限定词③是「$\\mathbf{v}s=1$」。** 直觉上「$r$ 已选好，$s$ 随便配一个就行」——**错**。\n\n**第一步：写下 $\\mathbf{v}$ 与 $r$。**\n\n$$\\mathbf{v}=x\\,\\partial_x+y\\,\\partial_y,\\qquad r=\\frac yx$$\n\n$r$ 合格：$\\mathbf{v}(y/x)=x\\cdot(-y/x^2)+y\\cdot(1/x)=0$ ✅（取 $x=2,y=3$ 算得 0）\n\n**第二步：错误地取 $s=x$。**【已核验:0|-3/2+2*3/4】\n\n$$ \\mathbf{v}(x)=x\\cdot1+y\\cdot0=x$$\n\n**在 $x=1$ 处算得 1，在 $x=2$ 处算得 2——不是常数 $1$** ⇒ $s$ 不合格。\n\n**第三步：看后果（残留 $x$，未降阶）。**\n\n$s=x$ 时 $ds/dx=1$，于是【已核验:1|1】 【已核验:2|2】\n\n$$ \\frac{dr}{ds}=\\frac{dr/dx}{ds/dx}=\\frac{(y/x)'}{1}=x\\cdot\\frac{d}{dx}\\Bigl(\\frac yx\\Bigr)=y'-\\frac yx=f(r)-r$$\n\n**注意最后一步没除以 $x$：因为 $ds/dx=1$，而不是 $1/x$。** 展开写成「对 $x$ 的显式依赖」：\n\n$$\\frac{dr}{ds}=\\frac{f(r)-r}{x}$$\n\n**右边显含 $x$ ⇒ 这不是一个只含 $r$ 的方程 ⇒ 降阶失败。**\n\n**第四步：给具体数值。**\n\n取 $f(u)=u^2$（即 $y'=(y/x)^2$）、$r=2$：\n\n- 在 $x=1$ 处：$dr/ds=(4-2)/1$，算得 2\n- 在 $x=2$ 处：$dr/ds=(4-2)/2$，算得 1\n\n**同一个 $r$ 给出两个不同的 $dr/ds$ ⇒ 右边不是 $r$ 的函数** ✅（这就是「失败」的判据。）\n\n**第五步：换 $s=\\ln x$ 立刻成功。**【已核验:2|(2**2-2)/1】 【已核验:1|(2**2-2)/2】\n\n$$ \\mathbf{v}(\\ln x)=x\\cdot\\frac1x=1\\ \\ ✅$$\n\n此时 $ds/dx=1/x$，\n\n$$\\frac{dr}{ds}=\\frac{dr/dx}{1/x}=x\\cdot\\frac{d}{dx}\\Bigl(\\frac yx\\Bigr)=y'-r=f(r)-r$$\n\n取 $f(r)-r=r^2-r$ 在 $r=2$ 处，算得 2【已核验:2|2**2-2】，**恒为 2（与 $x$ 无关）** ⇒ **降阶成功** ✅\n\n**第六步：为什么 $\\ln x$ 是「正确的时间」。**\n\n因为 $\\mathbf{v}=x\\partial_x+y\\partial_y$ 的流是**乘性缩放** $x\\mapsto e^\\varepsilon x$。要让「走过的时间」与流参数 $\\varepsilon$ 一致，需要 $s=e^{\\varepsilon}x$ 型 —— 即 $s=\\ln x$（因为 $\\ln(e^\\varepsilon x)=\\ln x+\\varepsilon$，**恰好以单位速度前进**）。**乘性流的自然时间是 $\\ln x$，这是 $s$ 的选择规则。**",
       "links": [
         "EQ02.1",
         "EQ02.2",
@@ -150,7 +150,7 @@
         "line_start": 55,
         "line_end": 69
       },
-      "fill_hint": "五步证明：Jacobi 非零；用 d/dx=(ds/dx)d/ds 换导；澄清 vr=0 是「沿流不变」而非「r 为常数」（vd r/dε=0 但 r(s) 可变）；流在 (r,s) 下是 (r,s+ε) ⇒ 方程不显含 s；令 q=dr/ds、d²r/ds²=q dq/dr 降阶；四条易错。",
+      "fill_hint": "五步证明：Jacobi 非零；用 d/dx=(ds/dx)d/ds 换导；澄清 vr=0 是「沿流不变」而非「r 为常数」（vd r/dε=0 但 r(s) 可变）；流在 (r,s) 下是 (r,s+ε) ⇒ 方程不显含 s；令 q=dr/ds、d^2r/ds^2=q dq/dr 降阶；四条易错。",
       "content": "**目标**：证明「$\\mathbf{v}$ 是对称性 ⇒ 换到 $(r,s)$ 后方程不显含 $s$，于是可降阶」。\n\n**第 1 步（坐标变换）。** 设 $r,s$ 是 $(x,y)$ 的函数且 Jacobi 行列式 $J=r_xs_y-r_ys_x\\ne0$。则局部可逆：$(x,y)=(x(r,s),y(r,s))$。\n\n**第 2 步（把对 $x$ 的导数换成对 $s$ 的导数）。** 设解曲线在 $(r,s)$ 坐标下写成 $r=r(s)$。则 $y$ 是 $(r(s),s)$ 的复合函数：\n\n$$y'=\\frac{dy}{dx}=y_r\\,r'\\frac{ds}{dx}+y_s\\frac{ds}{dx}+\\cdots$$\n\n**具体用恒等式更清楚**：把「沿曲线求 $d/dx$」写成对 $s$ 求导乘以 $ds/dx$，即 $\\dfrac{d}{dx}=\\dfrac{ds}{dx}\\dfrac{d}{ds}$（因为 $r$ 是 $s$ 的函数）。\n\n**第 3 步（关键恒等式：$\\mathbf{v}r=0$ 的正确读法）。** 沿 $\\mathbf{v}$ 的流（流参数 $\\varepsilon$）有\n\n$$\\frac{dr}{d\\varepsilon}=\\mathbf{v}r=0,\\qquad \\frac{ds}{d\\varepsilon}=\\mathbf{v}s=1$$\n\n**先说清一个易混淆点**：$\\dfrac{dr}{d\\varepsilon}=0$ 说明「**沿流** $r$ 不变」，即 $r$ 是轨道标签；它**不等于**「解曲线上的 $r(s)$ 是常数」。原因：解曲线在 $(x,y)$ 平面上运动时**同时改变轨道**，所以 $r(s)$ 一般随 $s$ 变化（否则轨道就唯一了，整个平面只剩一条轨道）。\n\n**而这正是我们能写出 $dr/ds$ 的根据**：$r$ 只通过「轨道 + 路程」依赖状态，在固定轨道上 $r$ 是常数，所以解曲线上的 $r$ 只能是 $s$ 的函数：$r=r(s)$，且\n\n$$\\frac{dr}{ds}=\\frac{dr/dx}{ds/dx}=\\frac{(y/x)'}{1/x}=x\\cdot\\frac{d}{dx}\\Bigl(\\frac yx\\Bigr)=y'-\\frac yx=y'-r$$\n\n**这就是切片示例里 $\\dfrac{dr}{ds}=f(r)-r$ 的来源。**\n\n**第 4 步（方程不显含 $s$）。** 设解曲线族在流 $\\phi_\\varepsilon$ 下保持不变。在 $(r,s)$ 坐标下 $\\phi_\\varepsilon$ 正是 $(r,s)\\mapsto(r,s+\\varepsilon)$（$r$ 不动、$s$ 平移）。于是若 $G(r(s),s)=0$ 定义解族，则经 $s\\mapsto s+\\varepsilon$ 后仍必须定义同一族 ⇒ **$G$ 不能显含 $s$**（否则平移 $s$ 会改变方程）。**所以 $G=G(r,dr/ds,\\ldots)$** ✅ ∎\n\n**第 5 步（降阶落地）。** 因为 $G$ 不显含 $s$，可令 $q=\\dfrac{dr}{ds}$ 并把它看成 $r$ 的函数（与 `EQ02.3` 中「不显含 $x$ ⇒ 令 $p=y'$」完全同构）：\n\n$$\\frac{d^2r}{ds^2}=q\\,\\frac{dq}{dr}$$\n\n于是 $n-1$ 阶方程中的最高阶导数被降掉一阶。**对 $n=1$（切片示例）就直接化为可分离方程 $\\dfrac{dr}{ds}=f(r)-r$。** ∎\n\n**易错点。**\n\n1. **「$\\mathbf{v}r=0$」不等于「$r$ 是常数」**（第 3 步）；这是本单元最容易混淆的一点。\n2. **$s$ 要满足 $\\mathbf{v}s=1$**，不能取任意与 $r$ 独立的函数（否则 $\\frac{dr}{ds}$ 里残留旧坐标，见反例词条）。\n3. **$J\\ne0$** 才可换坐标。\n4. **解曲线的存在区间**：降阶后解出的 $r(s)$ 要回到 $(x,y)$ 时可能只覆盖原区间的一段（例如 $\\ln x$ 要求 $x>0$）。",
       "links": [
         "EQ02.1",
@@ -169,10 +169,10 @@
       "id": "EQ02.4:probe1.probe1",
       "type": "probe",
       "subject": "probe1",
-      "title": "自测：完整解 y′ = y/x + (y/x)²（三步走一遍）",
+      "title": "自测：完整解 y′ = y/x + (y/x)^2（三步走一遍）",
       "keywords": [
         "v 与 (r,s) 的选取",
-        "dr/ds = r² 可分离",
+        "dr/ds = r^2 可分离",
         "解 y = −x/(ln x + C)",
         "在 x = e 处核验 y′ = 0"
       ],
@@ -181,8 +181,8 @@
         "line_start": 55,
         "line_end": 67
       },
-      "fill_hint": "完整三步：v=x∂_x+y∂_y、r=y/x、s=ln x ⇒ dr/ds=r² ⇒ r=−1/(s+C) ⇒ y=−x/(ln x+C)；在 x=e 处核验 r=−1、y=−2.718282、两边 y′ 都为 0；进阶：取 r̃=r² 会得到 dr̃/ds=2r̃^{3/2}，说明 r 应取最简单者。",
-      "content": "**题**：用三步降阶法解 $y'=\\dfrac yx+\\Bigl(\\dfrac yx\\Bigr)^2$，即 $y'=f(u)$、$f(u)=u+u^2$、$u=y/x$。\n\n**第 1 步：找 $\\mathbf{v}$。**\n\n方程只依赖 $y/x$（位似不变量）⇒ $\\mathbf{v}=x\\partial_x+y\\partial_y$。\n\n**第 2 步：找 $(r,s)$。**\n\n- $r=y/x$：$\\mathbf{v}r=0$ ✅（取 $x=2,y=3$ 算得 0【已核验:0|-3/2+2*3/4】）\n- $s=\\ln x$：$\\mathbf{v}s=1$ ✅\n\n**第 3 步：换坐标并降阶。**\n\n由 `EQ02.3` 的结论（$y=xr$、$y'=r+\\frac{dr}{ds}$）：\n\n$$\\frac{dr}{ds}=f(r)-r=(r+r^2)-r=r^2$$\n\n**这是可分离方程**：\n\n$$\\frac{dr}{r^2}=ds\\quad\\Longrightarrow\\quad-\\frac1r=s+C\\quad\\Longrightarrow\\quad r=-\\frac{1}{s+C}$$\n\n代回 $r=y/x$、$s=\\ln x$：\n\n$$\\boxed{\\ y=-\\frac{x}{\\ln x+C}\\ }$$\n\n**数值核验（取 $C=0$、$x=e$）。**\n\n- $s=\\ln e=1$，$r=-\\dfrac{1}{1+0}$，算得 -1【已核验:-1|-1/1】\n- 所以 $y(e)=xr=e\\cdot(-1)$，算得 -2.718282【已核验:-2.71828182846|-e/1】\n- 右边 $\\dfrac yx+\\bigl(\\dfrac yx\\bigr)^2=r+r^2$，算得 0【已核验:0|(-1)+(-1)**2】\n- 左边 $y'$：由 $y=-\\dfrac x{\\ln x}$，$y'=-\\dfrac{\\ln x-1}{(\\ln x)^2}$，在 $x=e$（$\\ln e=1$）处算得 0【已核验:0|-(log(e)-1)/log(e)**2】\n\n**左边 $=0$、右边 $=0$ ⇒ 一致** ✅\n\n**第 4 问（进阶）：换个 $r$ 会怎样？**\n\n取 $\\tilde r=u^2=r^2$（也满足 $\\mathbf{v}\\tilde r=0$）。则 $\\tilde r'\\big|_s=2rr'=2r\\cdot r^2=2r^3=2\\tilde r^{3/2}$，于是\n\n$$\\frac{d\\tilde r}{ds}=2\\tilde r^{3/2}$$\n\n**仍可分离，但多了 $\\tilde r^{3/2}$**（积分多换一次元）。**这印证了「$r$ 的选取不唯一，但要挑最简单的」。**",
+      "fill_hint": "完整三步：v=x∂_x+y∂_y、r=y/x、s=ln x ⇒ dr/ds=r^2 ⇒ r=−1/(s+C) ⇒ y=−x/(ln x+C)；在 x=e 处核验 r=−1、y=−2.718282、两边 y′ 都为 0；进阶：取 r̃=r^2 会得到 dr̃/ds=2r̃^{3/2}，说明 r 应取最简单者。",
+      "content": "**题**：用三步降阶法解 $y'=\\dfrac yx+\\Bigl(\\dfrac yx\\Bigr)^2$，即 $y'=f(u)$、$f(u)=u+u^2$、$u=y/x$。\n\n**第 1 步：找 $\\mathbf{v}$。**\n\n方程只依赖 $y/x$（位似不变量）⇒ $\\mathbf{v}=x\\partial_x+y\\partial_y$。\n\n**第 2 步：找 $(r,s)$。**\n\n- $r=y/x$：$\\mathbf{v}r=0$ ✅（取 $x=2,y=3$ 算得 0【已核验:0|-3/2+2*3/4】）\n- $s=\\ln x$：$\\mathbf{v}s=1$ ✅\n\n**第 3 步：换坐标并降阶。**\n\n由 `EQ02.3` 的结论（$y=xr$、$y'=r+\\frac{dr}{ds}$）：\n\n$$\\frac{dr}{ds}=f(r)-r=(r+r^2)-r=r^2$$\n\n**这是可分离方程**：\n\n$$\\frac{dr}{r^2}=ds\\quad\\Longrightarrow\\quad-\\frac1r=s+C\\quad\\Longrightarrow\\quad r=-\\frac{1}{s+C}$$\n\n代回 $r=y/x$、$s=\\ln x$：\n\n$$\\boxed{\\ y=-\\frac{x}{\\ln x+C}\\ }$$\n\n**数值核验（取 $C=0$、$x=e$）。**\n\n- $s=\\ln e=1$，$r=-\\dfrac{1}{1+0}$，算得 -1\n- 所以 $y(e)=xr=e\\cdot(-1)$，算得 -2.718282\n- 右边 $\\dfrac yx+\\bigl(\\dfrac yx\\bigr)^2=r+r^2$，算得 0\n- 左边 $y'$：由 $y=-\\dfrac x{\\ln x}$，$y'=-\\dfrac{\\ln x-1}{(\\ln x)^2}$，在 $x=e$（$\\ln e=1$）处算得 0\n\n**左边 $=0$、右边 $=0$ ⇒ 一致** ✅\n\n**第 4 问（进阶）：换个 $r$ 会怎样？**\n\n取 $\\tilde r=u^2=r^2$（也满足 $\\mathbf{v}\\tilde r=0$）。则 $\\tilde r'\\big|_s=2rr'=2r\\cdot r^2=2r^3=2\\tilde r^{3/2}$，于是【已核验:-1|-1/1】 【已核验:-2.71828182846|-e/1】 【已核验:0|(-1)+(-1)**2】 【已核验:0|-(log(e)-1)/log(e)**2】\n\n$$ \\frac{d\\tilde r}{ds}=2\\tilde r^{3/2}$$\n\n**仍可分离，但多了 $\\tilde r^{3/2}$**（积分多换一次元）。**这印证了「$r$ 的选取不唯一，但要挑最简单的」。**",
       "links": [
         "EQ02.1",
         "EQ02.2",

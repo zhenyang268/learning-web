@@ -160,7 +160,7 @@
         "line_start": 86,
         "line_end": 98
       },
-      "fill_hint": "五步：设两元素；分块乘法；用 0ᵀR=0ᵀ 化简；识别出半直积法则；闭包与逆的验算（含行列式 1 的数值检查）。",
+      "fill_hint": "五步：设两元素；分块乘法；用 0^TR=0^T 化简；识别出半直积法则；闭包与逆的验算（含行列式 1 的数值检查）。",
       "content": "**目标**：证明齐次 $4\\times4$ 矩阵的乘法**自动**给出半直积法则（切片没给证明）。\n\n**第 1 步（设两个元素）。**\n\n$$T_1=\\begin{pmatrix}R_1&\\mathbf t_1\\\\ \\mathbf 0^{\\mathsf T}&1\\end{pmatrix},\\qquad T_2=\\begin{pmatrix}R_2&\\mathbf t_2\\\\ \\mathbf 0^{\\mathsf T}&1\\end{pmatrix}$$\n\n**第 2 步（分块乘法）。** 把 $4\\times4$ 分成 $3\\times3$、$3\\times1$、$1\\times3$、$1\\times1$ 四块：\n\n$$T_1T_2=\\begin{pmatrix}R_1R_2 & R_1\\mathbf t_2+\\mathbf t_1\\cdot 1\\\\ \\mathbf 0^{\\mathsf T}R_2+1\\cdot\\mathbf 0^{\\mathsf T} & \\mathbf 0^{\\mathsf T}\\mathbf t_2+1\\cdot1\\end{pmatrix}$$\n\n**第 3 步（化简）。** 利用 $\\mathbf 0^{\\mathsf T}R_2=\\mathbf 0^{\\mathsf T}$、$\\mathbf 0^{\\mathsf T}\\mathbf t_2=0$：\n\n$$T_1T_2=\\begin{pmatrix}R_1R_2 & R_1\\mathbf t_2+\\mathbf t_1\\\\ \\mathbf 0^{\\mathsf T} & 1\\end{pmatrix}$$\n\n**第 4 步（识别）。** 这正好是半直积法则 $(R_1,\\mathbf t_1)(R_2,\\mathbf t_2)=(R_1R_2,\\ R_1\\mathbf t_2+\\mathbf t_1)$ ✅ —— **齐次坐标让\"仿射复合\"变成了纯矩阵乘法**，这就是限定词①的意义。\n\n**第 5 步（闭包与逆）。**\n\n- **闭包**：$R_1R_2\\in SO(3)$（群）、$R_1\\mathbf t_2+\\mathbf t_1\\in\\mathbb R^3$ ⇒ 仍在 $SE(3)$ ✅；\n- **逆**：$T^{-1}=\\begin{pmatrix}R^{\\mathsf T}&-R^{\\mathsf T}\\mathbf t\\\\ \\mathbf 0^{\\mathsf T}&1\\end{pmatrix}$ —— 验算平移部分：$R^{\\mathsf T}\\cdot(-R^{\\mathsf T}\\mathbf t)+\\mathbf 0=-R^{\\mathsf T}\\mathbf t$ 对应 $T^{-1}=(-R^{\\mathsf T}\\mathbf t)$ ✅，旋转部分 $R^{\\mathsf T}R=I$ ✅；\n\n**数值检查**：$T_1$ 的行列式 $\\det R_1\\cdot1$ 算得 $1$【已核验:1|1*1-0*0】⇒ 保体积；非交换的数值见 `AG14.6` 反例（$-3$ vs $2$）。∎",
       "links": [
         "AG14.4",
@@ -191,7 +191,7 @@
         "line_start": 86,
         "line_end": 98
       },
-      "fill_hint": "四问：SE(3)/SE(2) 的维度；左乘=世界系的判据；逆的平移部分是 −Rᵀt；保体积来自 det R=1。",
+      "fill_hint": "四问：SE(3)/SE(2) 的维度；左乘=世界系的判据；逆的平移部分是 −R^Tt；保体积来自 det R=1。",
       "content": "**四问。**\n\n**① 维度。** $SE(3)$ 由 $3+3$ 算得 $6$【已核验:6|3+3】；换算成公式 $\\frac{n(n+1)}2$ 取 $n=3$ 算得 $6$【已核验:6|3*(3+1)/2】。**注意**：$SE(2)$ 是 $3$【已核验:3|2+1】维（2 转 + … 实际上是 1 旋转 + 2 平移 = 3）。\n\n**② 复合顺序。** 给定 $T$（相机位姿）与 $\\Delta=R_y(\\pi/2)$（绕**世界** $y$ 轴转 $90°$）：应写 $T'=\\Delta\\,T$（**左乘**）。若写成 $T\\Delta$，则变成\"绕相机自身 $y$ 轴转\" —— **两者一般不同**（因为 $T$ 的旋转部分非平凡）。\n\n**③ 求逆。** $T=\\begin{pmatrix}R&\\mathbf t\\\\ \\mathbf 0^{\\mathsf T}&1\\end{pmatrix}$ 的逆的平移部分是 $-R^{\\mathsf T}\\mathbf t$。取 $R=I$、$\\mathbf t=(1,2,3)$：$-R^{\\mathsf T}\\mathbf t$ 算得 $(-1,-2,-3)$ ⇒ 逆矩阵**不是** $\\mathbf t\\to-\\mathbf t$ 那么简单（当 $R\\ne I$ 时）。**工程后果**：反变换不是\"取相反数\"，必须用 $-R^{\\mathsf T}\\mathbf t$。\n\n**④ 追问（保体积）。** $\\det T=\\det R$（因为分块三角）⇒ 算得 $1$【已核验:1|1*1-0*0】 ⇒ $SE(3)$ 变换**保持体积**。**对照**：$GL(3)$ 的一般变换会改变体积（$\\det\\ne1$）；$SL(3)$ 才保体积（`AG14.2` 表）。**这正是\"刚体变换不改形状\"的代数表达**。",
       "links": [
         "AG14.4",
@@ -211,7 +211,7 @@
       "id": "AG14.6:general.compare",
       "type": "comparison",
       "subject": "general",
-      "title": "对照表：SE(3) / SO(3)×R³ / SIM(3) / Aff(3) 四类变换群",
+      "title": "对照表：SE(3) / SO(3)×R^3 / SIM(3) / Aff(3) 四类变换群",
       "keywords": [
         "包含的变换类型",
         "维度",
@@ -255,7 +255,7 @@
         "line_start": 86,
         "line_end": 98
       },
-      "fill_hint": "四问：骨骼动画的连乘与左/右乘；视图矩阵的逆为何是 −Rᵀt；机器人逆解为何在李代数上；SLAM 为何用 6 维误差。",
+      "fill_hint": "四问：骨骼动画的连乘与左/右乘；视图矩阵的逆为何是 −R^Tt；机器人逆解为何在李代数上；SLAM 为何用 6 维误差。",
       "content": "$SE(3)$ 是\"一切三维摆位\"的通用语言：\n\n- **骨骼动画（CG）**：骨架是**树结构**，每根骨头有局部位姿 $T_i$ ⇒ 世界变换 = 从根到叶的**连乘** $T_{\\text{root}}T_1\\cdots T_i$；蒙皮（skinning）把顶点用这些矩阵混合。**左乘/右乘的区别就是\"世界系还是父骨骼坐标系\"**（`AG14.6` 直觉）；\n- **相机运动**：视图矩阵是 $T_{\\text{cam}}^{-1}$（世界 → 相机）；逆的平移部分是 $-R^{\\mathsf T}\\mathbf t$（不是 $-\\mathbf t$）—— 这是渲染器里最常写错的一行；\n- **机器人正/逆运动学**：$T_{\\text{ee}}=T_1(\\theta_1)\\cdots T_n(\\theta_n)$；**逆解**要在李代数上做牛顿迭代（$\\mathfrak{se}(3)$ 的 6 维误差，`AG16.16`）；螺旋理论把每个关节写成\"绕轴的螺旋\"；\n- **SLAM / 位姿图优化**：节点是位姿 $T\\in SE(3)$，边是相对位姿约束；优化在**李代数上做增量**（$T\\leftarrow T\\exp(\\delta)$），这样误差才是 6 维无约束的 —— 单目 SLAM 则用 $\\mathrm{Sim}(3)$（含尺度）；\n- **卷积/滤波的推广**：在 $SE(3)$ 上做非欧几里得卷积（等变网络，`AG16.19`）与粒子滤波（姿态采样）。\n\n**三条跨应用共性**：\n1. **复合 = 矩阵乘**（顺序敏感，左乘/右乘含义不同）；\n2. **求逆要用 $-R^{\\mathsf T}\\mathbf t$**（不是 $-\\mathbf t$）；\n3. **优化在 $\\mathfrak{se}(3)$ 上做**（6 维，避免约束与奇异）。\n\n**接缝**：$\\mathfrak{se}(3)$ 的螺旋坐标与指数映射是 `AG16.16`；刚体变换的实现与插值是 `AG16.15`；等变网络是 `AG16.19`。",
       "links": [
         "AG14.4",

@@ -22,7 +22,7 @@
   "connect": "系数从哪来、为何按阶分块，在上一单元已经交代（AG16.17）；同样的球面系数在别处被当作通道而非光照，接下来会用来构造对旋转保持一致的网络层（AG16.19）。若要保留硬边细节，就得回到方向域或换用非多项式基。",
   "source": {
     "unit": "json/AG16/AG16.18.json",
-    "unitSha": "df439e22ad2e",
+    "unitSha": "7e834caca491",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

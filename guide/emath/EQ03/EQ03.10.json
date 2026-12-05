@@ -22,7 +22,7 @@
   "connect": "同样的打包在连续侧是 EQ02.13 的变换，逐项对照见 EQ03.3 的基与对角化。分母根与特征根的倒数关系，与 EQ03.9 里重数不足时要补多项式因子是同一件事的两面。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.10.json",
-    "unitSha": "fc5dd0974c2d",
+    "unitSha": "f76d44e1ae30",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

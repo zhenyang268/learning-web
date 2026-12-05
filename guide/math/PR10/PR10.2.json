@@ -22,7 +22,7 @@
   "connect": "往前它的全部来路由二次变差提供，那里解释了平方增量为何与时间同阶（PR10.1）。往后复合函数求导与解方程都要套这份账。它的均值性质接在鞅论一侧（PR04.1），下游的数值离散化在物理过程一节（PH12.1）。",
   "source": {
     "unit": "json/PR10/PR10.2.json",
-    "unitSha": "80d43e84fd55",
+    "unitSha": "c3536ada7fc0",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

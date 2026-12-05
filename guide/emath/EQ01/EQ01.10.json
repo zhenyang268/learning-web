@@ -22,7 +22,7 @@
   "connect": "矩阵指数在这里是一族算子族，它的无穷维推广在 EQ03.7 与 EQ03.9。特征值的位置直接给出平衡点的类型，见 EQ01.11；齐次部分逐分量拆分仍是 EQ01.5 的特征方程。数值实现落在 NM03.1 与 NM04.1。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.10.json",
-    "unitSha": "accc09ecd768",
+    "unitSha": "23faebe3a5d5",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

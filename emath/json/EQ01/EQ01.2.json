@@ -23,7 +23,7 @@
         "条件③两种特例：μ 只依赖 x 或只依赖 y（有闭式）",
         "条件④一般情形：偏微分方程（比原方程更难，通常放弃）",
         "翻车代价：对「一般情形」硬找 μ ⇒ 转成更难解的一阶 PDE",
-        "示例核验：(3x²+6xy²)dx+(6x²y+4y²)dy 已恰当（M_y=N_x=12xy）"
+        "示例核验：(3x^2+6xy^2)dx+(6x^2y+4y^2)dy 已恰当（M_y=N_x=12xy）"
       ],
       "tex_ref": {
         "file": "notebook/diffrential/de1.tex",
@@ -88,7 +88,7 @@
         "一般方程：Mμ_y − Nμ_x = μ(N_x − M_y)（一阶线性 PDE）",
         "特例 a：μ = e^{∫f dx}，其中 f = (M_y−N_x)/N（只依赖 x）",
         "特例 b：μ = e^{∫g dy}，其中 g = (N_x−M_y)/M（只依赖 y）",
-        "示例：F = x³+3x²y²+4y³/3 = C（该例已恰当，μ≡1）",
+        "示例：F = x^3+3x^2y^2+4y^3/3 = C（该例已恰当，μ≡1）",
         "判据：乘 μ 后必须验证 M̃_y = Ñ_x"
       ],
       "tex_ref": {
@@ -255,10 +255,10 @@
       "subject": "probe1",
       "title": "检验题：这个方程恰当吗？积分因子是多少？",
       "keywords": [
-        "可算题：(3x²+6xy²)dx + (6x²y+4y²)dy = 0 是否恰当？",
+        "可算题：(3x^2+6xy^2)dx + (6x^2y+4y^2)dy = 0 是否恰当？",
         "答案：∂M/∂y = 12xy = ∂N/∂x ⇒ 恰当，不必用积分因子",
-        "追问：y dx − x dy = 0 呢？（不恰当；1/N(∂M/∂y−∂N/∂x) = −2/x ⇒ μ = 1/x²）",
-        "再问：μ = 1/x² 后解是什么？（y/x = C，即 y = Cx）",
+        "追问：y dx − x dy = 0 呢？（不恰当；1/N(∂M/∂y−∂N/∂x) = −2/x ⇒ μ = 1/x^2）",
+        "再问：μ = 1/x^2 后解是什么？（y/x = C，即 y = Cx）",
         "陷阱：把「恰当条件」写成 ∂M/∂x = ∂N/∂y（对角写反）"
       ],
       "tex_ref": {
@@ -266,8 +266,8 @@
         "line_start": 30,
         "line_end": 56
       },
-      "fill_hint": "从积分因子变来的检验题；三问给「恰当（12xy）」「μ=1/x²」「y=Cx」；给 (1,1) 处的四项核验数值与 μ 的两档数值；易错点含「恰当条件写反」。",
-      "content": "**题**：判断恰当性并求积分因子。\n\n1. $(3x^{2}+6xy^{2})dx+(6x^{2}y+4y^{2})dy=0$：恰当吗？\n2. $y\\,dx-x\\,dy=0$：恰当吗？若不恰当，求积分因子。\n3. 第 2 问积分后的解。\n\n**答案**：\n\n1. **$M=3x^{2}+6xy^{2}$、$N=6x^{2}y+4y^{2}$**：\n\n$$\\frac{\\partial M}{\\partial y}=12xy,\\qquad \\frac{\\partial N}{\\partial x}=12xy$$\n\n**实测（$(x,y)=(1,1)$）**：$12\\times1\\times1=12$【已核验:12|12*1*1】——**两者相等** ⇒ **恰当** ✅（**不需要积分因子**）\n\n**所以直接找 $F$**：\n\n$$F=x^{3}+3x^{2}y^{2}+\\frac{4}{3}y^{3}=C$$\n\n**核验（$(1,1)$）**：\n\n| 量 | 值 |\n|---|---|\n| $\\partial F/\\partial x$ | $3x^{2}+6xy^{2}\\big\\vert_{(1,1)}=9$【已核验:9|3*1**2+6*1*1**2】 |\n| $M(1,1)$ | $3+6=9$【已核验:9|3*1**2+6*1*1**2】 |\n| $\\partial F/\\partial y$ | $6x^{2}y+4y^{2}\\big\\vert_{(1,1)}=10$【已核验:10|6*1**2*1+4*1**2】 |\n| $N(1,1)$ | $6\\times1\\times1+4\\times1^{2}=10$【已核验:10|6*1**2*1+4*1**2】 |\n\n**两行都吻合** ✅\n\n2. **$M=y$、$N=-x$** ⇒\n\n$$\\frac{\\partial M}{\\partial y}=1,\\qquad \\frac{\\partial N}{\\partial x}=-1$$\n\n**不相等** ⇒ **不恰当** ✅\n\n**按切片第一种特殊情况**：\n\n$$\\frac{1}{N}\\left(\\frac{\\partial M}{\\partial y}-\\frac{\\partial N}{\\partial x}\\right)=\\frac{1}{-x}\\left(1-(-1)\\right)=-\\frac{2}{x}=f(x)$$\n\n**只依赖 $x$** ⇒ **$\\mu=e^{\\int f\\,dx}=e^{-2\\ln x}=x^{-2}=\\dfrac{1}{x^{2}}$** ✅\n\n**数值（$x=1$、$x=2$）**：$f(1)=-2$【已核验:-2|-2/1】、$\\mu(1)=1$【已核验:1|1/1**2】、$\\mu(2)=0.25$【已核验:0.25|1/2**2】\n\n**核验「乘 $\\mu$ 后恰当」**：$\\mu M=y/x^{2}$、$\\mu N=-1/x$ ⇒\n\n$$\\frac{\\partial(y/x^{2})}{\\partial y}=\\frac{1}{x^{2}},\\qquad \\frac{\\partial(-1/x)}{\\partial x}=\\frac{1}{x^{2}}$$ ✅ 相等\n\n3. **解**：$F$ 满足 $\\partial F/\\partial x=y/x^{2}$ ⇒ $F=-y/x+\\varphi(y)$；**再用 $\\partial F/\\partial y=-1/x=\\varphi'(y)$** ⇒ **$\\varphi$ 为常数** ⇒\n\n$$-\\frac{y}{x}=C\\ \\Longleftrightarrow\\ y=Cx$$ ✅\n\n**（这与「$y\\,dx=x\\,dy$ ⇒ $dy/y=dx/x$ ⇒ $\\ln y=\\ln x+C$」一致**）✅\n\n**易错点**：\n\n- **恰当条件写反**：**是 $\\partial M/\\partial y=\\partial N/\\partial x$**（**$M$ 配 $y$、$N$ 配 $x$**）；\n- **积分因子里 $M$、$N$ 的位置**：**切片给的是 $\\dfrac{1}{N}\\left(\\dfrac{\\partial M}{\\partial y}-\\dfrac{\\partial N}{\\partial x}\\right)$**（**换一个就会差符号**）；\n- **$-2\\ln x$ 的化简**：**$e^{-2\\ln x}=x^{-2}$**（**不是 $e^{-2}x$**）。",
+      "fill_hint": "从积分因子变来的检验题；三问给「恰当（12xy）」「μ=1/x^2」「y=Cx」；给 (1,1) 处的四项核验数值与 μ 的两档数值；易错点含「恰当条件写反」。",
+      "content": "**题**：判断恰当性并求积分因子。\n\n1. $(3x^{2}+6xy^{2})dx+(6x^{2}y+4y^{2})dy=0$：恰当吗？\n2. $y\\,dx-x\\,dy=0$：恰当吗？若不恰当，求积分因子。\n3. 第 2 问积分后的解。\n\n**答案**：\n\n1. **$M=3x^{2}+6xy^{2}$、$N=6x^{2}y+4y^{2}$**：\n\n$$\\frac{\\partial M}{\\partial y}=12xy,\\qquad \\frac{\\partial N}{\\partial x}=12xy$$\n\n**实测（$(x,y)=(1,1)$）**：$12\\times1\\times1=12$——**两者相等** ⇒ **恰当** ✅（**不需要积分因子**）\n\n**所以直接找 $F$**：【已核验:12|12*1*1】\n\n$$ F=x^{3}+3x^{2}y^{2}+\\frac{4}{3}y^{3}=C$$\n\n**核验（$(1,1)$）**：\n\n| 量 | 值 |\n|---|---|\n| $\\partial F/\\partial x$ | $3x^{2}+6xy^{2}\\big\\vert_{(1,1)}=9$ |\n| $M(1,1)$ | $3+6=9$ |\n| $\\partial F/\\partial y$ | $6x^{2}y+4y^{2}\\big\\vert_{(1,1)}=10$ |\n| $N(1,1)$ | $6\\times1\\times1+4\\times1^{2}=10$ |\n\n**两行都吻合** ✅\n\n2. **$M=y$、$N=-x$** ⇒【已核验:9|3*1**2+6*1*1**2】 【已核验:9|3*1**2+6*1*1**2】 【已核验:10|6*1**2*1+4*1**2】 【已核验:10|6*1**2*1+4*1**2】\n\n$$ \\frac{\\partial M}{\\partial y}=1,\\qquad \\frac{\\partial N}{\\partial x}=-1$$\n\n**不相等** ⇒ **不恰当** ✅\n\n**按切片第一种特殊情况**：\n\n$$\\frac{1}{N}\\left(\\frac{\\partial M}{\\partial y}-\\frac{\\partial N}{\\partial x}\\right)=\\frac{1}{-x}\\left(1-(-1)\\right)=-\\frac{2}{x}=f(x)$$\n\n**只依赖 $x$** ⇒ **$\\mu=e^{\\int f\\,dx}=e^{-2\\ln x}=x^{-2}=\\dfrac{1}{x^{2}}$** ✅\n\n**数值（$x=1$、$x=2$）**：$f(1)=-2$、$\\mu(1)=1$、$\\mu(2)=0.25$\n\n**核验「乘 $\\mu$ 后恰当」**：$\\mu M=y/x^{2}$、$\\mu N=-1/x$ ⇒【已核验:-2|-2/1】 【已核验:1|1/1**2】 【已核验:0.25|1/2**2】\n\n$$ \\frac{\\partial(y/x^{2})}{\\partial y}=\\frac{1}{x^{2}},\\qquad \\frac{\\partial(-1/x)}{\\partial x}=\\frac{1}{x^{2}}$$ ✅ 相等\n\n3. **解**：$F$ 满足 $\\partial F/\\partial x=y/x^{2}$ ⇒ $F=-y/x+\\varphi(y)$；**再用 $\\partial F/\\partial y=-1/x=\\varphi'(y)$** ⇒ **$\\varphi$ 为常数** ⇒\n\n$$-\\frac{y}{x}=C\\ \\Longleftrightarrow\\ y=Cx$$ ✅\n\n**（这与「$y\\,dx=x\\,dy$ ⇒ $dy/y=dx/x$ ⇒ $\\ln y=\\ln x+C$」一致**）✅\n\n**易错点**：\n\n- **恰当条件写反**：**是 $\\partial M/\\partial y=\\partial N/\\partial x$**（**$M$ 配 $y$、$N$ 配 $x$**）；\n- **积分因子里 $M$、$N$ 的位置**：**切片给的是 $\\dfrac{1}{N}\\left(\\dfrac{\\partial M}{\\partial y}-\\dfrac{\\partial N}{\\partial x}\\right)$**（**换一个就会差符号**）；\n- **$-2\\ln x$ 的化简**：**$e^{-2\\ln x}=x^{-2}$**（**不是 $e^{-2}x$**）。",
       "links": [
         "EQ01.2",
         "EQ01.1",

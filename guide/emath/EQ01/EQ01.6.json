@@ -22,7 +22,7 @@
   "connect": "这条代换的常系数版本就是 EQ01.5，两者在对数坐标下是同一件事；Legendre 方程在换角变量后落回这个型，读到 EQ01.16。径向方程里的幂结构还在 EQ01.17 的统一表里出现，重根带来的对数因子与 EQ03.9 的若尔当块同源。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.6.json",
-    "unitSha": "da3ae1ab1dda",
+    "unitSha": "8bce03d25bd3",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

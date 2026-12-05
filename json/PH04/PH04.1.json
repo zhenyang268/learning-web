@@ -49,11 +49,11 @@
       "id": "PH04.1:separability.counterexample",
       "type": "counterexample",
       "subject": "separability",
-      "title": "反例：假设 HJ 总能分离变量（V=x²y² 就做不到）",
+      "title": "反例：假设 HJ 总能分离变量（V=x^2y^2 就做不到）",
       "keywords": [
         "误用现场：拿到任何系统都假设 S 可分离成各部分之和",
         "可分离（成功）：自由粒子 S=px−Et；谐振子 H=ωJ",
-        "不可分离（失败）：V=x²y²（或更一般的 V=V₁(x)+V₂(y) 之外的形式）",
+        "不可分离（失败）：V=x^2y^2（或更一般的 V=V₁(x)+V₂(y) 之外的形式）",
         "判据：分离要求 H = H₁(q₁,p₁) + H₂(q₂,p₂) 形式（可加）",
         "后果：强行分离会得到矛盾的方程组（无法同时满足）",
         "修补：改用数值积分、摄动法、或识别为不可积（可能混沌）"
@@ -63,7 +63,7 @@
         "line_start": 63,
         "line_end": 73
       },
-      "fill_hint": "把「不可分离」的原因算清（x²y² 无法拆成加和）；给三个系统的对照表；修补含 KAM 定理。",
+      "fill_hint": "把「不可分离」的原因算清（x^2y^2 无法拆成加和）；给三个系统的对照表；修补含 KAM 定理。",
       "content": "**误用现场**：假设哈密顿–雅可比方程总能通过分离变量求解——因为教科书的例题（自由粒子、谐振子、开普勒问题）都能分离。\n\n**为什么这是错的**：可分离性要求 Hamilton 量具有**可加结构**：\n\n$$H=\\sum_i H_i(q_i,p_i)\\qquad\\text{（每个自由度独立）}.$$\n\n**多数系统不满足这一条。**\n\n**三个系统的对照**：\n\n| 系统 | $H$ | 能否分离 |\n|---|---|---|\n| 自由粒子 | $\\dfrac{p^{2}}{2m}$ | ✅（$S=px-\\dfrac{p^{2}}{2m}t$） |\n| 谐振子 | $\\dfrac{1}{2}(p^{2}+\\omega^{2}q^{2})$ | ✅（分离成 $(q,p)$ 与 $t$，得 $H=\\omega J$） |\n| 二维 $V=x^{2}y^{2}$ | $\\dfrac{p_x^{2}+p_y^{2}}{2m}+x^{2}y^{2}$ | ❌（耦合项 $x^{2}y^{2}$ 无法拆成 $f(x)+g(y)$） |\n\n**为什么不能强分离（具体）**：强设 $S=S_x(x)+S_y(y)-Et$，代进 H–J 方程得\n\n$$\\frac{1}{2m}\\left(S_x'^{2}+S_y'^{2}\\right)+x^{2}y^{2}=E.$$\n\n**$x^{2}y^{2}$ 项无法拆开**——它不是「只含 $x$ 的加只含 $y$」，而是含两者。于是无法把方程分成「各自等于常数」的两个方程。\n\n**后果链条**：\n\n1. 强行分离 → 得到互相矛盾的方程组（如要求「常数 $=x^{2}y^{2}$」）→ 无解；\n2. 系统可能是**混沌**的（数值上对初值敏感）；\n3. 但**不代表无解**——只是**不能用 HJ 的分离法**求解析解。数值积分照样可以做。\n\n**修补动作（按适用性排序）**：\n\n1. **数值积分**（哈密顿方程或辛格式）——适用范围最广；\n2. **摄动法**：若系统「接近」可积（小耦合），用微扰展开；\n3. **识别不可积**：用 Poincaré 截面看相空间结构（是规则环还是混沌海）；\n4. **KAM 定理**：小扰动下**大部分**（测度意义）不变环仍存活，但**有理频率**附近的会破裂——这解释了为什么弱耦合系统「看起来还可积」。\n\n**与 `PH03.1` 的关系**：`PH03.1` 的哈密顿方程对**任何** $H$ 都成立；本条讨论的是「能不能解析求解」。**方程总成立，解析解不总有。**\n\n**判据（一问）**：$H$ 能否写成 $\\sum H_i(q_i,p_i)$？能 → 分离；不能 → 换方法。",
       "links": [
         "PH04.1",
@@ -96,7 +96,7 @@
         "line_end": 73
       },
       "fill_hint": "陈述本体（PDE + 特征函数）+ 与量子力学的 WKB 桥 + 四类生成函数表；点出「H–J 的用意是让 K≡0」。",
-      "content": "**陈述**（切片）。\n\n**哈密顿–雅可比方程**：\n\n$$\\frac{\\partial S}{\\partial t}+H\\!\\left(q,\\frac{\\partial S}{\\partial q},t\\right)=0.$$\n\n**$S$ 的身份**：**Hamilton 主函数**——作用量作为**终点坐标与时间**的函数 $S(q,t)$。它与 `PH01.1` 的路径泛函 $S[q]$ 相关但不同：主函数满足上述 **PDE**。\n\n**方程的结构**：把 $p$ 替换成 $\\partial S/\\partial q$——**这就是「用 S 的梯度表示动量」**。所以 H–J 方程是一个**一阶非线性 PDE**。\n\n**$H$ 不含 $t$ 时的分离**：令 $S=W(q)-Et$（$E$ 是分离常数）。代入得\n\n$$H\\!\\left(q,\\frac{\\partial W}{\\partial q}\\right)=E.$$\n\n**这就是「特征函数方程」**——把 PDE 降成不含时间的形式。**$E$ 就是能量**（`PH02.1` 的守恒量）。\n\n**数值锚点**：\n\n| 系统 | 解 |\n|---|---|\n| 自由粒子（$m=1$） | $S=px-\\dfrac{p^{2}}{2m}t$；$p=2,t=1,x=1$ ⇒ $S=0$【已核验:0|2*1-2*1】 |\n| 谐振子（$\\omega=1$） | 作用量变量 $J=E/\\omega$ ⇒ $H=\\omega J$；$E=0.5$ ⇒ $J=0.5$【已核验:0.5|0.5/1.0】 |\n\n**与量子力学的桥梁**（切片）：把 $S$ 替换为 $\\dfrac{\\hbar}{i}\\ln\\psi$，取 $\\hbar\\to0$：\n\n$$\\psi\\sim e^{iS/\\hbar}\\ \\Longrightarrow\\ \\frac{\\hbar}{i}\\ln\\psi=S.$$\n\n代入后取 $\\hbar\\to0$ 极限，得薛定谔方程（`PH15.1`）的经典极限。**这一步的实质是 WKB 近似**：\n\n$$\\psi\\approx A\\,e^{iS/\\hbar},$$\n\n其中 $S$ 满足 H–J 方程。**注意「$\\hbar$ 有限时这个式子只是渐近」**（有 $O(\\hbar)$ 修正）。\n\n**正则变换与生成函数**（切片）：保持辛结构的变换 $(q,p)\\to(Q,P)$。四类生成函数由 Legendre 变换互相关联：\n\n| 生成函数 | 自变量 | 关系 |\n|---|---|---|\n| $F_1$ | $(q,Q)$ | $p=\\dfrac{\\partial F_1}{\\partial q}$，$P=-\\dfrac{\\partial F_1}{\\partial Q}$ |\n| $F_2$ | $(q,P)$ | $p=\\dfrac{\\partial F_2}{\\partial q}$，$Q=\\dfrac{\\partial F_2}{\\partial P}$ |\n| $F_3$ | $(p,Q)$ | $q=-\\dfrac{\\partial F_3}{\\partial p}$，$P=-\\dfrac{\\partial F_3}{\\partial Q}$ |\n| $F_4$ | $(p,P)$ | $q=-\\dfrac{\\partial F_4}{\\partial p}$，$Q=\\dfrac{\\partial F_4}{\\partial P}$ |\n\n**H–J 方程的「用意」**：它要找的正则变换是**使新哈密顿量 $K\\equiv0$** 的那个——那样新坐标 $(Q,P)$ 全是常数，问题就「解完」了。**而 $S$ 恰好就是这个变换的（$F_2$ 型）生成函数。**\n\n**它依赖什么 / 谁依赖它**：`PH03.1` 的哈密顿方程与辛结构；下游：`PH15.1` 的薛定谔方程（$\\hbar\\to0$ 极限）、`PH17.1` 的路径积分（$S$ 作为相位的来源）、可积系统理论。",
+      "content": "**陈述**（切片）。\n\n**哈密顿–雅可比方程**：\n\n$$\\frac{\\partial S}{\\partial t}+H\\!\\left(q,\\frac{\\partial S}{\\partial q},t\\right)=0.$$\n\n**$S$ 的身份**：**Hamilton 主函数**——作用量作为**终点坐标与时间**的函数 $S(q,t)$。它与 `PH01.1` 的路径泛函 $S[q]$ 相关但不同：主函数满足上述 **PDE**。\n\n**方程的结构**：把 $p$ 替换成 $\\partial S/\\partial q$——**这就是「用 S 的梯度表示动量」**。所以 H–J 方程是一个**一阶非线性 PDE**。\n\n**$H$ 不含 $t$ 时的分离**：令 $S=W(q)-Et$（$E$ 是分离常数）。代入得\n\n$$H\\!\\left(q,\\frac{\\partial W}{\\partial q}\\right)=E.$$\n\n**这就是「特征函数方程」**——把 PDE 降成不含时间的形式。**$E$ 就是能量**（`PH02.1` 的守恒量）。\n\n**数值锚点**：\n\n| 系统 | 解 |\n|---|---|\n| 自由粒子（$m=1$） | $S=px-\\dfrac{p^{2}}{2m}t$；$p=2,t=1,x=1$ ⇒ $S=0$ |\n| 谐振子（$\\omega=1$） | 作用量变量 $J=E/\\omega$ ⇒ $H=\\omega J$；$E=0.5$ ⇒ $J=0.5$ |\n\n**与量子力学的桥梁**（切片）：把 $S$ 替换为 $\\dfrac{\\hbar}{i}\\ln\\psi$，取 $\\hbar\\to0$：【已核验:0|2*1-2*1】 【已核验:0.5|0.5/1.0】\n\n$$ \\psi\\sim e^{iS/\\hbar}\\ \\Longrightarrow\\ \\frac{\\hbar}{i}\\ln\\psi=S.$$\n\n代入后取 $\\hbar\\to0$ 极限，得薛定谔方程（`PH15.1`）的经典极限。**这一步的实质是 WKB 近似**：\n\n$$\\psi\\approx A\\,e^{iS/\\hbar},$$\n\n其中 $S$ 满足 H–J 方程。**注意「$\\hbar$ 有限时这个式子只是渐近」**（有 $O(\\hbar)$ 修正）。\n\n**正则变换与生成函数**（切片）：保持辛结构的变换 $(q,p)\\to(Q,P)$。四类生成函数由 Legendre 变换互相关联：\n\n| 生成函数 | 自变量 | 关系 |\n|---|---|---|\n| $F_1$ | $(q,Q)$ | $p=\\dfrac{\\partial F_1}{\\partial q}$，$P=-\\dfrac{\\partial F_1}{\\partial Q}$ |\n| $F_2$ | $(q,P)$ | $p=\\dfrac{\\partial F_2}{\\partial q}$，$Q=\\dfrac{\\partial F_2}{\\partial P}$ |\n| $F_3$ | $(p,Q)$ | $q=-\\dfrac{\\partial F_3}{\\partial p}$，$P=-\\dfrac{\\partial F_3}{\\partial Q}$ |\n| $F_4$ | $(p,P)$ | $q=-\\dfrac{\\partial F_4}{\\partial p}$，$Q=\\dfrac{\\partial F_4}{\\partial P}$ |\n\n**H–J 方程的「用意」**：它要找的正则变换是**使新哈密顿量 $K\\equiv0$** 的那个——那样新坐标 $(Q,P)$ 全是常数，问题就「解完」了。**而 $S$ 恰好就是这个变换的（$F_2$ 型）生成函数。**\n\n**它依赖什么 / 谁依赖它**：`PH03.1` 的哈密顿方程与辛结构；下游：`PH15.1` 的薛定谔方程（$\\hbar\\to0$ 极限）、`PH17.1` 的路径积分（$S$ 作为相位的来源）、可积系统理论。",
       "links": [
         "PH03.1",
         "PH02.1",
@@ -106,6 +106,69 @@
       "generated_by": {
         "model": "glm-5.3-flashx",
         "date": "pending",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "PH04.1:hamilton-jacobi.intuition",
+      "type": "intuition",
+      "subject": "hamilton-jacobi",
+      "title": "直觉：主函数是「把终点当自变量的作用量」，动量就是它的梯度",
+      "keywords": [
+        "S(q,t)：固定终点、起点自由的作用量（数场，不是泛函）",
+        "∂S/∂q = p：终点挪一步、起点不动 ⇒ 变分只剩端点项",
+        "∂_tS + H = 0：沿轨道的 dS/dt = L 与链式法则相减",
+        "图像：等值线 S=const 是波前，以 p/m 平移",
+        "同构：换坐标把 K 压成 0，解 PDE 变解代数方程"
+      ],
+      "tex_ref": {
+        "file": "notebook/D_classic.tex",
+        "line_start": 63,
+        "line_end": 73
+      },
+      "content": "**假设给了什么。** 给一个哈密顿量 $H(q,p)$，和一条从 $(q_0,t_0)$ 走到终点的真实轨道。作用量 $S=\\int L\\,dt$ 本来是「路径的函数」（`PH01.1`）。现在反过来用：**固定终点 $(q,t)$，让起点自由地取**——把所有「终点是 $(q,t)$」的真实轨道的作用量记在一个名下，就得到主函数 $S(q,t)$。**它是一个数场，不是一个泛函。**\n\n**结论为什么成立（动量为什么等于梯度）。** 把终点挪一小步 $q\\to q+\\delta q$，时间和起点不动。作用量的变分只剩端点那一项活着，因为中间那段轨道本身是极值点（一阶变分为零，`PH01.1` 的变分）：$\\delta S=p\\cdot\\delta q$。**所以终点沿 $q$ 方向挪一个单位，$S$ 就涨 $p$ 那么多——$\\partial S/\\partial q=p$ 是这次变分读出来的读数，不是定出来的约定。**\n\n再沿轨道走一步：$dS/dt=L=p\\dot q-H$；另一面按链式法则 $dS/dt=\\partial_tS+(\\partial_qS)\\dot q=\\partial_tS+p\\dot q$。两式相减，$\\dot q$ 项对消，剩 $\\partial_tS+H=0$——**H–J 方程只有一句话：终点处作用量随时间的涨落，正好抵消此刻的哈密顿量。**\n\n**一个具体图像。** 自由粒子 $m=1$、$p=2$：$S(x,t)=2x-2t$。等值线 $S=\\text{const}$ 是 $x=t+\\text{const}$ 的直线族，斜率 $1$，随 $t$ 以速度 $p/m=2$ 向右平移——它们就是「同一相位」的波前。在 $(x,t)=(3,1)$ 处 $S=2\\cdot3-2\\cdot1=4$【已核验:4|2*3-2*1】；同一条等值线在 $t=0$ 时过 $x=2$，于是 $\\Delta x=1$ 配 $\\Delta t=0.5$，比值正好 $2$，与速度一致。\n\n**同构（换坐标把 $K$ 压成 $0$）。** 主函数的地位和「把二次型对角化」是同一件事：找一个新坐标 $(q,p)\\to(Q,P)$，让新哈密顿量恒为 $0$，于是 $Q,P$ 全是常数，问题从「解微分方程」塌缩成「解一个代数方程 $\\partial S/\\partial P=Q$」。这不是比喻：H–J 方程要找的正则变换恰好让 $K\\equiv0$，而 $S$ 就是那个变换的 $F_2$ 型生成函数，四步推导见 `PH04.1:hamilton-jacobi.proof`。\n\n**记这个图像**：$S$ 是「把终点当自变量重算的作用量」；它的空间梯度是动量，时间梯度是负的能量；解它的方程等于做一次把 $K$ 压成 $0$ 的正则变换。",
+      "links": [
+        "PH04.1",
+        "PH01.1",
+        "PH03.1",
+        "PH15.1",
+        "PH17.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "PH04.1:hamilton-jacobi.proof",
+      "type": "proof",
+      "subject": "hamilton-jacobi",
+      "title": "证明：解 H–J 方程＝找到使 K≡0 的生成函数（四步）",
+      "keywords": [
+        "入口：p dq − H dt 与 P dQ − K dt 差一个恰当微分",
+        "积木①：F₂ 型系数比对给 K = H + ∂_tF₂",
+        "积木②：K≡0 ⇒ Q、P 为常数（哈密顿方程在新变量下同形）",
+        "积木③：隐函数定理要 det(∂_q∂_P S) ≠ 0（焦散条件）",
+        "核验：自由粒子 P=2、Q=1、t=1 ⇒ x=3"
+      ],
+      "tex_ref": {
+        "file": "notebook/D_classic.tex",
+        "line_start": 63,
+        "line_end": 73
+      },
+      "content": "**目标（一句话）。** 证明：若 $S(q,P,t)$ 满足 H–J 方程 $\\partial_tS+H(q,\\partial_qS,t)=0$，则由它作 $F_2$ 型生成函数得到的正则变换把新哈密顿量压成 $K\\equiv0$，于是 $Q,P$ 全是常数，把 $Q=\\partial S/\\partial P$ 反解就得到轨迹 $q(t)$。\n\n**入口。** 正则变换的判据只有一条：$\\sum p\\,dq-H\\,dt$ 与 $\\sum P\\,dQ-K\\,dt$ **差一个恰当微分**（`PH03.1` 的辛结构）。过了这一条，后面全是比对系数。\n\n**积木（三件，各自可独立验）。**\n\n1. **$F_2$ 型的系数比对**：取 $F=F_2(q,P,t)-\\sum P Q$，则\n   $$dF_2=\\sum p\\,dq+\\sum Q\\,dP+(K-H)\\,dt,$$\n   逐项比 $dq$、$dP$、$dt$ 的系数，得 $p=\\partial F_2/\\partial q$、$Q=\\partial F_2/\\partial P$、$K=H+\\partial_tF_2$。这一步是纯代数。\n2. **新变量下哈密顿方程同形**：$\\dot Q=\\partial K/\\partial P$、$\\dot P=-\\partial K/\\partial Q$。这是正则性（Poisson 括号保持）的直接结论，出处 `PH03.1`。\n3. **隐函数定理**：要把 $q$ 从 $\\partial S/\\partial P=Q$ 里解出来，要求 $\\det(\\partial^{2}S/\\partial q\\,\\partial P)\\neq0$。\n\n**步骤。**\n\n① 取 $F_2=S$，由积木 1 得 $K=H+\\partial_tS$。于是「$K\\equiv0$」与「$\\partial_tS+H(q,\\partial_qS,t)=0$」是同一句话——**H–J 方程不是被推导出来的，它就是 $K=0$ 的坐标写法。**\n\n② 由积木 2，$K\\equiv0$ ⇒ $\\dot Q=\\partial K/\\partial P=0$、$\\dot P=-\\partial K/\\partial Q=0$。**所以 $Q,P$ 是常数**——这就是为什么 $S$ 里把 $P$ 当参数、把 $Q$ 当积分常数：它们的守恒不是额外假设，是 $K$ 恒为零的直接后果。\n\n③ 由积木 3 反解 $q=q(t;Q,P)$。**这一步才是「解完了」的含义**：$2n$ 个常数的运动族全写在一个标量场 $S$ 里。\n\n④ **核验（可算）**：自由粒子 $S=Px-\\dfrac{P^{2}}{2m}t$，取 $m=1$、$P=2$、$Q=1$、$t=1$。先验 $K$：$\\dfrac{P^{2}}{2m}-\\dfrac{P^{2}}{2m}=0$【已核验:0|2**2/2-2**2/2】。再反解：$\\partial S/\\partial P=x-Pt/m=1$ ⇒ $x=1+\\dfrac{2\\cdot1}{1}=3$【已核验:3|1+2*1/1】，与「从 $x=1$ 出发、速度 $P/m=2$、走 $1$ 秒」一致。\n\n**承重条件（逐条点名，删掉就坏）。**\n\n- **$S\\in C^{2}$**：③ 要用 $\\partial^{2}S$，且 ①→② 要交换 $\\partial_t\\partial_q$ 的次序。删掉它：$K$ 与 $\\dot Q$ 的等式只能逐点理解，不能沿轨道求导。\n- **$\\det(\\partial^{2}S/\\partial q\\partial P)\\neq0$**（积木 3）。删掉它：$q(t)$ 多值，$\\partial S/\\partial P=Q$ 不再定义单条轨道。这个零点就是**共轭点／焦散**，与 `PH04.1:hj.vs-schrodinger` 里 WKB 在转折点失效、`CG25.1` 的光学焦散是同一个退化。\n- **$H$ 在 $(q,\\partial_qS,t)$ 处有定义且 $C^{1}$**。删掉它：$\\partial_tS=-H$ 这句话没有右端。\n\n**证不出的（诚实清单）。**\n\n- **局部解的存在性**：给定初值 $S(q,t_0)=S_0(q)$，H–J 方程的 $C^{2}$ 解只在 $t_0$ 的一个邻域内保证存在（特征线法要 $H\\in C^{2}$、$\\partial^{2}_{pp}H$ 在紧集上有界）。整体存在会撞上上面那条焦散条件，**本条不证**。\n- **可分离性**：①②③ 对任何满足条件的 $S$ 都成立；「$S$ 能写成 $\\sum_iS_i$」是额外假设，反例在 `PH04.1:separability.counterexample`。本条既不证也不假定它。\n- **「$K\\equiv0$ 的变换一定存在」**：本条只证「若存在则如何」。存在性等价于 H–J 方程可解，回到上一条。",
+      "links": [
+        "PH04.1",
+        "PH03.1",
+        "PH15.1",
+        "CG25.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
         "reviewed": false
       },
       "status": "drafted"
@@ -151,7 +214,7 @@
         "H–J：经典，S 是实数，一阶非线性 PDE",
         "薛定谔：量子，ψ 是复函数，线性 PDE",
         "桥：ψ ~ e^{iS/ħ}（WKB），ħ→0 得 H–J",
-        "H–J 是非线性（因为 (∇S)²）；薛定谔是线性",
+        "H–J 是非线性（因为 (∇S)^2）；薛定谔是线性",
         "代价：WKB 在转折点附近失效（S 的梯度发散）",
         "判据：ħ 可忽略（宏观/高能）用 H–J；否则用薛定谔"
       ],
@@ -177,16 +240,48 @@
       "status": "drafted"
     },
     {
+      "id": "PH04.1:action.application",
+      "type": "application",
+      "subject": "action",
+      "title": "应用：主函数服务的四条下游（WKB、路径积分、辛积分、焦散）",
+      "keywords": [
+        "PH15.1 薛定谔：WKB 相位 S 就是主函数，ħ→0 的 O(ħ^0) 项逐字是 H–J",
+        "PH17.1 路径积分：稳相把 S[q] 换成 S(q,t)，经典路径＝梯度流",
+        "NM01.2 辛积分：离散保面积映射只能用 F₃/F₄ 型",
+        "CG25.1 焦散：det(∂_q∂_P S)=0 就是焦散条件",
+        "出口判据三问：写 S、反解 q(t)、说出退化点后果"
+      ],
+      "tex_ref": {
+        "file": "notebook/D_classic.tex",
+        "line_start": 63,
+        "line_end": 73
+      },
+      "content": "**四条下游，每条说清「借的是哪一件」。**\n\n- **`PH15.1`（薛定谔方程）**：为什么是它——WKB 的相位就是本条的主函数：$\\psi\\approx A\\,e^{iS/\\hbar}$ 里的 $S$ 满足 H–J 方程，$\\hbar\\to0$ 的 $O(\\hbar^{0})$ 项逐字就是它。**没有「主函数是实数场」这一层，量子侧的经典极限写不出来**（对照表在 `PH04.1:hj.vs-schrodinger`）。\n- **`PH17.1`（路径积分）**：为什么是它——路径积分的相位用路径泛函 $S[q]$，稳相近似把 $S[q]$ 换成主函数 $S(q,t)$，**「经典路径」由此变成「$S$ 的梯度流」**；这是把本条与泛函视角对接的唯一桥。\n- **`NM01.2`（辛积分器）**：为什么是它——Hénon 映射、standard map 这类离散保面积映射解不出隐式 $F_1$/$F_2$，只能用 $F_3$/$F_4$ 型（`PH04.1:generating-function.definition`）。**本条的四型表不能直接搬到离散格式**，这是写辛格式前要先说清的一件事。\n- **`CG25.1`（焦散与灾变理论）**：为什么是它——证明里那条 $\\det(\\partial^{2}S/\\partial q\\partial P)\\neq0$ 就是焦散条件；光学里「光线族包络」与经典力学里「共轭点」是同一个余维 1 退化，**本条交出去的就是那个行列式**。\n\n**出口判据（三问）。**\n\n1. 给定 $H$，能否写出 $S$ 并说出它的分离常数（自由粒子给 $E$ 与 $p$ 两个）？\n2. 能否由 $\\partial S/\\partial P=Q$ 反解出 $q(t)$，并在 $t=1$ 处得到一个具体的数？\n3. 能否说出 $\\det(\\partial^{2}S/\\partial q\\partial P)=0$ 时会发生什么？\n\n三条都能答，本条才算过；**第 3 条答不出，说明只记住了形式，没记住它什么时候坏。**",
+      "links": [
+        "PH04.1",
+        "PH15.1",
+        "PH17.1",
+        "NM01.2",
+        "CG25.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH04.1:action.probe1",
       "type": "probe",
       "subject": "action",
       "title": "检验题：自由粒子的 Hamilton 主函数是多少？",
       "keywords": [
-        "可算题：自由粒子 H=p²/(2m)，m=1，求 S",
-        "答案：S = px − (p²/2m)t（p 是分离常数）",
+        "可算题：自由粒子 H=p^2/(2m)，m=1，求 S",
+        "答案：S = px − (p^2/2m)t（p 是分离常数）",
         "校核：p=2、t=1、x=1 → S = 2 − 2 = 0",
         "追问：∂S/∂x 等于什么？（= p ✅ 动量）",
-        "陷阱：把 S 写成 px + (p²/2m)t（符号错）"
+        "陷阱：把 S 写成 px + (p^2/2m)t（符号错）"
       ],
       "tex_ref": {
         "file": "notebook/D_classic.tex",
@@ -194,7 +289,7 @@
         "line_end": 73
       },
       "fill_hint": "从 H–J 方程变来的检验题；第三问验证「动量=主函数梯度」；点出「分离常数数目=自由度」。",
-      "content": "**题**：自由粒子，$H=\\dfrac{p^{2}}{2m}$，取 $m=1$。\n\n1. 由 H–J 方程求 $S(x,t)$（提示：$H$ 不含 $x$、不含 $t$）；\n2. 在 $p=2$、$t=1$、$x=1$ 处求 $S$；\n3. 验证 $\\dfrac{\\partial S}{\\partial x}=p$。\n\n**答案**：\n\n1. $H$ 既不显含 $t$ 也不依赖 $x$，故有两个分离常数：$E$ 与 $p$。写\n\n$$S=px-Et,\\qquad E=\\frac{p^{2}}{2m}=\\frac{p^{2}}{2}\\ (\\text{取 }m=1).$$\n\n代入 H–J：$\\partial_tS+H=(-E)+\\dfrac{1}{2}\\left(\\dfrac{\\partial S}{\\partial x}\\right)^{2}=-E+\\dfrac{p^{2}}{2}=0$ ✅。\n\n**所以**\n\n$$S=px-\\frac{p^{2}}{2m}t.$$\n\n2. $p=2$、$m=1$、$t=1$、$x=1$：\n\n$$S=2\\cdot1-\\frac{2^{2}}{2}\\cdot1=2-2=0$$【已核验:0|2*1-2*1】\n\n3. $\\dfrac{\\partial S}{\\partial x}=p=2$ ✅——**动量就是主函数的空间梯度**（这正是 H–J 方程用 $\\nabla S$ 替换 $p$ 的依据）。\n\n**易错点**：\n\n- **符号**：$\\partial_tS=-E$，所以 $S=px-Et$（**减**）。写成 $+Et$ 代进 H–J 会得到 $-E+E/1$ 型矛盾；\n- **$E$ 与 $p$ 的关系**：自由粒子 $E=p^{2}/(2m)$，不能把 $E$、$p$ 当独立常数（只差一个关系）——**这解释了为什么「分离常数」数目恰好等于自由度**；\n- **量纲自检**：$px$ 的量纲 = 动量 × 长度 = 作用量 ✅；$Et$ 的量纲 = 能量 × 时间 = 作用量 ✅。\n\n**推广（$n$ 个自由粒子）**：$S=\\sum_i p_ix_i-\\dfrac{\\sum p_i^{2}}{2m}t$——**仍是各部分之和**，这就是 `PH04.1:hamilton-jacobi.separability` 说的「可加结构」。",
+      "content": "**题**：自由粒子，$H=\\dfrac{p^{2}}{2m}$，取 $m=1$。\n\n1. 由 H–J 方程求 $S(x,t)$（提示：$H$ 不含 $x$、不含 $t$）；\n2. 在 $p=2$、$t=1$、$x=1$ 处求 $S$；\n3. 验证 $\\dfrac{\\partial S}{\\partial x}=p$。\n\n**答案**：\n\n1. $H$ 既不显含 $t$ 也不依赖 $x$，故有两个分离常数：$E$ 与 $p$。写\n\n$$S=px-Et,\\qquad E=\\frac{p^{2}}{2m}=\\frac{p^{2}}{2}\\ (\\text{取 }m=1).$$\n\n代入 H–J：$\\partial_tS+H=(-E)+\\dfrac{1}{2}\\left(\\dfrac{\\partial S}{\\partial x}\\right)^{2}=-E+\\dfrac{p^{2}}{2}=0$ ✅。\n\n**所以**\n\n$$S=px-\\frac{p^{2}}{2m}t.$$\n\n2. $p=2$、$m=1$、$t=1$、$x=1$：\n\n$$S=2\\cdot1-\\frac{2^{2}}{2}\\cdot1=2-2=0$$ 【已核验:0|2*1-2*1】3. $\\dfrac{\\partial S}{\\partial x}=p=2$ ✅——**动量就是主函数的空间梯度**（这正是 H–J 方程用 $\\nabla S$ 替换 $p$ 的依据）。\n\n**易错点**：\n\n- **符号**：$\\partial_tS=-E$，所以 $S=px-Et$（**减**）。写成 $+Et$ 代进 H–J 会得到 $-E+E/1$ 型矛盾；\n- **$E$ 与 $p$ 的关系**：自由粒子 $E=p^{2}/(2m)$，不能把 $E$、$p$ 当独立常数（只差一个关系）——**这解释了为什么「分离常数」数目恰好等于自由度**；\n- **量纲自检**：$px$ 的量纲 = 动量 × 长度 = 作用量 ✅；$Et$ 的量纲 = 能量 × 时间 = 作用量 ✅。\n\n**推广（$n$ 个自由粒子）**：$S=\\sum_i p_ix_i-\\dfrac{\\sum p_i^{2}}{2m}t$——**仍是各部分之和**，这就是 `PH04.1:hamilton-jacobi.separability` 说的「可加结构」。",
       "links": [
         "PH04.1",
         "PH03.1",

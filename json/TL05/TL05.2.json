@@ -223,8 +223,8 @@
       "subject": "demoivre",
       "title": "应用：n 倍角公式的批发商（以 cos3θ 为例）",
       "keywords": [
-        "二项式展开 (cosθ+isinθ)³ 实部＝cos3θ",
-        "cos3θ=4cos³θ−3cosθ",
+        "二项式展开 (cosθ+isinθ)^3 实部＝cos3θ",
+        "cos3θ=4cos^3θ−3cosθ",
         "数值对拍 θ=π/9 两边都 0.5",
         "P5.1 倍角公式是 n=2 特例",
         "一次推导，所有 n 免费拿"

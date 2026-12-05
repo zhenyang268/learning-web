@@ -22,7 +22,7 @@
   "connect": "往下，这套写法是极限计算里等价替换的合法依据（TL04.2）；展开表里每条余项都用带界形式写（TL07.1）。样板就是阶乘那条近似（TL08.4），能量法的收尾也靠它表述（TL09.2）。",
   "source": {
     "unit": "json/TL09/TL09.3.json",
-    "unitSha": "6aafb06c1cce",
+    "unitSha": "5f3be5a0b222",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

@@ -26,7 +26,7 @@
   "connect": "往下，第一基本形式甩掉嵌入这个出身，直接被抽象成黎曼度量，曲率也从单个数值升成曲率张量，绝妙定理的思路成了整门课的地基（AG13.3）。再往下，每点粘一个切平面就是纤维丛的第一印象，而离散一侧给出曲率估计与角度亏损。",
   "source": {
     "unit": "json/AG13/AG13.1.json",
-    "unitSha": "bc1f44f255d3",
+    "unitSha": "5309260a78c5",
     "note": "notebook/math/B_algebra.tex",
     "noteSha": "3327710a3e0c"
   },

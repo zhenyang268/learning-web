@@ -26,7 +26,7 @@
   "connect": "往前需要的正是作用量与变分展开那套写法（PH01.1）。往后时间平移对称给出的能量，在哈密顿形式里成为相空间上的守恒函数（PH03.1），也是数值上要保的那个量。",
   "source": {
     "unit": "json/PH02/PH02.1.json",
-    "unitSha": "2dca97d4fb43",
+    "unitSha": "eacba19f2a87",
     "note": "notebook/math/D_classic.tex",
     "noteSha": "6d505194aaa1"
   },

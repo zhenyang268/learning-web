@@ -26,7 +26,7 @@
   "connect": "往下，三个经典代数各自的指数都通向具体算法：旋转的罗德里格斯公式、四元数的单位球、刚体变换的螺旋坐标（AG14.11、AG16.15）。工程一侧，姿态更新与量子演化都直接用左乘指数（AG16.2、AG16.12）。",
   "source": {
     "unit": "json/AG14/AG14.10.json",
-    "unitSha": "ae65a4d38a64",
+    "unitSha": "cb20961069fe",
     "note": "notebook/math/lie1.tex",
     "noteSha": "a312906cc05d"
   },

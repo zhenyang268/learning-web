@@ -22,7 +22,7 @@
   "connect": "往下，这张图上的每一行都能落到具体代号，最上层的一条要同时调用符号搬移（TL09.1）与能量法（TL09.2）。导航性质的选型则另有一处（TL09.4）。",
   "source": {
     "unit": "json/TL10/TL10.1.json",
-    "unitSha": "556d1c2086b9",
+    "unitSha": "386aac49c7f7",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

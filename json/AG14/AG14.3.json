@@ -149,7 +149,7 @@
       "id": "AG14.3:so2.proof",
       "type": "proof",
       "subject": "so2",
-      "title": "证明：由 AᵀA=I 与 det A=1 唯一解出旋转矩阵形式",
+      "title": "证明：由 A^TA=I 与 det A=1 唯一解出旋转矩阵形式",
       "keywords": [
         "设一般 2x2 矩阵",
         "展开正交条件",
@@ -213,7 +213,7 @@
       "id": "AG14.3:general.compare",
       "type": "comparison",
       "subject": "general",
-      "title": "对照表：SO(2) / U(1) / S¹ / R-2πZ 四种等价表述",
+      "title": "对照表：SO(2) / U(1) / S^1 / R-2πZ 四种等价表述",
       "keywords": [
         "四种表述的映射",
         "各自擅长的场景",

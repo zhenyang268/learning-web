@@ -22,7 +22,7 @@
   "connect": "上一层是 EQ03.3 说的乘一个数，这里把那个数放到复平面上读；特征根与极点的一一对应回到 EQ01.5 的常系数方程，连续谱那一支见 EQ02.12，重根的多项式外观在 EQ03.9 会被认成若尔当块。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.4.json",
-    "unitSha": "8c878c1a5142",
+    "unitSha": "5e160a058642",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

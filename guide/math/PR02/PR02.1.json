@@ -26,7 +26,7 @@
   "connect": "往上是概率空间与密度的存在条件（PR01.1），密度何时可用在那一单元已经定清。往下，立体角上的两种方向分布与球面采样直接对接（PR03.1）；正态与指数一类要靠高斯积分与伽马、贝塔积分给出归一化常数（TL08.1、TL08.2、TL08.3）。",
   "source": {
     "unit": "json/PR02/PR02.1.json",
-    "unitSha": "cf918e0e99d1",
+    "unitSha": "0a8aeb893ec8",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

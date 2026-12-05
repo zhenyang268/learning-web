@@ -26,7 +26,7 @@
   "connect": "往上，它给层级关系里那条最常用的反向补上明码标价的条件，并接住反例博物馆里质量挤进零测点的那件展品（PR06.1、PR06.2）。往下，期望与极限的交换、估计量的方差分析都要用它，大数定律的积分级结论也在此收口（PR06.5、PR07.3）。",
   "source": {
     "unit": "json/PR06/PR06.3.json",
-    "unitSha": "0d3557db4592",
+    "unitSha": "4b99ce68403e",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

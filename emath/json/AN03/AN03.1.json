@@ -61,7 +61,7 @@
         "line_end": 277
       },
       "fill_hint": "标题写反例视角：论证「去掉反交换 ⟹ 旋度公式被毁」；2 与 2π 数值带核验；这是 wedge 结构的「负结果」证明",
-      "content": "楔积的反交换性 $dx\\wedge dy=-dy\\wedge dx$（从而 $dx\\wedge dx=0$）常被当成技术细节，它是**旋度公式的正确性来源**。做一个「去掉反交换」的思想实验：\n\n**基准计算（正确版本）**：旋转向量场 $(-y,x)$ 对应 1-形式 $\\omega=-y\\,dx+x\\,dy$。外微分：\n\n$$d\\omega=d(-y)\\wedge dx+d(x)\\wedge dy=(-dy)\\wedge dx+dx\\wedge dy=dy\\wedge dx+dx\\wedge dy$$\n\n等等——分项写清楚：$d(-y)=-dy$，故 $d(-y)\\wedge dx=-dy\\wedge dx=+dx\\wedge dy$；$d(x)\\wedge dy=dx\\wedge dy$。合计\n\n$$d\\omega=2\\,dx\\wedge dy$$\n\n其中系数 $2=\\partial Q/\\partial x-\\partial P/\\partial y=1-(-1)$【已核验:2|1-(-1)】，正是二维旋度。Green 公式兑现：\n\n$$\\oint_{\\partial(\\text{单位圆盘})}(-y\\,dx+x\\,dy)=\\int_{\\text{圆盘}}2\\,dx\\,dy=2\\pi$$\n\n【已核验:6.28318530718|2*pi】（圆盘面积 $\\pi$ 的 2 倍），与直接参数化 $x=\\cos t,y=\\sin t$ 的线积分 $\\int_0^{2\\pi}(\\sin^2t+\\cos^2t)dt=2\\pi$【已核验:6.28318530718|2*pi】吻合。\n\n**破坏实验（把 ∧ 换成对称积 ⊗）**：楔积的反对称性使 $dy\\wedge dx=-dx\\wedge dy$，两股交叉导数（$\\partial Q/\\partial x$ 与 $\\partial P/\\partial y$）以**相减**的方式组合成旋度。若换成对称积，交叉项以相等方式叠加，得到的将是 $\\partial Q/\\partial x+\\partial P/\\partial y$ 型的量（散度的镜像），旋度消失——Green/Stokes 公式的左端（环流）与右端对不上，整套对应崩塌。\n\n**机制总结**：反交换性 ⟹ 「有向面积元」自带正负号 ⟹ 微分形式的积分**带符号**（顺时针/逆时针、内/外）⟹ 边界上的环流才能等于内部的（带符号的）旋度总和。对称积丢失方向信息，只能给无符号面积，配不上 Stokes。",
+      "content": "楔积的反交换性 $dx\\wedge dy=-dy\\wedge dx$（从而 $dx\\wedge dx=0$）常被当成技术细节，它是**旋度公式的正确性来源**。做一个「去掉反交换」的思想实验：\n\n**基准计算（正确版本）**：旋转向量场 $(-y,x)$ 对应 1-形式 $\\omega=-y\\,dx+x\\,dy$。外微分：\n\n$$d\\omega=d(-y)\\wedge dx+d(x)\\wedge dy=(-dy)\\wedge dx+dx\\wedge dy=dy\\wedge dx+dx\\wedge dy$$\n\n等等——分项写清楚：$d(-y)=-dy$，故 $d(-y)\\wedge dx=-dy\\wedge dx=+dx\\wedge dy$；$d(x)\\wedge dy=dx\\wedge dy$。合计\n\n$$d\\omega=2\\,dx\\wedge dy$$\n\n其中系数 $2=\\partial Q/\\partial x-\\partial P/\\partial y=1-(-1)$，正是二维旋度。Green 公式兑现：【已核验:2|1-(-1)】\n\n$$ \\oint_{\\partial(\\text{单位圆盘})}(-y\\,dx+x\\,dy)=\\int_{\\text{圆盘}}2\\,dx\\,dy=2\\pi$$ 【已核验:6.28318530718|2*pi】\n\n（圆盘面积 $\\pi$ 的 2 倍），与直接参数化 $x=\\cos t,y=\\sin t$ 的线积分 $\\int_0^{2\\pi}(\\sin^2t+\\cos^2t)dt=2\\pi$【已核验:6.28318530718|2*pi】吻合。\n\n**破坏实验（把 ∧ 换成对称积 ⊗）**：楔积的反对称性使 $dy\\wedge dx=-dx\\wedge dy$，两股交叉导数（$\\partial Q/\\partial x$ 与 $\\partial P/\\partial y$）以**相减**的方式组合成旋度。若换成对称积，交叉项以相等方式叠加，得到的将是 $\\partial Q/\\partial x+\\partial P/\\partial y$ 型的量（散度的镜像），旋度消失——Green/Stokes 公式的左端（环流）与右端对不上，整套对应崩塌。\n\n**机制总结**：反交换性 ⟹ 「有向面积元」自带正负号 ⟹ 微分形式的积分**带符号**（顺时针/逆时针、内/外）⟹ 边界上的环流才能等于内部的（带符号的）旋度总和。对称积丢失方向信息，只能给无符号面积，配不上 Stokes。",
       "links": [
         "PH05.1"
       ],
@@ -114,7 +114,7 @@
         "1→2：d(P dx+Q dy+R dz) 的系数 = 旋度（三个偏差组合）",
         "2→3：d(P dy∧dz+…) 的系数 = 散度 ∂P/∂x+∂Q/∂y+∂R/∂z",
         "向量分析的三个「各自发明」的算子 = d 在阶梯各层的同一张脸",
-        "d²=0 统一「梯度的旋度为零」与「旋度的散度为零」"
+        "d^2=0 统一「梯度的旋度为零」与「旋度的散度为零」"
       ],
       "tex_ref": {
         "file": "notebook/A_analysis.tex",
@@ -137,21 +137,21 @@
       "id": "AN03.1:d2-zero.statement",
       "type": "statement",
       "subject": "d2-zero",
-      "title": "d²=0：两次外微分必归零",
+      "title": "d^2=0：两次外微分必归零",
       "keywords": [
         "陈述：对任何形式 ω，d(dω)=0",
         "化身一：梯度的旋度为零（∇×∇f=0）",
         "化身二：旋度的散度为零（∇·(∇×F)=0）",
-        "机制：混合偏导可交换（∂²/∂x∂y=∂²/∂y∂x）+ 楔积反交换 ⟹ 成对抵消",
+        "机制：混合偏导可交换（∂^2/∂x∂y=∂^2/∂y∂x）+ 楔积反交换 ⟹ 成对抵消",
         "余闭(α=dβ) ⟹ 闭(dα=0)：自动满足「闭」条件——同调论的入口（Q10）",
-        "d²=0 是 de Rham 复形的定义性质：im d ⊂ ker d"
+        "d^2=0 是 de Rham 复形的定义性质：im d ⊂ ker d"
       ],
       "tex_ref": {
         "file": "notebook/A_analysis.tex",
         "line_start": 281,
         "line_end": 281
       },
-      "fill_hint": "切片一行（d²=0 含两个经典化身）展开；「闭 vs 余闭」的一句对照连 AG11.1；手工验算放 d2-zero.proof",
+      "fill_hint": "切片一行（d^2=0 含两个经典化身）展开；「闭 vs 余闭」的一句对照连 AG11.1；手工验算放 d2-zero.proof",
       "content": "**陈述**：外微分满足 $d^2=0$——任何形式微分两次必然归零。切片指出它统一两条经典恒等式：\n\n- **梯度的旋度为零**：$\\nabla\\times(\\nabla f)=0$，即 $d(df)=0$（0-形式升两次）；\n- **旋度的散度为零**：$\\nabla\\cdot(\\nabla\\times F)=0$，即 $d(d\\omega)=0$（1-形式升两次）。\n\n**为什么成立（机制）**：展开 $d(d\\omega)$ 时出现形如 $\\frac{\\partial^2 f}{\\partial x\\,\\partial y}$ 的混合偏导成对出现，而偏导可交换（$\\frac{\\partial^2}{\\partial x\\partial y}=\\frac{\\partial^2}{\\partial y\\partial x}$，Clairaut 定理），楔积反交换（$dx\\wedge dy=-dy\\wedge dx$）——**对称遇上反对称，逐对抵消**（手工验算见 d2-zero.proof）。\n\n**术语与后门**：$d\\omega=0$ 称 $\\omega$ **闭**；$\\omega=d\\beta$ 称**余闭/恰当**（exact）。$d^2=0$ 说明恰当 ⟹ 闭；**反方向不总成立**——闭而不恰当的形式刻画了区域的拓扑洞（de Rham 上同调，AG11.1）。这一道缝隙是「分析的恒等式」通往「拓扑的不变量」的门。",
       "links": [
         "AG11.1",
@@ -168,11 +168,11 @@
       "id": "AN03.1:d2-zero.proof",
       "type": "proof",
       "subject": "d2-zero",
-      "title": "d²=0 手工验算：f=x²y 一步到位",
+      "title": "d^2=0 手工验算：f=x^2y 一步到位",
       "keywords": [
-        "取 f=x²y（0-形式），算 df，再算 d(df)",
-        "df=(2xy)dx+(x²)dy",
-        "d(df)=d(2xy)∧dx+d(x²)∧dy=(2y dy+2x dx)∧dx+2x dx∧dy",
+        "取 f=x^2y（0-形式），算 df，再算 d(df)",
+        "df=(2xy)dx+(x^2)dy",
+        "d(df)=d(2xy)∧dx+d(x^2)∧dy=(2y dy+2x dx)∧dx+2x dx∧dy",
         "dx∧dx=0 与 dy∧dx=−dx∧dy ⟹ 只剩 −2x dx∧dy+2x dx∧dy=0",
         "每一项都配对消掉：混合偏导对称 + 楔积反对称",
         "通用证明就是把这个算术做成指标运算"
@@ -183,7 +183,7 @@
         "line_end": 281
       },
       "fill_hint": "分步给理由；最后一句把特例到一般的桥点出来；数值锚点：在任意点（如 (3,1)）系数恒为零",
-      "content": "以 $f=x^2y$ 为例手工验算 $d^2=0$（每步给理由）：\n\n**第 1 步（第一次外微分，梯度面孔）**：\n\n$$df=\\frac{\\partial(x^2y)}{\\partial x}dx+\\frac{\\partial(x^2y)}{\\partial y}dy=(2xy)\\,dx+(x^2)\\,dy$$\n\n在点 $(3,1)$ 处系数为 $2\\cdot3\\cdot1=6$【已核验:6|2*3*1】与 $3^2=9$【已核验:9|3**2】。\n\n**第 2 步（第二次外微分，旋度面孔）**：对 1-形式 $df=(2xy)dx+(x^2)dy$ 逐系数求导加楔积：\n\n$$d(df)=d(2xy)\\wedge dx+d(x^2)\\wedge dy$$\n\n展开：$d(2xy)=2y\\,dy+2x\\,dx$，$d(x^2)=2x\\,dx$，故\n\n$$d(df)=(2y\\,dy+2x\\,dx)\\wedge dx+(2x\\,dx)\\wedge dy=2y\\,dy\\wedge dx+\\underbrace{2x\\,dx\\wedge dx}_{=0}+2x\\,dx\\wedge dy$$\n\n**第 3 步（反交换性收尾）**：$dy\\wedge dx=-dx\\wedge dy$，于是\n\n$$d(df)=(-2x+2x)\\,dx\\wedge dy=0$$\n\n$-2x+2x=0$ 在任何点成立（如 $x=3$ 处 $-6+6=0$【已核验:0|-6+6】）。\n\n**机制读法**：第 2 步里成对出现的系数 $2x$ 来自两个混合偏导 $\\frac{\\partial^2 f}{\\partial x\\partial y}=\\frac{\\partial^2 f}{\\partial y\\partial x}=2x$（对称），而楔积给它们**相反的符号**（反对称）——对称 × 反对称 = 逐对清零。一般证明就是把这套算术写成指标运算：$d(d\\omega)$ 的每项含 $\\partial_i\\partial_j$ 对指标 $(i,j)$ 反对称化，而混合偏导对 $(i,j)$ 对称，卷积必为零。",
+      "content": "以 $f=x^2y$ 为例手工验算 $d^2=0$（每步给理由）：\n\n**第 1 步（第一次外微分，梯度面孔）**：\n\n$$df=\\frac{\\partial(x^2y)}{\\partial x}dx+\\frac{\\partial(x^2y)}{\\partial y}dy=(2xy)\\,dx+(x^2)\\,dy$$\n\n在点 $(3,1)$ 处系数为 $2\\cdot3\\cdot1=6$与 $3^2=9$。\n\n**第 2 步（第二次外微分，旋度面孔）**：对 1-形式 $df=(2xy)dx+(x^2)dy$ 逐系数求导加楔积：【已核验:6|2*3*1】 【已核验:9|3**2】\n\n$$ d(df)=d(2xy)\\wedge dx+d(x^2)\\wedge dy$$\n\n展开：$d(2xy)=2y\\,dy+2x\\,dx$，$d(x^2)=2x\\,dx$，故\n\n$$d(df)=(2y\\,dy+2x\\,dx)\\wedge dx+(2x\\,dx)\\wedge dy=2y\\,dy\\wedge dx+\\underbrace{2x\\,dx\\wedge dx}_{=0}+2x\\,dx\\wedge dy$$\n\n**第 3 步（反交换性收尾）**：$dy\\wedge dx=-dx\\wedge dy$，于是\n\n$$d(df)=(-2x+2x)\\,dx\\wedge dy=0$$\n\n$-2x+2x=0$ 在任何点成立（如 $x=3$ 处 $-6+6=0$【已核验:0|-6+6】）。\n\n**机制读法**：第 2 步里成对出现的系数 $2x$ 来自两个混合偏导 $\\frac{\\partial^2 f}{\\partial x\\partial y}=\\frac{\\partial^2 f}{\\partial y\\partial x}=2x$（对称），而楔积给它们**相反的符号**（反对称）——对称 × 反对称 = 逐对清零。一般证明就是把这套算术写成指标运算：$d(d\\omega)$ 的每项含 $\\partial_i\\partial_j$ 对指标 $(i,j)$ 反对称化，而混合偏导对 $(i,j)$ 对称，卷积必为零。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -292,7 +292,7 @@
       "keywords": [
         "切片 CG 句：离散外微分（DEC）用于网格物理模拟、守恒律的离散保持、网格参数化",
         "DEC 核心：网格的棱/面/体当 k-形式的家，外微分 = 关联矩阵（边界算子）",
-        "d²=0 在离散世界自动成立：边界算子的平方=零矩阵（Q9.1 链复形）",
+        "d^2=0 在离散世界自动成立：边界算子的平方=零矩阵（Q9.1 链复形）",
         "守恒律的离散保持：Stokes 逐格子精确成立 ⟹ 无数值耗散的伪造源",
         "流体模拟（H8.1）与几何处理（H1）的落点；M6 是 DEC 的专题条目"
       ],
@@ -301,7 +301,7 @@
         "line_start": 296,
         "line_end": 296
       },
-      "fill_hint": "切片 CG 句展开：DEC 三件事各一句机制；d²=0 离散版连 AG10.1（链与边界算子）；links 按清单",
+      "fill_hint": "切片 CG 句展开：DEC 三件事各一句机制；d^2=0 离散版连 AG10.1（链与边界算子）；links 按清单",
       "content": "切片的 CG 落点：「离散外微分（DEC）用于网格上的物理模拟、守恒律的离散保持、网格参数化。」机制：\n\n- **DEC 的核心构造**：不把函数塞在网格顶点上就完事，而是让 $k$-形式**各得其所**——0-形式住顶点、1-形式住棱（边上积分后的流量）、2-形式住面（通量）、3-形式住体（密度）。外微分 $d$ 变成**关联矩阵**（记录哪条棱属于哪个面、带什么符号），它正是拓扑学里的边界算子（AG10.1）。\n\n- **$d^2=0$ 免费获得**：边界算子满足「边的边界为零、面的边界是棱圈」，矩阵语言即 $\\partial^2=0$——连续世界的恒等式在网格上**精确**成立（不是近似），结构无漂移。\n\n- **守恒律的离散保持**：流体/电磁模拟里最怕数值格式自己制造或湮灭质量/能量。DEC 把 Stokes 定理逐格子**精确**兑现（边界流量 = 内部源），守恒律在离散层面恒等成立——「数值物理」与「物理」用同一套代数（CG08.1 流体模拟、CG17 有限体积法的天然守恒是同一哲学）。\n\n- **网格参数化**：参数化的可积性障碍（角度/面积畸变）用闭形式与 $d^2=0$ 的语言描述最干净；上同调类的离散版本（AG10.2 Betti 数）直接算出网格的洞结构（CG01.1）。\n\n专题条目：CG26.1（离散外微分）是 DEC 的完整展开；AG16.21 是群结构视角的补充。",
       "links": [
         "CG26.1",
@@ -326,7 +326,7 @@
       "keywords": [
         "第一问：ω=−y dx+x dy 的 dω 系数（二维旋度）",
         "第二问：单位圆盘上 ∫dω 与 ∮_{单位圆}ω 两边对照（都=2π）",
-        "第三问：f=x²y 在 (3,1) 的 df 系数"
+        "第三问：f=x^2y 在 (3,1) 的 df 系数"
       ],
       "tex_ref": null,
       "fill_hint": "答案全部带核验；第二问用参数化直接算线积分与面积分对拍——Stokes 的最小完整算例",

@@ -63,7 +63,7 @@
         "line_end": 51
       },
       "fill_hint": "切片给出 Rodrigues 公式但未做此对比；本条用它逐元素算出失效数值，表达式可复核。",
-      "content": "**目标**：检验「$\\exp(A)\\exp(B)=\\exp(A+B)$」在 $\\mathfrak{so}(3)$ 里是否成立。取最简单的两个反对称矩阵（切片的参数化 $[\\omega]_\\times$）：\n\n$$A=[e_1]_\\times=\\begin{pmatrix}0&0&0\\\\0&0&-1\\\\0&1&0\\end{pmatrix},\\qquad B=[e_2]_\\times=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\-1&0&0\\end{pmatrix}.$$\n\n**第一步：$\\exp(A)$ 与 $\\exp(B)$（Rodrigues，切片公式）**。$\\theta=\\|e_1\\|=1$，$\\sin\\theta\\approx0.8415$【已核验:0.841470984808|sin(1)】、$1-\\cos\\theta\\approx0.4597$【已核验:0.459697694132|1-cos(1)】。绕 $x$ 轴转 1 弧度：\n\n$$\\exp(A)=\\begin{pmatrix}1&0&0\\\\0&\\cos 1&-\\sin 1\\\\0&\\sin 1&\\cos 1\\end{pmatrix},\\qquad \\exp(B)=\\begin{pmatrix}\\cos 1&0&\\sin 1\\\\0&1&0\\\\-\\sin 1&0&\\cos 1\\end{pmatrix}.$$\n\n**第二步：乘积 $\\exp(A)\\exp(B)$ 的第三行**。第三行 $=(0,\\sin 1,\\cos 1)$，与 $\\exp(B)$ 的三个列作点积：$(3,1)$ 元 $=0\\cdot\\cos 1+\\sin 1\\cdot0+\\cos 1\\cdot(-\\sin 1)=-\\sin(1)\\cos(1)\\approx-0.4546$【已核验:-0.454648713413|-sin(1)*cos(1)】。\n\n**第三步：$\\exp(A+B)$ 的同一元素**。$A+B=[e_1+e_2]_\\times$，$\\omega=(1,1,0)$，$\\theta=\\|\\omega\\|=\\sqrt2\\approx1.4142$【已核验:1.41421356237|sqrt(2)】。Rodrigues 用单位轴 $\\hat\\omega=\\omega/\\sqrt2$：$(3,1)$ 元 $=\\sin(\\sqrt2)\\cdot[\\hat\\omega]_{\\times,31}=\\sin(\\sqrt2)\\cdot(-1/\\sqrt2)=-\\sin(\\sqrt2)/\\sqrt2\\approx-0.6985$【已核验:-0.698455998637|-sin(sqrt(2))/sqrt(2)】。\n\n**失效结论**：$-0.4546\\ne-0.6985$，两个矩阵在 $(3,1)$ 元上相差 $0.2438$【已核验:0.243807285224|abs(-sin(1)*cos(1)+sin(sqrt(2))/sqrt(2))】。所以\n\n$$\\exp(A)\\exp(B)\\ne\\exp(A+B).$$\n\n**根源**：$[A,B]=AB-BA=[e_1\\times e_2]_\\times=[e_3]_\\times\\ne0$——两个无穷小旋转「先后」复合时差出一个交换子。$\\mathfrak{so}(2)$（一维）或同轴情形 $[A,B]=0$ 时取等。\n\n**修补条件**：BCH（Baker–Campbell–Hausdorff）公式给出一阶修正 $\\exp(A)\\exp(B)\\approx\\exp(A+B+\\tfrac12[A,B])$，本例中修正后偏差从 $0.2438$ 降到 $0.0038$【已核验:0.00384510024935|abs(-sin(1)*cos(1)-(-sin(1.5)/1.5+(1-cos(1.5))*0.5/2.25))】（见 bch 词条）。矩阵指数的级数定义与 ODE 视角见 EQ03.6。",
+      "content": "**目标**：检验「$\\exp(A)\\exp(B)=\\exp(A+B)$」在 $\\mathfrak{so}(3)$ 里是否成立。取最简单的两个反对称矩阵（切片的参数化 $[\\omega]_\\times$）：\n\n$$A=[e_1]_\\times=\\begin{pmatrix}0&0&0\\\\0&0&-1\\\\0&1&0\\end{pmatrix},\\qquad B=[e_2]_\\times=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\-1&0&0\\end{pmatrix}.$$\n\n**第一步：$\\exp(A)$ 与 $\\exp(B)$（Rodrigues，切片公式）**。$\\theta=\\|e_1\\|=1$，$\\sin\\theta\\approx0.8415$、$1-\\cos\\theta\\approx0.4597$。绕 $x$ 轴转 1 弧度：【已核验:0.841470984808|sin(1)】 【已核验:0.459697694132|1-cos(1)】\n\n$$ \\exp(A)=\\begin{pmatrix}1&0&0\\\\0&\\cos 1&-\\sin 1\\\\0&\\sin 1&\\cos 1\\end{pmatrix},\\qquad \\exp(B)=\\begin{pmatrix}\\cos 1&0&\\sin 1\\\\0&1&0\\\\-\\sin 1&0&\\cos 1\\end{pmatrix}.$$\n\n**第二步：乘积 $\\exp(A)\\exp(B)$ 的第三行**。第三行 $=(0,\\sin 1,\\cos 1)$，与 $\\exp(B)$ 的三个列作点积：$(3,1)$ 元 $=0\\cdot\\cos 1+\\sin 1\\cdot0+\\cos 1\\cdot(-\\sin 1)=-\\sin(1)\\cos(1)\\approx-0.4546$。\n\n**第三步：$\\exp(A+B)$ 的同一元素**。$A+B=[e_1+e_2]_\\times$，$\\omega=(1,1,0)$，$\\theta=\\|\\omega\\|=\\sqrt2\\approx1.4142$。Rodrigues 用单位轴 $\\hat\\omega=\\omega/\\sqrt2$：$(3,1)$ 元 $=\\sin(\\sqrt2)\\cdot[\\hat\\omega]_{\\times,31}=\\sin(\\sqrt2)\\cdot(-1/\\sqrt2)=-\\sin(\\sqrt2)/\\sqrt2\\approx-0.6985$。\n\n**失效结论**：$-0.4546\\ne-0.6985$，两个矩阵在 $(3,1)$ 元上相差 $0.2438$。所以【已核验:-0.454648713413|-sin(1)*cos(1)】 【已核验:1.41421356237|sqrt(2)】 【已核验:-0.698455998637|-sin(sqrt(2))/sqrt(2)】 【已核验:0.243807285224|abs(-sin(1)*cos(1)+sin(sqrt(2))/sqrt(2))】\n\n$$ \\exp(A)\\exp(B)\\ne\\exp(A+B).$$\n\n**根源**：$[A,B]=AB-BA=[e_1\\times e_2]_\\times=[e_3]_\\times\\ne0$——两个无穷小旋转「先后」复合时差出一个交换子。$\\mathfrak{so}(2)$（一维）或同轴情形 $[A,B]=0$ 时取等。\n\n**修补条件**：BCH（Baker–Campbell–Hausdorff）公式给出一阶修正 $\\exp(A)\\exp(B)\\approx\\exp(A+B+\\tfrac12[A,B])$，本例中修正后偏差从 $0.2438$ 降到 $0.0038$【已核验:0.00384510024935|abs(-sin(1)*cos(1)-(-sin(1.5)/1.5+(1-cos(1.5))*0.5/2.25))】（见 bch 词条）。矩阵指数的级数定义与 ODE 视角见 EQ03.6。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -114,7 +114,7 @@
         "李群 = 群 + 光滑流形 + 群运算（乘法/求逆）光滑",
         "李代数 𝖌 = 单位元处的切空间 + 李括号 [·,·]",
         "括号公理：双线性、反对称、Jacobi 恒等式",
-        "so(3) = {A ∈ ℝ³ˣ³ : Aᵀ = −A}，括号 = 叉积",
+        "so(3) = {A ∈ ℝ^3ˣ^3 : A^T = −A}，括号 = 叉积",
         "[ω]×v = ω×v（矩阵作用 = 叉积，数值锚点）",
         "维度核算：反对称 3×3 只有 3 个自由数 ω₁ω₂ω₃"
       ],
@@ -173,10 +173,10 @@
       "subject": "rodrigues",
       "title": "Rodrigues 公式：陈述与推导骨架（把指数级数折叠成三项）",
       "keywords": [
-        "陈述：R = I + (sinθ/θ)[ω]× + ((1−cosθ)/θ²)[ω]×²，θ=‖ω‖",
-        "关键引理：[ω̂]×³ = −[ω̂]×（单位轴）——级数以此折叠",
+        "陈述：R = I + (sinθ/θ)[ω]× + ((1−cosθ)/θ^2)[ω]×^2，θ=‖ω‖",
+        "关键引理：[ω̂]×^3 = −[ω̂]×（单位轴）——级数以此折叠",
         "sin 与 cos 的级数从奇偶项分家",
-        "θ=0 极限：sinθ/θ→1、(1−cosθ)/θ²→1/2，公式退化正确",
+        "θ=0 极限：sinθ/θ→1、(1−cosθ)/θ^2→1/2，公式退化正确",
         "数值检验：exp(π/2·e₃) = [[0,−1,0],[1,0,0],[0,0,1]]，det=1"
       ],
       "tex_ref": {
@@ -185,7 +185,7 @@
         "line_end": 51
       },
       "fill_hint": "切片 47-51 行给出公式本体；折叠推导与极限检查为标准补充，数值可用表达式复核。",
-      "content": "**陈述（切片原文）**：对 $\\omega\\in\\mathbb{R}^3$、$\\theta=\\|\\omega\\|$，\n\n$$R=\\exp([\\omega]_\\times)=I+\\frac{\\sin\\theta}{\\theta}[\\omega]_\\times+\\frac{1-\\cos\\theta}{\\theta^2}[\\omega]_\\times^2.$$\n\n**推导骨架**：写 $\\omega=\\theta\\hat\\omega$（$\\|\\hat\\omega\\|=1$），则 $\\exp([\\omega]_\\times)=\\exp(\\theta[\\hat\\omega]_\\times)$。核心引理：\n\n$$[\\hat\\omega]_\\times^3=-[\\hat\\omega]_\\times\\quad(\\|\\hat\\omega\\|=1).$$\n\n证明引理：$[\\hat\\omega]_\\times^2=\\hat\\omega\\hat\\omega^T-I$（直接展开验证），两边再乘一次 $[\\hat\\omega]_\\times$，用 $\\hat\\omega\\times\\hat\\omega=0$ 即得。于是指数级数按「$[\\hat\\omega]_\\times$ 的幂 mod 3」分家：\n\n$$\\exp(\\theta[\\hat\\omega]_\\times)=I+\\Big(\\theta-\\tfrac{\\theta^3}{3!}+\\tfrac{\\theta^5}{5!}-\\cdots\\Big)[\\hat\\omega]_\\times+\\Big(\\tfrac{\\theta^2}{2!}-\\tfrac{\\theta^4}{4!}+\\cdots\\Big)[\\hat\\omega]_\\times^2=I+\\sin\\theta\\,[\\hat\\omega]_\\times+(1-\\cos\\theta)[\\hat\\omega]_\\times^2.$$\n\n两个括号分别认出 $\\sin$ 与 $\\cos$ 的 Maclaurin 级数（TL07.1）。代回 $\\theta[\\hat\\omega]=[\\omega]$ 即得切片形式（$\\sin\\theta\\,[\\hat\\omega]_\\times=\\frac{\\sin\\theta}{\\theta}[\\omega]_\\times$，另一项同理）。\n\n**边界检查（$\\theta\\to0$）**：$\\frac{\\sin\\theta}{\\theta}\\to1$、$\\frac{1-\\cos\\theta}{\\theta^2}\\to\\frac12$【已核验:0.499999958326|(1-cos(0.001))/0.001**2】，故 $R\\to I+[\\omega]_\\times+\\frac12[\\omega]_\\times^2$——与 $\\exp$ 级数截断到二阶一致，公式在 $\\theta=0$ 处极限良定义（代码实现时用阈值切换，避免 $0/0$）。\n\n**数值检验**：取 $\\omega=\\frac{\\pi}{2}e_3$（绕 $z$ 转 $90^\\circ$）：$\\sin\\frac\\pi2=1$【已核验:1|sin(pi/2)】、$1-\\cos\\frac\\pi2=1$【已核验:1|1-cos(pi/2)】，代入得\n\n$$R=I+[e_3]_\\times+[e_3]_\\times^2=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix},\\qquad \\det R=1【已核验:1|0*0-(-1)*1】,$$\n\n正是标准的 $90^\\circ$ 旋转矩阵（AG01.1 探针题同一矩阵的 $3\\times3$ 版）。\n\n**依赖链**：矩阵指数级数（EQ03.6）→ 单位轴幂零循环引理 → $\\sin/\\cos$ 级数（TL07.1）→ Rodrigues。**易错点**：①$\\theta$ 忘开根（它是 $\\omega$ 的模长不是分量）；②$\\theta=0$ 直接除零；③把 $\\omega$ 当已经单位化的轴（公式里的 $[\\omega]_\\times$ 用的是**未单位化**的 $\\omega$，系数里的 $\\theta$ 补偿这一点——切片公式两个系数的分母正是为此）。",
+      "content": "**陈述（切片原文）**：对 $\\omega\\in\\mathbb{R}^3$、$\\theta=\\|\\omega\\|$，\n\n$$R=\\exp([\\omega]_\\times)=I+\\frac{\\sin\\theta}{\\theta}[\\omega]_\\times+\\frac{1-\\cos\\theta}{\\theta^2}[\\omega]_\\times^2.$$\n\n**推导骨架**：写 $\\omega=\\theta\\hat\\omega$（$\\|\\hat\\omega\\|=1$），则 $\\exp([\\omega]_\\times)=\\exp(\\theta[\\hat\\omega]_\\times)$。核心引理：\n\n$$[\\hat\\omega]_\\times^3=-[\\hat\\omega]_\\times\\quad(\\|\\hat\\omega\\|=1).$$\n\n证明引理：$[\\hat\\omega]_\\times^2=\\hat\\omega\\hat\\omega^T-I$（直接展开验证），两边再乘一次 $[\\hat\\omega]_\\times$，用 $\\hat\\omega\\times\\hat\\omega=0$ 即得。于是指数级数按「$[\\hat\\omega]_\\times$ 的幂 mod 3」分家：\n\n$$\\exp(\\theta[\\hat\\omega]_\\times)=I+\\Big(\\theta-\\tfrac{\\theta^3}{3!}+\\tfrac{\\theta^5}{5!}-\\cdots\\Big)[\\hat\\omega]_\\times+\\Big(\\tfrac{\\theta^2}{2!}-\\tfrac{\\theta^4}{4!}+\\cdots\\Big)[\\hat\\omega]_\\times^2=I+\\sin\\theta\\,[\\hat\\omega]_\\times+(1-\\cos\\theta)[\\hat\\omega]_\\times^2.$$\n\n两个括号分别认出 $\\sin$ 与 $\\cos$ 的 Maclaurin 级数（TL07.1）。代回 $\\theta[\\hat\\omega]=[\\omega]$ 即得切片形式（$\\sin\\theta\\,[\\hat\\omega]_\\times=\\frac{\\sin\\theta}{\\theta}[\\omega]_\\times$，另一项同理）。\n\n**边界检查（$\\theta\\to0$）**：$\\frac{\\sin\\theta}{\\theta}\\to1$、$\\frac{1-\\cos\\theta}{\\theta^2}\\to\\frac12$，故 $R\\to I+[\\omega]_\\times+\\frac12[\\omega]_\\times^2$——与 $\\exp$ 级数截断到二阶一致，公式在 $\\theta=0$ 处极限良定义（代码实现时用阈值切换，避免 $0/0$）。\n\n**数值检验**：取 $\\omega=\\frac{\\pi}{2}e_3$（绕 $z$ 转 $90^\\circ$）：$\\sin\\frac\\pi2=1$、$1-\\cos\\frac\\pi2=1$，代入得【已核验:0.499999958326|(1-cos(0.001))/0.001**2】 【已核验:1|sin(pi/2)】 【已核验:1|1-cos(pi/2)】\n\n$$ R=I+[e_3]_\\times+[e_3]_\\times^2=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix},\\qquad \\det R=1,$$ 【已核验:1|0*0-(-1)*1】\n\n正是标准的 $90^\\circ$ 旋转矩阵（AG01.1 探针题同一矩阵的 $3\\times3$ 版）。\n\n**依赖链**：矩阵指数级数（EQ03.6）→ 单位轴幂零循环引理 → $\\sin/\\cos$ 级数（TL07.1）→ Rodrigues。**易错点**：①$\\theta$ 忘开根（它是 $\\omega$ 的模长不是分量）；②$\\theta=0$ 直接除零；③把 $\\omega$ 当已经单位化的轴（公式里的 $[\\omega]_\\times$ 用的是**未单位化**的 $\\omega$，系数里的 $\\theta$ 补偿这一点——切片公式两个系数的分母正是为此）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -209,7 +209,7 @@
         "θ=π：q=(0,n)；θ=3π：q=(0,−n)——同一旋转（绕 n 转 π）",
         "θ=2π：q=(−1,0)（变号）；θ=4π：q=(1,0)（回家）",
         "cos(π)=−1、cos(2π)=1 的数值锚点",
-        "后果：四元数球 S³ 上对径点粘合 = SO(3)"
+        "后果：四元数球 S^3 上对径点粘合 = SO(3)"
       ],
       "tex_ref": {
         "file": "notebook/B_algebra.tex",
@@ -336,10 +336,10 @@
       "subject": "general",
       "title": "演示槽位：so3-exp（指数映射与 2:1 覆盖，需后端）",
       "keywords": [
-        "拖 ω ∈ ℝ³ 滑块 → 实时显示 exp([ω]×) 旋转效果",
+        "拖 ω ∈ ℝ^3 滑块 → 实时显示 exp([ω]×) 旋转效果",
         "演示非单射：ω 与 ω+2πω̂ 同像（对径重合）",
         "演示 2:1：四元数 q 与 −q 的旋转一致",
-        "不变式自检：RᵀR=I、det=1（偏差 > 1e-12 报错）",
+        "不变式自检：R^TR=I、det=1（偏差 > 1e-12 报错）",
         "判据 Q1/Q3：需要 3D 交互与矩阵对拍 ⟹ 档2 留空待接"
       ],
       "tex_ref": null,

@@ -22,7 +22,7 @@
   "connect": "往后第一个去处是接受拒绝式的采样算法，它的接受率就是逐对配平的解（PR08.2）；再往后随机游走是这些对象的朴素实例，常返与暂留在这里第一次分家（PR08.3）。它与只讲独立样本平均的结论（PR06.5）形成对照。",
   "source": {
     "unit": "json/PR08/PR08.1.json",
-    "unitSha": "172b8a5b5d5b",
+    "unitSha": "993d9f27908b",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

@@ -18,13 +18,13 @@
       "subject": "sde",
       "title": "SDE 与 Fokker–Planck 的七条限定词：逐条拆掉看哪里塌",
       "keywords": [
-        "系数 Lipschitz + 线性增长：dX=X²dt 的解 X=1/(1−t) 在 t=1 爆破",
+        "系数 Lipschitz + 线性增长：dX=X^2dt 的解 X=1/(1−t) 在 t=1 爆破",
         "Itô 解释：Stratonovich 版 GBM 期望 4.26311 vs Itô 的 2.71828（差 1.5683 倍）",
         "初值 X₀ 必须 F₀-可测：取 X₀=W₁ 就会预知未来，马氏性丢失",
         "μ,σ 必须适应：依赖未来则 Itô 积分不成立（见 C10.2）",
         "σ≠0 才是抛物型：σ≡0 时 FP 退化为一阶对流方程",
-        "散度形式 −∂_x(μp)+½∂_xx(σ²p)：σ 依赖 x 时不能把 σ² 提出导数",
-        "多维要换 σσᵀ：一维公式照抄会丢掉交叉扩散项"
+        "散度形式 −∂_x(μp)+½∂_xx(σ^2p)：σ 依赖 x 时不能把 σ^2 提出导数",
+        "多维要换 σσ^T：一维公式照抄会丢掉交叉扩散项"
       ],
       "tex_ref": {
         "file": "notebook/C_partial.tex",
@@ -84,7 +84,7 @@
           "show": [
             "轨道束",
             "样本均值（应贴近 e^{μt}）",
-            "中位数轨道（贴近 e^{(μ−σ²/2)t}）"
+            "中位数轨道（贴近 e^{(μ−σ^2/2)t}）"
           ],
           "annotate": "t=10 时均值 2.71828 与中位数 1.73325 的分野"
         }
@@ -114,7 +114,7 @@
         "line_end": 404
       },
       "fill_hint": "「假设给了什么 / 结论为什么成立」分两段；核心图像是「每步 = μh + σ√h·Z」以及两种量级的竞争。",
-      "content": "**假设给了什么。** 两个系数，两种完全不同的量级：\n\n1. **$\\mu$（漂移）**给了「每一步往哪走」：$\\Delta X\\approx\\mu\\,\\Delta t$。$n=t/h$ 步累计 $\\approx\\mu t$——**随 $t$ 线性**；\n2. **$\\sigma$（扩散系数）**给了「每一步抖多远」：$\\Delta X\\approx\\sigma\\,\\Delta W=\\sigma\\sqrt h\\,Z$。$n$ 步独立抖动累计的标准差 $=\\sigma\\sqrt{n}\\sqrt h=\\sigma\\sqrt t$——**随 $\\sqrt t$**。\n\n**结论为什么因此成立（一句话）**：$t$ 与 $\\sqrt t$ 的竞争完全决定了定性行为。\n\n$$X_t\\approx X_0+\\underbrace{\\mu t}_{O(t)}+\\underbrace{\\sigma\\sqrt t\\,Z}_{O(\\sqrt t)} .$$\n\n- $t\\to0$：$\\sqrt t\\gg t$，**噪声压过漂移**，轨道处处粗糙（与 `PR10.1` 的自相似一致）；\n- $t\\to\\infty$：$t\\gg\\sqrt t$，**漂移压过噪声**，趋势线浮现（信噪比 $\\propto\\sqrt t$ 增长）；\n- 分界：$\\mu t\\sim\\sigma\\sqrt t\\Rightarrow t\\sim(\\sigma/\\mu)^{2}$。$\\mu=0.1,\\sigma=0.3$ 时 $t\\approx9$【已核验:9|(0.3/0.1)**2】——**十年期的 GBM 恰好在这个量级附近**，这也是金融里「短期看运气、长期看趋势」的定量说法。\n\n**一句话图像**：每一步都是\n\n$$\\Delta X=\\underbrace{\\mu\\,h}_{\\text{方向盘}}+\\underbrace{\\sigma\\sqrt h\\,Z}_{\\text{抖动的地板}},\\qquad Z\\sim N(0,1).$$\n\n**那个 $\\sqrt h$ 不能写成 $h$**（`PR10.1`）：写成 $h$ 就得到了一条光滑轨道，扩散系数实际为 $0$，方差不再按 $t$ 增长。$h=10^{-4}$ 时 $\\sqrt h=10^{-2}$ 而 $h=10^{-4}$，**差 $100$ 倍**【已核验:100|sqrt(0.0001)/0.0001】。\n\n**两种语言的对应（本单元的主题）**：\n\n- **SDE（轨道语言）**：描述**一条**轨道怎么走，适合模拟、路径依赖的收益、极值；\n- **Fokker--Planck（密度语言）**：描述**一大群**轨道的密度怎么演化，适合算概率、期望、稳态分布；\n\n两者是**同一件事的两种写法**（切片原话）——就像 `CG09.1` 里拉格朗日描述（追踪质点）与欧拉描述（看密度场）的关系。**这就是本单元与流体章节的接口。**",
+      "content": "**假设给了什么。** 两个系数，两种完全不同的量级：\n\n1. **$\\mu$（漂移）**给了「每一步往哪走」：$\\Delta X\\approx\\mu\\,\\Delta t$。$n=t/h$ 步累计 $\\approx\\mu t$——**随 $t$ 线性**；\n2. **$\\sigma$（扩散系数）**给了「每一步抖多远」：$\\Delta X\\approx\\sigma\\,\\Delta W=\\sigma\\sqrt h\\,Z$。$n$ 步独立抖动累计的标准差 $=\\sigma\\sqrt{n}\\sqrt h=\\sigma\\sqrt t$——**随 $\\sqrt t$**。\n\n**结论为什么因此成立（一句话）**：$t$ 与 $\\sqrt t$ 的竞争完全决定了定性行为。\n\n$$X_t\\approx X_0+\\underbrace{\\mu t}_{O(t)}+\\underbrace{\\sigma\\sqrt t\\,Z}_{O(\\sqrt t)} .$$\n\n- $t\\to0$：$\\sqrt t\\gg t$，**噪声压过漂移**，轨道处处粗糙（与 `PR10.1` 的自相似一致）；\n- $t\\to\\infty$：$t\\gg\\sqrt t$，**漂移压过噪声**，趋势线浮现（信噪比 $\\propto\\sqrt t$ 增长）；\n- 分界：$\\mu t\\sim\\sigma\\sqrt t\\Rightarrow t\\sim(\\sigma/\\mu)^{2}$。$\\mu=0.1,\\sigma=0.3$ 时 $t\\approx9$——**十年期的 GBM 恰好在这个量级附近**，这也是金融里「短期看运气、长期看趋势」的定量说法。\n\n**一句话图像**：每一步都是【已核验:9|(0.3/0.1)**2】\n\n$$ \\Delta X=\\underbrace{\\mu\\,h}_{\\text{方向盘}}+\\underbrace{\\sigma\\sqrt h\\,Z}_{\\text{抖动的地板}},\\qquad Z\\sim N(0,1).$$\n\n**那个 $\\sqrt h$ 不能写成 $h$**（`PR10.1`）：写成 $h$ 就得到了一条光滑轨道，扩散系数实际为 $0$，方差不再按 $t$ 增长。$h=10^{-4}$ 时 $\\sqrt h=10^{-2}$ 而 $h=10^{-4}$，**差 $100$ 倍**【已核验:100|sqrt(0.0001)/0.0001】。\n\n**两种语言的对应（本单元的主题）**：\n\n- **SDE（轨道语言）**：描述**一条**轨道怎么走，适合模拟、路径依赖的收益、极值；\n- **Fokker--Planck（密度语言）**：描述**一大群**轨道的密度怎么演化，适合算概率、期望、稳态分布；\n\n两者是**同一件事的两种写法**（切片原话）——就像 `CG09.1` 里拉格朗日描述（追踪质点）与欧拉描述（看密度场）的关系。**这就是本单元与流体章节的接口。**",
       "links": [
         "PR10.3",
         "PR10.1",
@@ -132,12 +132,12 @@
       "id": "PR10.3:gbm.statement",
       "type": "statement",
       "subject": "gbm",
-      "title": "几何布朗运动：解、推导与 −σ²/2 修正的来历",
+      "title": "几何布朗运动：解、推导与 −σ^2/2 修正的来历",
       "keywords": [
-        "dX = μX dt + σX dW 的解 X_t = X_0 exp((μ−σ²/2)t + σW_t)",
-        "推导：对 ln X 用 Itô 引理，f''=−1/x² 给出 −σ²/2 项",
-        "E[X_t] = e^{μt}X_0；中位数/典型轨道 = X_0 e^{(μ−σ²/2)t}",
-        "ln X_t ~ N(ln X_0 + (μ−σ²/2)t, σ²t)：对数正态",
+        "dX = μX dt + σX dW 的解 X_t = X_0 exp((μ−σ^2/2)t + σW_t)",
+        "推导：对 ln X 用 Itô 引理，f''=−1/x^2 给出 −σ^2/2 项",
+        "E[X_t] = e^{μt}X_0；中位数/典型轨道 = X_0 e^{(μ−σ^2/2)t}",
+        "ln X_t ~ N(ln X_0 + (μ−σ^2/2)t, σ^2t)：对数正态",
         "μ=0.1、σ=0.3、t=10：期望 2.71828，典型 1.73325，差 1.5683 倍"
       ],
       "tex_ref": {
@@ -169,7 +169,7 @@
         "μ=0.1、σ=0.3、t=10：期望 2.71828，中位数 1.73325，差 1.5683 倍",
         "P(X_t > E[X_t]) = 1 − Φ(σ√t/2)：t=1 时 0.4404，t=10 时 0.3176，t=100 时 0.0668",
         "机制：对数正态右偏，均值被少数暴涨轨道拉高",
-        "这正是 C6 中 a.s. 收敛与 L¹ 收敛方向不同的另一种面孔",
+        "这正是 C6 中 a.s. 收敛与 L^1 收敛方向不同的另一种面孔",
         "修补：报中位数/分位数而非均值；长期要同时给 μ 与 σ"
       ],
       "tex_ref": {
@@ -216,9 +216,9 @@
       "id": "PR10.3:sde.blowup",
       "type": "counterexample",
       "subject": "sde",
-      "title": "拓展：系数超线性增长时解在有限时间爆破（X'=X² 在 t=1 爆炸）",
+      "title": "拓展：系数超线性增长时解在有限时间爆破（X'=X^2 在 t=1 爆炸）",
       "keywords": [
-        "拓展：dX = X²dt、X_0=1 的解 X_t = 1/(1−t) 在 t=1 爆破",
+        "拓展：dX = X^2dt、X_0=1 的解 X_t = 1/(1−t) 在 t=1 爆破",
         "数值：X(0.5)=2、X(0.9)=10、X(0.99)=100，爆破时间 t*=1",
         "机制：线性增长条件 |μ(x)| ≤ C(1+|x|) 被破坏",
         "数值陷阱：显式 Euler 会跨过爆破点给出有限值（伪解）",
@@ -249,12 +249,12 @@
       "subject": "fokker-planck",
       "title": "Fokker–Planck（前向 Kolmogorov）：转移密度的演化方程",
       "keywords": [
-        "∂_t p = −∂_x(μp) + ½∂_xx(σ²p)：对流 + 扩散",
+        "∂_t p = −∂_x(μp) + ½∂_xx(σ^2p)：对流 + 扩散",
         "p(x,t) 是 X_t 的密度：P(X_t ∈ A) = ∫_A p(x,t)dx",
         "初值 p(x,0) = δ_{X_0}（或给定的初始密度）",
-        "常系数特例：X_t ~ N(X_0+μt, σ²t)；μ=1、σ=1、t=4 时 N(4,4)",
+        "常系数特例：X_t ~ N(X_0+μt, σ^2t)；μ=1、σ=1、t=4 时 N(4,4)",
         "纯扩散核对拍：σ=1、t=1、x=0 时 p=0.398942，∂_t p = ½∂_xx p = −0.199471",
-        "多维：把 σ² 换成 σσᵀ，加 Σ∂_i∂_j 交叉项"
+        "多维：把 σ^2 换成 σσ^T，加 Σ∂_i∂_j 交叉项"
       ],
       "tex_ref": {
         "file": "notebook/C_partial.tex",
@@ -262,7 +262,7 @@
         "line_end": 410
       },
       "fill_hint": "陈述本体覆盖切片 405-410；给出方程、初值、常系数特例与热核对拍（两侧同为 −0.199471），并注明多维推广。",
-      "content": "**陈述**（切片第三段）。若 $X_t$ 满足 $dX_t=\\mu(X_t,t)dt+\\sigma(X_t,t)dW_t$，则其**转移密度** $p(x,t)$（即 $\\mathbb P(X_t\\in A)=\\int_Ap(x,t)\\,dx$）满足\n\n$$\\frac{\\partial p}{\\partial t}=-\\frac{\\partial}{\\partial x}\\bigl(\\mu\\,p\\bigr)+\\frac12\\frac{\\partial^{2}}{\\partial x^{2}}\\bigl(\\sigma^{2}p\\bigr).$$\n\n**初值**：$p(\\cdot,0)=\\delta_{X_0}$（点质量）；若 $X_0$ 本身有密度 $p_0$，则 $p(\\cdot,0)=p_0$。**归一化** $\\int p\\,dx=1$ 由方程自动保持（右端是两个全导数项，积分后为零）。\n\n**右端两项的读法**（切片点明）：\n\n- $-\\partial_x(\\mu p)$ —— **对流（advection）**：密度整体以速度 $\\mu$ 平移；\n- $\\frac12\\partial_{xx}(\\sigma^{2}p)$ —— **扩散（diffusion）**：密度被抹平。\n\n**这正是 `CG09.1` 里流体对流扩散方程的形式**——切片原话说「SDE 与抛物型 PDE 是同一件事的两种语言」。\n\n**特例一 · 常系数**（$\\mu,\\sigma$ 常数）：方程化为 $\\partial_tp=-\\mu\\partial_xp+\\frac12\\sigma^{2}\\partial_{xx}p$，解为\n\n$$X_t\\sim N\\bigl(X_0+\\mu t,\\ \\sigma^{2}t\\bigr).$$\n\n例：$X_0=0,\\mu=1,\\sigma=1,t=4$：$X_4\\sim N(4,4)$，标准差 $\\approx2$【已核验:2|sqrt(4)】，$\\mathbb P(X_4>6)=1-\\Phi(1)\\approx0.158655$【已核验:0.158655253931|0.5*erfc(1/sqrt(2))】。\n\n**特例二 · 纯扩散核对拍**（$\\mu=0,\\sigma=1$，$X_0=0$，$t=1$）：$p(x,t)=\\frac1{\\sqrt{2\\pi t}}e^{-x^{2}/(2t)}$。在 $x=0$：\n\n- $p\\approx0.398942$【已核验:0.398942280401|1/sqrt(2*pi)】；\n- $\\partial_tp=p\\bigl(\\frac{x^{2}}{2t^{2}}-\\frac1{2t}\\bigr)\\big|_{x=0}=-\\frac p{2t}\\approx-0.199471$【已核验:-0.199471140201|-1/(2*sqrt(2*pi))】；\n- $\\frac12\\partial_{xx}p=\\frac12\\,p\\bigl(\\frac{x^{2}}{t^{2}}-\\frac1t\\bigr)\\big|_{x=0}=-\\frac p{2t}\\approx-0.199471$【已核验:-0.199471140201|0.5*(-1/sqrt(2*pi))】。\n\n**两侧相等**——这就是方程成立的一个可手算的锚点。\n\n**多维推广**（切片未列）：$dX=\\mu\\,dt+\\sigma\\,dW$（$W$ 为 $m$ 维）时\n\n$$\\partial_tp=-\\sum_i\\partial_i(\\mu_ip)+\\frac12\\sum_{i,j}\\partial_i\\partial_j\\bigl((\\sigma\\sigma^{\\mathsf T})_{ij}p\\bigr).$$\n\n一维里那个 $\\sigma^{2}$ 其实是 $\\sigma\\sigma^{\\mathsf T}$ 的 $1\\times1$ 版本。\n\n**与 `CG09.1` 的定量对应**：对流扩散方程 $\\partial_tu+\\nabla\\cdot(uv)=\\nu\\Delta u$ 即 $\\partial_tu=-\\nabla\\cdot(uv)+\\nu\\Delta u$；与常系数 FP 比对得 $\\nu=\\frac12\\sigma^{2}$，即 $\\sigma=\\sqrt{2\\nu}$。$\\nu=0.5$ 时对应 $\\sigma\\approx1$【已核验:1|sqrt(2*0.5)】。",
+      "content": "**陈述**（切片第三段）。若 $X_t$ 满足 $dX_t=\\mu(X_t,t)dt+\\sigma(X_t,t)dW_t$，则其**转移密度** $p(x,t)$（即 $\\mathbb P(X_t\\in A)=\\int_Ap(x,t)\\,dx$）满足\n\n$$\\frac{\\partial p}{\\partial t}=-\\frac{\\partial}{\\partial x}\\bigl(\\mu\\,p\\bigr)+\\frac12\\frac{\\partial^{2}}{\\partial x^{2}}\\bigl(\\sigma^{2}p\\bigr).$$\n\n**初值**：$p(\\cdot,0)=\\delta_{X_0}$（点质量）；若 $X_0$ 本身有密度 $p_0$，则 $p(\\cdot,0)=p_0$。**归一化** $\\int p\\,dx=1$ 由方程自动保持（右端是两个全导数项，积分后为零）。\n\n**右端两项的读法**（切片点明）：\n\n- $-\\partial_x(\\mu p)$ —— **对流（advection）**：密度整体以速度 $\\mu$ 平移；\n- $\\frac12\\partial_{xx}(\\sigma^{2}p)$ —— **扩散（diffusion）**：密度被抹平。\n\n**这正是 `CG09.1` 里流体对流扩散方程的形式**——切片原话说「SDE 与抛物型 PDE 是同一件事的两种语言」。\n\n**特例一 · 常系数**（$\\mu,\\sigma$ 常数）：方程化为 $\\partial_tp=-\\mu\\partial_xp+\\frac12\\sigma^{2}\\partial_{xx}p$，解为\n\n$$X_t\\sim N\\bigl(X_0+\\mu t,\\ \\sigma^{2}t\\bigr).$$\n\n例：$X_0=0,\\mu=1,\\sigma=1,t=4$：$X_4\\sim N(4,4)$，标准差 $\\approx2$，$\\mathbb P(X_4>6)=1-\\Phi(1)\\approx0.158655$。\n\n**特例二 · 纯扩散核对拍**（$\\mu=0,\\sigma=1$，$X_0=0$，$t=1$）：$p(x,t)=\\frac1{\\sqrt{2\\pi t}}e^{-x^{2}/(2t)}$。在 $x=0$：\n\n- $p\\approx0.398942$；\n- $\\partial_tp=p\\bigl(\\frac{x^{2}}{2t^{2}}-\\frac1{2t}\\bigr)\\big|_{x=0}=-\\frac p{2t}\\approx-0.199471$；\n- $\\frac12\\partial_{xx}p=\\frac12\\,p\\bigl(\\frac{x^{2}}{t^{2}}-\\frac1t\\bigr)\\big|_{x=0}=-\\frac p{2t}\\approx-0.199471$。\n\n**两侧相等**——这就是方程成立的一个可手算的锚点。\n\n**多维推广**（切片未列）：$dX=\\mu\\,dt+\\sigma\\,dW$（$W$ 为 $m$ 维）时【已核验:2|sqrt(4)】 【已核验:0.158655253931|0.5*erfc(1/sqrt(2))】 【已核验:0.398942280401|1/sqrt(2*pi)】 【已核验:-0.199471140201|-1/(2*sqrt(2*pi))】 【已核验:-0.199471140201|0.5*(-1/sqrt(2*pi))】\n\n$$ \\partial_tp=-\\sum_i\\partial_i(\\mu_ip)+\\frac12\\sum_{i,j}\\partial_i\\partial_j\\bigl((\\sigma\\sigma^{\\mathsf T})_{ij}p\\bigr).$$\n\n一维里那个 $\\sigma^{2}$ 其实是 $\\sigma\\sigma^{\\mathsf T}$ 的 $1\\times1$ 版本。\n\n**与 `CG09.1` 的定量对应**：对流扩散方程 $\\partial_tu+\\nabla\\cdot(uv)=\\nu\\Delta u$ 即 $\\partial_tu=-\\nabla\\cdot(uv)+\\nu\\Delta u$；与常系数 FP 比对得 $\\nu=\\frac12\\sigma^{2}$，即 $\\sigma=\\sqrt{2\\nu}$。$\\nu=0.5$ 时对应 $\\sigma\\approx1$【已核验:1|sqrt(2*0.5)】。",
       "links": [
         "PR10.3",
         "PR10.2",
@@ -287,7 +287,7 @@
           ],
           "show": [
             "p(x,t) 动画",
-            "方差 σ²t 的线性增长",
+            "方差 σ^2t 的线性增长",
             "对流情形的整体平移"
           ],
           "annotate": "t=1、x=0 处 p=0.398942，∂_t p = ½∂_xx p = −0.199471"
@@ -306,10 +306,10 @@
       "subject": "fokker-planck",
       "title": "直觉：密度像一团被水流带着走、同时自己摊开的墨水",
       "keywords": [
-        "假设给了什么：轨道有漂移 μ 与抖动 σ，后者方差按 σ²t 增长",
+        "假设给了什么：轨道有漂移 μ 与抖动 σ，后者方差按 σ^2t 增长",
         "结论为什么成立：概率质量守恒 → 通量 = 对流通量 + 扩散通量",
-        "图像：−∂_x(μp) 是整团平移，½∂_xx(σ²p) 是摊开变宽",
-        "通量形式：∂_t p + ∂_x J = 0，J = μp − ½∂_x(σ²p)",
+        "图像：−∂_x(μp) 是整团平移，½∂_xx(σ^2p) 是摊开变宽",
+        "通量形式：∂_t p + ∂_x J = 0，J = μp − ½∂_x(σ^2p)",
         "与 I1 的对流扩散方程同一个图像；与 C10.1 的 √t 尺度一致"
       ],
       "tex_ref": {
@@ -338,12 +338,12 @@
       "subject": "fokker-planck",
       "title": "证明骨架：Itô 引理 + 取期望 + 分部积分（四步）",
       "keywords": [
-        "第一步：对测试函数 φ 用 Itô 引理，dφ(X) = (μφ' + ½σ²φ'')dt + σφ'dW",
+        "第一步：对测试函数 φ 用 Itô 引理，dφ(X) = (μφ' + ½σ^2φ'')dt + σφ'dW",
         "第二步：取期望，鞅项消失，得 d/dt E[φ(X_t)] = E[Lφ]",
         "第三步：用密度写 E[φ] = ∫φp，再用分部积分把导数从 φ 移到 p 上（P9.1）",
         "第四步：φ 任意 ⟹ L* 作用在 p 上给出 FP 方程",
         "依赖链：Itô 引理 → 鞅性 → 分部积分 → 对偶算子 L*",
-        "易错点：σ 依赖 x 时 ½∂_xx 必须作用在 σ²p 上，不能提出 σ²"
+        "易错点：σ 依赖 x 时 ½∂_xx 必须作用在 σ^2p 上，不能提出 σ^2"
       ],
       "tex_ref": {
         "file": "notebook/C_partial.tex",
@@ -371,7 +371,7 @@
       "subject": "fokker-planck",
       "title": "典型误用：把 FP 写成非散度形式（OU 的稳态直接消失）",
       "keywords": [
-        "误用现场：写 ∂_t p = −μ∂_x p + ½σ²∂_xx p，把系数提出导数外",
+        "误用现场：写 ∂_t p = −μ∂_x p + ½σ^2∂_xx p，把系数提出导数外",
         "OU 例子 dX = −X dt + dW：正确稳态 N(0,1/2)，峰值 0.5642",
         "错版总质量按 e^{−t} 衰减：t=1 时只剩 0.367879，概率凭空消失",
         "错版稳态「解」是 S 型函数，趋于常数 0.8862·C，不可归一化",
@@ -384,7 +384,7 @@
         "line_end": 410
       },
       "fill_hint": "对应 quantifiers 表第 6 行；失效数值是 OU 稳态峰值 0.5642 与错版总质量 e^{−t} 衰减（t=1 剩 36.79%）。",
-      "content": "**误用现场**：由「对流 + 扩散」的直觉，把 Fokker--Planck 写成\n\n$$\\partial_tp=-\\mu\\,\\partial_xp+\\frac12\\sigma^{2}\\partial_{xx}p\\qquad(\\text{错，除非}\\ \\mu,\\sigma\\ \\text{为常数}) .$$\n\n**为什么错**：正确的**散度形式**是 $-\\partial_x(\\mu p)+\\frac12\\partial_{xx}(\\sigma^{2}p)$。展开对比：\n\n$$-\\partial_x(\\mu p)=-\\mu\\,\\partial_xp\\underbrace{-\\,(\\partial_x\\mu)\\,p}_{\\text{错版漏掉}},\\qquad\n\\frac12\\partial_{xx}(\\sigma^{2}p)=\\frac12\\Bigl[(\\partial_{xx}\\sigma^{2})p+2(\\partial_x\\sigma^{2})\\partial_xp+\\sigma^{2}\\partial_{xx}p\\Bigr].$$\n\n**算例（OU 过程，Ornstein--Uhlenbeck（奥恩斯坦--乌伦贝克））**：$dX_t=-X_t\\,dt+dW_t$（$\\mu(x)=-x$，$\\sigma\\equiv1$）。\n\n**正确版本**：$\\partial_tp=-\\partial_x(-xp)+\\frac12\\partial_{xx}p=\\partial_x(xp)+\\frac12p''$。\n\n- **质量守恒**：$\\frac{d}{dt}\\int p\\,dx=\\bigl[xp+\\frac12p'\\bigr]_{-\\infty}^{\\infty}=0$ ✅；\n- **稳态**：$(xp)+\\frac12p'=0\\Rightarrow p\\propto e^{-x^{2}}$，归一化得 $p(x)=\\frac1{\\sqrt\\pi}e^{-x^{2}}$（即 $N(0,\\tfrac12)$），峰值 $p(0)\\approx0.5642$【已核验:0.564189583548|sqrt(1/pi)】，方差 $\\frac{\\sigma^{2}}{2\\theta}=\\frac12$ ✅。\n\n**错误版本**：$\\partial_tp=+x\\,p'+\\frac12p''$（只写了 $-\\mu p'$，**漏掉 $+p$**）。\n\n- **总质量**（记 $M(t)=\\int p\\,dx$，分部积分并假定边界项为零）：\n  $$\\dot M=\\int xp'\\,dx+\\frac12\\int p''\\,dx=\\underbrace{[xp]_{-\\infty}^{\\infty}}_{=0}-\\int p\\,dx+0=-M\n  \\ \\Longrightarrow\\ M(t)=M(0)e^{-t} .$$\n  $t=1$ 时只剩 $\\approx0.367879$【已核验:0.367879441171|exp(-1)】——**概率凭空消失了 $63.2\\%$**；\n- **稳态**：$\\frac12p''+xp'=0\\Rightarrow p'(x)=Ce^{-x^{2}}$，故 $p(x)=C\\int_0^xe^{-s^{2}}ds+D$。这是个 **S 型函数**：$\\int_0^1e^{-s^{2}}ds\\approx0.746982$【已核验:0.746982147624|sum(exp(-(k*0.0005)**2)*0.0005 for k in range(2000))】，且 $x\\to\\infty$ 时趋于 $\\frac{\\sqrt\\pi}{2}\\approx0.886227$【已核验:0.886226925453|sqrt(pi)/2】——**趋于非零常数，故在 $\\mathbb R$ 上不可归一化**。\n\n**后果**：错版既丢质量又没有稳态概率分布；用它算期望/方差会得到随 $t$ 系统性偏小的数，数值上表现为「密度整体缩小且在边界堆积」。\n\n**修补动作**：\n\n1. **永远写散度形式** $-\\partial_x(\\mu p)+\\frac12\\partial_{xx}(\\sigma^{2}p)$；只有 $\\mu,\\sigma$ 为常数时才允许提出；\n2. 用**通量形式** $J=\\mu p-\\frac12\\partial_x(\\sigma^{2}p)$ 检查：$\\partial_tp+\\partial_xJ=0$，稳态即 $J\\equiv0$——**这是最快的自检**；\n3. 数值上用有限体积（`CG17.1`）等守恒格式，因为它在离散层面保住了散度形式，$\\sum p_i$ 严格不变。\n\n**判据**：只要 $\\mu$ 或 $\\sigma$ 依赖 $x$（几乎所有非平凡模型），**必须**用散度形式。",
+      "content": "**误用现场**：由「对流 + 扩散」的直觉，把 Fokker--Planck 写成\n\n$$\\partial_tp=-\\mu\\,\\partial_xp+\\frac12\\sigma^{2}\\partial_{xx}p\\qquad(\\text{错，除非}\\ \\mu,\\sigma\\ \\text{为常数}) .$$\n\n**为什么错**：正确的**散度形式**是 $-\\partial_x(\\mu p)+\\frac12\\partial_{xx}(\\sigma^{2}p)$。展开对比：\n\n$$-\\partial_x(\\mu p)=-\\mu\\,\\partial_xp\\underbrace{-\\,(\\partial_x\\mu)\\,p}_{\\text{错版漏掉}},\\qquad\n\\frac12\\partial_{xx}(\\sigma^{2}p)=\\frac12\\Bigl[(\\partial_{xx}\\sigma^{2})p+2(\\partial_x\\sigma^{2})\\partial_xp+\\sigma^{2}\\partial_{xx}p\\Bigr].$$\n\n**算例（OU 过程，Ornstein--Uhlenbeck（奥恩斯坦--乌伦贝克））**：$dX_t=-X_t\\,dt+dW_t$（$\\mu(x)=-x$，$\\sigma\\equiv1$）。\n\n**正确版本**：$\\partial_tp=-\\partial_x(-xp)+\\frac12\\partial_{xx}p=\\partial_x(xp)+\\frac12p''$。\n\n- **质量守恒**：$\\frac{d}{dt}\\int p\\,dx=\\bigl[xp+\\frac12p'\\bigr]_{-\\infty}^{\\infty}=0$ ✅；\n- **稳态**：$(xp)+\\frac12p'=0\\Rightarrow p\\propto e^{-x^{2}}$，归一化得 $p(x)=\\frac1{\\sqrt\\pi}e^{-x^{2}}$（即 $N(0,\\tfrac12)$），峰值 $p(0)\\approx0.5642$，方差 $\\frac{\\sigma^{2}}{2\\theta}=\\frac12$ ✅。\n\n**错误版本**：$\\partial_tp=+x\\,p'+\\frac12p''$（只写了 $-\\mu p'$，**漏掉 $+p$**）。\n\n- **总质量**（记 $M(t)=\\int p\\,dx$，分部积分并假定边界项为零）：【已核验:0.564189583548|sqrt(1/pi)】\n\n$$ \\dot M=\\int xp'\\,dx+\\frac12\\int p''\\,dx=\\underbrace{[xp]_{-\\infty}^{\\infty}}_{=0}-\\int p\\,dx+0=-M\n  \\ \\Longrightarrow\\ M(t)=M(0)e^{-t} .$$\n  $t=1$ 时只剩 $\\approx0.367879$【已核验:0.367879441171|exp(-1)】——**概率凭空消失了 $63.2\\%$**；\n- **稳态**：$\\frac12p''+xp'=0\\Rightarrow p'(x)=Ce^{-x^{2}}$，故 $p(x)=C\\int_0^xe^{-s^{2}}ds+D$。这是个 **S 型函数**：$\\int_0^1e^{-s^{2}}ds\\approx0.746982$【已核验:0.746982147624|sum(exp(-(k*0.0005)**2)*0.0005 for k in range(2000))】，且 $x\\to\\infty$ 时趋于 $\\frac{\\sqrt\\pi}{2}\\approx0.886227$【已核验:0.886226925453|sqrt(pi)/2】——**趋于非零常数，故在 $\\mathbb R$ 上不可归一化**。\n\n**后果**：错版既丢质量又没有稳态概率分布；用它算期望/方差会得到随 $t$ 系统性偏小的数，数值上表现为「密度整体缩小且在边界堆积」。\n\n**修补动作**：\n\n1. **永远写散度形式** $-\\partial_x(\\mu p)+\\frac12\\partial_{xx}(\\sigma^{2}p)$；只有 $\\mu,\\sigma$ 为常数时才允许提出；\n2. 用**通量形式** $J=\\mu p-\\frac12\\partial_x(\\sigma^{2}p)$ 检查：$\\partial_tp+\\partial_xJ=0$，稳态即 $J\\equiv0$——**这是最快的自检**；\n3. 数值上用有限体积（`CG17.1`）等守恒格式，因为它在离散层面保住了散度形式，$\\sum p_i$ 严格不变。\n\n**判据**：只要 $\\mu$ 或 $\\sigma$ 依赖 $x$（几乎所有非平凡模型），**必须**用散度形式。",
       "links": [
         "PR10.3",
         "TL09.1",
@@ -511,7 +511,7 @@
       "title": "应用：SDE / Fokker–Planck 在哪些层被消费",
       "keywords": [
         "第一层：M5 朗之万——分子动力学与被动标量的理论骨架",
-        "第二层：I1 对流扩散——FP 与 ∂_t u + ∇·(uv) = νΔu 同一形式，ν = σ²/2",
+        "第二层：I1 对流扩散——FP 与 ∂_t u + ∇·(uv) = νΔu 同一形式，ν = σ^2/2",
         "第三层：H8.1 流体模拟——随机扰动强度按 √Δt，且与对流扩散格式对拍",
         "第四层：I5 湍流——随机模型/大涡模拟的闭合项常写成随机输运",
         "数值层：P9.1/P9.2 的分部积分与能量法是 FP 推导与稳定性分析的工具"
@@ -580,8 +580,8 @@
       "subject": "fokker-planck",
       "title": "检验题：Fokker–Planck 的两侧对拍与散度形式",
       "keywords": [
-        "第 1 题：μ=0、σ=1 时验证 p=(2πt)^{-1/2}e^{−x²/2t} 满足 FP（x=0,t=1）",
-        "第 2 题：常系数时 X_t ~ N(X_0+μt, σ²t)，μ=1、σ=1、t=4 时 P(X>6)",
+        "第 1 题：μ=0、σ=1 时验证 p=(2πt)^{-1/2}e^{−x^2/2t} 满足 FP（x=0,t=1）",
+        "第 2 题：常系数时 X_t ~ N(X_0+μt, σ^2t)，μ=1、σ=1、t=4 时 P(X>6)",
         "第 3 题：OU 的正确稳态密度峰值是多少（0.5642）",
         "第 4 题：ν=0.5 的对流扩散方程对应多大 σ（√2ν = 1）"
       ],
@@ -611,9 +611,9 @@
       "title": "PR10.3 一页总表：SDE × GBM × Fokker–Planck × 流体对应",
       "keywords": [
         "一般 SDE：dX = μdt + σdW，条件是 Lipschitz + 线性增长",
-        "GBM：X = X_0 e^{(μ−σ²/2)t + σW_t}，期望 e^{μt} vs 典型 e^{(μ−σ²/2)t}",
-        "Fokker–Planck：∂_t p = −∂_x(μp) + ½∂_xx(σ²p)，散度形式不可拆",
-        "流体对应：ν = σ²/2；对流项 ↔ −∂_x(μp)",
+        "GBM：X = X_0 e^{(μ−σ^2/2)t + σW_t}，期望 e^{μt} vs 典型 e^{(μ−σ^2/2)t}",
+        "Fokker–Planck：∂_t p = −∂_x(μp) + ½∂_xx(σ^2p)，散度形式不可拆",
+        "流体对应：ν = σ^2/2；对流项 ↔ −∂_x(μp)",
         "朗之万：二阶 ODE 写成一阶 SDE 系统，稳态必须是 Boltzmann",
         "三种翻车：解释不一致（差 1.5683 倍）、非散度形式、ΔW 取成 hZ"
       ],
@@ -645,7 +645,7 @@
       "title": "PR10.3 服务的下游章节（一条一句）",
       "keywords": [
         "M5：朗之万方程的严格形式与「稳态 = Boltzmann」这条自检",
-        "I1：对流扩散方程与 FP 同形式，ν = σ²/2 是两套语言的翻译键",
+        "I1：对流扩散方程与 FP 同形式，ν = σ^2/2 是两套语言的翻译键",
         "H8.1：烟雾/被动标量的随机扰动强度按 √Δt，且与守恒格式对拍",
         "I5：湍流的亚格子闭合与随机涡方法写成随机输运项",
         "I9.1：有限体积法在离散层面保持散度形式，故天然守恒",

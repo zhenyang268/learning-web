@@ -66,7 +66,7 @@
       "type": "probe",
       "title": "2022 #1 程序段时间复杂度",
       "level": 3,
-      "content": "下列程序段的时间复杂度是（ ）\n```c\nint sum = 0;\nfor (int i = 1; i < n; i *= 2)\n    for (int j = 0; j < i; j++) sum++;\n```\n\nA. O(log₂n)\nB. O(n)\nC. O(nlog₂n)\nD. O(n²)\n\n**要点**：外层取 log 次 i 值，内层对每个 i 跑 i 次，求和是等比数列 ⇒ O(n)。",
+      "content": "下列程序段的时间复杂度是（ ）\n```c\nint sum = 0;\nfor (int i = 1; i < n; i *= 2)\n    for (int j = 0; j < i; j++) sum++;\n```\n\nA. O(log₂n)\nB. O(n)\nC. O(nlog₂n)\nD. O(n^2)\n\n**要点**：外层取 log 次 i 值，内层对每个 i 跑 i 次，求和是等比数列 ⇒ O(n)。",
       "mirror_of": "EX22.1",
       "question_id": "2022#1"
     }

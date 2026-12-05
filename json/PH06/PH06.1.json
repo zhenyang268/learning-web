@@ -19,9 +19,9 @@
       "title": "麦克斯韦方程微分形式表述的适用条件表",
       "keywords": [
         "条件①F = dA：需要 A 全局存在（拓扑非平凡时要分片）",
-        "条件②dF = 0 是恒等式（因 F=dA 且 d²=0）",
+        "条件②dF = 0 是恒等式（因 F=dA 且 d^2=0）",
         "条件③d★F = J：需要 Hodge ★，故需要度规（闵氏）",
-        "条件④规范不变性 A→A+dλ：因 d²=0，F 不变",
+        "条件④规范不变性 A→A+dλ：因 d^2=0，F 不变",
         "翻车代价：忘 ★ 会把 Maxwell 方程写成维数不符的形式"
       ],
       "tex_ref": {
@@ -48,11 +48,11 @@
       "id": "PH06.1:gauge-invariance.counterexample",
       "type": "counterexample",
       "subject": "gauge-invariance",
-      "title": "反例：以为规范变换会改变 F（其实 d²=0 保证不变）",
+      "title": "反例：以为规范变换会改变 F（其实 d^2=0 保证不变）",
       "keywords": [
         "误用现场：以为 A→A+dλ 后 F=dA 会变（因为 A 变了）",
-        "正解：F → d(A+dλ) = dA + d²λ = dA ✅（因 d²=0）",
-        "具体：λ=xy、A=(0,0,0,0) 时 dλ=(y dx + x dy)，d²λ=0",
+        "正解：F → d(A+dλ) = dA + d^2λ = dA ✅（因 d^2=0）",
+        "具体：λ=xy、A=(0,0,0,0) 时 dλ=(y dx + x dy)，d^2λ=0",
         "物理含义：A 有规范自由 ⇒ 物理量（E、B）唯一",
         "推论：A 本身不可观测（不是物理量，是「势」）",
         "修补：算物理量用 F；要处理 A 时必须固定规范（Lorenz/Coulomb）"
@@ -87,8 +87,8 @@
         "第一组：dF = 0（Faraday 定律 + 无磁单极）",
         "第二组：d★F = J（Ampère 定律 + Gauss 定律）",
         "★ 是 Hodge 星算子（需度规）；J 是电流 3-形式",
-        "规范不变：A→A+dλ 不改变 F（因 d²=0）",
-        "自动守恒：dJ = 0（电荷守恒，来自 d²=0）"
+        "规范不变：A→A+dλ 不改变 F（因 d^2=0）",
+        "自动守恒：dJ = 0（电荷守恒，来自 d^2=0）"
       ],
       "tex_ref": {
         "file": "notebook/E_Field.tex",
@@ -145,6 +145,37 @@
       "status": "drafted"
     },
     {
+      "id": "PH06.1:maxwell.proof",
+      "type": "proof",
+      "subject": "maxwell",
+      "title": "证明：dF=0 是恒等式、dJ=0 是推论（六项两两抵消）",
+      "keywords": [
+        "入口：d∘d=0，三处用法同一来源",
+        "积木①：分量式 (dω)= (p+1)∂_[μ ω_…]",
+        "积木②：A∈C^2 ⇒ 混合偏导可交换（Clairaut–Schwarz）",
+        "步骤：dF 的六项按偏导次序两两抵消",
+        "推论：d(d★F)=dJ ⇒ ∂_μJ^μ=0（电荷守恒自动成立）"
+      ],
+      "tex_ref": {
+        "file": "notebook/E_Field.tex",
+        "line_start": 19,
+        "line_end": 32
+      },
+      "content": "**目标（两件事）。** ① $F=dA$ ⇒ $dF=0$ **是恒等式**，不需要任何实验输入；② $d\\star F=J$ ⇒ $dJ=0$，**电荷守恒同样不是额外假设**。两条共用同一个 $d^{2}=0$。\n\n**入口。** $d^{2}=0$。它只有一条内容：外微分取两次为零。规范不变、Bianchi 恒等式、电荷守恒三处用法都从这里出，**不需要三个入口**。\n\n**积木（三件）。**\n\n1. **分量式**：$p$-形式 $\\omega$ 的外微分分量为 $(d\\omega)_{\\mu_0\\cdots\\mu_p}=(p+1)\\,\\partial_{[\\mu_0}\\omega_{\\mu_1\\cdots\\mu_p]}$；取 $p=1$ 就是 $(dA)_{\\mu\\nu}=\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu$。\n2. **混合偏导可交换**：$A\\in C^{2}$ ⇒ $\\partial_\\mu\\partial_\\nu A_\\rho=\\partial_\\nu\\partial_\\mu A_\\rho$（Clairaut–Schwarz）。\n3. **$d^{2}=0$ 是积木 1 与 2 的推论，不是新公理。** 这一条是本条的承重点：把 $d^{2}=0$ 当公理背下来，就不知道它什么时候会坏。\n\n**步骤（逐项抵消）。**\n\n① 写出三个指标的分量：\n$$(dF)_{\\mu\\nu\\rho}=\\partial_\\mu F_{\\nu\\rho}+\\partial_\\nu F_{\\rho\\mu}+\\partial_\\rho F_{\\mu\\nu}.$$\n\n② 代入 $F=\\partial A-\\partial A$，得六项：\n$$+\\partial_\\mu\\partial_\\nu A_\\rho-\\partial_\\mu\\partial_\\rho A_\\nu+\\partial_\\nu\\partial_\\rho A_\\mu-\\partial_\\nu\\partial_\\mu A_\\rho+\\partial_\\rho\\partial_\\mu A_\\nu-\\partial_\\rho\\partial_\\nu A_\\mu.$$\n\n③ 两两配对：第 1 与第 4 只差 $\\mu\\leftrightarrow\\nu$ 的偏导次序，由积木 2 抵消；第 2 与第 5 差 $\\mu\\leftrightarrow\\rho$；第 3 与第 6 差 $\\nu\\leftrightarrow\\rho$。**三对全零，故 $dF=0$。**\n\n④ 同一计算把 $A$ 换成 $\\lambda$：$d\\lambda$ 的分量是 $\\partial_\\mu\\lambda$，三对同样抵消 ⇒ $d^{2}\\lambda=0$，于是 $A\\to A+d\\lambda$ 不改 $F$（$\\lambda=xy$ 的逐项验证在 `PH06.1:gauge-invariance.counterexample`）。\n\n⑤ 对 $d\\star F=J$ 两边取 $d$：左边 $d^{2}\\star F=0$，故 $dJ=0$，即 $\\partial_\\mu J^{\\mu}=0$。**这一步给出的是「$J$ 必须无散」，不是「$J$ 一定存在」。**\n\n**承重条件（删掉就坏）。**\n\n- **$A\\in C^{2}$**（积木 2）。删掉它：在 Dirac 单极的奇异弦上 $A$ 不光滑、$\\partial\\partial$ 不可换，$dF\\neq0$——这不是定理被推翻，而是 $dF$ 恰好**量出**那里有磁荷。\n- **$F$ 全局等于 $dA$**。删掉它：拓扑非平凡的时空上可以「$dF=0$ 但 $F$ 不恰当」，此时「$dF=0$ 是恒等式」不再成立，只剩「$dF=0$ 是一条方程」。丛语言见 `PH08.1:gauge-theory.vs-fiber-bundle`。\n\n**具体可核的数。** $dF$ 是 3-形式，4 维里独立分量 $\\binom{4}{3}=4$【已核验:4|comb(4,3)】——这 4 个就是 Faraday 律（3）与无磁单极（1）；$F$ 本身的独立分量 $\\binom{4}{2}=6$【已核验:6|comb(4,2)】，正好装下 $\\mathbf{E}$ 与 $\\mathbf{B}$ 各 3 个。\n\n**证不出的（诚实清单）。**\n\n- **$d\\star F=J$ 本身**。它不是恒等式而是运动方程，每条分量（Gauss、Ampère–Maxwell）都是实验输入，本条不证。\n- **「无磁单极」那一半为什么对**。只有实验上限；本条只说明它与 Faraday 律被同一个式子打包。\n- **分量展开成 $\\nabla\\cdot\\mathbf{B}=0$、$\\nabla\\times\\mathbf{E}=-\\partial_t\\mathbf{B}$**。要选坐标、代入 $F$ 的矩阵、认 $\\varepsilon_{ijk}$ 的手性，三步都在 `PH06.1:maxwell.components` 的对照里做，本条只给计数。",
+      "links": [
+        "PH06.1",
+        "PH05.1",
+        "PH08.1",
+        "PH07.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH06.1:em-tensor.statement",
       "type": "statement",
       "subject": "em-tensor",
@@ -155,7 +186,7 @@
         "空间-空间分量 F_{ij} = −ε_{ijk}B_k（3 个 = 磁场）",
         "洛伦兹变换混合 E 与 B（因为 F 是一个几何对象）",
         "对偶张量 ★F：把 E 与 B 的角色互换",
-        "两个不变量：F_{μν}F^{μν} ∝ B²−E²/c² 与 F_{μν}★F^{μν} ∝ E·B"
+        "两个不变量：F_{μν}F^{μν} ∝ B^2−E^2/c^2 与 F_{μν}★F^{μν} ∝ E·B"
       ],
       "tex_ref": {
         "file": "notebook/E_Field.tex",
@@ -210,6 +241,68 @@
       "status": "drafted"
     },
     {
+      "id": "PH06.1:maxwell.application",
+      "type": "application",
+      "subject": "maxwell",
+      "title": "应用：四条下游各自要的是「恒等式」还是「方程」",
+      "keywords": [
+        "PH08.1 规范场：d→D，d∘d=0→[D,D]，多出 −ig[A,A]",
+        "CG18.1 波动光学：真空 + Lorenz ⇒ □A=0 ⇒ □F=0",
+        "PH07.1 闵氏：★ 靠度规，故第二组依赖度规",
+        "PH05.1 外代数：六项抵消是那套语言的第一次实战",
+        "出口判据：算 6 分量、分辨恒等式与方程、现场验 d(dλ)=0"
+      ],
+      "tex_ref": {
+        "file": "notebook/E_Field.tex",
+        "line_start": 19,
+        "line_end": 32
+      },
+      "content": "**四条下游，各自借的是哪一件。**\n\n- **`PH08.1`（规范场论初步）**：为什么是它——把 $d$ 换成 $D$，本条的 $d^{2}=0$ 就变成 $[D,D]$ 的对易子；非阿贝尔时多出的 $-ig[A,A]$ 让「$dF=0$ 是恒等式」升级成「Bianchi 恒等式 $D_{[\\mu}F_{\\nu\\rho]}=0$」。**本条交出去的是「一半方程是恒等式」这个结构，`PH08.1` 只是换了导数。**\n- **`CG18.1`（从几何光学到波动光学）**：为什么是它——真空（$J=0$）里取 Lorenz 规范，$d\\star F=0$ 给 $\\Box A=0$，于是 $\\Box F=0$；干涉与衍射的相位都从这条波方程来。**没有 $d\\star F=J$ 这一半，波方程写不出来。**\n- **`PH07.1`（闵可夫斯基时空）**：为什么是它——$d\\star F$ 里的 $\\star$ 靠度规才定义，所以「第二组方程依赖度规、第一组不依赖」这句话的判据在那一章的 $\\eta_{\\mu\\nu}$；本条只用到「有一个度规」。\n- **`PH05.1`（向量分析的微分形式统一）**：为什么是它——证明的积木 1、2（分量式与反对称抵消）都在那里建好，**本条的六项抵消是那套语言的第一次实战**；反过来，读完本条才知道那套语言为什么值得学。\n\n**出口判据（三问）。**\n\n1. 给定 $A$，能否算出 $F$ 的 6 个分量并指出哪 3 个是电场？\n2. 能否说出哪一半方程是恒等式、哪一半是实验？\n3. 能否用 $\\lambda=xy$ 现场验一次 $d^{2}\\lambda=0$？\n\n**第 2 问答成「两半都是恒等式」或「两半都是实验」，说明本条没读进去。**",
+      "links": [
+        "PH06.1",
+        "PH08.1",
+        "CG18.1",
+        "PH07.1",
+        "PH05.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
+      "id": "PH06.1:maxwell.probe1",
+      "type": "probe",
+      "subject": "maxwell",
+      "title": "检验题：两种规范给出同一个 F 吗？（算 B_0=2 的 F_12）",
+      "keywords": [
+        "两规范：A=(0,−B₀y,0,0) vs 对称规范 (−B₀y/2, B₀x/2)",
+        "两种规范都给 F_12 = B_0 = 2（算出来的数）",
+        "差值 = dλ，λ = B₀xy/2（规范自由的具体见证）",
+        "分量计数：C(4,2)=6，其中 3 个含时间指标 = 电场",
+        "易错：dF=0 是恒等式，不需验证"
+      ],
+      "tex_ref": {
+        "file": "notebook/E_Field.tex",
+        "line_start": 19,
+        "line_end": 32
+      },
+      "content": "**题**：取均匀磁场 $\\mathbf{B}=(0,0,B_0)$，$B_0=2$（单位取 $c=1$），两种规范：① $A=(0,\\,-B_0y,\\,0,\\,0)$；② 对称规范 $A=(0,\\,-\\tfrac{B_0}{2}y,\\,\\tfrac{B_0}{2}x,\\,0)$。\n\n1. 两种规范给出的 $F_{12}=\\partial_1A_2-\\partial_2A_1$ 各是多少？\n2. 它们差哪一个 $d\\lambda$？\n3. $F$ 有几个独立分量，其中几个属于 $\\mathbf{E}$？\n4. 这个配置下 $dF=0$ 需要验证吗？\n\n**答案。**\n\n1. ① $F_{12}=0-(-B_0)=B_0=2$【已核验:2|0-(-2)】；② $F_{12}=\\dfrac{B_0}{2}-\\left(-\\dfrac{B_0}{2}\\right)=B_0=2$【已核验:2|2/2-(-2/2)】。**同一个 $F$。**\n2. 两者之差 $(0,\\tfrac{B_0}{2}y,\\tfrac{B_0}{2}x,0)=d\\lambda$，取 $\\lambda=\\tfrac{B_0}{2}xy$（因 $d(\\tfrac{B_0}{2}xy)=\\tfrac{B_0}{2}(y\\,dx+x\\,dy)$）。**所以它们描述同一个物理场**，只是 $A$ 不同：$|A|$ 分别是 $B_0|y|$ 与 $\\tfrac{B_0}{2}\\sqrt{x^{2}+y^{2}}$，差得可以很大，$F$ 却一样。\n3. $\\binom{4}{2}=6$【已核验:6|comb(4,2)】：3 个含时间指标（$\\mathbf{E}$ 的三个分量）＋ 3 个纯空间指标（$\\mathbf{B}$ 的三个分量）。\n4. 不需要。$A$ 是 $x,y$ 的一次函数，$F$ 常系数，$dF$ 的每一项都是二阶偏导的组合，由 $\\partial_1\\partial_2=\\partial_2\\partial_1$ 抵消为零。**真正需要验证的是 $d\\star F=J$。**\n\n**易错点。**\n\n- 把 ① 与 ② 当成两个不同的场：它们差一个 $d\\lambda$，$F$ 完全一样；判据是「$F$ 是否相等」，不是「$A$ 是否相等」。\n- 求 $F_{12}$ 时把求导次序写反得 $-B_0$：用 $\\mathbf{B}=\\nabla\\times\\mathbf{A}$ 的 $z$ 分量（正是 $\\partial_1A_2-\\partial_2A_1$）对一次即可。\n- 以为「$dF=0$ 要验证」：它是恒等式；把「恒等式」与「方程」的分工搞反，数值计算里会白做一次残差检查。",
+      "links": [
+        "PH06.1",
+        "PH05.1",
+        "PH08.1"
+      ],
+      "generated_by": {
+        "model": "content-agent",
+        "date": "2026-12-05",
+        "reviewed": false
+      },
+      "status": "drafted"
+    },
+    {
       "id": "PH06.1:general.viz",
       "type": "viz",
       "subject": "general",
@@ -218,7 +311,7 @@
         "模块 em-tensor-grid（档1 前端直渲）",
         "模式①：4×4 反对称矩阵，E 分量（第一行/列）与 B 分量（右下 3×3）配色区分",
         "模式②：拖 boost 速度 v，看 E、B 分量如何按洛伦兹变换混合",
-        "模式③：两个不变量 B²−E²/c² 与 E·B 在变换下不变（数值验证）",
+        "模式③：两个不变量 B^2−E^2/c^2 与 E·B 在变换下不变（数值验证）",
         "invariant：F_{μν} = −F_{νμ}（严格反对称）；两个不变量在 boost 下不变",
         "预置：E=(1,0,0)、B=(0,1,0)（正交情形），v∈[0,0.9c]"
       ],

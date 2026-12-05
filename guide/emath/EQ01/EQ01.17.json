@@ -22,7 +22,7 @@
   "connect": "这里把 EQ01.12 的谱问题收成一张总表，两族的实例分别是 EQ01.15 的柱坐标径向与 EQ01.16 的球坐标角向。完整性的那条谱定理在下一节 EQ01.18 换成积分核再出现一次，非整数阶的系数则要借伽马函数才能写出来。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.17.json",
-    "unitSha": "7ddca40c7bdd",
+    "unitSha": "686bde4552a0",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

@@ -22,7 +22,7 @@
   "connect": "矩阵视角的来处在 EQ03.5 与 EQ03.8，对称性一边接 EQ02.1 的生成元。球谐这个例子在 EQ03.12 的坐标系里展开过，而 EQ04.10 的箭头会合点正是这三条边在经验层面的影子。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.12.json",
-    "unitSha": "12f44524ddd2",
+    "unitSha": "37b3b45ec960",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

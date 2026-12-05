@@ -22,7 +22,7 @@
   "connect": "齐次解定出之后再补一个特解，就是 EQ01.7 与 EQ01.8 的分工；把系数换成自变量幂次，同一结构在 EQ01.6 变成指标方程。特征根实部的符号决定长时间行为，这条读到 EQ01.11 的稳定性；算子语言的版本在 EQ03.5，数值侧则由 EQ04.1 接手。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.5.json",
-    "unitSha": "d2c88bd2c44e",
+    "unitSha": "7cc9ba1925ff",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

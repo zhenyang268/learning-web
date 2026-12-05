@@ -155,10 +155,10 @@
       "subject": "jacobian",
       "title": "换元公式：新密度 = 旧密度 × |J|",
       "keywords": [
-        "f_UV(u,v)=f_XY(g⁻¹(u,v))·|J|",
+        "f_UV(u,v)=f_XY(g^-1(u,v))·|J|",
         "J=det ∂(x,y)/∂(u,v)：从新变量回到旧变量",
         "算了反方向雅可比就取倒数",
-        "一维对照 f_U(u)=f_X(h⁻¹(u))|dx/du|",
+        "一维对照 f_U(u)=f_X(h^-1(u))|dx/du|",
         "自检纪律：∫∫ f_UV = 1",
         "|J| 取绝对值因为面积没有负的"
       ],
@@ -186,7 +186,7 @@
         "g 把小矩形拉扯成小平行四边形",
         "双射 = 每块质量恰好搬运一次",
         "概率守恒 ÷ 新面积 = 公式",
-        "CG：立体角 ↔ 面积的 cosθ/r² 因子是同一雅可比"
+        "CG：立体角 ↔ 面积的 cosθ/r^2 因子是同一雅可比"
       ],
       "tex_ref": {
         "file": "notebook/C_partial.tex",
@@ -212,9 +212,9 @@
       "subject": "polar",
       "title": "关键洞察的完整计算：标准正态极坐标变换后 R 与 Θ 独立",
       "keywords": [
-        "f(r,θ)=r·e^(−r²/2)·(1/2π) 可分离",
+        "f(r,θ)=r·e^(−r^2/2)·(1/2π) 可分离",
         "可分离 ⟹ R⊥Θ，Θ~U(0,2π)",
-        "R²=X²+Y²~Exp(1/2)，E[R²]=2",
+        "R^2=X^2+Y^2~Exp(1/2)，E[R^2]=2",
         "各向同性 ⟹ 信息只剩半径、方向变均匀",
         "非各向同性时密度不可分离、R 与 Θ 立刻耦合",
         "Box–Muller 与球面均匀采样的理论核心"
@@ -224,7 +224,7 @@
         "line_start": 46,
         "line_end": 46
       },
-      "fill_hint": "切片 46 行「若 (X,Y) 标准正态则 R,Θ 独立」的完整推导；E[R²]=2 带【待核验】。",
+      "fill_hint": "切片 46 行「若 (X,Y) 标准正态则 R,Θ 独立」的完整推导；E[R^2]=2 带【待核验】。",
       "content": "切片「关键洞察」：标准正态做极坐标变换后 $R,\\Theta$ 独立——完整算一遍。\n\n设 $X,Y\\overset{\\text{iid}}{\\sim}N(0,1)$，联合密度 $f(x,y)=\\frac{1}{2\\pi}e^{-(x^2+y^2)/2}$。极坐标 $x=r\\cos\\theta,\\ y=r\\sin\\theta$，雅可比 $\\left|\\det\\frac{\\partial(x,y)}{\\partial(r,\\theta)}\\right|=r$。代入换元公式：\n\n$$f_{R,\\Theta}(r,\\theta)=\\frac{1}{2\\pi}e^{-r^2/2}\\cdot r,\\qquad r\\ge0,\\ \\theta\\in[0,2\\pi)$$\n\n关键一步：这个联合密度**可分离**——$\\big(\\tfrac{1}{2\\pi}\\big)\\times\\big(r\\,e^{-r^2/2}\\big)$，只依赖 $\\theta$ 的因子乘只依赖 $r$ 的因子。由独立性的分解判据（independence.statement）得 $R\\perp\\Theta$，且 $\\Theta\\sim U(0,2\\pi)$、$R$ 有密度 $r e^{-r^2/2}$（$r\\ge0$）。\n\n衍生结论（切片外补充）：$R^2=X^2+Y^2\\sim\\mathrm{Exp}(\\tfrac12)$（速率 $\\tfrac12$），故 $E[R^2]=2$【已核验:2|2】——标准正态两个分量各贡献方差 1，自洽。\n\n一般情况为何失效：若 $(X,Y)$ 非各向同性（两分量方差不同、或边缘不同分布），$f$ 里 $x^2+y^2$ 的对称性被破坏，密度不可分离，$R,\\Theta$ 立刻耦合。所以切片说独立性「可能被破坏**或创造**」：各向同性把 $X,Y$ 的信息压缩得只剩「半径」，方向变均匀——变换创造独立性；反过来见 independence.not-invariant（变换破坏独立性）。CG 落点：这是 Box--Muller 正态采样与球面均匀采样（sphere-sampling.application）的理论核心。",
       "links": [
         "PR02.1",
@@ -274,9 +274,9 @@
       "id": "PR03.1:general.probe1",
       "type": "probe",
       "subject": "general",
-      "title": "检验：E[R²]、三角形概率与球面映射三点",
+      "title": "检验：E[R^2]、三角形概率与球面映射三点",
       "keywords": [
-        "E[R²]=E[X²]+E[Y²]=2",
+        "E[R^2]=E[X^2]+E[Y^2]=2",
         "P(X+Y<0.5) 的三角形面积",
         "θ=arccos(1−2u) 在 u=0, 0.5, 1 三点的值",
         "答案数值折叠在括号里"

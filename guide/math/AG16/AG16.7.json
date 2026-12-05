@@ -26,7 +26,7 @@
   "connect": "内部对称那一侧按同样的分类思路走，只是把时空群换成规范群（AG16.6）。洛伦兹代数及其覆盖在前一章已经备好（AG14.13），半直积的乘法法则与刚体运动同形（AG14.6）。曲面的局域标架语言在丛与特征类里（AG15.11），守恒量由生成元给出（AG16.11）。",
   "source": {
     "unit": "json/AG16/AG16.7.json",
-    "unitSha": "c658bbd5aaac",
+    "unitSha": "59b1d0050d4a",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

@@ -22,7 +22,7 @@
   "connect": "第④条策略在 EQ04.3 里铺开成五步流程，第③条接 EQ02.4 的降阶步骤，第②条回到 EQ01.18 的核写法。整个 EQ 篇的算式与技巧在这里收束，往上由 EQ03.15 的算子视角统一。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.13.json",
-    "unitSha": "ea378afc4cf6",
+    "unitSha": "8a99dbd09260",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

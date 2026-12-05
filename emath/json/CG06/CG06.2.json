@@ -126,7 +126,7 @@
       "subject": "blue-noise",
       "title": "拓展：推导骨架——从点间距到功率谱",
       "keywords": [
-        "S(f) = E|ρ̂(f)|²/n（Wiener–Khinchin 点过程版）",
+        "S(f) = E|ρ̂(f)|^2/n（Wiener–Khinchin 点过程版）",
         "非对角项按点对平均 → 对关联 g(r)",
         "g ≡ 1 ⟹ 平谱（白）；排斥 ⟹ ∫(g−1) < 0 ⟹ S(0) 下陷",
         "S(0) 严格为零需超均匀（hyperuniform）；一般只是深凹陷",

@@ -20,7 +20,7 @@
       "keywords": [
         "不定积分必须 +C：忘掉在定积分处侥幸、在变上限处翻车",
         "x 以弧度计",
-        "sin²x=(1−cos2x)/2 的 2 倍频不能写成 cos x",
+        "sin^2x=(1−cos2x)/2 的 2 倍频不能写成 cos x",
         "sinxcosx 原函数不唯一（差常数）",
         "公式本体无条件（恒等式族）"
       ],
@@ -42,9 +42,9 @@
       "id": "TL05.4:half-angle.misuse",
       "type": "counterexample",
       "subject": "half-angle",
-      "title": "典型误用：降幂忘倍频（sin²x≠(1−cos x)/2）",
+      "title": "典型误用：降幂忘倍频（sin^2x≠(1−cos x)/2）",
       "keywords": [
-        "正确：sin²x=(1−cos2x)/2，倍频 2x",
+        "正确：sin^2x=(1−cos2x)/2，倍频 2x",
         "x=π/2 处：错误式 0.5，真值 1",
         "错误公式积分出 x/2−sin(x)/2 的错答案",
         "修补：背「平方降一次、频率翻一倍」",
@@ -70,9 +70,9 @@
       "subject": "half-angle",
       "title": "常用三角积分三公式（切片逐字）",
       "keywords": [
-        "∫sin²x dx = x/2 − sin2x/4 + C",
-        "∫cos²x dx = x/2 + sin2x/4 + C",
-        "∫sinx cosx dx = sin²x/2 + C",
+        "∫sin^2x dx = x/2 − sin2x/4 + C",
+        "∫cos^2x dx = x/2 + sin2x/4 + C",
+        "∫sinx cosx dx = sin^2x/2 + C",
         "切片标注【必】",
         "全部来自 P5.1 降幂恒等式"
       ],
@@ -96,7 +96,7 @@
       "subject": "half-angle",
       "title": "直觉：平方＝直流 1/2 ＋ 倍频振荡",
       "keywords": [
-        "sin²x = 1/2 − (1/2)cos2x：均值抬到 1/2",
+        "sin^2x = 1/2 − (1/2)cos2x：均值抬到 1/2",
         "原函数的 x/2 项＝直流的累积",
         "−sin2x/4 项＝倍频交流的原函数",
         "图像：抬高的水面上漂二倍频波",
@@ -122,10 +122,10 @@
       "subject": "half-angle",
       "title": "推导骨架：降幂一次，积分一行",
       "keywords": [
-        "sin²x=(1−cos2x)/2（P5.1 反解）",
+        "sin^2x=(1−cos2x)/2（P5.1 反解）",
         "逐项积分：x/2 − sin2x/4",
         "sinxcosx=½sin2x（P5.1 倍角）或凑微分",
-        "cos² 平行推导",
+        "cos^2 平行推导",
         "易错点：倍频 2x、+C"
       ],
       "tex_ref": {
@@ -148,8 +148,8 @@
       "subject": "half-angle",
       "title": "定积分套餐：整圈只留直流（与 TL05.3 对账）",
       "keywords": [
-        "∫_0^{2π} sin² = π，∫_0^{2π} cos² = π",
-        "∫_0^{π/2} sin² = π/4（Wallis 型区间）",
+        "∫_0^{2π} sin^2 = π，∫_0^{2π} cos^2 = π",
+        "∫_0^{π/2} sin^2 = π/4（Wallis 型区间）",
         "∫_0^{2π} sinxcosx = 0（奇对称/整周期）",
         "振荡项整圈归零，只剩 ½×区间长",
         "正弦的 RMS = √(1/2)≈0.7071"
@@ -208,7 +208,7 @@
       "subject": "general",
       "title": "三条公式对照与 TL05 组内的位置",
       "keywords": [
-        "sin²/cos²：只差振荡项符号",
+        "sin^2/cos^2：只差振荡项符号",
         "sinxcosx：凑微分最快",
         "上游：P5.1 降幂/倍角",
         "下游：P5.3 正交性、Fourier 系数",
@@ -234,9 +234,9 @@
       "subject": "half-angle",
       "title": "检验：四个定积分心算（含一个均值陷阱）",
       "keywords": [
-        "∫_0^π sin²x dx = π/2",
+        "∫_0^π sin^2x dx = π/2",
         "∫_0^{π/2} sinx cosx dx = 1/2",
-        "陷阱：∫_0^{2π} sin²x 与 ∫_0^{2π} cos²x 谁大",
+        "陷阱：∫_0^{2π} sin^2x 与 ∫_0^{2π} cos^2x 谁大",
         "考察：均值×区间长 + +C 意识",
         "答案数值带待核验"
       ],

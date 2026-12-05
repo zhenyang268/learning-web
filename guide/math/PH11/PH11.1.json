@@ -22,7 +22,7 @@
   "connect": "与前一章的配分函数是同一个结构：那边是加权态数的对数，这边是平均意外度（PH09.1）。往后两处用到最大的分布：重要性采样的权重分配与最大熵正则化；另一半是采样预算下如何压低方差（TL07.2）。",
   "source": {
     "unit": "json/PH11/PH11.1.json",
-    "unitSha": "d7afaba1b11e",
+    "unitSha": "0a2d2ae018da",
     "note": "notebook/math/M_addition.tex",
     "noteSha": "44aa083ef0df"
   },

@@ -26,7 +26,7 @@
   "connect": "两个对径点之间的过渡由 Slerp 完成，其权重与兜底都依赖这里的正交性（AG16.14）；四元数只能管姿态，位置的加入要等刚体变换单元（AG16.15）。表示之间的取舍在上一单元已铺开（AG16.12）。",
   "source": {
     "unit": "json/AG16/AG16.13.json",
-    "unitSha": "000755f9ac47",
+    "unitSha": "c248aad10bdd",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

@@ -22,7 +22,7 @@
   "connect": "半整数值靠 TL08.1 的换算得到，比值形式的搭档是 TL08.3 的 Beta，阶乘连续化之后还接上 TL08.4 的渐近。往后 PR02.1 的分布密度归一化里，前面那个常数基本就是它。",
   "source": {
     "unit": "json/TL08/TL08.2.json",
-    "unitSha": "4215be007405",
+    "unitSha": "7eb77b75484c",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

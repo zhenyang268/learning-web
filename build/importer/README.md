@@ -1,6 +1,10 @@
-# importer/ —— notebook → json 的搬运线
+# importer/ —— notebook → json 的搬运线（**已归档，考古用**）
 
-> **一句话**：`notebook/` 是源，本目录只**读**它，写 `learning-web/` 下的六个数据根。
+> **2026-12-05 起不要用它改内容**：内容真源已反转为 web（`DESIGN.md` D31）。
+> 改内容直接改 `json/` 等数据根，判据见 `CONTENT.md`；重跑本线会用历史 notebook 覆盖新内容。
+> 保留本目录只为「从旧源恢复某单元」的考古场景。
+>
+> **一句话**：`notebook/` 是**历史源**，本目录只**读**它，写 `learning-web/` 下的六个数据根。
 > 跑法：`npm run import:docs`（三条线串跑，重跑幂等）；验收：`npm run verify:docs`。
 > 规则只在这里写一次，`docs/content-map.md` 讲「为什么这么分」，别处只引用。
 

@@ -26,7 +26,7 @@
   "connect": "往前三层分别给判据（MP12.1）、边界（MP13.1）与触发条件（MP14.1）。同一批章的教材查法在 MP11.1，按阶段的读法在 MP07.1。",
   "source": {
     "unit": "json/MP15/MP15.1.json",
-    "unitSha": "a74477e1bb53",
+    "unitSha": "b74e564accc7",
     "note": "notebook/math/partN.tex",
     "noteSha": "9782f4d884bc"
   },

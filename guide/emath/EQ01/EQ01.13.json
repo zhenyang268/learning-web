@@ -22,7 +22,7 @@
   "connect": "若展开点让最高阶系数取零，方法要换成 EQ01.14 的带幂次形式，那里还会多出指标方程。递推解出的族最终要在 EQ01.12 的框架里配对权重与边界。数值侧可按 EQ04.1 的格式做替代验证。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.13.json",
-    "unitSha": "736bf4c487e9",
+    "unitSha": "9e9f543490aa",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

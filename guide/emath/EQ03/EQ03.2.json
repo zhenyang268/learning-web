@@ -22,7 +22,7 @@
   "connect": "往前接 EQ02.1：那里的无穷小生成元取导数这一个特例，就是这个指数映射前的那个算子。往后 EQ03.3 把导数换成指数基下的乘法，EQ03.6 给出矩阵版，EQ01.13 是常点幂级数那条线，四个方向共用同一份展开。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.2.json",
-    "unitSha": "cd5cfa298d5f",
+    "unitSha": "59ba42e18a49",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

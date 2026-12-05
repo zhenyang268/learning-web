@@ -22,7 +22,7 @@
   "connect": "往后，应力正是动量方程里的散度对象，代进去就得到动量方程，见 CG09.1；粘度进入无量纲化后的惯性粘性之比，见 CG11.1；应变率与反对称部分的分工，见 CG12.1；偏应力代入动量方程后的离散耗散，是能量稳定格式的前提，见 CG17.2。",
   "source": {
     "unit": "emath/json/CG10/CG10.1.json",
-    "unitSha": "49ebb6e1f5fe",
+    "unitSha": "6bdc641e9acf",
     "note": "notebook/math/I_fluid.tex",
     "noteSha": "d99e28833f42"
   },

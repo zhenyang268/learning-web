@@ -26,7 +26,7 @@
   "connect": "链的上游在两处：EQ04.5 的离散化给出算这些方程的网格与时间步，EQ03.15 的算子视角给出级数收敛的语言。往下 EQ04.7 换成动力学一侧的方程，EQ02.9 的边值条件决定这些方程能不能定解。",
   "source": {
     "unit": "emath/json/EQ04/EQ04.6.json",
-    "unitSha": "94274f6847c5",
+    "unitSha": "7cc17d6459b1",
     "note": "notebook/math/ode4.tex",
     "noteSha": "332dc622d1b0"
   },

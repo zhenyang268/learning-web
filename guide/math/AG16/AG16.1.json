@@ -26,7 +26,7 @@
   "connect": "自旋单元把作用对象换成内部空间，单值性不再约束，半整数就有物理实现（AG16.2）；表示基的标签在球谐单元成为渲染里的球谐系数（AG16.17）。经典一侧，泊松括号给同一组对易关系（AG16.11）。",
   "source": {
     "unit": "json/AG16/AG16.1.json",
-    "unitSha": "2e5e23c67a5a",
+    "unitSha": "49d1e8116118",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

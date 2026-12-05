@@ -50,7 +50,7 @@
       "subject": "christoffel-not-curvature",
       "title": "反例：极坐标平面 Γ≠0 却完全平坦——Γ 不是曲率",
       "keywords": [
-        "极坐标 g = diag(1, r²)：Γ^r_φφ = −r、Γ^φ_rφ = 1/r（r=2 时 −2 与 0.5）",
+        "极坐标 g = diag(1, r^2)：Γ^r_φφ = −r、Γ^φ_rφ = 1/r（r=2 时 −2 与 0.5）",
         "直角坐标同一张平面：Γ ≡ 0",
         "Γ 依赖坐标选择（不是张量）；曲率张量 R 才是不变量",
         "平面 R≡0：无论什么坐标都消不掉的是 0",
@@ -109,7 +109,7 @@
       "subject": "geodesic",
       "title": "测地线方程：陈述 + 极坐标径向射线的完整验证",
       "keywords": [
-        "方程（切片）：d²x^k/dt² + Γ^k_ij (dx^i/dt)(dx^j/dt) = 0",
+        "方程（切片）：d^2x^k/dt^2 + Γ^k_ij (dx^i/dt)(dx^j/dt) = 0",
         "读法：坐标加速度 + Γ 补偿项 = 0——「自加速度为零」",
         "直角坐标 Γ=0 ⟹ x''=0：直线（校准案例）",
         "极坐标径向射线 r(t)=t：两个方程逐项验证通过",
@@ -170,10 +170,10 @@
       "subject": "sphere-curvature",
       "title": "拓展：用切片公式算球面——Γ、测地线、K 的完整手算",
       "keywords": [
-        "球面度量 g = R²(dθ² + sin²θ dφ²)（B2.1 第一基本形式）",
+        "球面度量 g = R^2(dθ^2 + sin^2θ dφ^2)（B2.1 第一基本形式）",
         "Γ^θ_φφ = −sinθcosθ（赤道处 0）、Γ^φ_θφ = cotθ（赤道处 0）",
         "赤道是大圆的完整测地线方程验证",
-        "K = 1/R²：R=2 时 0.25；地球 2.4637×10⁻⁸ km⁻²",
+        "K = 1/R^2：R=2 时 0.25；地球 2.4637×10^-8 km^-2",
         "对照极坐标平面：同样是 Γ≠0，球面 R≠0——真弯曲"
       ],
       "tex_ref": {
@@ -181,8 +181,8 @@
         "line_start": 117,
         "line_end": 130
       },
-      "fill_hint": "拓展词条（切片未含球面计算）；全部用切片的公式手算，数值可复核。K=1/R² 的曲率张量完整计算较长，此处按标准结果引用并给数值锚点。",
-      "content": "把切片的三个公式（$\\Gamma$、$R$、测地线）全部在球面上走一遍——这是检验「真的会用黎曼工具箱」的标准手算。\n\n**度量**（半径 $R$ 的球面，$\\theta$ 纬度余角、$\\varphi$ 经度）：$g_{\\theta\\theta}=R^2$、$g_{\\varphi\\varphi}=R^2\\sin^2\\theta$（AG13.1 球面 $I$ 的重排）。\n\n**第一步：Christoffel 符号**（唯一非零导数 $\\partial_\\theta g_{\\varphi\\varphi}=2R^2\\sin\\theta\\cos\\theta$）：\n\n$$\\Gamma^\\theta_{\\varphi\\varphi}=\\tfrac12\\cdot\\tfrac1{R^2}\\cdot(-2R^2\\sin\\theta\\cos\\theta)=-\\sin\\theta\\cos\\theta,\\qquad \\Gamma^\\varphi_{\\theta\\varphi}=\\tfrac12\\cdot\\tfrac{1}{R^2\\sin^2\\theta}\\cdot 2R^2\\sin\\theta\\cos\\theta=\\cot\\theta.$$\n\n锚点：赤道 $\\theta=\\tfrac\\pi2$ 处 $\\Gamma^\\theta_{\\varphi\\varphi}=-\\sin\\tfrac\\pi2\\cos\\tfrac\\pi2=0$【已核验:0|-sin(pi/2)*cos(pi/2)】、$\\Gamma^\\varphi_{\\theta\\varphi}=\\cos\\tfrac\\pi2/\\sin\\tfrac\\pi2=0$【已核验:0|cos(pi/2)/sin(pi/2)】——**赤道上两个 $\\Gamma$ 都归零**；北极附近 $\\theta\\to0$：$\\Gamma^\\varphi_{\\theta\\varphi}=\\cot\\theta\\to\\infty$（坐标系在极点退化，经线汇聚——坐标奇点，不是几何奇点）。\n\n**第二步：赤道是大圆（测地线验证）**。走赤道：$\\theta(t)=\\tfrac\\pi2$、$\\varphi(t)=\\omega t$。代入测地线方程：\n\n- $\\theta$ 方程：$\\ddot\\theta+\\Gamma^\\theta_{\\varphi\\varphi}\\dot\\varphi^2=0+(-\\sin\\tfrac\\pi2\\cos\\tfrac\\pi2)\\omega^2=0$ ✓；\n- $\\varphi$ 方程：$\\ddot\\varphi+2\\Gamma^\\varphi_{\\theta\\varphi}\\dot\\theta\\dot\\varphi=0+0=0$ ✓。\n\n赤道是测地线（大圆）；一般大圆同理。\n\n**第三步：曲率**。把上述 $\\Gamma$ 代入切片曲率公式，唯一非零独立分量给（标准结果，计算约一页）：\n\n$$K=\\frac{1}{R^2}.$$\n\n锚点：$R=2$ 的球 $K=\\tfrac14=0.25$【已核验:0.25|1/2**2】；地球（$R=6371$ km）$K=1/R^2\\approx2.4637\\times10^{-8}\\ \\mathrm{km}^{-2}$【已核验:2.46368279039e-08|1/6371**2】——与 AG13.1（绝妙定理词条）用 $I$ 算出的完全一致：**两条路（外蕴的 $I,II$ 公式 / 内蕴的 $\\Gamma,R$ 公式）殊途同归**，这正是绝妙定理的现场演示。\n\n**与极坐标平面对照（本单元反例的收尾）**：\n\n| | 极坐标平面 | 球面 |\n|---|---|---|\n| $\\Gamma$ | $\\ne0$（$-r$、$1/r$） | $\\ne0$（$-\\sin\\theta\\cos\\theta$、$\\cot\\theta$） |\n| $R$ | $\\equiv0$（平坦） | $\\ne0$（$K=1/R^2$） |\n| 判定 | 坐标效应（可换直角坐标消掉 $\\Gamma$） | 真弯曲（任何坐标都消不掉） |\n\n$\\Gamma$ 非零在两种情形长得一样——**只有 $R$ 分得清「坐标的弯」与「空间的弯」**。",
+      "fill_hint": "拓展词条（切片未含球面计算）；全部用切片的公式手算，数值可复核。K=1/R^2 的曲率张量完整计算较长，此处按标准结果引用并给数值锚点。",
+      "content": "把切片的三个公式（$\\Gamma$、$R$、测地线）全部在球面上走一遍——这是检验「真的会用黎曼工具箱」的标准手算。\n\n**度量**（半径 $R$ 的球面，$\\theta$ 纬度余角、$\\varphi$ 经度）：$g_{\\theta\\theta}=R^2$、$g_{\\varphi\\varphi}=R^2\\sin^2\\theta$（AG13.1 球面 $I$ 的重排）。\n\n**第一步：Christoffel 符号**（唯一非零导数 $\\partial_\\theta g_{\\varphi\\varphi}=2R^2\\sin\\theta\\cos\\theta$）：\n\n$$\\Gamma^\\theta_{\\varphi\\varphi}=\\tfrac12\\cdot\\tfrac1{R^2}\\cdot(-2R^2\\sin\\theta\\cos\\theta)=-\\sin\\theta\\cos\\theta,\\qquad \\Gamma^\\varphi_{\\theta\\varphi}=\\tfrac12\\cdot\\tfrac{1}{R^2\\sin^2\\theta}\\cdot 2R^2\\sin\\theta\\cos\\theta=\\cot\\theta.$$\n\n锚点：赤道 $\\theta=\\tfrac\\pi2$ 处 $\\Gamma^\\theta_{\\varphi\\varphi}=-\\sin\\tfrac\\pi2\\cos\\tfrac\\pi2=0$、$\\Gamma^\\varphi_{\\theta\\varphi}=\\cos\\tfrac\\pi2/\\sin\\tfrac\\pi2=0$——**赤道上两个 $\\Gamma$ 都归零**；北极附近 $\\theta\\to0$：$\\Gamma^\\varphi_{\\theta\\varphi}=\\cot\\theta\\to\\infty$（坐标系在极点退化，经线汇聚——坐标奇点，不是几何奇点）。\n\n**第二步：赤道是大圆（测地线验证）**。走赤道：$\\theta(t)=\\tfrac\\pi2$、$\\varphi(t)=\\omega t$。代入测地线方程：\n\n- $\\theta$ 方程：$\\ddot\\theta+\\Gamma^\\theta_{\\varphi\\varphi}\\dot\\varphi^2=0+(-\\sin\\tfrac\\pi2\\cos\\tfrac\\pi2)\\omega^2=0$ ✓；\n- $\\varphi$ 方程：$\\ddot\\varphi+2\\Gamma^\\varphi_{\\theta\\varphi}\\dot\\theta\\dot\\varphi=0+0=0$ ✓。\n\n赤道是测地线（大圆）；一般大圆同理。\n\n**第三步：曲率**。把上述 $\\Gamma$ 代入切片曲率公式，唯一非零独立分量给（标准结果，计算约一页）：【已核验:0|-sin(pi/2)*cos(pi/2)】 【已核验:0|cos(pi/2)/sin(pi/2)】\n\n$$ K=\\frac{1}{R^2}.$$\n\n锚点：$R=2$ 的球 $K=\\tfrac14=0.25$【已核验:0.25|1/2**2】；地球（$R=6371$ km）$K=1/R^2\\approx2.4637\\times10^{-8}\\ \\mathrm{km}^{-2}$【已核验:2.46368279039e-08|1/6371**2】——与 AG13.1（绝妙定理词条）用 $I$ 算出的完全一致：**两条路（外蕴的 $I,II$ 公式 / 内蕴的 $\\Gamma,R$ 公式）殊途同归**，这正是绝妙定理的现场演示。\n\n**与极坐标平面对照（本单元反例的收尾）**：\n\n| | 极坐标平面 | 球面 |\n|---|---|---|\n| $\\Gamma$ | $\\ne0$（$-r$、$1/r$） | $\\ne0$（$-\\sin\\theta\\cos\\theta$、$\\cot\\theta$） |\n| $R$ | $\\equiv0$（平坦） | $\\ne0$（$K=1/R^2$） |\n| 判定 | 坐标效应（可换直角坐标消掉 $\\Gamma$） | 真弯曲（任何坐标都消不掉） |\n\n$\\Gamma$ 非零在两种情形长得一样——**只有 $R$ 分得清「坐标的弯」与「空间的弯」**。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -204,7 +204,7 @@
         "读法一：绕无穷小平行四边形一圈，向量的净偏转",
         "读法二：先 j 后 k 与先 k 后 j 的不可交换差",
         "Γ 的非张量性在差分中抵消 ⟹ R 是真张量（坐标不变量）",
-        "平面 R≡0、球面 K=1/R²（2 维只有一个独立分量）"
+        "平面 R≡0、球面 K=1/R^2（2 维只有一个独立分量）"
       ],
       "tex_ref": {
         "file": "notebook/B_algebra.tex",
@@ -337,7 +337,7 @@
       "keywords": [
         "① 极坐标 r=2：Γ^r_φφ 与 Γ^φ_rφ（答案 −2 与 0.5）",
         "② 验证 r(t)=t+1（径向射线）满足测地线方程",
-        "③ 球 R=2 与地球的 K（答案 0.25 与 2.4637×10⁻⁸）",
+        "③ 球 R=2 与地球的 K（答案 0.25 与 2.4637×10^-8）",
         "④ 闵可夫斯基：v=(2,1,0,0) 与 v=(1,1,0,0) 的 g(v,v)（−3 与 0）"
       ],
       "tex_ref": {

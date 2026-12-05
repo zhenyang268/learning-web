@@ -22,7 +22,7 @@
   "connect": "这一层把 EQ03.1 里那句话落到具体基上；EQ03.8 用同样的基去做特征值问题，EQ03.7 则把方程写成这条斜线阵的逐行求解，EQ03.10 处理截断之后剩下的递推。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.5.json",
-    "unitSha": "bc28dc2b0e4e",
+    "unitSha": "8d0deb4b34ff",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

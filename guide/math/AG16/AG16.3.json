@@ -26,7 +26,7 @@
   "connect": "往上，$\\mathfrak{so}(4)$ 的两份 $\\mathfrak{su}(2)$ 就是角动量代数，单值性如何筛出整数已在角动量与自旋两处交代（AG16.1、AG16.2）。往下，同一套守恒量论证在谐振子里换成 $\\mathfrak{su}(3)$，与规范场里「对称性决定相互作用」是同一思路（AG16.4）。",
   "source": {
     "unit": "json/AG16/AG16.3.json",
-    "unitSha": "65c9b8fa47f3",
+    "unitSha": "589a3c330a4e",
     "note": "notebook/math/lie3.tex",
     "noteSha": "478b1312f884"
   },

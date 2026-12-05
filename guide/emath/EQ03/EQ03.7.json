@@ -22,7 +22,7 @@
   "connect": "承接 EQ03.5 的移位矩阵，这里把方程整条放上去；EQ03.10 把这条递推收成生成函数，EQ03.8 处理同一条路上剩下的特征值问题，EQ03.14 再把同样的做法搬到偏微分一侧。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.7.json",
-    "unitSha": "69c1c18e3a60",
+    "unitSha": "ae9d0b5ca290",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

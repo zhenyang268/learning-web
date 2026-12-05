@@ -22,7 +22,7 @@
   "connect": "实部的来源就是 EQ01.10 的矩阵指数展开后的指数因子。构造能量函数的思路与 EQ02.5 里椭圆型的极值原理同源；线性系统若求不出指数，可回到 NM01.1 做逐步积分来观察趋势。",
   "source": {
     "unit": "emath/json/EQ01/EQ01.11.json",
-    "unitSha": "ef344c2014ab",
+    "unitSha": "cca475b7b08f",
     "note": "notebook/math/ode1.tex",
     "noteSha": "1aa2fff6a1cc"
   },

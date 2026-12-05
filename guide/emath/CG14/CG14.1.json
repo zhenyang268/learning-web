@@ -22,7 +22,7 @@
   "connect": "无滑移与粘性来自 CG10.1 的本构；厚度律里的雷诺数按局部位置计算，见 CG11.1；边界层是涡量的唯一来源，见 CG12.1；壁面加密后步长约束变紧，见 CG17.4。",
   "source": {
     "unit": "emath/json/CG14/CG14.1.json",
-    "unitSha": "a7991fab6d66",
+    "unitSha": "f2aa1dcabe5f",
     "note": "notebook/math/I_fluid.tex",
     "noteSha": "d99e28833f42"
   },

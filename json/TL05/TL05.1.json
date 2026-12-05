@@ -22,7 +22,7 @@
         "角度必须弧度：sin(30)≈−0.988 不是 1/2",
         "和角不可线性拆分：sin(A+B)≠sinA+sinB",
         "辅助角 φ 象限由 a、b 联定，不能只看 arctan(b/a)",
-        "R=√(a²+b²) 恒正，缩放信息全在 R"
+        "R=√(a^2+b^2) 恒正，缩放信息全在 R"
       ],
       "tex_ref": {
         "file": "notebook/P_computation.tex",
@@ -81,7 +81,7 @@
         "line_start": 264,
         "line_end": 265
       },
-      "fill_hint": "切片只给公式 a sinθ+b cosθ=R sin(θ+φ)、R=√(a²+b²) 与「向量 (a,b) 的极坐标」直觉；象限误用例是使用层面展开，数值带【待核验】。",
+      "fill_hint": "切片只给公式 a sinθ+b cosθ=R sin(θ+φ)、R=√(a^2+b^2) 与「向量 (a,b) 的极坐标」直觉；象限误用例是使用层面展开，数值带【待核验】。",
       "content": "辅助角公式 $a\\sin\\theta+b\\cos\\theta=R\\sin(\\theta+\\varphi)$ 中，$\\varphi$ 必须同时满足 $R\\cos\\varphi=a$、$R\\sin\\varphi=b$。误用：只算比值 $\\arctan(b/a)$、不检查象限。\n\n反例：$a=-1,\\ b=1$，则 $R=\\sqrt2$【已核验:1.41421356237|sqrt(2)】。正确解：$\\cos\\varphi=-1/\\sqrt2,\\ \\sin\\varphi=1/\\sqrt2\\Rightarrow\\varphi=3\\pi/4$。若想当然取 $\\arctan(b/a)=\\arctan(-1)=-\\pi/4$，展开 $R\\sin(\\theta-\\pi/4)$ 得到的是 $\\sin\\theta-\\cos\\theta$（$a,b$ 双双变号）。\n\n数值验尸（取 $\\theta=\\pi/2$）：\n\n- 左边真值：$a\\sin(\\pi/2)+b\\cos(\\pi/2)=-1+0=-1$\n- 错误版：$\\sqrt2\\sin(\\pi/2-\\pi/4)=\\sqrt2\\cdot\\sin(\\pi/4)=1$【已核验:1|sqrt(2)*sin(pi/2-pi/4)】\n- 正确版：$\\sqrt2\\sin(\\pi/2+3\\pi/4)=\\sqrt2\\sin(5\\pi/4)=-1$【已核验:-1|sqrt(2)*sin(pi/2+3*pi/4)】\n\n错误版恰好差一个负号（相位差 $\\pi$）。修补条件：永远用 $\\operatorname{atan2}(b,a)$（或 $\\cos\\varphi=a/R,\\ \\sin\\varphi=b/R$ 两式联定象限）；$R$ 本身恒正，不许用「负 R」来救象限。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -175,7 +175,7 @@
       "title": "倍角公式（和角特例）",
       "keywords": [
         "sin2x=2sinx cosx",
-        "cos2x=cos²x−sin²x=1−2sin²x=2cos²x−1",
+        "cos2x=cos^2x−sin^2x=1−2sin^2x=2cos^2x−1",
         "B=A 特例，三种形式各有分工",
         "降幂形式是 P5.4 积分与 Fourier 系数的发动机",
         "切片标注【必】"
@@ -185,7 +185,7 @@
         "line_start": 263,
         "line_end": 263
       },
-      "fill_hint": "切片原文「sin 2x=2sinx cosx，cos2x=1−2sin²x（【必】）｜和角特例」。三种 cos2x 形式中 cos²−sin² 与 2cos²−1 是同一恒等式的配方变体（和角公式的直接特例），转写并注明分工。",
+      "fill_hint": "切片原文「sin 2x=2sinx cosx，cos2x=1−2sin^2x（【必】）｜和角特例」。三种 cos2x 形式中 cos^2−sin^2 与 2cos^2−1 是同一恒等式的配方变体（和角公式的直接特例），转写并注明分工。",
       "content": "在和角公式里取 $B=A$（切片：「和角特例」，标注【必】）：\n\n$$\\sin 2x=2\\sin x\\cos x,\\qquad \\cos 2x=\\cos^2x-\\sin^2x=1-2\\sin^2x=2\\cos^2x-1$$\n\n（$\\cos^2x-\\sin^2x$ 是代入 $\\cos(A+B)$ 的直接结果；用 $\\sin^2x+\\cos^2x=1$ 换掉一个平方，即得另外两种形式。）\n\n三种 $\\cos 2x$ 形式的分工：\n\n- $\\cos^2x-\\sin^2x$：验证恒等式、与其他公式对账时最对称；\n- $1-2\\sin^2x$：**降幂**用——把 $\\sin^2$ 换成一次的 $\\cos 2x$，是 TL05.4 三个常用三角积分的直接来源；\n- $2\\cos^2x-1$：解三角方程（只剩一个未知函数 $\\cos x$）。\n\n数值抽查 $x=\\pi/6$：$\\sin(\\pi/3)=2\\sin(\\pi/6)\\cos(\\pi/6)=2\\cdot\\tfrac12\\cdot\\tfrac{\\sqrt3}{2}=\\tfrac{\\sqrt3}{2}\\approx 0.866$【已核验:0.866025403784|2*sin(pi/6)*cos(pi/6)】。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -200,10 +200,10 @@
       "subject": "double-angle",
       "title": "降幂恒等式：平方 → 直流 + 二倍频（TL05.4 与 Fourier 的发动机）",
       "keywords": [
-        "sin²x=(1−cos2x)/2，cos²x=(1+cos2x)/2",
+        "sin^2x=(1−cos2x)/2，cos^2x=(1+cos2x)/2",
         "平方函数 = 常数 1/2 + 二倍频振荡",
         "P5.4 三个常用积分的直接来源",
-        "Fourier 系数计算里 sinⁿ 降次的通用武器",
+        "Fourier 系数计算里 sin^n 降次的通用武器",
         "数值抽查 x=π/6 两边都 0.25"
       ],
       "tex_ref": {
@@ -211,7 +211,7 @@
         "line_start": 263,
         "line_end": 263
       },
-      "fill_hint": "由切片倍角行「cos2x=1−2sin²x」反解而得，是同一恒等式的移项，非新定理；「Fourier 系数」用途对应切片 TL05.3「Fourier 前置」的定位。",
+      "fill_hint": "由切片倍角行「cos2x=1−2sin^2x」反解而得，是同一恒等式的移项，非新定理；「Fourier 系数」用途对应切片 TL05.3「Fourier 前置」的定位。",
       "content": "把切片的 $\\cos 2x=1-2\\sin^2x$ 移项反解，得**降幂恒等式**：\n\n$$\\sin^2x=\\frac{1-\\cos 2x}{2},\\qquad \\cos^2x=\\frac{1+\\cos 2x}{2}$$\n\n结构图像：左边是 $[0,1]$ 之间起伏的平方波，右边是「**直流分量** $\\tfrac12$ ＋ **二倍频**振荡」——平方运算把频率翻倍，并抬出一个均值 $1/2$。\n\n为什么值钱：\n\n1. 它是 TL05.4「常用三角积分」三条公式的直接来源（先降幂再积分，一次的 $\\cos 2x$ 人人会积）；\n2. 它是 Fourier 系数计算（AN02.3）里把 $\\sin^n$、$\\cos^n$ 逐层降次的通用武器（每用一次次数减半、频率翻倍）；\n3. 它是 TL05.3 正交性里 $m=n$ 行「$\\int\\sin^2=\\pi$」的计算内核。\n\n数值抽查：$x=\\pi/6$ 时左边 $\\sin^2(\\pi/6)=1/4$【已核验:0.25|sin(pi/6)**2】，右边 $\\dfrac{1-\\cos(\\pi/3)}{2}=\\dfrac{1-1/2}{2}=0.25$【已核验:0.25|(1-cos(pi/3))/2】，吻合。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -226,7 +226,7 @@
       "subject": "auxiliary-angle",
       "title": "辅助角公式（a sinθ+b cosθ=R sin(θ+φ)）",
       "keywords": [
-        "R=√(a²+b²) 恒正",
+        "R=√(a^2+b^2) 恒正",
         "φ 由 cosφ=a/R、sinφ=b/R 联定",
         "a、b 不全为零",
         "向量 (a,b) 的极坐标；同频振动合成",
@@ -237,7 +237,7 @@
         "line_start": 264,
         "line_end": 265
       },
-      "fill_hint": "切片原文逐字：a sinθ+b cosθ=R sin(θ+φ)，R=√(a²+b²)（【必】）；直觉列「向量 (a,b) 的极坐标；两个同频振动合成」。φ 的联定条件由展开式匹配系数得出。",
+      "fill_hint": "切片原文逐字：a sinθ+b cosθ=R sin(θ+φ)，R=√(a^2+b^2)（【必】）；直觉列「向量 (a,b) 的极坐标；两个同频振动合成」。φ 的联定条件由展开式匹配系数得出。",
       "content": "辅助角公式（切片标注【必】，直觉来源＝**向量 $(a,b)$ 的极坐标**；两个同频振动合成）：\n\n$$a\\sin\\theta+b\\cos\\theta=R\\sin(\\theta+\\varphi),\\qquad R=\\sqrt{a^2+b^2}$$\n\n其中 $\\varphi$ 由两式联定：\n\n$$R\\cos\\varphi=a,\\qquad R\\sin\\varphi=b$$\n\n（即 $\\varphi=\\operatorname{atan2}(b,a)$。）成立条件：$a,b$ 不全为零（保证 $R>0$）；$\\theta$ 以弧度计。注意 $R$ 恒取正根，方向信息全部交给 $\\varphi$ 的象限（这是最常见的误用点，见 auxiliary-angle.misuse）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
@@ -279,7 +279,7 @@
       "title": "推导 + 数值例：a=1, b=√3 全程算通",
       "keywords": [
         "展开 R sin(θ+φ) 匹配 sinθ/cosθ 系数",
-        "两式平方相加得 R²=a²+b²",
+        "两式平方相加得 R^2=a^2+b^2",
         "数值例 R=2、φ=π/3",
         "θ=π/6 处两边都等于 2",
         "易错点：φ 象限（见 misuse 词条）"
@@ -358,7 +358,7 @@
       "keywords": [
         "P5.3 正交性证明：积化和差一句话",
         "P5.4 三角积分：降幂恒等式",
-        "A2.3 Fourier 系数：sinⁿ 降次",
+        "A2.3 Fourier 系数：sin^n 降次",
         "de2.10 分离变量：边界条件展成三角级数",
         "辅助角：de1.5 强迫振动的振幅-相位形式"
       ],
