@@ -57,6 +57,8 @@
 | **D27** | **生成线保留**（原「归档」撤回）：`build/` 的切片与生成脚本继续维护，用于「源改 → 重生成 `json/`」。当前代码在 `build/archive/`，需恢复到 `build/` 下可运行 | 原归档理由是「源不再需要」（旧 D26）+「人工校订会被覆盖」；现在源是 `.tex`，重生成是常态，这条线必须保留。`build/archive/` 内的历史版本可作实现参考 |
 | **D26** | **`json/` 是 notebook 的构建产物**：每轮从 `.tex` 重新生成并覆盖，**改内容改源、不改 json**。`src.file` / `tex_ref` / `notebook_commit` 保留为溯源线索（`⌾ 溯源`） | 源始终是 `.tex`。早期按「解耦」定为唯一真源，但那样「改内容」与「重新生成」会互相打架；运行时不读笔记这一点不变（`src/` 只有 3 处显示），区别只在**谁是源** |
 
+| **D28** | **正文导航三件套在渲染层补，不进数据**（2026-11-29）：页头面包屑（组 › 线/域 › 章）、页底「上一单元 / 下一单元」、长文档页内目录。阅读顺序由 `shell/sidebar.ts` 的 `readingOrder()` 从**侧栏同一套排序键**推出，`shell/pager.ts` 只负责渲染 | 三栏布局里正文只有「左侧目录」一条出路：读者读到底部要么滚回左栏、要么浏览器后退（直接离开站）。顺序若在 pager 里再写一份，会与目录出现两套答案 —— 所以 `readingOrder` 复用 `groupRank → domainRank/线序 → 章序 → 单元序` 并逐个注释对齐。页内目录用 `data-anchor` + `scrollIntoView` 而**不用** `<a href="#…">`：本站 hash 是路由，写锚点会被判成「尚未生成的单元」。章单元标题自带的代号（408 25 处 + 数一 22 处，如「DS01 绪论」）在 h1 里重复，剥在渲染层（`codes.ts` 的 `titleWithoutCode`）而不是改 json：那两个数据根是 `npm run import:docs` 的产物，改数据会被重导入冲掉 |
+
 > **D6 与旧的 `learning-viz/python/notes_pipeline/` 方案冲突，以后者为准已废弃。**
 > 该目录及其 `DESIGN.md` 已从 `learning-viz` 移除；`learning-viz` 只保留计算模块的后端
 > （Flask `/api/viz/*`）与本地渲染。

@@ -1,5 +1,5 @@
 import type { Entry, EntryFile, GuideCard } from '../types';
-import { displayCode } from '../modules/codes';
+import { displayCode, titleWithoutCode } from '../modules/codes';
 import { isProbeDone } from '../modules/state';
 import { selftestItems, selftestKey, selftestLevel, selftestProgress } from '../content/selftest';
 import {
@@ -91,6 +91,48 @@ function projectChildrenNav(items: ReadonlyArray<{ code: string; title: string }
   </section>`;
 }
 
+/**
+ * 长文档的页内目录（本页有 ≥ 8 个可导航小节时才出）。
+ *
+ * 为什么值得单独做：`doc-card` 的正文是连续文档，`projects/NOTES.md` 与 408 讲义常
+ * 15–40 节，读者只能靠浏览器内滚动条找位置；左侧目录给的是「哪个单元」，
+ * 给不了「本页第几节」。
+ *
+ * 为什么不用 `<a href="#...">`：本站 hash 是**路由**（`#/AN01.1`），
+ * 写 `#sec-3` 会触发 `hashchange` → `apply()` → 判定为「尚未生成的单元」。
+ * 所以锚点走 `data-anchor` + `app.ts` 的委托滚动，不碰 hash。
+ */
+const TOC_MIN = 8;
+/** 条目多到这个数就退到「只收大节」：27 条的目录已经比正文目录更难扫 */
+const TOC_MAX_DETAIL = 24;
+
+function docTocNav(file: EntryFile): string {
+  // 先按 level ≤3 收集（`doc-card` 的正文小节几乎全在 level 3），
+  // 条目过多时**整体**降到 level ≤2，而不是硬截断前 N 条 ——
+  // 截断会让「后半页的节」从目录里消失，读者以为它不存在。
+  const cand = file.entries
+    .map((e, i) => ({ e, i }))
+    .filter(({ e }) => {
+      const level = typeof e.level === 'number' ? e.level : 2;
+      return (e.title ?? '').trim() && level <= 3;
+    });
+  if (!cand.length) return '';
+  const maxLevel = cand.length > TOC_MAX_DETAIL ? 2 : 3;
+  const rows = cand
+    .filter(({ e }) => (typeof e.level === 'number' ? e.level : 2) <= maxLevel)
+    .map(({ e, i }) => {
+      const level = typeof e.level === 'number' ? e.level : 2;
+      return `<li class="toc-l${level}"><button type="button" class="toc-item" data-anchor="sec-${i}">${renderInline(
+        (e.title ?? '').trim(),
+      )}</button></li>`;
+    });
+  if (rows.length < TOC_MIN) return '';
+  return `<nav class="doctoc" aria-label="本页目录">
+  <h2>本页目录 · ${rows.length} 节</h2>
+  <ol>${rows.join('')}</ol>
+</nav>`;
+}
+
 export function renderDocHtml(
   file: EntryFile,
   route?: DocRouteState,
@@ -109,15 +151,25 @@ export function renderDocHtml(
       ? `<button class="chip chapterlink" data-goto="${escapeHtml(chapterCode)}" title="回到本章讲义与考点目录">← 本章讲义</button>`
       : '';
 
+  // 标签全空时不输出空 `.meta` 行：它带 `margin-top: 8px`，
+  // 会在标题下留一条没有内容的缝（少数 `doc-card` 的 meta 只有 schema）。
+  const metaHtml =
+    meta.length || backToLecture
+      ? `<div class="meta">${meta.map((m) => `<span class="tag">${escapeHtml(m)}</span>`).join('')}${backToLecture}</div>`
+      : '';
   parts.push(`<div class="card pagehead">
-    <h1>${escapeHtml(displayCode(code))} <em>${renderInline(file.title ?? '')}</em></h1>
-    <div class="meta">${meta.map((m) => `<span class="tag">${escapeHtml(m)}</span>`).join('')}${backToLecture}</div>
+    <h1>${escapeHtml(displayCode(code))} <em>${renderInline(
+      titleWithoutCode(file.title ?? '', code),
+    )}</em></h1>
+    ${metaHtml}
   </div>`);
 
   // 导语插在页头之后、正文之前：先回答「为什么有它」，再进考法与真题。
   if (guide) parts.push(renderGuideHtml(guide));
+  const toc = docTocNav(file);
+  if (toc) parts.push(toc);
 
-  for (const e of file.entries) {
+  file.entries.forEach((e, i) => {
     const level = typeof e.level === 'number' ? e.level : 2;
     const title = (e.title ?? '').trim();
     const body = (e.content ?? '').trim();
@@ -131,8 +183,11 @@ export function renderDocHtml(
       .join(' ');
     // `data-entry` 是 **HTML 属性**语境 → escapeHtml（attrEscape 只防 CSS 选择器的引号/反斜杠，
     // 在 HTML 里 `\"` 不转义引号，数据里的 `"` 仍会提前收尾属性）。
-    parts.push(`<section class="${cls}" data-entry="${escapeHtml(e.id)}">${head}${content}</section>`);
-  }
+    // `id` 只服务页内目录的滚动锚点，不进 hash 路由。
+    parts.push(
+      `<section class="${cls}" id="sec-${i}" data-entry="${escapeHtml(e.id)}">${head}${content}</section>`,
+    );
+  });
   const kps = chapterKpsNav(file, route);
   if (kps) parts.push(kps);
   const selftest = selftestSection(file, fm.kind === 'project');
@@ -380,11 +435,47 @@ function mirrorLink(e: Entry): string {
   return ` <a class="mirror" data-goto="${escapeHtml(to)}" title="题干真源在这一年的真题单元">→ 真题 ${escapeHtml(q)}</a>`;
 }
 
-/** 页头标签：只列**数据里有**的字段，不编造 */
+/**
+ * `meta.kind` 的人话版本。
+ *
+ * 页头那排标签是**读者**看的：`kaoyan-kp` / `project-group` 是数据侧分类词，
+ * 直接印出来等于把内部枚举暴露给读者。未登记的值原样显示 —— 新 kind 出现时
+ * 宁可难看，也不要静默丢掉或猜一个错误的中文。
+ */
+const KIND_LABEL: Record<string, string> = {
+  chapter: '章首页',
+  'kaoyan-kp': '考点',
+  project: '项目',
+  'project-chapter': '项目章',
+  'project-group': '分组',
+  'project-index': '索引',
+  'exam-missing': '缺图清单',
+  'english1-words': '词表',
+};
+
+/**
+ * schema 技术名 → 读者能看懂的形态名。
+ *
+ * 页头第一枚标签与右栏「本节元信息」共用这一个映射：`entry-card/v2` /
+ * `doc-card/v1` 对读者是零信息，但页头和右栏两处若各写一份中文，迟早不一致。
+ */
+export function schemaLabel(schema?: string): string {
+  if (schema === 'entry-card/v2') return '词条卡';
+  if (schema === 'doc-card/v1') return '文档';
+  return schema && schema.trim() ? schema : '—';
+}
+
+/**
+ * 页头标签：只列**数据里有**的字段，不编造。
+ *
+ * 不印 schema 形态名（原先第一个是「文档」）：整页就是一篇文档，
+ * 这枚徽标零信息，却占掉页头唯一的高对比标签位。`docMeta` 曾经有 10 枚徽标
+ * 挤成一片灰（实测 `NT02.1`），去掉这枚后剩下全是数据里真实可查的字段。
+ */
 function docMeta(file: EntryFile): string[] {
-  const out: string[] = ['doc-card'];
+  const out: string[] = [];
   const m = ((file as unknown as { meta?: Record<string, unknown> }).meta ?? {}) as Record<string, unknown>;
-  if (typeof m.kind === 'string') out.push(String(m.kind));
+  if (typeof m.kind === 'string') out.push(KIND_LABEL[m.kind] ?? String(m.kind));
   if (typeof m.kp === 'string') out.push(String(m.kp));
   if (typeof m.requirement === 'string') out.push(String(m.requirement));
   if (typeof m.tag === 'string') out.push(String(m.tag));

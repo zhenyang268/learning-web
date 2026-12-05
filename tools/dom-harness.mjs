@@ -298,6 +298,21 @@ async function runUnit(bundleJs, code) {
   p('阅读区非空（不白屏）', reader.children.length > 0);
   p('页面标题含代号', textOf(reader.querySelector('.pagehead h1')).includes(code));
 
+  // ── 正文导航（2026-11-29）：页头面包屑 + 页底「上一/下一单元」
+  //   期望值不写死：落点只要求「在索引里、不是自己、最多两项」——
+  //   顺序真源是 `sidebar.ts` 的 readingOrder，这里只验可达性与不自指。
+  p('页头有位置面包屑', !!reader.querySelector('.pagehead .crumbs'),
+    reader.querySelector('.pagehead .crumbs') ? '' : '缺 .crumbs');
+  const pagerEl = reader.querySelector('.pager');
+  const pagerCodes = [...(pagerEl?.querySelectorAll('[data-goto]') ?? [])]
+    .map((b) => b.getAttribute('data-goto'))
+    .filter(Boolean);
+  p('页底分页渲染（单单元站也要有）', !!pagerEl, pagerEl ? '' : '缺 .pager');
+  p('分页落点全在索引里', pagerCodes.every((g) => ALL_CODES.includes(g)), pagerCodes.join(','));
+  p('分页不指向当前单元', pagerCodes.every((g) => g !== code), pagerCodes.join(','));
+  p('分页最多两项且互不相同', pagerCodes.length <= 2 && new Set(pagerCodes).size === pagerCodes.length,
+    pagerCodes.join(','));
+
   // ── 导读层（guide-card/v1）：有 hasGuide 就必须渲染，且位置在页头之后、正文之前
   const guideEl = reader.querySelector('.guide');
   if (meta.hasGuide) {

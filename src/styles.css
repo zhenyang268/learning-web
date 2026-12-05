@@ -343,7 +343,10 @@ header {
 .frontier .inner {
   display: flex;
   align-items: center;
-  gap: 16px;
+  /* 窄屏必须能换行：横幅里住着「标题 + 一句说明 + 前序 + 按钮」四块，
+     不换行时说明段被压成竖排单字（390 视口实测）。 */
+  flex-wrap: wrap;
+  gap: 8px 16px;
   padding: 13px 20px;
   border-radius: 16px;
   border: 1px solid transparent;
@@ -544,17 +547,20 @@ nav details.chap[open] > summary .chcode {
   color: var(--cyan);
 }
 
+/* 章行是读者扫目录时的**第一层可读文字**，原先 11.5px + --tx3（装饰灰）
+   让它比单元行（13.5px + --tx2）弱出一档，等于「章名比单元名更不重要」。
+   2026-11-29 提到 12.5px + --tx2：仍低于单元行，但不再低于可读阈值。 */
 nav .chcode {
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 11.5px;
-  color: var(--tx3);
+  font-size: 12px;
+  color: var(--tx2);
   letter-spacing: 0;
   flex: none;
 }
 
 nav .chtitle {
-  font-size: 11.5px;
-  color: var(--tx3);
+  font-size: 12.5px;
+  color: var(--tx2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -693,11 +699,13 @@ nav .m {
   color: var(--tx);
 }
 
+/* 「与其他单元的联系」是正文（要读的句子），不是装饰：
+   --tx3 在暗色下只有 3.28:1，低于 AA 正文线；改用 --tx-soft（8.46 / 5.32）。 */
 .guideconnect {
   border-top: 1px dashed var(--line);
   padding-top: 12px;
   margin-top: 14px;
-  color: var(--tx3);
+  color: var(--tx-soft);
   font-size: 13.5px;
 }
 
@@ -782,7 +790,6 @@ nav .m {
   padding: 2px 10px;
   font-size: 12px;
   border-style: dashed;
-}
 }
 
 .tag {
@@ -916,12 +923,14 @@ nav .m {
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 8px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
+/* 段落间距 6px → 9px（2026-11-29）：词条正文常是 4–8 段连续 prose，
+   6px 间距下段落边界与行距（1.75）几乎重合，读者要靠首行缩进猜段落在哪断。 */
 .entry .body p,
 .entry .body li {
-  margin: 6px 0;
+  margin: 9px 0;
 }
 
 .entry .body ul,
@@ -1203,10 +1212,12 @@ aside .box {
   scrollbar-color: var(--line2) transparent;
 }
 
+/* 右栏栏目标题（掌握度 / 依赖 / 检验题 / 本节元信息）：
+   12px + --tx3（3.28:1）在 285px 宽的窄栏里既小又灰，是右栏「看不清」的主因。 */
 aside h4 {
-  font-size: 12px;
-  color: var(--tx3);
-  letter-spacing: 2px;
+  font-size: 12.5px;
+  color: var(--tx-soft);
+  letter-spacing: 1.5px;
   margin-bottom: 12px;
 }
 
@@ -2012,11 +2023,23 @@ a.sitemenu-item.on {
   border-left-color: var(--line);
 }
 
+/* 标题层级（2026-11-29）：原先 h2/h3/h4 共用 1.02rem，一条长文档
+   （NOTES / 408 讲义常有 level 2/3 两层）读起来全是同一档字号，层级全靠编号猜。
+   现在按 `docsec-lN` 分级：l0 章导语 / l2 大节 / l3 小节。 */
 .dochead {
-  margin: 18px 0 8px;
-  font-size: 1.02rem;
+  margin: 22px 0 8px;
+  font-size: 1.06rem;
   line-height: 1.45;
   color: var(--pink);
+}
+
+.docsec-l2 > .dochead {
+  font-size: 1.22rem;
+}
+
+.docsec-l3 > .dochead {
+  font-size: 1rem;
+  color: color-mix(in srgb, var(--pink) 72%, var(--tx));
 }
 
 .docsec-l0 > .docbody > :first-child,
@@ -2811,5 +2834,258 @@ body.nav-collapsed #sidebar {
     border-radius: 0;
     background: none;
     padding: 8px 6px;
+  }
+}
+
+/* ============================================================================
+   正文导航三件套（2026-11-29）：页底分页 · 页头面包屑 · 长文档页内目录
+   ----------------------------------------------------------------------------
+   三者都是「导航」不是「内容」，所以：
+   · 不带 `.card` / `.docsec` 类 —— DOM 验收台按这两个类做计数断言（卡片数、
+     文档节数 == 词条数），导航混进去会把计数断言变成假的；
+   · 只复用现有色彩变量（--glass / --line / --cyan / --tx-soft），不引入新色；
+   · 窄屏（≤700px）分页退化成上下两行，不做横向溢出。
+   ========================================================================== */
+
+/* ---- 页底：上一单元 / 下一单元 ---- */
+.pager-slot:empty {
+  display: none;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin: 30px 0 14px;
+}
+
+.pager-item {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--glass);
+  color: var(--tx);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.pager-item:hover {
+  border-color: var(--line2);
+  background: var(--glass2);
+}
+
+.pager-item:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.pager-item.next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+/* 缺哪端就留空位：布局不跳，也不出现点不动的死按钮 */
+.pager-item.empty {
+  visibility: hidden;
+  cursor: default;
+}
+
+/* 上行两端分开：箭头贴外沿、章位贴内侧 —— 两格并排时读者一眼看出「往哪边翻」 */
+.pager-dir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-size: 12.5px;
+  color: var(--cyan);
+}
+
+.pager-item.next .pager-dir {
+  flex-direction: row-reverse;
+}
+
+.pager-crumb {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  /* 元信息级灰在深浅两套主题下都 ≥4.5:1（--tx3 只有 3.3:1，不给要读的字用） */
+  color: var(--tx-soft);
+}
+
+/* 下行保持「代号 标题」的正序（靠右对齐由 .pager-item.next 的 align-items 完成）：
+   曾经用 row-reverse 把代号推到最右，结果标题与代号之间空出一大段，
+   在窄格里读起来像两个不相关的元素（2026-11-29 实测）。 */
+.pager-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.pager-code {
+  flex: none;
+  font-size: 12px;
+  color: var(--tx2);
+}
+
+.pager-title {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pager-item:hover .pager-title {
+  color: var(--cyan);
+}
+
+/* ---- 页头：组 › 线/域 › 章 ---- */
+.crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--tx-soft);
+}
+
+.crumbs i {
+  font-style: normal;
+  color: var(--tx3);
+}
+
+.crumb-group {
+  letter-spacing: .04em;
+}
+
+.crumb-chap {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--cyan) 45%, transparent);
+  background: none;
+  font: inherit;
+  color: var(--cyan);
+  cursor: pointer;
+}
+
+.crumb-chap:hover {
+  color: var(--tx);
+  border-bottom-color: currentColor;
+}
+
+.crumb-chap.on {
+  color: var(--tx-soft);
+  border-bottom: 0;
+  cursor: default;
+}
+
+/* ---- 长文档页内目录（≥8 节才出，见 renderers/doc.ts）---- */
+.doctoc {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--glass);
+  /* 27 节的页面目录若整段摊开，会把正文推到第二屏之后。
+     限高滚动：目录是「查」的，不是「读」的。 */
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.doctoc h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--tx-soft);
+}
+
+.doctoc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: doctoc;
+}
+
+.doctoc li {
+  counter-increment: doctoc;
+}
+
+/* 序号让「第几节」可被复述（「先看第 12 节」），也把目录与正文段落区分开 */
+.toc-item::before {
+  content: counter(doctoc) '.';
+  display: inline-block;
+  width: 24px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--tx3);
+}
+
+.doctoc .toc-l3 {
+  padding-left: 16px;
+}
+
+/* 每条一行、超长省略：目录要的是「扫一眼找到那节」，
+   折成两三行的目录与正文段落无法区分（2026-11-29 实测）。 */
+.toc-item {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 4px 0 4px 10px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--tx2);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+
+.toc-item:hover,
+.toc-item:focus-visible {
+  color: var(--cyan);
+  border-left-color: var(--cyan);
+  outline: none;
+}
+
+/* 页内锚点滚动时避开 sticky 顶栏（app.ts 用 scrollIntoView 的 start 对齐） */
+.docsec[id^="sec-"] {
+  scroll-margin-top: 86px;
+}
+
+@media (max-width: 700px) {
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  /* 单列时两块上下相叠：右块若仍靠右对齐，箭头会跑到屏幕中间，方向反直觉 */
+  .pager-item.next {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .pager-item.next .pager-dir {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .pager-title {
+    font-size: 14px;
   }
 }

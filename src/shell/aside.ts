@@ -1,6 +1,7 @@
 import type { EntryFile } from '../types';
 import type { Graph } from '../modules/graph';
 import { escapeHtml, renderInline } from '../renderers/markdown';
+import { schemaLabel } from '../renderers/doc';
 import { isProbeDone, toggleProbe } from '../modules/state';
 import { displayCode } from '../modules/codes';
 
@@ -174,7 +175,7 @@ export function renderAside(host: HTMLElement, model: AsideModel): void {
       }
 
       <h4 style="margin-top:18px">本节元信息</h4>
-      <p class="kv mono">${escapeHtml(file.schema ?? '—')} · ${escapeHtml(displayCode(code))}${
+      <p class="kv mono">${escapeHtml(schemaLabel(file.schema))} · ${escapeHtml(displayCode(code))}${
         file.updated ? ` · updated ${escapeHtml(file.updated)}` : ''
       }</p>
       ${

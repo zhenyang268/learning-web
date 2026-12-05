@@ -24,7 +24,8 @@ import {
   selftestScope,
 } from './content/selftest';
 import { patchHeaderProgress, renderHeader, type NavBlock } from './shell/header';
-import { isIndexUnit, patchSidebarMastery, renderSidebar } from './shell/sidebar';
+import { isIndexUnit, patchSidebarMastery, readingOrder, renderSidebar } from './shell/sidebar';
+import { breadcrumbHtml, renderPager } from './shell/pager';
 import { patchAsideMastery, renderAside } from './shell/aside';
 import {
   difficultyOf,
@@ -44,10 +45,11 @@ import {
   levelText,
   projectRoutesPlanHtml,
   renderDocHtml,
+  schemaLabel,
   selftestNextText,
 } from './renderers/doc';
 import { jobPriorityOfUnit, routeMotivation } from './content/project-routes';
-import { displayCode } from './modules/codes';
+import { displayCode, titleWithoutCode } from './modules/codes';
 import { MATH, siteLinksOf, type Subject } from './subjects';
 import { activeDomains, chapterOf, cmpCode, domainOf, useDomains } from './modules/taxonomy';
 
@@ -228,6 +230,31 @@ function setUnits(next: UnitMeta[]): void {
   graph = buildGraphFromMeta(next);
   // frontier 的候选优先级要拿新拓扑序当下标键，必须在 graph 重建之后刷新
   resetFrontierPriority();
+  readingSequence = null;
+}
+
+/**
+ * 扁平阅读顺序（正文页底分页用），惰性计算一次并缓存。
+ *
+ * 为什么缓存：`apply()` 每次切单元都跑，199 个单元两级排序虽然不贵，但翻页是最高频的
+ * 交互路径，没必要每次重算；`setUnits` 是唯一会让它过期的入口（索引只在 boot 时变）。
+ */
+let readingSequence: UnitMeta[] | null = null;
+function order(): UnitMeta[] {
+  if (!readingSequence) {
+    readingSequence = readingOrder(units, { chapterRank: chapterRankOf, unitRank: unitRankOf });
+  }
+  return readingSequence;
+}
+
+/** 章首页（该章按阅读顺序的第一个单元）：面包屑「章」那一级的落点 */
+function firstUnitOfChapter(chap: string): string | null {
+  return order().find((u) => chapterOf(u.code) === chap)?.code ?? null;
+}
+
+/** 当前单元的章标题（章自己没有 title，取章内第一个单元的标题） */
+function chapterTitleOf(chap: string): string {
+  return units.find((u) => chapterOf(u.code) === chap)?.title ?? chap;
 }
 
 /** 单元是否有自测（自测 = 掌握度的唯一写入口的那类单元） */
@@ -742,16 +769,17 @@ function renderFrontier(): void {
   const prereq = graph.prereq.get(meta.code) ?? [];
   // 一句话交代「两套顺序」的来由（2026-11）：本行按前置依赖 + 目标排序，
   // 而左侧目录按知识线组织 —— 两者顺序不同是**设计**，不是排序 bug。
-  // 只加这一行，其余说明留在右栏与总纲页，不在横幅里堆字。
+  // 2026-11-29 改文案：原句「（两套顺序不同是设计，不是 bug）」是写给维护者的
+  // 辩护语，读者读到的只是「这里好像有问题」。换成同义的读者语言，长度减半。
   elFrontier.innerHTML = `
     <div class="inner">
       <div class="pulse"></div>
       <div>
-        <b>今天该学：${escapeHtml(displayCode(meta.code))} ${escapeHtml(meta.title)}</b>
-        <span>— 推荐按前置与目标排序，目录按知识线组织（两套顺序不同是设计，不是 bug）</span>
+        <b>今天该学：${escapeHtml(displayCode(meta.code))} ${escapeHtml(titleWithoutCode(meta.title, meta.code))}</b>
+        <span>— 按前置依赖排出的下一站，不是目录里的下一行</span>
       </div>
       <span class="grow"></span>
-      <span class="dim mono">prereq: ${prereq.length ? prereq.map((c) => escapeHtml(displayCode(c))).join(' · ') : '无'}</span>
+      <span class="dim mono">前序 ${prereq.length ? prereq.map((c) => escapeHtml(displayCode(c))).join(' · ') : '无'}</span>
       <button class="chip" data-goto="${escapeHtml(meta.code)}">去学 →</button>
     </div>`;
 }
@@ -827,12 +855,41 @@ function childNavOf(file: EntryFile): Array<{ code: string; title: string }> {
     .map((u) => ({ code: u.code, title: u.title.replace(/ · 总览$/, '') }));
 }
 
+/**
+ * 页头位置线索（组 › 线 › 章）：插在 `.pagehead` 的最前面。
+ *
+ * 用 `insertAdjacentHTML` 而不是把面包屑拼进两个渲染器的模板：
+ * entry-card 与 doc-card 的页头是两段独立模板（`app.ts` / `renderers/doc.ts`），
+ * 两边各拼一次就多一个漂移点；这里只在渲染完成后补一个前置导航，**不动正文结构**。
+ */
+function mountCrumb(code: string): void {
+  const head = elReader.querySelector<HTMLElement>('.pagehead');
+  if (!head) return;
+  const chap = chapterOf(code);
+  const html = breadcrumbHtml(code, chapterTitleOf(chap), firstUnitOfChapter(chap));
+  if (html) head.insertAdjacentHTML('afterbegin', html);
+}
+
+/**
+ * 页底分页：挂在阅读区末尾。
+ *
+ * 为什么不带 `.card` / `.docsec` 类：DOM 验收台按这两个类做计数断言
+ * （卡片数、文档节数 == 词条数），分页只是导航，不该进入任何一条计数。
+ */
+function mountPager(code: string): void {
+  const host = document.createElement('div');
+  host.className = 'pager-slot';
+  elReader.append(host);
+  renderPager(host, { order: order(), current: code });
+}
+
 function renderReader(
   file: EntryFile,
   groups: EntryGroup[],
   diffs: Array<{ level: 1 | 2 | 3; source: 'data' | 'derived' }>,
   guide?: GuideCard | null,
 ): void {
+  const unitCode = file.code ?? '';
   // 搬运来的文档走文档渲染（连续段落 + 标题层级），不套词条卡片：
   // 分页会把「考法 → 题」的上下文切断，也会把 4 万字的 NOTES 切碎。
   if ((file as unknown as { schema?: string }).schema === 'doc-card/v1') {
@@ -849,6 +906,8 @@ function renderReader(
       childNavOf(file),
       guide,
     );
+    mountCrumb(unitCode);
+    mountPager(unitCode);
     elReader.dataset.ready = '1';
     return;
   }
@@ -867,9 +926,11 @@ function renderReader(
     .filter(Boolean)
     .join(' · ');
   head.innerHTML = `
-    <h1>${escapeHtml(displayCode(file.code ?? ''))} <em>${renderInline(file.title ?? '')}</em></h1>
+    <h1>${escapeHtml(displayCode(unitCode))} <em>${renderInline(
+      titleWithoutCode(file.title ?? '', unitCode),
+    )}</em></h1>
     <div class="meta">
-      <span class="tag">${escapeHtml(file.schema ?? '—')}</span>
+      <span class="tag">${escapeHtml(schemaLabel(file.schema))}</span>
       <span>词条 ${file.entries.length}</span>
       ${
         // `title` 是 HTML 属性语境 → escapeHtml（attrEscape 只防 CSS 选择器）
@@ -878,10 +939,12 @@ function renderReader(
     </div>`;
   elReader.innerHTML = '';
   elReader.append(head);
+  mountCrumb(unitCode);
   // 导语是增强层：没有就不插，绝不占位
   if (guide) elReader.append(renderGuideEl(guide));
 
   if (!groups.length) {
+    mountPager(unitCode);
     elReader.dataset.ready = '1';
     return;
   }
@@ -889,9 +952,8 @@ function renderReader(
   // 自测型单元：掌握度只由自测写，卡片徽标降级为派生显示（不可点写）。
   // 徽标**显示值**必须由这里传入（`derivedLevel`），不能让它自己读 `masteryOf(group.key)`：
   // 那是旧手动值，会让正文写 L3、侧栏写 L0（2026-11-15 独立复核发现的不一致）。
-  const derived = hasSelftest(file) || isSelftestKind(file.code ?? '');
-  const derivedLevel = derived ? derivedLevelOf(file.code ?? '') : 0;
-  const unitCode = file.code ?? '';
+  const derived = hasSelftest(file) || isSelftestKind(unitCode);
+  const derivedLevel = derived ? derivedLevelOf(unitCode) : 0;
   let i = 0;
   const step = (): void => {
     if (token !== renderToken) return; // 已被新渲染取代：立刻停手，别再往容器里写
@@ -906,7 +968,10 @@ function renderReader(
       vizHandles.push(...card.viz);
     }
     if (i < groups.length) nextFrame(step);
-    else elReader.dataset.ready = '1';
+    else {
+      mountPager(unitCode);
+      elReader.dataset.ready = '1';
+    }
   };
   // 首卡同步挂载：点完目录立刻有内容，其余卡片逐帧补齐
   step();
@@ -1475,6 +1540,17 @@ document.addEventListener('click', (ev) => {
     document.dispatchEvent(new CustomEvent('kb:mastery', { detail: { scope } }));
     return;
   }
+  // 页内目录（长文档）：滚动到本节，**不改 hash** —— hash 是路由，不是锚点。
+  const anchorEl = (ev.target as HTMLElement).closest<HTMLElement>('[data-anchor]');
+  if (anchorEl?.dataset.anchor) {
+    ev.preventDefault();
+    const el = document.getElementById(anchorEl.dataset.anchor);
+    const reduce =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    return;
+  }
   const target = (ev.target as HTMLElement).closest<HTMLElement>('[data-goto]');
   if (target?.dataset.goto) goTo(target.dataset.goto);
 });
@@ -1496,6 +1572,25 @@ document.addEventListener('keydown', (ev) => {
     if (t?.closest('input, textarea, select, [contenteditable]')) return;
     ev.preventDefault();
     toggleNav();
+    return;
+  }
+  /**
+   * 键盘翻页：`[` 上一单元、`]` 下一单元（与页底分页同一顺序，见 `readingOrder`）。
+   *
+   * 为什么不用 ←/→：方向键在页面里承担滚动与文本光标，抢过来会让「读长文时按右方向键
+   * 微调横向滚动」变成跳页。方括号在正文阅读场景没有既有含义，且左右对称好记。
+   * 输入框 / 可编辑区里一律不拦（搜索框里打方括号是正常输入）。
+   */
+  if ((ev.key === '[' || ev.key === ']') && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+    const t = ev.target as HTMLElement | null;
+    if (t?.closest('input, textarea, select, [contenteditable]')) return;
+    const seq = order();
+    const at = seq.findIndex((u) => u.code === currentCode());
+    if (at < 0) return;
+    const to = ev.key === ']' ? seq[at + 1] : seq[at - 1];
+    if (!to) return;
+    ev.preventDefault();
+    goTo(to.code);
     return;
   }
   // Esc 从「总纲 / 路线」文档页回到上一个阅读单元（2026-11）：

@@ -1,7 +1,7 @@
 import type { UnitMeta } from '../types';
 import { escapeHtml } from '../renderers/markdown';
 import { codeKey } from '../modules/graph';
-import { displayCode } from '../modules/codes';
+import { displayCode, titleWithoutCode } from '../modules/codes';
 import { attrEscape } from '../modules/attr';
 import {
   chapterOf,
@@ -145,6 +145,110 @@ function indexChapsInOrder(indexChapters: Set<string>): string[] {
   });
 }
 
+/** 阅读顺序的可选排序钩子（与 `SidebarModel` 的同名项逐一对应，由 app 传入） */
+export interface ReadingOrderOptions {
+  chapterRank?: (chap: string) => number;
+  unitRank?: (code: string) => number;
+}
+
+/**
+ * **扁平阅读顺序**：把侧栏的「组 → 线/域 → 章 → 单元」压成一维数组。
+ *
+ * 用途只有一处：正文页底的「上一单元 / 下一单元」（`shell/pager.ts`）。
+ * 为什么必须从侧栏推而不是按代号字典序：侧栏是读者眼前唯一的顺序 ——
+ * 词典序会把 `CG` 排在 `EQ` 前、`MP` 排在 `NM` 前（`taxonomy.ts` 的 `orderKey` 注释里有
+ * 完整理由），页底导航若与目录不一致，读者点一次就迷路。
+ *
+ * **口径与 `renderSidebar` 逐条一致**（改这里必须同步那边，反之亦然）：
+ *   1. 组序 = `groupRank`；
+ *   2. 节序 = 组内节名次 `secRank`（该节诸章 `chapterRank` 的最小值）→ `domainRank` → 线序；
+ *   3. 章序 = `chapterRank` → 线内教学序（`line.chapters` 下标）→ 章号字典序；
+ *   4. 单元序 = `unitRank` → 单元号；
+ *   5. 末尾「索引与导航」区单独排在最后（与侧栏同一个 `indexChapsInOrder`）。
+ *
+ * 纯索引单元不排除：它们是索引页，但读者从上一个单元翻过来时仍要走得到；
+ * 排除会造成「翻到某处突然断掉」。是否可学由 `isLearnableUnit` 决定，与顺序无关。
+ */
+export function readingOrder(units: UnitMeta[], opts: ReadingOrderOptions = {}): UnitMeta[] {
+  const chapterRank = opts.chapterRank ?? ((): number => Number.POSITIVE_INFINITY);
+  const unitRank = opts.unitRank ?? ((): number => Number.POSITIVE_INFINITY);
+
+  // 章 → 单元（全量，与侧栏同一份分组）
+  const byChapter = new Map<string, UnitMeta[]>();
+  for (const u of units) {
+    const chap = chapterOf(u.code);
+    const list = byChapter.get(chap) ?? [];
+    list.push(u);
+    byChapter.set(chap, list);
+  }
+  for (const list of byChapter.values()) {
+    list.sort((a, b) => {
+      const ua = unitRank(a.code);
+      const ub = unitRank(b.code);
+      if (ua !== ub) return ua < ub ? -1 : 1;
+      return codeKey(a.code)[2] - codeKey(b.code)[2];
+    });
+  }
+
+  const indexChapters = indexChaptersOf(byChapter);
+  const rankOf = (chap: string): number => chapterRank(chap);
+
+  const sections = new Map<string, { domain: string; rank: number; chaps: string[] }>();
+  for (const chap of byChapter.keys()) {
+    if (indexChapters.has(chap)) continue; // 索引章统一去末尾
+    const dom = domainOf(chap) || 'ZZ';
+    const line = lineOfChapter(chap);
+    const key = sectionKeyOf(chap);
+    const sec = sections.get(key) ?? {
+      domain: dom,
+      // 与 renderSidebar 的 `sec.rank` 同口径：有线取线序，无线取域序
+      rank: line ? LINES.findIndex((l) => l.id === line.id) : domainRank(dom),
+      chaps: [],
+    };
+    sec.chaps.push(chap);
+    sections.set(key, sec);
+  }
+  for (const sec of sections.values()) {
+    sec.chaps.sort((a, b) => {
+      const ra = rankOf(a);
+      const rb = rankOf(b);
+      if (ra !== rb) return ra < rb ? -1 : 1;
+      const line = lineOfChapter(a);
+      if (line) {
+        const ia = line.chapters.indexOf(a);
+        const ib = line.chapters.indexOf(b);
+        if (ia !== ib) return ia - ib;
+      }
+      return a < b ? -1 : 1;
+    });
+  }
+
+  const secRank = (s: { chaps: string[] }): number => Math.min(...s.chaps.map(rankOf));
+  const ordered = [...sections.values()].sort((a, b) => {
+    const ra = secRank(a);
+    const rb = secRank(b);
+    if (ra !== rb) return ra < rb ? -1 : 1;
+    return domainRank(a.domain) - domainRank(b.domain) || a.rank - b.rank;
+  });
+  const groups = new Map<GroupId, typeof ordered>();
+  for (const sec of ordered) {
+    const g = groupOf(sec.domain);
+    const list = groups.get(g) ?? [];
+    list.push(sec);
+    groups.set(g, list);
+  }
+
+  const out: UnitMeta[] = [];
+  for (const [g, secs] of [...groups.entries()].sort((a, b) => groupRank(a[0]) - groupRank(b[0]))) {
+    void g;
+    for (const sec of secs) {
+      for (const chap of sec.chaps) out.push(...(byChapter.get(chap) ?? []));
+    }
+  }
+  for (const chap of indexChapsInOrder(indexChapters)) out.push(...(byChapter.get(chap) ?? []));
+  return out;
+}
+
 /**
  * 三层目录：**域 → 章 → 单元**（2026-10-30）。
  *
@@ -186,17 +290,22 @@ function nodeHtml(
 ): string {
   const m = masteryOf(u.code);
   const done = showProgress && m >= 3 ? ' done' : '';
+  // 行首已经有 `.code` 列，标题里再带一遍代号就是「DS01 DS01 绪论」。
+  // 408 / 数一的章单元（`X.0`）数据里就是这么写的（47 处），剥在渲染层。
+  const title = titleWithoutCode(u.title, u.code);
   return `<div class="node${u.code === current ? ' on' : ''}${done}"
     data-goto="${escapeHtml(u.code)}" role="button" tabindex="0" title="${escapeHtml(u.title)}">
     <span class="code">${escapeHtml(displayCode(u.code))}</span>
-    <span class="ttl">${escapeHtml(u.title)}</span>
+    <span class="ttl">${escapeHtml(title)}</span>
     ${showProgress ? `<span class="m">L${m}</span>` : ''}
   </div>`;
 }
 
-/** 章标题：代号 + 该章第一个单元的标题（章本身没有 title 字段） */
+/** 章标题：该章第一个单元的标题（章本身没有 title 字段），并剥掉自带的章码前缀 */
 function chapterHint(units: UnitMeta[]): string {
-  return units[0]?.title ?? '';
+  const u = units[0];
+  if (!u) return '';
+  return titleWithoutCode(u.title, u.code) || u.title;
 }
 
 /**

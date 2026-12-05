@@ -221,7 +221,8 @@ learning-web/
     main-cs408.ts        # 408 入口（3 行：boot(CS408)）
     subjects.ts          # 学科配置表：数据根 / 语义边根 / 总纲 / 切入点 / 互链（唯一真源）
     shell/               # 三栏布局 · 导航 · 路由 · 主题
-      sidebar.ts         # 三层目录（域 → 章 → 单元），单元懒渲染
+      sidebar.ts         # 三层目录（域 → 章 → 单元），单元懒渲染；导出 readingOrder（阅读顺序唯一口径）
+      pager.ts           # 页头面包屑 + 页底「上一/下一单元」（只渲染，顺序取自 readingOrder）
     renderers/           # card.ts · markdown.ts（KaTeX + LRU）· graph.ts
     viz/                 # 演示模块，按 §2 判据分 frontend/backend
       registry.ts        # 浏览器侧：模块名 → 动态 import（按需取 chunk）
