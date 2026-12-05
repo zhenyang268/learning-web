@@ -352,8 +352,12 @@ def main() -> int:
             "rules": dict(rules),
             "findings": [f.as_dict() for f in findings],
         }, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        shown = out.relative_to(WEB)
+    except ValueError:
+        shown = out
     print(f"[audit-learning] {sum(s['units'] for s in stats.values())} 单元 · "
-          f"CRIT {sev['CRIT']} · WARN {sev['WARN']} · INFO {sev['INFO']} → {out.relative_to(WEB)}")
+          f"CRIT {sev['CRIT']} · WARN {sev['WARN']} · INFO {sev['INFO']} → {shown}")
     if args.strict and sev["CRIT"]:
         return 1
     return 0
