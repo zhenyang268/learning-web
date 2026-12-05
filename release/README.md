@@ -5,11 +5,13 @@
 
 | 文件 | 内容 | 单元 |
 |---|---|---|
-| `knowledge-index.html` | 索引页，四份快照的入口 | — |
-| `knowledge.html` | 数学（含数值库） | 424 |
-| `knowledge-cs408.html` | 408 考研 | 159 |
-| `knowledge-math1.html` | 数一考研 | 105 |
-| `knowledge-projects.html` | 工程线（OUTLINE + NOTES） | 81 |
+| `knowledge-index.html` | 索引页，六份快照的入口 | — |
+| `knowledge.html` | 数学系（测度 / 复分析 / 代数拓扑 / 概率 / 物理） | 199 |
+| `knowledge-emath.html` | 工程数学（数值库 NL + 数值方法 + 图形学 + 微分方程） | 225 |
+| `knowledge-cs408.html` | 408 考研（章讲义 + 考点 + 真题 + 拔高） | 160 |
+| `knowledge-math1.html` | 数一考研（章讲义 + 考点 + 拔高） | 106 |
+| `knowledge-projects.html` | 工程线（OUTLINE + NOTES） | 504 |
+| `knowledge-english1.html` | 英语一（考纲 + 题型讲义 + 词表） | 40 |
 | `reading.html` | **口述版（TTS）**：208 篇讲解稿 + 笔记清理稿 + 词表，共 321 单元 | 321 |
 
 `reading.html` 的三层结构（2026-11-18 完成）：
