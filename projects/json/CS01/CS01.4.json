@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CS01.4:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 逐文件读出每个 lab 的就绪度：哪个有产出、哪个是空壳，附仓库内可查的证据 | 不保证能在本机跑：参考二进制全是 Linux x86-64 ELF，macOS 只能读、写、静态分析 |\n| 两条影响能否运行的环境硬事实：ELF 依赖 Linux、malloclab 缺 traces 与 mdriver | 不保证照「我之前做过这个项目」的预期走：判定日期 2026-11-04，仓况一变即过期 |\n\n**接口（4 条）**\n\n1. `grep return` 于 `datalab/bits.c` → 全是 `return 2;` 或 `return 0;` 即空壳。\n2. `grep fork/execve/waitpid` 于 `shlab/tsh.c` → 零命中即空壳。\n3. `ls archlab/sim` → 不存在即 sim.tar 未解压。\n4. `ls target1` → 有 `ctarget`、`rtarget`、`farm.c`、`hex2raw`，无答案文件。\n\n**失效模式**\n\n- **条件**：把「做过这个项目」当就绪度。**症状**：把空壳当成品，时间空转。**注入验证**：重跑原文的 grep，输出仍是占位值即判定成立。\n- **条件**：macOS 直接跑参考二进制。**症状**：起不来或报格式错。**注入验证**：不装 Linux 就跑 `csim-ref` 或 `tshref`，应当失败。\n- **条件**：只补代码不补缺件。**症状**：malloclab 没 trace 可喂。**注入验证**：不补 `traces/` 与 `mdriver`，跑 `./mdriver` 应找不到。\n\n**最小闭环**\n\n读九行就绪度表 → 认出 `bomb/solutions` 是唯一真实产出 → 按 408 收益把其余七个从零排 → 得到一条复习路线 → 后面的取舍与卡片都按这条定位走。\n\n**验证**\n\n- **命令**：`grep return datalab/bits.c`、`ls archlab/sim`。\n- **数**：九行里 1 个有产出、1 个半就绪、7 个空壳。\n- **基准**：两条例外（ELF 跑不了、缺 traces）任一不成立，整条路线要重排。"
+    },
+    {
       "id": "CS01.4:body.s01",
       "type": "extension",
       "title": "0 仓况体检（先看这个，它决定复习路线）",

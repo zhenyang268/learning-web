@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG02.5:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：一类 UB 变成运行时报告",
+        "不保证：内存错误",
+        "失效：recover 模式退出码为 0",
+        "闭环：溢出→报告→非零终止",
+        "验证：signed integer overflow"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 有符号溢出、移位越界、除零、空指针、非对齐、非法 bool/enum 能变成报告 | 全覆盖：无符号回绕是定义行为，浮点除零不在组里 |\n| 报告能定位到源码并终止进程（配 `-fno-sanitize-recover`） | 抓内存错误：堆 UAF、指针退化越界、未初始化读 |\n| 低成本：只加编译期条件检查 | 查得到被优化掉的 UB，也不查未插桩的库 |\n\n**接口（4 条）**\n\n1. `cc -fsanitize=undefined -fno-sanitize-recover=undefined -g -O1 ub.c -o ub` → 溢出时终止\n2. `UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 ./ub 1` → 带栈、遇错即停\n3. `./ub 1` → 打印 `runtime error: signed integer overflow`\n4. 去掉 `-fno-sanitize-recover=undefined` → 只打印并继续\n\n**失效模式**\n\n- **条件**：未初始化读（`int x; return x;`）。**症状**：不报。**注入验证**：`miss.c` 用同一开关编译跑，应当静默。\n- **条件**：数组退化成指针后越界（`p[4]`）。**症状**：bounds 检查看不到边界。**注入验证**：同上编译跑应当静默。\n- **条件**：默认 recover 模式进 CI。**症状**：打印后继续，退出码 0。**注入验证**：不带 `-fno-sanitize-recover` 跑 `./ub 1`。\n\n**最小闭环**\n\n`INT_MAX` 加 `argc` → 插桩点检查失败 → 打印 `runtime error` → 配 `-fno-sanitize-recover` 后非零终止。抓不到的那类交给 Valgrind 或 MSan。\n\n**验证**\n\n- **命令**：`./ub 1`。\n- **数**：看到 `signed integer overflow` 且退出码非零算过。\n- **基准**：原文未给；需实测——去掉该开关重跑，退出码应当为 0。"
+    },
+    {
       "id": "EG02.5:body.s01",
       "type": "extension",
       "title": "第 4 章 未定义行为：UBSan 能抓什么、抓不到什么",

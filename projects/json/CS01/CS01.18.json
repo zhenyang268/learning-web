@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CS01.18:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：GET 改写加四头",
+        "不保证：1.1 长连接",
+        "失效：传 &connfd",
+        "闭环：GET→parse_uri→转发",
+        "验证：curl -v 走代理"
+      ],
+      "content": "**承诺**\n\n| 保证什么 | 不保证什么 |\n|---|---|\n| `doit` / `parse_uri` 能处理 GET，按三种 URI 形态拆出 hostname / port / path | 不保证别的请求能用：非 GET 直接回 501 |\n| 转发改写成 `GET /path HTTP/1.0` 并补 `Host`、`User-Agent`、两个 `close` 头 | 不保证 1.1 长连接：原文选连接关闭即响应结束 |\n\n**接口**\n\n1. `./proxy <port> &` —— 起代理。\n2. `curl -v -x http://localhost:<port> http://www.example.com/` —— 走代理并看头。\n3. `./free-port.sh` / `./driver.sh` —— 取端口 / 官方评分（Linux）。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| `Pthread_create` 传 `&connfd` | 线程读到下一个连接的 fd | 改成传地址再开多连接，应串号 |\n| 不忽略 `SIGPIPE` | 进程被杀 | 注释 `SIG_IGN` 应退出 |\n| 少补 `Host` 头 | 服务器拒绝或返回错内容 | 删掉那行，`curl -v -x` 应被拒 |\n\n**最小闭环**\n\n`GET http://host/path` → `sscanf` 拆三件 → `parse_uri` 得三段 → `open_clientfd` → 组装 `GET /path HTTP/1.0` 加四头 → `Rio_writen` → `Rio_readnb` 转回 → `curl` 看到页面。\n\n**验证**\n\n- 命令：`make && ./proxy <port> &`，再 `curl -v -x http://localhost:<port> http://www.example.com/`。\n- 数：Part I 40 分、Part II 15 分。\n- 基准：原文未给（`driver.sh` 需 Linux 加 `tiny`）。"
+    },
+    {
       "id": "CS01.18:body.s01",
       "type": "extension",
       "title": "7.8 proxylab · 逐层设计（Ch10–12，做 Part I + II）",

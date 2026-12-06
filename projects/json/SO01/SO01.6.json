@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.6:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| `mmap` 一个 1 GB 匿名区返回即可写地址，耗时是常数级 | `mmap` 成功不等于物理内存够——只建 VMA，首次访问才缺页 |\n| 尾页 `mprotect(PROT_NONE)` 后越界访问立刻 SIGSEGV | `brk` 失败返回 -1：它返回的是旧 break，glibc 靠 `sbrk(0)` 前后比较判失败 |\n| `madvise(MADV_DONTNEED)` 后 RSS 立刻下降，再访问重新缺页 | `pmap -x` 的 total RSS 不能跨进程相加：共享库与映射文件页各记一遍 |\n\n**接口**\n\n1. `mmap(addr,len,prot,flags,fd,off)`：`off` 未页对齐返回 `EINVAL`；普通代码用 `MAP_FIXED_NOREPLACE`。\n2. `mprotect(addr,len,prot)`：未页对齐失败；一次覆盖大范围比多次小范围便宜（每次触发 TLB shootdown）。\n3. `madvise(p,len,MADV_DONTNEED)`：匿名页立即释放并清零；`MADV_FREE` 只打标记，RSS 暂不降。\n4. `munmap(p,len)`：拆 VMA 并释放页表。\n5. `pmap -x PID`：`Kbytes` 是 VMA 的虚拟大小，`RSS` 是驻留物理页。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 普通代码用 `MAP_FIXED` | 已有映射被静默覆盖，不报错 | 对已映射地址再用 `MAP_FIXED` 映射一次，旧内容无声消失；换 `MAP_FIXED_NOREPLACE` 应报错 |\n| 对 1 GB 区域带 `MAP_POPULATE` | 立刻分配并清零所有页，耗时与内存都是真实付出 | 同尺寸开一次不带、一次带 `MAP_POPULATE`，比 `pmap` 里 RSS 的涨落 |\n| 拿 `pmap` total 的 RSS 判泄漏 | 多进程相加超过物理内存 | 多个进程映射同一共享库，把 total RSS 相加，必然超过物理内存；改看 USS 或 PSS |\n\n**最小闭环**\n\n`mmap` 一个 16 页匿名区 → 尾页 `mprotect(PROT_NONE)` 做 guard → 越界写触发 SIGSEGV（可见结果）→ `madvise(MADV_DONTNEED)` 后用 `pmap -x` 看 RSS 下降 → `munmap` 收尾。SO01.7 用同一段代码读口径，SO01.8 用同一个 guard 与 DONTNEED 讲故障。\n\n**验证**\n\n命令：`pmap -x PID`（看 `Kbytes` 与 `RSS` 两列）；数：`madvise(MADV_DONTNEED)` 前后 `RSS` 应从驻留值降到接近 0；基准：尾页越界写必须 SIGSEGV，不是静默写坏。"
+    },
+    {
       "id": "SO01.6:body.s01",
       "type": "extension",
       "title": "第 4 章〔内存〕虚拟内存与 mmap：brk / mmap / mprotect 与地址空间布局",

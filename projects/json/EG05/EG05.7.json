@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG05.7:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：NX 连跑两次 OK/(nil)、TTL 读回 3600",
+        "不保证：单飞副作用、抖动范围、拆分后写一致",
+        "失效：热 key 到期且回源没按 key 合并",
+        "闭环：key 到期 → 回源 → NX 放一个 → 第二次 (nil)",
+        "验证：SET NX 两次 + 返回 OK/(nil) + TTL 3600 基准"
+      ],
+      "content": "**承诺**\n\n| 保证什么 | 不保证什么 |\n|---|---|\n| `SET lock:{key} 1 NX PX 3000` 连跑两次得 `OK` 与 `(nil)`，只有一个请求拿到回源权 | 不保证 singleflight 无副作用：慢回源放大尾延迟，错误广播给所有等待者 |\n| `SET sku:1 v EX 3600` 后 `TTL sku:1` 读回 `3600`，复现「同一秒集体过期」 | 不保证抖动范围随便取：太大拉低命中率、拉长脏数据窗口 |\n\n**接口**\n\n1. `redis-cli SET sku:1 v EX 3600` 与 `redis-cli TTL sku:1`：建 key 并读回 TTL。\n2. `redis-cli SET lock:sku:1 1 NX PX 3000`：抢回源权，抢不到返回 `(nil)`。\n3. `group.Do(key, fn)`（singleflight）：同 key 只放一个 goroutine 回源。\n4. `redis-cli CONFIG SET maxmemory-policy allkeys-lfu` 与 `redis-cli --hotkeys`：先切 LFU 再列热 key。\n5. 抖动写法：`EX` 后面接 `3600 + RANDOM % 600`。\n\n**失效模式**\n\n- **条件**：热点 key 到期，且回源没有按 key 合并，既无单飞也无分布式锁。\n- **症状**：瞬间并发全部落到 DB，DB 被打穿。\n- **注入验证**：把 `SET ... NX PX 3000` 的 `NX` 去掉连跑两次，第二次也返回 `OK`（两个都回源）；带 `NX` 时第二次必须是 `(nil)`。\n\n**最小闭环**\n\n热点 key 到期 → 并发回源 → `SET ... NX PX 3000` 只放一个通过 → 其余重读缓存 → 第二次返回 `(nil)`。\n\n**验证**\n\n- 命令：`redis-cli SET lock:sku:1 1 NX PX 3000` 连跑两次。\n- 数：第一次 `OK`、第二次 `(nil)`。\n- 基准：`TTL sku:1` 读到 `3600`；换抖动写法后 TTL 不再全等于 3600。"
+    },
+    {
       "id": "EG05.7:body.s01",
       "type": "extension",
       "title": "第 6 章 缓存击穿、雪崩与热 key",

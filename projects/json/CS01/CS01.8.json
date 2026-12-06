@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CS01.8:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 八张卡片的骨架、关键决策与验收口径 | 不保证代码级实现：逐块再展开 |\n| 判分口径：datalab 13 项、cachelab 三档 miss 阈值、malloclab P 公式 | 不保证在 macOS 上能跑：`csim-ref`、`tshref`、`tiny` 是 ELF |\n\n**接口（4 条）**\n\n1. `make && ./btest` —— 13 项全绿才算 datalab 过。\n2. `./dlc bits.c` —— 无违规才算编码规则过；`./driver.pl` 出总分。\n3. `./test-csim` —— 与 `csim-ref` 逐条对拍。\n4. `./sdriver.pl -t trace01.txt -s ./tsh -a \"-p\"` —— 与 `tshref.out` 比对。\n\n**失效模式**\n\n- **条件**：常量超出 0–255。**症状**：`dlc` 报违规。**注入验证**：在 `bits.c` 写一个 256 的常量，跑 `./dlc` 应报错。\n- **条件**：`M` 只算一次。**症状**：命中数少一半。**注入验证**：只数 `L` 与 `S`，跑 `./test-csim` 应与 `csim-ref` 对不上。\n- **条件**：`iaddq` 漏 `set CC`。**症状**：后续 `jXX`、`cmovXX` 全错。**注入验证**：去掉 `set_cc` 跑 `../ptest`，应当挂。\n\n**最小闭环**\n\n先 `./btest -f 函数名` 单函数过 → 13 项全绿 → `./dlc` 无违规 → `./driver.pl` 出总分 → 同一条「写完立刻跑验收」搬到 `./test-csim`、`./sdriver.pl`、`./mdriver`。\n\n**验证**\n\n- **命令**：`make && ./btest`、`./dlc bits.c`。\n- **数**：32×32 < 300、64×64 < 1300、61×67 < 2000；malloclab 隐式链表 50–52，显式约 mid-80s。\n- **基准**：datalab 13 项，attacklab 100 分拆成 10/25/25/35/5。"
+    },
+    {
       "id": "CS01.8:body.s01",
       "type": "extension",
       "title": "4 八个 lab 的卡片（大纲级）",

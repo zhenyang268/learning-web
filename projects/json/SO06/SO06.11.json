@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO06.11:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| 四样东西都落到\"在哪层截住\"：ABI 翻译、真内核进 VM、用户态内核、砍设备模型。 | \"谁更安全\"的排名——面小但深与面在 hypervisor 不同。 |\n| WSL1 慢在翻译不完整，WSL2 慢在跨 OS 文件协议。 | Docker 在 WSL1 上能跑。 |\n\n### 接口\n\n- WSL1：`lxcore` 把 Linux syscall 翻成 NT；`VolFs`／`DrvFs` 分别是 Linux 元数据与 Windows 盘。\n- WSL2：`\\\\wsl$` 与 `/mnt/c` 走 9P；`exec` 走 interop；端口走 `localhost` 转发。\n- gVisor：`Sentry` 是 Go 写的用户态内核，平台层用 `ptrace`／`KVM`／`systrap` 截获 syscall。\n- Firecracker：只留 net／block／balloon／vsock 四个 virtio，`jailer` 做 chroot 加 cgroup 加 seccomp。\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 把 WSL1 的慢当成没优化好 | 再加优化也跑不起 Docker | 在 WSL1 里跑 Docker，应当失败而不是变慢 |\n| 把 gVisor 当\"更安全的容器\" | 答不出哪层 CVE 更多 | 拿 syscall 密集负载跑 gVisor，应当明显退化 |\n| 直接引用 125 ms | 换机型后数字对不上 | 自己重跑启动计时，应当与官方不同 |\n\n### 最小闭环\n\n一个需求（跑 Docker、跑 GPU、跑不可信代码、要毫秒级启动）→ 按截住点选方案 → 用兼容性、性能、攻击面、启动成本四列说代价 → 用 `time git status` 量出那一次跨界的价格。第 5 章\"看退出/往返次数\"判据再走它一次。\n\n### 验证\n\n命令：`time git status`（清空页缓存后各跑三次）。数：`/mnt/c` 与 `~/` 差一到两个数量级；Firecracker 约 125 ms、5 MiB 量级。基准：差别应落在\"元数据操作数 × 一次 9P 往返\"里。"
+    },
+    {
       "id": "SO06.11:body.s01",
       "type": "extension",
       "title": "第 9 章 同一问题的四种答案：WSL1 / WSL2 / gVisor / Firecracker",

@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.13:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能说清 `listen` 的 backlog 只约束已完成握手的 accept 队列，且被 `somaxconn` 截断。 | 不保证 `Recv-Q` 干净就没问题：syncookies 生效时半连接不入队。 |\n| 能说清 `accept` 新 fd 不继承 `O_NONBLOCK`，要用 `accept4` 带标志。 | 不保证 `CLOSE_WAIT` 上涨是内核问题：应用收到 FIN 却不 `close`。 |\n| 能判断 TIME_WAIT 只在主动关闭方，端口耗尽本质是四元组耗尽。 | 不保证 `netstat -s` 是瞬时值：它是累计计数器。 |\n\n**接口**\n\n1. `listen(s, 128)`：半连接队列由 `tcp_max_syn_backlog` 与 `tcp_syncookies` 管。\n2. `accept4(s, NULL, NULL, SOCK_NONBLOCK | SOCK_CLOEXEC)`：`EAGAIN` 队列空，`EMFILE` fd 耗尽。\n3. `shutdown(fd, SHUT_WR)` 发 FIN 保留读方向；`SO_LINGER{l_linger=0}` 直接发 RST。\n4. `ss -lnt`：`Recv-Q` 是已完成握手数，`Send-Q` 是 backlog 上限。\n\n**失效模式**\n\n- 条件：accept 太慢。症状：`Recv-Q` 贴 `Send-Q`，overflow 增长。注入验证：只压连接不 accept，两列应贴住。\n- 条件：收到 FIN 不 `close`。症状：`CLOSE_WAIT` 单调涨。注入验证：故意不 `close`，轮询第 4 列 `08`，应只增不减。\n- 条件：`SO_LINGER{l_linger=0}` 当优雅关闭。症状：直接 RST。注入验证：设该选项后 `close`，对端应报 `ECONNRESET`。\n\n**最小闭环**\n\nSYN 进半连接队列 → 握手完成建 `tcp_sock` 进 `icsk_accept_queue` → `accept` 摘 sock 加分配 `file`/fd → `close` 进 `FIN_WAIT_1` → `TIME_WAIT` 持续 `2 × MSL = 60s`；判据是 `ss -lnt` 的 `Recv-Q`。\n\n**验证**\n\n- 命令：`ss -lnt`、`netstat -s | grep -Ei 'listen|retransmit|reset'`。\n- 数：`2 × MSL = 60s`；状态码 `01`/`06`/`08`/`0A`。\n- 基准：`Recv-Q` 贴 `Send-Q` 就是 accept 卡死。"
+    },
+    {
       "id": "SO01.13:body.s01",
       "type": "extension",
       "title": "第 11 章〔网络〕socket 与 TCP 生命周期：从 listen 到 close 的每个状态",

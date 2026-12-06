@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO06.6:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：GVA→GPA→HPA 两跳，guest 的 CR3 是 GPA",
+        "不保证：影子一定慢 / EPT 一定快",
+        "失效：无内存槽的 GPA 走 MMIO 退出，被当缺页",
+        "闭环：malloc→EPT violation→建项→落成 HPA",
+        "验证：最坏二十次访存 + 6 步归因表"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能画出 GVA → GPA → HPA 两跳，并指出 guest 眼里的 `CR3` 是 GPA，硬件用 `EPTP` 再翻一次 | 不保证 guest 页表页逃得出 EPT：它也在保护下，guest 改不了别人的页表正是靠这一层 |\n| 能说出影子页表四项代价：建表退出、同步走表、`CR3`/`INVLPG` 同步、无法与 guest 共享 TLB | 不保证影子一定更慢：原文的判据是退出次数与页表操作数成正比，要按负载判 |\n| 能说出 EPT violation 三种用途：MMIO 拦截、脏页跟踪、内存超分 | 不保证 EPT 一定更快：随机访存大工作集下 EPT 更痛，除非有大页 |\n| 能数出 `malloc` 4KB 首次写的 6 步里哪几步在宿主内核、哪几步回 QEMU | 不保证总有 6 步：只有 GPA 不在任何内存槽时才回用户态 |\n\n**接口（5 条；原文未给函数签名）**\n\n1. `EPTP` —— 指向宿主侧那棵表，把 guest 页表项自身的 GPA 翻成 HPA。\n2. EPT violation 三分支 —— 查内核 `io_bus`（查不到则 `KVM_EXIT_MMIO` 交 QEMU）/ 记脏页并恢复可写 / 分配或换入 HPA 后重建项。\n3. `EPT_AD` 开关 —— 开着用硬件 A/D 位记脏页；关掉只能写保护加每次写都 violation，成本高一个量级。\n4. `VPID` / 2MB 与 1GB 大页 / PCID —— 三层叠加才有接近裸机的访存，少一层随机访存大工作集就掉得明显。\n5. 回收四件套 —— overcommit / balloon / KSM / hugepage，外加 ACPI 热插 `-device pc-dimm`。\n\n**失效模式**\n\n- **条件**：guest 首次写一个 GPA，而该 GPA 落在一个没有内存槽的地址（APIC、UART、PCI BAR）。\n  **症状**：不走缺页补页，而是 `KVM_EXIT_MMIO` 交给 QEMU；当缺页处理就会挂。\n  **注入验证**：往一个未注册的 GPA 写一次；应当看到 MMIO 退出而程序不崩，看到崩说明分支接错了。\n\n- **条件**：`EPT_AD` 关掉又要跟踪脏页。\n  **症状**：只能写保护加每次写都 violation，成本高一个量级，迁移收敛变慢。\n  **注入验证**：同一个写密集 guest 在 `EPT_AD` 开与关各迁一次，比脏页跟踪开销；差距不明显说明写密度不够。\n\n- **条件**：把 KSM 当纯收益打开。\n  **症状**：CPU 开销常驻，且跨安全域合并成计时侧信道（能判断别人有没有某个页）。\n  **注入验证**：机密计算环境里保留 KSM——按原文这一项必须关；开着就是可观测的泄露面。\n\n**最小闭环**\n\nguest `malloc` 4KB 并首次写 → guest 页表缺页、内核写 PTE（EPT 下不退出）→ 硬件发现该 GPA 无 EPT 映射、EPT violation → KVM 在内存槽里找到对应的用户态 `mmap` 地址、宿主补页、建 EPT 项 → 恢复执行。可见结果是这次访存落成一个 HPA，且 `EPT_VIOLATION` 计数加一；同一条 violation 路径在第 5 章拦 MMIO、第 7 章做脏页迁移时各用一次。\n\n**验证**\n\n- **一条命令**：原文未给（本章只有 `EPTP`、`mmap` 这类结构名，没有 shell 命令）。\n- **一个数**：4 级 guest 加 4 级 EPT，最坏一次访存约二十次内存访问；实际靠 TLB 与页表缓存挡住，命中率决定一切。\n- **一个基准**：`malloc` 4KB 首次写的 6 步归因表——④⑤ 在宿主内核，只有 GPA 不在任何槽时才回用户态；能填满这列才算做过账。\n"
+    },
+    {
       "id": "SO06.6:body.s01",
       "type": "extension",
       "title": "第 4 章 内存虚拟化：从影子页表到二维走表",

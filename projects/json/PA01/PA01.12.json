@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "PA01.12:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| 不重叠的圆无顺序要求，可随意并行 | 只做好原子性就正确——顺序丢了混合仍错 |\n| scan 排序后圆按 circle index 升序 | 各场景同一策略——`micro2M` 要换并行轴 |\n| 图像尺寸是 256 的倍数，tile 无边界特例 | `cudaMalloc` 失败会报错——它静默 |\n| `T <= 1.20 * T_ref` 满分 | 圆少时值得过度设计——`rgb` 由 launch 主导 |\n\n### 接口\n\n1. `shadePixel(index, pixelCenterNorm, p, imgPtr)`：全局读改写混合。\n2. `circleInBoxConservative()` 粗筛、`circleInBox()` 精筛。\n3. `sharedMemExclusiveScan()`：给影响本 tile 的圆分紧凑槽位。\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 同一像素的更新顺序不保 | 横向条纹，每帧都在变 | `-r cuda rand10k` 对 `-r cpuref rand10k`，条纹应出现 |\n| 2D 线程下标写反 | warp 划分散掉，scan 错 | 把 `threadIdx.y*blockDim.x+threadIdx.x` 换成 `x*blockDim.x+threadIdx.y`，Part 2 应错 |\n| 不包 `cudaCheckError` | 不报错，只「莫名其妙失败」 | `rand1M` 多开全局内存，去掉宏后 checker 应失败 |\n\n### 最小闭环\n\ncircle → 粗筛/精筛 → scan compaction 得升序槽位 → 寄存器累加 blend → 一次 `float4` 全局写 → `checker.py` 出 8 场景分数。\n\n### 验证\n\n- 命令：`./render -r cuda rand10k` 与 `./render -r cpuref rand10k`。\n- 数：`T <= 1.20*T_ref` 满分，`T > 10*T_ref` 零分，中间按 `7*T_ref/T`。\n"
+    },
+    {
       "id": "PA01.12:body.s01",
       "type": "extension",
       "title": "8 PA3 逐层 · CUDA 圆形渲染器",

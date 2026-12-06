@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "PA01.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| 任取一个加速比，能指着代码与 `perf_event_open` 说清来源 | 换架构、换 N 仍成立 |\n| 同架构换机、同一配置（N、后端、线程数、重复次数、绑核）跑出误差棒内的数 | 换配置项还能复现——N 或线程数一换，曲线本就该变 |\n| 把 N 调小到全塞进 L1，曲线形状按预期变化 | 一个 6× 能单独证明多核有效 |\n\n### 接口\n\n1. `run(config)`：四后端同构入口，配置含 N、后端、线程数、重复次数、绑核。\n2. `clock_gettime(CLOCK_MONOTONIC)` 差值产出 `elapsed_ns`。\n3. `_mm256_add_ps`：`ymm` 一次加 8 个 `float`，用来数向量宽度的贡献。\n4. `perf_event_open`：取 cycles / instructions / cache-misses 计数 fd。\n5. `sched_setaffinity`：写 `cpu_set_t`，把线程钉在单个 CPU bit 上。\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 绑核权限位不可用 | 线程迁移带走缓存，误差棒盖不住 30% 噪声 | 不绑核连跑 R 次，误差棒应当变宽 |\n| governor 非 `performance`、turbo 未关 | 同 workload 周期数变，倍数可能来自 boost | 只放开 governor，加速比应当上浮 |\n| 换 NUMA 拓扑或 DDR 通道 | N 扫描的 L1/L2/LLC 拐点位移 | 换远端节点跑同一扫描，拐点应移动 |\n\n### 最小闭环\n\n计时基座与串行基线 → roofline 定算力/带宽 → SIMD → 多核两种写法 → 伪共享对照 → 强/弱扩展 → GPU 四段计时 → 归因报告；PA01.10 与 PA01.16 都拿它的数当例证。\n\n### 验证\n\n- 命令：原文未给；配置驱动 `run(config)`。\n- 数：harness 自身抖动压到 2% 以内才许测并行；SIMD 相对标量 ≥ 2.5×；伪共享修复后 ≥ 2×。\n- 基准：同架构换机、同一配置，数应落在原误差棒内。\n"
+    },
+    {
       "id": "PA01.1:body.s01",
       "type": "extension",
       "title": "一、它在做什么",

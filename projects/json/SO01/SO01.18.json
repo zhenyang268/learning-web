@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.18:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：四步选机制",
+        "不保证：共享内存有原子性",
+        "失效：不配信号量",
+        "闭环：选机制→建通道→读写",
+        "验证：读回 42"
+      ],
+      "content": "**承诺**\n\n| 保证什么 | 不保证什么 |\n|---|---|\n| 按「字节流 → 结构化高频 → 消息边界 → 跨机器」四步能选出一种机制 | 不保证共享内存有原子性：同步全归调用方 |\n| 同步责任写清：只有共享内存要自己管 | 不保证写入方崩溃不留半更新数据 |\n| 生命周期写清：`shm_unlink`、`IPC_RMID`、`mq_unlink` | 不保证 pipe 传结构体不丢边界：超过 `PIPE_BUF` 会交错 |\n\n**接口**\n\n1. `pipe(fd)`：写入不超过 `PIPE_BUF`（Linux 4096 字节）时内核保证原子。\n2. `mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_SHARED|MAP_ANONYMOUS, -1, 0)`\n3. `shm_open`、`sem_open`、`mq_open`：POSIX 三件，靠路径名共享。\n4. `shm_unlink`、`mq_unlink`、`shmctl(IPC_RMID)`：System V 段要显式删。\n5. `wait(NULL)` 之后再读共享页，读回值才是 `MAP_SHARED` 下可见的那个。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 共享内存不配信号量 | 读到被写端改了一半的字段 | 写端分两次写结构体，读端在中途读 |\n| System V 段不做 `IPC_RMID` | 进程退出后段还在内核，下次读到旧数据 | 去掉 `IPC_RMID` 重启，应读到旧值 |\n| pipe 传结构体 | 短读短写把字段切两半 | 写入超过 `PIPE_BUF`，看返回值小于 `sizeof` |\n\n**最小闭环**\n\n按判据选机制 → 建通道（`pipe` 或 `mmap MAP_SHARED`）→ `fork` 后一方写一方读 → 读回 42 才算共享可见。第 0 章的决定 ① 共享集合、⑥ 生命周期各露一次面。\n\n**验证**\n\n- 命令：原文未给，本章无 shell 命令；原例可编译直接跑。\n- 数：读回 42 说明 `MAP_SHARED` 生效；返回值小于 `sizeof v` 即短读。\n- 基准：`PIPE_BUF` 4096 字节为原子写入上限。"
+    },
+    {
       "id": "SO01.18:body.s01",
       "type": "extension",
       "title": "第 16 章 IPC：管道、FIFO、共享内存、信号量、消息队列的取舍",

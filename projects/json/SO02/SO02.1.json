@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO02.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 十二块每块一句话说清「把一份什么变成多份什么」，接口只到 5 条 | 一个新内核：输出是功能视图、线矩阵、API 对照表三样，不是代码 |\n| 每条判据可观测：能跑、能停、能指（`vmprint` 能读、环满返回 -1 这类） | `forktest` 通过等于理解：它只说明没立刻崩 |\n| 4×12 矩阵每格有检查点，或明写「不适用」 | 竞态能被静态快照看出：引用计数漏减、日志并发提交错可能都看着对 |\n| 每处简化标「它选了哪个点」 | 性能倍数：不报未测数字 |\n\n**接口**\n\n1. `make qemu-gdb`：起 QEMU 并接 gdb。\n2. `vmprint`：打印页表快照。\n3. `backtrace`：打印调用链快照（3–5 层）。\n4. `b usertrap` 加 `info registers`：陷入瞬间的现场。\n5. 十二块的使用面，如 `alloc`/`free`、`map`/`unmap`/`walk`、`fork`/`exec`/`exit`/`wait`。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 把 xv6 的简化当原理（无 lazy、无线程、无 uid） | 换个约束（Sv48、KPTI、有 uid）结论就失效 | 拿同一结论对 Linux 接口形状，凡对不上的地方必须标成选点 |\n| 用 lab 编号当验收单位 | 一块横跨两个 lab（cow 落 B3 与 B5）时判据漏掉 | 按 lab 清点与按块清点各做一遍，看是否有一块没有可观察判据 |\n| 只跑一轮 `forktest` 判引用计数 | 漏减在单轮里看不见，多轮才暴露 | 多轮跑 `forktest` 并数空闲页是否回初值 |\n\n**最小闭环**\n\n`make qemu-gdb` 起 QEMU → 一次 `write` 触发 `ecall` → `b usertrap` 停住看 `trapframe` → `backtrace` 出调用链 → 回到 shell 看到文件内容。B6 取号、B8 落盘、B9 提交各露一次面，五块 lab 的判据都挂在这条通路上。\n\n**验证**\n\n命令：`make qemu-gdb` 加 `b usertrap`；数：`forktest` 跑完空闲页数回初值；基准：`write_head` 命中两次（第二次参数 0）、`RDT` 与 `RDH` 差一格。"
+    },
+    {
       "id": "SO02.1:intro.s01",
       "type": "introduction",
       "title": "",

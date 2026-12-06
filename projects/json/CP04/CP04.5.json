@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP04.5:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：两类 pass 一张契约",
+        "不保证：all() 不等于没坏",
+        "失效：删块仍保 domtree",
+        "闭环：挂 pass→跑管线→取分析",
+        "验证：alloca 归零 + loops 有输出"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 两类 pass：Transform 改 IR 并报 `PreservedAnalyses`；Analysis 只出结果，由 `AnalysisManager` 缓存按需重算 | `all()` 不等于「什么都没坏」：漏标轻则后续 pass 白算，重则拿失效分析做错变换 |\n| `isRequired()` 为 true 的 pass 在带 `optnone` 的 `-O0` 函数上也照跑 | pass 不能跨层看：Module → CGSCC → Function → Loop 是嵌套的 |\n| 层级用 DSL 直接表达，`opt -passes='function(mem2reg)'` 对应嵌套结构 | 一轮不一定到不动点：`InstCombine` 在管线里出现多次 |\n| 失效责任写在返回值里：`none()`、`all()`、`preserve<T>()`、`preserveSet<CFGAnalyses>()` 四种口径够覆盖常见情形 | 不保证标了就一定对：标错时的症状是后续 pass 拿到过期事实，不是当场报错 |\n\n**接口（5 条）**\n\n1. `class X : PassInfoMixin<X>` 加 `run(IRUnitT &, AnalysisManagerT &)` —— Transform。\n2. `class A : AnalysisInfoMixin<A>` 加 `using Result = ...` 与 `run()` —— Analysis。\n3. `opt -passes='function(mem2reg)'` —— 按嵌套层级挂 pass。\n4. `opt -passes='require<loops>'` 或 `'print<loops>'` —— 取分析结果。\n5. `PreservedAnalyses::preserve<DominatorTreeAnalysis>()`、`preserveSet<CFGAnalyses>()` —— 声明「CFG 形状没变」。\n\n**失效模式**\n\n- **条件**：Transform 改了 CFG 却声明 `all()`，或该保的分析没写进 `preserve`。**症状**：轻则后面 pass 重算一遍白花时间；重则拿着失效的支配树或循环信息做错变换。**注入验证**：把某个删块 pass 的返回值从 `none()` 改回 `all()`，同一 pipeline 再跑 `print<loops>`，打印的循环结构与实际 CFG 不符即对上。\n- **条件**：把跨函数变换写成函数 Pass。**症状**：内联看不到被调函数体，优化静默不发生。**注入验证**：同一 pass 分别挂 `function(...)` 与 CGSCC 层跑，前者应无效。\n- **条件**：指望 `-O0` 下自己的 pass 靠 `optnone` 被跳过。**症状**：pass 仍执行，或反过来该跑的没跑。**注入验证**：`isRequired()` 返回 true 与 false 各跑一次带 `optnone` 的函数，对比是否执行。\n\n**最小闭环**\n\n写一个 `PassInfoMixin` 的函数 Pass → 用 `opt -passes='function(...)'` 把它挂进管线 → 让 alloca 消失并返回 `PreservedAnalyses::none()` → 可见结果：IR 变了，且 `print<loops>` 仍能取回循环信息。这条「挂 pass → 跑管线 → 取分析」的通路，后面优化管线章每一节都在复用。\n\n**验证**\n\n- **命令**：`opt -passes='function(mem2reg)'`。\n- **数**：跑完 alloca/load/store 计数归零，函数体只剩值流指令。\n- **基准**：`isRequired()` 返回 true 的 pass 在带 `optnone` 的 `-O0` 函数上仍执行；`print<loops>` 对同一份 IR 仍有循环输出。\n"
+    },
+    {
       "id": "CP04.5:body.s01",
       "type": "extension",
       "title": "第 4 章 写第一个 Pass：Analysis 与 Transform 的区别、PassManager 的组织",

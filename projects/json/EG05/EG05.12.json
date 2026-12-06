@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG05.12:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| write-write-read 互锁能按五步时序讲清，一次逻辑交互的成本写成 $T=\\mathrm{RTT}+T_{\\text{delack}}$ | 不保证关掉 Nagle 就能消除延迟：接收端 delayed ACK 与对端算法仍在 |\n| 粘包/半包与 Nagle 无关这条边界能守住：$M$ 次 `write` 与 $N$ 次 `read` 之间没有约束 | 不保证一次 `read` 能拿到一条完整消息 |\n| 三种定界方式（定长、分隔符、长度前缀）各能说出代价 | 不保证 delayed ACK 定时器时长跨实现/连接状态一致（按实现而定） |\n| 有状态解析器的两种剩余形态（不够头部、不够 body）能各写一段循环 | 不保证长度字段不设上限时对端伪造的 4 字节长度不会把你 `malloc` 到 OOM |\n\n**接口（4 条）**\n\n1. `setsockopt(TCP_NODELAY)`：打开后不再等「未确认的小段」；对应内核 `tcp_nagle_check()` 的三个抑制条件（非满段、存在未确认数据、未设 `TCP_NODELAY`/`MSG_MORE`）。\n2. 长度前缀协议：4 字节定长（或 varint）长度 + payload，gRPC、HTTP/2 frame、protobuf delimited 都是这个思路。\n3. 有状态解析器：先 `while len(hdr) < 4` 凑头 → 解出 $n$ → `while len(body) < n` 凑 body → 余下字节留在缓冲区等下次 `read`。\n4. `tcpdump -i any -n -tttt 'tcp port 9000'`：看分段与 ACK 时序。\n\n**失效模式**\n\n- **条件**：客户端两次小 `write`（先 header 后 body），header 尚未被确认。**症状**：body 被 Nagle 扣在发送缓冲区等 ACK，延迟 ACK 定时器到点才放出，一次交互多出 $T_{\\text{delack}}$。**注入验证**：同一服务端分两次 `send`，`tcpdump` 里第二个 `[P.]` 段时间戳应紧跟服务端 `[.]` ACK，间隔由定时器决定（回环上几乎为 0）。\n- **条件**：解析器按 `write` 边界切消息、无状态。**症状**：压力下分帧错位，读到半条消息。**注入验证**：服务端人为把一次 `write` 拆成多段（或客户端分两次写），不做循环 `recv` 的解析器应当解析失败。\n- **条件**：长度字段没有上限。**症状**：对端一个伪造的 4 字节长度就足以让你 `malloc` 到 OOM。**注入验证**：发一个声明长度极大的头，未设上限的解析器应当直接申请巨块。\n\n**最小闭环**\n\n服务端先 `while len(hdr) < 4` 凑头、再 `while len(body) < n` 凑 body → 客户端分两次小 `write` 制造 write-write-read → `tcpdump` 看第二个段何时发出（Nagle 在等 ACK）→ 打开 `TCP_NODELAY` 重跑同一脚本，第二个段应立刻出且整次交互不再叠加 $T_{\\text{delack}}$。\n\n**验证**\n\n- **命令**：`tcpdump -i any -n -tttt 'tcp port 9000'`，配一段服务端（凑齐 4 字节头 + body 才回）与一段客户端（两次小写）脚本。\n- **数**：客户端第二个 `[P.]` 段与服务端 `[.]` ACK 的时间差；回环上几乎为 0，真实链路由延迟 ACK 定时器决定。\n- **基准**：关 Nagle 前后同一次交互的墙钟差应约等于 $T_{\\text{delack}}$；若不变，说明瓶颈在接收端或应用层串行，不在发送端攒批。"
+    },
+    {
       "id": "EG05.12:body.s01",
       "type": "extension",
       "title": "第 11 章 Nagle 与延迟 ACK 的交互、粘包与半包",

@@ -11,6 +11,20 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "NW01.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "level": 2,
+      "keywords": [
+        "承诺：每层都有失败场景",
+        "不保证：ping 通即验收",
+        "接口：tcpdump 跟一次 curl",
+        "失效：链路无损",
+        "验证：10% 丢包传 1 MB"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 每层都有打穿它的失败场景：环满、校验和错、丢包、乱序、拥塞窗减半 | ping 通了不算验收：只证明 IP 层通 |\n| 能指着抓包说出 SYN / SYN-ACK / ACK 改动的字段 | 不做 IPv6、TLS、零拷贝 |\n| 模拟 10% 丢包传 1 MB，接收端数据仍完整、有序 | 不做 SYN flood 防护与模糊测试 |\n\n**接口**\n\n1. `tcpdump -i any -n 'tcp port 80' -w /tmp/h.pcap`，再跑 `curl -s -o /dev/null http://example.com`。\n2. 驱动环四指针 `RDH` / `RDT` / `TDH` / `TDT`，环满返回 -1。\n3. 接口形状对齐 `socket` / `bind` / `listen` / `connect` / `epoll`。\n\n**失效模式**\n\n- **条件**：链路无损。**症状**：重传与乱序判据全失效，栈看起来完美。**注入验证**：加 10% 丢包，接收端校验完整性。\n- **条件**：把推 `RDT` 提到处理之前。**症状**：DMA 写进没处理完的缓冲。**注入验证**：注入处理慢，应看到数据被覆盖。\n- **条件**：只有重传没有拥塞控制。**症状**：V5 退化成有重传的 UDP。**注入验证**：模拟丢包后看 `cwnd` 是否减半。\n\n**最小闭环**\n\nWireshark 跟一次 `curl` 看握手四步 → 驱动环（环满返回 -1、`RDT` 与 `RDH` 差一格）→ ARP / IP 与路由（校验和错必丢、TTL 为 0 回 ICMP）→ UDP 端口（未绑定必拒）→ TCP 重传与重排 → 拥塞窗减半 → 可见结果：状态迁移日志加一张判据对照表。\n\n**验证**\n\n- **命令**：`tcpdump -i any -n 'tcp port 80' -w /tmp/h.pcap &` 后跑 `curl`，再开 Wireshark。\n- **数**：能说出 `SYN` 的 `seq` 为何不是 0；重传超时 200 ms 起、指数退避。\n- **基准**：模拟 10% 丢包传 1 MB，接收端完整性与顺序都应保持。"
+    },
+    {
       "id": "NW01.1:intro.s01",
       "type": "introduction",
       "title": "",

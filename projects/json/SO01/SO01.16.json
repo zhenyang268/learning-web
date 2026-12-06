@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.16:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：三种失败分得开",
+        "不保证：backlog 是并发数",
+        "失效：accept 跟不上",
+        "闭环：压测→ss→nstat→调参",
+        "验证：Recv-Q 逼近 Send-Q"
+      ],
+      "content": "**承诺**\n\n| 保证什么 | 不保证什么 |\n|---|---|\n| 三种失败分得开：`EADDRNOTAVAIL`、`ECONNREFUSED`、`ETIMEDOUT` | `backlog` 不是并发上限：被 `somaxconn` 截断 |\n| `listen` 生效值 `min(backlog, somaxconn)` | `tcp_max_tw_buckets` 只让日志干净，不减故障 |\n\n**接口**\n\n1. `listen(fd, 4096)`：生效 `min(4096, net.core.somaxconn)`。\n2. `accept4(fd, &sa, &slen, SOCK_NONBLOCK|SOCK_CLOEXEC)`：`EAGAIN` 不是错误。\n3. `setsockopt(SO_REUSEADDR)`、`SO_REUSEPORT`：后者按四元组哈希分流。\n4. `ss -lnt` 看 `Recv-Q`/`Send-Q`；`ss -tan state time-wait | wc -l`\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| `accept` 跟不上 | `Recv-Q` 逼近 `Send-Q`，客户端超时 | `TcpExtListenOverflows` 非零 |\n| 短连接打满临时端口 | `connect: Cannot assign requested address` | 区间 32768 配单目标 IP |\n| 把 TIME_WAIT 当故障 | 几万 TIME_WAIT 就改内核参数 | 看是否全在主动关闭方 |\n\n**最小闭环**\n\n压测 QPS 上不去 → `ss -lnt` 看 `Recv-Q/Send-Q` → `nstat` 确认 overflow → `listen` 与 `somaxconn` 调成同值。第 13 章复用队列判据。\n\n**验证**\n\n- 命令：`nstat -az TcpExtListenOverflows TcpExtListenDrops`\n- 数：`Recv-Q` 持续逼近 `Send-Q` 即 accept 慢。\n- 基准：TIME_WAIT 上万正常，活跃连接几十才异常。"
+    },
+    {
       "id": "SO01.16:body.s01",
       "type": "extension",
       "title": "第 14 章〔网络〕连接边界：backlog、TIME_WAIT、端口耗尽与参数调优",

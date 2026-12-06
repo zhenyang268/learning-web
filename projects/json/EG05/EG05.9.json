@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG05.9:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：TIME_WAIT 行数≈去重端口数、连接池后不报错",
+        "不保证：TIME_WAIT 不是 bug、服务端不需处理",
+        "失效：短连接打同一 dst + 客户端先关 + 吃满端口池",
+        "闭环：20000 短连接 → TW 堆积 → 端口逼近 → connect 失败",
+        "验证：ss 去重端口 wc -l + 28232/60≈470 条每秒基准"
+      ],
+      "content": "**承诺**\n\n| 保证什么 | 不保证什么 |\n|---|---|\n| 20000 个短连接打同一后端后，`ss -tan state time-wait` 行数与去重本地端口数接近 | 不保证 TIME_WAIT 是泄漏或 bug：它是主动关闭方的必经状态 |\n| 同一压力改用连接池或 `ab -k` 后不再报 `Cannot assign requested address` | 不保证服务端 TIME_WAIT 要处理：服务端端口固定，成本是内存和 fd |\n| `tcp_tw_reuse` 只作用于主动发起的新连接，且依赖 `tcp_timestamps` | 不保证 `tcp_tw_recycle` 可用：已在新内核移除；`SO_LINGER` 置 0 会丢数据 |\n\n**接口**\n\n1. `sysctl net.ipv4.ip_local_port_range`：读可用端口跨度。\n2. `ss -tan state time-wait | wc -l`：数当前 TIME_WAIT。\n3. 短连接循环：原文用 `curl -s -o /dev/null` 加后台与 `wait`，跑 20000 次。\n\n**失效模式**\n\n- **条件**：短连接打同一个 `dst_ip:dst_port`、客户端是主动关闭方、吃满 `ip_local_port_range`。\n- **症状**：`curl: (7) Failed to connect ... Cannot assign requested address`（`EADDRNOTAVAIL`）。\n- **注入验证**：端口未耗尽时同一 20000 次循环应全成功；改成连接池后同一压力下报错消失。\n\n**最小闭环**\n\n20000 个短连接 → 每次请求后关闭 → TIME_WAIT 堆积 → 去重端口数逼近跨度 → `connect()` 失败。\n\n**验证**\n\n- 命令：`ss -tan state time-wait | awk '{print $4}' | cut -d: -f2 | sort -u | wc -l`。\n- 数：去重端口数逼近 `ip_local_port_range` 跨度（示例 28232）。\n- 基准：跨度 28232、每条 60 秒 → 约 470 条/秒上限，超过就失败。"
+    },
+    {
       "id": "EG05.9:body.s01",
       "type": "extension",
       "title": "第 8 章 TIME_WAIT 与端口耗尽",

@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.11:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能区分 `df -h` 有余量却报 `ENOSPC` 是 inode 耗尽，看 `df -i`。 | 不保证 inode 号单独唯一：跨文件系统会重复，必须带 `st_dev`。 |\n| 能解释 `df` 与 `du` 对不上：deleted-but-open 仍占块，`lsof +L1` 能找到。 | 不保证 `unlink` 立即释放：要等 `nlink == 0 && i_count == 0`。 |\n| 能说出 `Change` 是 inode 变更，不是创建时间。 | 不保证 `ctime` 是创建时间，也不保证 `Access` 最新。 |\n\n**接口**\n\n1. `stat(\"/etc/app.conf\", &st)` / `lstat`：后者不跟随符号链接。\n2. `statx(AT_FDCWD, path, 0, STATX_BTIME, &sx)`：取创建时间，需底层支持。\n3. `link()` / `linkat()`：`i_nlink++` 不复制数据；跨文件系统 `EXDEV`。\n4. `df -i /var` 看 `IUse%`；`du -sh` 按 `st_blocks` 累加。\n\n**失效模式**\n\n- 条件：拿 `st_ctime` 当创建时间。症状：`find -mtime` 漏文件。注入验证：`chmod` 旧文件，`Change` 变而 `Birth` 不变，按 ctime 筛应误选。\n- 条件：以为 `unlink` 立即释放。症状：`df` 用 90%，`du` 只有 30%。注入验证：删大文件但进程持 fd，`df` 不降；关 fd 后应降。\n- 条件：`rename` 后不 `fsync` 父目录。症状：掉电后目录项回退。注入验证：`rename` 后直接掉电，目录项应回退。\n\n**最小闭环**\n\n路径 → dentry 命中则不碰磁盘，未命中逐级读目录 → `stat` 得 `st_dev` 加 `st_ino` 定位 inode → 目录项是「名字→inode 号」映射 → `unlink` 减 `nlink`，最后 `close` 才释放；SO01.12 复用。\n\n**验证**\n\n- 命令：`stat /var/log/app.log`、`df -i /var`、`du -sh /var/*`。\n- 数：ext4 inode 默认 256B；fast symlink 短于 60 字节内联。\n- 基准：`Links` 大于 1 有硬链接；同一 `st_dev` 下 inode 相同即同一文件。"
+    },
+    {
       "id": "SO01.11:body.s01",
       "type": "extension",
       "title": "第 9 章〔文件〕元数据与目录：inode、硬链接与软链接、stat 的三个时间",

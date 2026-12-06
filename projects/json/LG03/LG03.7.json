@@ -11,6 +11,20 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "LG03.7:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "level": 2,
+      "keywords": [
+        "承诺：四步优化各消一个瓶颈",
+        "不保证：老卡 shuffle 可用",
+        "接口：分派与三段式 scan",
+        "失效：stride 从 1 倍增",
+        "验证：3–4 倍耗时差"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能按 v0 到 v3 说出每步消掉的是冲突、分歧还是 shared 往返 | 不给绝对耗时 |\n| 能在大 n 上选 Blelloch 而非 Hillis-Steele | v3 的 shuffle 要 Volta+ 的 sync 语义 |\n| 能给大数组 scan 的三段式 | 不保证 shared 带宽是首要瓶颈 |\n\n**接口**\n\n1. `__shfl_down_sync(0xffffffffu, v, off)`：warp 内归约，shared 只存各 warp 结果。\n2. 归约 stride 从 `blockDim/2` 递减，不从 1 倍增。\n3. scan 两范式：Hillis-Steele 按 2^d 步长累加；Blelloch 先上扫再下扫。\n4. 三段式：block 内 scan 写出总和 → 总和再 scan → 各 block 加回偏移。\n\n**失效模式**\n\n- **条件**：归约 stride 从 1 倍增。**症状**：第一轮 32 路 bank conflict，一半线程空转。**注入验证**：递减改回倍增，看耗时与冲突计数。\n- **条件**：最后一步再起 kernel 收尾。**症状**：多一次 launch 开销。**注入验证**：改 last-block-done，看 launch 次数。\n- **条件**：大 n 用 Hillis-Steele。**症状**：工作量约是 Blelloch 的 24 倍。**注入验证**：16M 输入换 Blelloch。\n\n**最小闭环**\n\nv0 用 shared 从 1 倍增（冲突加空转）→ v1 改 stride 递减 → v2 前 32 线程展开 → v3 换 `__shfl_down_sync` → 可见结果：16M 输入耗时差 3–4 倍，瓶颈从同步翻到带宽；第 6 章原子归约、第 8 章向量化都复用它。\n\n**验证**\n\n- **命令**：原文未给可跑命令，只有 16M 元素、256 线程的配置。\n- **数**：v0 到 v3 相对耗时差 3–4 倍；读 64 MB，理论下界在百微秒级。\n- **基准**：16M 时 Hillis-Steele 工作量约是 Blelloch 的 24 倍。"
+    },
+    {
       "id": "LG03.7:body.s01",
       "type": "extension",
       "title": "第 6 章 归约与扫描：两个经典 kernel 的逐步优化",

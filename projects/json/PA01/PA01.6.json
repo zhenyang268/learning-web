@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "PA01.6:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能报出每个 PA 的硬件、语言与分值：PA3 5+10+72+13，PA4 30+70。 | 不保证分值等于难度。 |\n| 能说出复习顺序 PA1→PA5 的理由是概念依赖。 | 不保证 biggraphs 是主线：它是支线，`(x/84)*10` 加给任一 PA。 |\n| 每次「改快了」都能归到加并行 / 减通信 / 隐藏延迟 / 缓解竞争之一。 | 不保证归了类就一定加速。 |\n\n**接口**\n\n1. 落点：PA1 std::thread+ISPC、PA2 thread pool、PA3 CUDA、PA4 NKI、PA5 H100。\n2. 分值：PA1 20/20/20/15/10/15；PA2 A 50 + B 40 + writeup 10。\n3. 循环：run → measure → hypothesize → change。\n4. `biggraphs`：OpenMP BFS，70 + 14。\n\n**失效模式**\n\n- 条件：跳过 PA1 进 PA3。症状：三个性能敌人没有直觉。注入验证：直接跑 PA3 分析，应只能报数字、说不出瓶颈。\n- 条件：改动归不到四个方向。症状：下一版不知道动什么。注入验证：不写归因跑前后数字，应出现「快了但说不清」。\n- 条件：PA2 之前做 biggraphs。症状：CAS 与 frontier 没有落点。注入验证：直接跑 biggraphs，应卡在同步原语。\n\n**最小闭环**\n\nPA1 六个 program 看出加速比不到 8 倍 → PA2 自己写分发器 → PA3 重遇 scan → PA4 自己 DMA → PA5 自定优化顺序；每步走四步循环，结论回落到 PA01.7。\n\n**验证**\n\n- 命令：原文未给，本单元是地图。\n- 数：PA3 5+10+72+13 分，PA4 30+70 分，PA5 80–110 分。\n- 基准：复习顺序 PA1→PA5 与概念依赖对齐，`biggraphs` 按 `(x/84)*10`。"
+    },
+    {
       "id": "PA01.6:body.s01",
       "type": "extension",
       "title": "2 全局地图与关键路径",

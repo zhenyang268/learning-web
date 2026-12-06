@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "PA01.14:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| 只在 H100 上收性能数据，本地卡只用于调试选项 | 有参考实现可追——天花板未知，只能测出来 |\n| NCU 里某个吞吐率接近 100% 就是瓶颈 | 两个吞吐率都低就是没事——都低往往并行度不足 |\n\n### 接口\n\n1. `popcorn-cli submit --leaderboard <name> --mode <test|benchmark|leaderboard|profile> submission.py`。\n2. `python wrap_cuda_submission.py <SUNetID>`：CUDA 包成 `submission.py`。\n3. `ncu`：需 `NVreg_RestrictProfilingToAdminUsers=0` 并重启。\n4. work log 六项：结构 / 时间 / 还测了什么 / 结论 / 瓶颈假设 / 下一步。\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 在本地 L4 收性能数 | 数不可比 | 同一 `test.txt` 本地跑，数应与 H100 报告不同 |\n| 见 Compute 18%、DRAM 4.5% 就归因算力/带宽 | 方向搞反，改完不动 | 拿 RK4 片段（SM_Busy 31%）算，按算力受限优化时间应不降 |\n| work log 只写数字不写假设 | 推不出下一步，不可评 | 删掉第 5、6 项，同一组 NCU 数应无法说明该改什么 |\n\n### 最小闭环\n\n选题（histogram 概念最集中）→ baseline → NCU 一组数 → 假设瓶颈 → 改 shared memory per-block 直方图 → 再测 → 六项 work log → 提交 leaderboard。\n\n### 验证\n\n- 命令：`python ../eval.py test test_cases/test.txt`；提交用 `popcorn-cli submit --mode leaderboard`。\n- 数：RK4 片段 Duration 7.10 us、Compute 18.45%、SM_Busy 31.12%、DRAM 4.45%，都低 = 并行度不足。\n"
+    },
+    {
       "id": "PA01.14:body.s01",
       "type": "extension",
       "title": "10 PA5 逐层 · H100 上的开放优化",

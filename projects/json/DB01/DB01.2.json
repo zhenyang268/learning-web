@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "DB01.2:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：ON/WHERE 可预测",
+        "不保证：关系有顺序",
+        "失效：外连接退化",
+        "闭环：两表两结果",
+        "验证：两行/零行"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| `LEFT JOIN` 条件写 `ON` 或 `WHERE`，能预测是否保留补 `NULL` 行 | 不保证关系有顺序：不带 `ORDER BY` 的 `LIMIT` 每次行不同 |\n| 能说出 `WHERE` 为何看不见别名、聚合在哪步求值 | 不保证物理执行照此顺序：优化器可按代价重排 |\n| `NULL` 比较得 `UNKNOWN`，能说出两种 `COUNT` 的差 | 不保证 `NOT IN` 带 `NULL` 子查询有结果 |\n\n**接口（3 条）**\n\n1. 逻辑顺序：`FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `DISTINCT` → `ORDER BY` → `LIMIT/OFFSET`。\n2. `ON` 只决定右表能否配上，配不上补 `NULL`；同一条件写 `WHERE` 则在连接结果上过滤。\n3. `COUNT(*)` / `COUNT(col)` / `NOT EXISTS`：三值逻辑下的三种写法。\n\n**失效模式**\n\n- **条件**：右表非空条件写进 `WHERE`。**症状**：补 `NULL` 行被 `UNKNOWN` 滤掉，退化为内连接。**注入验证**：`a` 两行、`b` 一行，`b.id>1` 写 `WHERE` 得空集，写 `ON` 得两行。\n- **条件**：`v` 为 `NULL` 时写 `WHERE v <> 1`。**症状**：该行不计数。**注入验证**：造一行 `v=NULL`，`COUNT(*)` 应少一。\n- **条件**：`NOT IN` 子查询含 `NULL`。**症状**：整体不为 `TRUE`，零行返回。**注入验证**：`x NOT IN (1,NULL)` 应空，`NOT EXISTS` 应非空。\n\n**最小闭环**\n\n两行表 `a` 与一行表 `b` → 同一条件分写 `ON` 与 `WHERE` → 结果从两行变零行 → 用同一顺序解释别名可见性、`COUNT` 跳 `NULL`、分页要排序键。\n\n**验证**\n\n- **命令**：原文只给可直接粘进 MySQL 的 SQL 片段。\n- **数**：`ON` 版两行、`WHERE` 版零行。\n"
+    },
+    {
       "id": "DB01.2:body.s01",
       "type": "extension",
       "title": "第 1 章 关系模型与 SQL 的逻辑执行顺序",

@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "PA01.5:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能说出 5 个 PA 各落在哪层硬件、谁决定数据放哪。 | 不保证有学生实现可参考：asst1 为空，git 只有两次提交。 |\n| 能把「10 核 2 倍加速」判成 FAST 但不 EFFICIENT。 | 不保证 asst2 能跑通：`tasksys.cpp` 是骨架，`runAsyncWithDeps()` 返回 0。 |\n| 卡住时先分清是设计错还是 ISPC/CUDA/NKI 语法没过关。 | 不保证 CS111 同步原语已会。 |\n\n**接口**\n\n- `cd ~/develop/learning/learning-408/parallel-cs149 && unzip -q asst3-master.zip -d .` → 解出 PA3 handout。\n- `TaskSystemSerial` 是 asst2 唯一完整实现，其余是骨架（调用示例原文未给）。\n- 落点：PA1/PA2 CPU、PA3 CUDA、PA4 Trainium2/NKI、PA5 H100。\n\n**失效模式**\n\n- 条件：骨架上调 `runAsyncWithDeps()`。症状：返回 0 不报错，Part B 看似通过却无任务。注入验证：不实现它跑依赖测试，应全绿但无任务执行。\n- 条件：asst1 解压覆盖空目录。症状：内容被顶掉。注入验证：直接解压，`ls` 应从只剩 `.DS_Store` 变成 handout。\n- 条件：把语法没过关当设计错。症状：同一处反复改。注入验证：只补语法不动算法，应从编译失败变成能跑。\n\n**最小闭环**\n\n定位五个 PA → 解压对应 handout → 跑骨架拿数字 → 用 FAST != EFFICIENT 判这次加速是否用得好；PA01.6、PA01.8 再走。\n\n**验证**\n\n- 命令：`cd ~/develop/learning/learning-408/parallel-cs149 && unzip -q asst3-master.zip -d .`。\n- 数：10 核 2 倍 = 变快但不是 EFFICIENT。\n- 基准：git 只有 `init` 与 `init asst2` 两次提交，无学生实现可复现。"
+    },
+    {
       "id": "PA01.5:body.s01",
       "type": "extension",
       "title": "1 定位与现状",

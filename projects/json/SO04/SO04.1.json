@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO04.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| 盘能按扇区读写，超时、`BSY` 不落、`DRQ` 不来都返回错误。 | 真实硬件适配——不做 PCIe 枚举、ACPI、热插拔。 |\n| 块上有可解释布局（superblock／bitmap／inode／数据），异常路径可恢复。 | 崩溃一致性——不做日志。 |\n| 网卡能收能发，环的所有权清楚，满环与丢包有策略并计数。 | 完整协议栈——只到 ARP／IP／UDP。 |\n| 每条结论能被观测：中断计数、环指针、命中率。 | 任何\"提升几倍\"的数字——只给口径。 |\n\n### 接口\n\n- `ide_read(secno, dst, nsecs)` → 0 成功、-1 超时或 `ERR`；一扇区 512 字节。\n- `ide_wait_ready()` → 等 `BSY` 落且 `DRDY` 起，否则 -1。\n- `bread(dev, blkno)`／`brelse(b)` → 引用计数持有与归还。\n- e1000 发送：填 `tx_desc` → 写 `TDT`；`TDH` 追上来才回收缓冲。\n- `e1000_recv`：从 `RDT+1` 取，先拷走再前移 `RDT`。\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 超时设成死等 | 设备掉线时挂起 | 把 `ide_wait_ready` 循环改到极小，读盘应当返回错误而不是 panic |\n| 只初始化 RX 不初始化 TX | 发送静默丢包 | 跳过 `TCTL` 初始化，发包应当明确失败 |\n| `NRXDESC` 改小 | 环满高频出现 | 把环改成 2，应当暴露归还时机与环满丢包 |\n\n### 最小闭环\n\n`ide_read` 读扇区 → `bread` 经 bcache 拿 4 KB 块 → inode 解析块号 → 用户态 FS 经 `FSREQ_READ` 与页映射交给客户端 → 用户 `read` 拿到字节。第 7 章 bcache 对页缓存与第 8 章判据再走它。\n\n### 验证\n\n命令：`/proc/interrupts` 看 IRQ 计数、`ethtool -S` 看丢弃。数：扇区 512 字节、块 4 KB、单文件上限约 4 MB。基准：环回自发自收，计数与校验和对得上。"
+    },
+    {
       "id": "SO04.1:intro.s01",
       "type": "introduction",
       "title": "",

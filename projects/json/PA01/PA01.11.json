@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "PA01.11:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| `run()` 返回时任务全完成，判据是完成计数 == 总数 | `super_super_light` 上胜过串行——串行无同步开销 |\n| `runAsyncWithDeps` 立即返回 id，依赖是 launch 粒度 | 前驱完成所有后继立刻开工——9 任务时线程不能浪费 |\n| `sync()` 等所有先前 launch | grading 只用这 11 个 workload——它用没给的负载 |\n\n### 接口\n\n1. `IRunnable::runTask(task_id, num_total_tasks)`。\n2. `ITaskSystem::run(runnable, num_total_tasks)`：同步批量，返回即完成。\n3. `runAsyncWithDeps(runnable, num_total_tasks, deps)` 返回 TaskID；`sync()` 收尾。\n4. `ParallelSpawn` / `ThreadPoolSpinning` / `ThreadPoolSleeping` 三种实现。\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 用「队列为空」判完成 | `run()` 提前返回，任务还在跑 | 改成判空跑 `ping_pong_unequal`，校验应当失败 |\n| 条件变量用 `if` 等 | 虚假唤醒后直接取任务 | 改成 `if` 跑 400 次 launch，应偶发死锁或漏任务 |\n| `vector` 存 launch 后留裸指针 | 扩容搬家，句柄失效 | 提交到触发扩容的数，`sync()` 应崩 |\n\n### 最小闭环\n\n11 个测试 → Spawn（原子计数抢任务）→ Spinning（自旋等完成计数）→ Sleeping（条件变量 + while）→ DAG（waiting 集合 + ready 队列 + 反向边）→ 与 PA01.16 的 work stealing 对账。\n\n### 验证\n\n- 命令：原文未给（`tests/README.md` 只列 11 个测试）。\n- 数：Part A 门槛 20%、Part B 50%；正确性 30 分，性能 10 分。\n"
+    },
+    {
       "id": "PA01.11:body.s01",
       "type": "extension",
       "title": "7 PA2 逐层 · 任务执行库的三种实现与 DAG 调度",

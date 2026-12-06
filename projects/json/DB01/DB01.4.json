@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "DB01.4:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：树高可估",
+        "不保证：有索引就走",
+        "失效：缺前缀列",
+        "闭环：回表→覆盖索引",
+        "验证：EXPLAIN Extra"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 给定行宽与页大小，能估树高与一次点查的 IO 次数（算例约 2×10^7 行、三四次 IO） | 不保证树高固定：换行宽或页大小，数就变 |\n| 能判断是否回表、能否用覆盖索引消掉 | 不保证有索引就走索引：代价模型认为全表更便宜时会放弃 |\n| 联合索引 `(a,b,c)` 缺 `a` 时，`b` 用不上有序性 | 不保证范围条件后仍能用后续列：`a>1 AND b=2` 里 `b` 只能靠 ICP 过滤 |\n\n**接口（3 条）**\n\n1. `CREATE TABLE ... KEY idx_user (user_id)`：建二级索引，叶存索引列与主键。\n2. `EXPLAIN` 看 `key`、`rows`、`Extra`：`Using index` 是覆盖，`Using index condition` 是 ICP。\n3. 分裂：叶满则 `alloc_page` + `choose_split`，后半搬新页，中间 key 上推；根满树高 +1。回表则是二级索引取主键再查聚簇索引。\n\n**失效模式**\n\n- **条件**：联合索引 `(a,b,c)` 只给 `b=1`。**症状**：`b` 在整棵树分散，无法二分。**注入验证**：`EXPLAIN` 应显示用不上该索引的有序性。\n- **条件**：列上套函数，如 `WHERE DATE(created_at)=...`。**症状**：索引失效走全表。**注入验证**：改成列直接比较，`key` 应从空变索引名。\n- **条件**：随机 UUID 主键。**症状**：中间页分裂、填充率降到约一半、插入变随机写。**注入验证**：自增与 UUID 各插一批，比较分裂与填充率。\n\n**最小闭环**\n\n建 `orders` 与 `idx_user` → `WHERE user_id=42` 走二级索引并回表 → 查询列改成索引内列 → `EXPLAIN` 出现 `Using index` → 同一棵树解释范围扫描走叶链表。\n\n**验证**\n\n- **命令**：`EXPLAIN SELECT * FROM orders WHERE user_id = 42;`\n- **数**：`rows` 估算；`Extra` 是否含 `Using index`。\n"
+    },
+    {
       "id": "DB01.4:body.s01",
       "type": "extension",
       "title": "第 3 章 索引一：B+ 树的结构、分裂与回表",

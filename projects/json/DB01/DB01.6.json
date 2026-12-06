@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "DB01.6:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：两个终态",
+        "不保证：ACID 同源",
+        "失效：先回复后落盘",
+        "闭环：undo→redo→fsync",
+        "验证：1000,500/900,600"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 崩溃点在 commit 前后时，恢复终态只有 `(1000,500)` 或 `(900,600)` | 不保证 ACID 由同一机制提供：A 靠 undo、D 靠 redo、I 靠锁与 MVCC、C 归应用 |\n| 提交返回只要求 redo 落盘，数据页可后刷 | 不保证提交后数据页已落盘：脏页由后台异步刷 |\n| 调低隔离级别不改 undo/redo 路径 | 不保证攒批刷日志后 D 仍完整：可能丢最近若干已提交事务 |\n\n**接口（3 条）**\n\n1. `BEGIN`：分配 `trx_id`，修改前写 undo。\n2. `COMMIT`：`write_redo(commit_record)` → `fsync(redo_log)`；`ROLLBACK` 沿 undo 链 `apply(old_value)`。\n3. 刷盘参数：原文举 `innodb_flush_log_at_trx_commit` 一类，决定提交时是否 fsync。\n\n**失效模式**\n\n- **条件**：第二条 `UPDATE` 执行完、`COMMIT` 未返回时崩溃。**症状**：redo 无 commit 记录，恢复按 undo 回滚。**注入验证**：commit 前杀进程，重启后余额应为 `(1000,500)`。\n- **条件**：先回复客户端再 fsync。**症状**：崩溃后已回复的修改丢失。**注入验证**：把 fsync 移到回复之后，在两步之间断电，应出现「已回复但丢失」。\n- **条件**：把一致性 C 当成引擎保证。**症状**：业务不变量被破坏而引擎不报错。**注入验证**：写一条不违反声明约束、只违反业务不变量的语句，应提交成功。\n\n**最小闭环**\n\n`BEGIN` 两条转账 `UPDATE` → 每条先写 undo 再写 redo → `COMMIT` 时 fsync commit 记录 → 两个崩溃点各重启一次 → 只看到 `(1000,500)` 或 `(900,600)`。\n\n**验证**\n\n- **命令**：原文转账 SQL 可直接执行，崩溃点需手工制造。\n- **数**：两个终态 `(1000,500)`、`(900,600)`；`(900,500)` 不应出现。\n"
+    },
+    {
       "id": "DB01.6:body.s01",
       "type": "extension",
       "title": "第 5 章 事务与 ACID 的真实含义",

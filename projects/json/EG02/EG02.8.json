@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG02.8:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：不重启读进程现状",
+        "不保证：/proc 是流",
+        "失效：unlink 后 df 与 du 不符",
+        "闭环：lsof +L1→fd→恢复文件",
+        "验证：NLINK 0 加 (deleted)"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 不改代码、不重启就能读到进程的 fd、RSS、线程状态 | 是流：`/proc` 每次 read 现场生成 |\n| 能查已删除但仍被打开的文件，并从 fd 把内容救回来 | `/proc/meminfo` 不代表容器上限：限额在 cgroupfs |\n| `perf stat` 几乎零开销，`perf record` 给出 self% 与 children% | 栈能解析：帧指针缺失或 JIT 段会让栈变成地址 |\n\n**接口（4 条）**\n\n1. `lsof +L1` → 列出 link count < 1 的已删仍打开文件\n2. `cp /proc/4412/fd/7 /var/log/app/access.recovered.log` → 救回已删文件\n3. `perf record -F 99 -g -p <pid> -- sleep 10` 后 `perf report` → self% 与 children%\n4. `perf stat -p <pid> -e cycles -- sleep 5` → 计数，不采样\n\n**失效模式**\n\n- **条件**：轮转用 `unlink` 且进程没重开文件。**症状**：`df` 满而 `du` 很小。**注入验证**：删掉仍在写的日志跑 `lsof +L1`。\n- **条件**：用 `: > 文件` 清空已删除的文件。**症状**：无效，占用不变。**注入验证**：对已 unlink 的文件清空再 `df`。\n- **条件**：帧指针被优化掉仍用 `--call-graph fp`。**症状**：栈是十六进制地址。**注入验证**：去掉 `-fno-omit-frame-pointer` 重编后 `perf record -g`。\n\n**最小闭环**\n\n`lsof +L1` → 拿到 `pid 4412`、`fd 7` → `cp /proc/4412/fd/7 ...` → 文件恢复、`df` 回落。\n\n**验证**\n\n- **命令**：`lsof +L1`。\n- **数**：看到 `NLINK 0` 且 NAME 带 `(deleted)` 算过。\n- **基准**：原文未给；需实测——恢复后 `df` 与 `du` 的差应当回到同一量级。"
+    },
+    {
       "id": "EG02.8:body.s01",
       "type": "extension",
       "title": "第 7 章 资源与运行时：/proc、lsof、perf 的调试用法",

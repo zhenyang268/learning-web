@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.7:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| `statm` 第 1 列给 VSS（页），第 2 列给 RSS（页），差值就是「申请了没碰」 | `statm` 的 `shared` 不是 PSS，是文件后备驻留页总数 |\n| `smaps_rollup` 的 Rss/Pss 合计与 `pmap -x` 的 total 对得上 | `getrusage().ru_maxrss` 是历史峰值，永不会下降（Linux 上单位 KiB） |\n| `madvise(MADV_DONTNEED)` 后匿名页 RSS 归零、内容变零 | 「内存涨了」不指定口径就没有答案：`ps` 的 RSS 相加可超过物理内存 |\n\n**接口**\n\n1. `cat /proc/PID/statm`：三列都以页为单位，`resident` 含共享页。\n2. `grep -E '^(Rss|Pss)' /proc/PID/smaps_rollup`：一次给出全进程合计。\n3. `free -m`：看 `available`，不看 `free`。\n4. `vmstat 1 5`：跳过第一行，看 `si/so`。\n5. `mmap` 加 `memset`：前者只涨 VSS，后者按页缺页后才涨 RSS。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 用 `ps`/`top` 的 RSS 相加判总占用 | 相加超过物理内存，把共享库当泄漏去扩容 | 起多个映射同一 libc 的进程把 RSS 相加，超物理内存即对上；换 PSS 后应合得上 |\n| 容器里按 `top` 的 RSS 对 OOM 的数 | 与内核报的 `anon-rss` 对不上，差在 file-backed 页 | 同一进程同时读 `top` 与容器口径的 `anon-rss`，两数不等即症状成立 |\n| 把 `statm` 的 `shared` 当 PSS | 一份 libc 在几十个进程里各记全份 | 数多个进程里同一共享库的 `shared` 值，每个都记了全量 |\n\n**最小闭环**\n\n`mmap` 64 MiB 匿名区（VSS 加 64MiB、RSS 不变）→ 读 `statm` 看到差值 → `memset` 触发 16384 次 minor fault（RSS 加 64MiB）→ `madvise(MADV_DONTNEED)` 后 RSS 归零。SO01.6 的映射代码与 SO01.8 的故障定位都复用这套口径。\n\n**验证**\n\n命令：`cat /proc/PID/statm`；数：64 MiB 映射后 `resident` 不变，`memset` 后约增加 16384 页；基准：`madvise` 后 RSS 归零可复现。"
+    },
+    {
       "id": "SO01.7:body.s01",
       "type": "extension",
       "title": "第 5 章 内存占用口径：VSS / RSS / PSS / USS、缺页与共享页",

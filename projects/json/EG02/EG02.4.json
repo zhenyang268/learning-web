@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG02.4:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：三点栈拦下越界与 UAF",
+        "不保证：查未初始化读",
+        "失效：未初始化值不影响分支",
+        "闭环：ASan 报告加 valgrind 交叉验证",
+        "验证：heap-use-after-free 且非零退出"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 越界与 UAF 在访问那一刻被拦下，报告带分配、释放、访问三点栈 | 查未初始化读：ASan 不查，那是 MSan 的职责 |\n| 报告说清来源：`heap-use-after-free` 等 | 覆盖未插桩的代码：只抓插桩到的访问 |\n| Memcheck 能在不重编译的二进制上查非法读 | 读未初始化就立刻报：要影响分支才报 |\n\n**接口（4 条）**\n\n1. `cc -fsanitize=address -g -O1 uaf.c -o uaf` 后 `./uaf` → 报 `heap-use-after-free`\n2. `ASAN_OPTIONS=detect_leaks=1:quarantine_size_mb=...` → 开泄漏检测\n3. `valgrind --leak-check=full ./uaf_no_asan` → 普通二进制上报非法读\n4. `valgrind --track-origins=yes ./uninit` → 报未初始化值的来源\n\n**失效模式**\n\n- **条件**：用 ASan 查未初始化读。**症状**：无报告。**注入验证**：`uninit.c` 换 `-fsanitize=address` 编译跑，应当不报。\n- **条件**：未初始化值只读不用。**症状**：Memcheck 静默。**注入验证**：删掉 `if (p[3])` 只赋值。\n- **条件**：把 `still reachable` 当泄漏。**症状**：误判成全局缓存。**注入验证**：跑 `--leak-check=full`，definitely lost 应当为 0。\n\n**最小闭环**\n\n`cc -fsanitize=address -g -O1 uaf.c` → `./uaf` → 报告 `READ of size 4` 与 freed、allocated 两段栈 → 非零退出。同一份源码换 valgrind 是固定第二步。\n\n**验证**\n\n- **命令**：`./uaf`。\n- **数**：输出含 `heap-use-after-free` 且退出非零算过。\n- **基准**：原文未给倍率；需实测——两工具各跑一遍比耗时。"
+    },
+    {
       "id": "EG02.4:body.s01",
       "type": "extension",
       "title": "第 3 章 内存错误：ASan 与 Valgrind 的检测原理",

@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG02.3:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：指定行与写点停住",
+        "不保证：条件断点省时间",
+        "失效：观察点超四个槽位",
+        "闭环：条件断点加观察点定位那次写",
+        "验证：Old 28 → New 36"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 指定行、条件、变量被写时停住进程 | 条件断点省时间：每次命中都停下求值 |\n| 观察点报谁改了它，给出 Old / New value | 观察点够用：硬件槽位只有 DR0–DR3 |\n| attach 后一次看到所有线程的栈 | attach 无副作用：期间进程是停的 |\n\n**接口（4 条）**\n\n1. `break w.c:3 if i == 7` → 只在 i 为 7 时停\n2. `watch counter` → 每次被写都停，打印 Old / New value\n3. `gdb -p $(pidof svc)` 后 `thread apply all bt` → 全线程栈\n4. `breakpoint set -n func`、`-c 'i==7'`（lldb）→ 符号与条件下断\n\n**失效模式**\n\n- **条件**：观察点超过四个槽位。**症状**：报无法插入或退化成单步，慢一两个数量级。**注入验证**：连设五个 `watch`。\n- **条件**：热函数上挂条件断点（百万次调用）。**症状**：每次命中都停下求值。**注入验证**：百万次调用的函数加 `if x == 5`。\n- **条件**：非子进程 attach 且 `ptrace_scope` 限制。**症状**：attach 被拒。**注入验证**：不调 yama 直接 `gdb -p` 非子进程。\n\n**最小闭环**\n\n`gcc -g -O0 -o w w.c` → `gdb -q ./w` 下 `break w.c:3 if i == 7` 与 `watch counter` → `continue` 停在 i 为 7，打印 `Old value = 28`、`New value = 36` → 定位那次写。\n\n**验证**\n\n- **命令**：`gdb -q ./w`，依次 `break w.c:3 if i == 7`、`run`、`watch counter`。\n- **数**：停在 i 为 7 且打印 28 与 36 算过。\n- **基准**：原文未给；需实测——lldb 的 `b w.c:3 -c 'i==7'` 应停在同一处。"
+    },
+    {
       "id": "EG02.3:body.s01",
       "type": "extension",
       "title": "第 2 章 gdb / lldb：断点、条件断点与观察点",

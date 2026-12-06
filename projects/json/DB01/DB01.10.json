@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "DB01.10:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| COMMIT 返回后断电，已提交修改能靠 redo 重放；做到一半崩溃，未提交修改能被 undo 抹掉 | 不保证只有 redo 就够：没 undo 就无法撤销未提交事务 |\n| 恢复工作量限制在上次 checkpoint 之后的日志量，不随库年龄增长 | 不保证半页写能自愈，靠 doublewrite 兜 |\n\n**接口（4 条）**\n\n1. 刷页前置 `pageLSN ≤ flushedLSN` —— 能预测脏页能否刷。\n2. redo 五元组 `(LSN, txn_id, page_id, offset, 前后像)` —— 能预测重放改哪页。\n3. undo 前像 —— 能预测回滚后字段回到哪个值。\n4. checkpoint 记录 `{活跃事务表, 脏页表}` —— 能预测恢复起点。\n\n**失效模式**\n\n- **条件**：不先写日志就刷页。**症状**：事务等多次随机 IO，断电留半页。**注入验证**：只改页不写 redo，`kill -9` 后页值与事务状态对不上。\n- **条件**：回滚不写 CLR。**症状**：回滚中再崩，重复回滚。**注入验证**：undo 段中 `kill -9`，重启应靠 CLR 续上。\n- **条件**：checkpoint 不记 recLSN。**症状**：重放起点退到日志头，恢复时间线性增长。**注入验证**：去掉脏页表的 recLSN，恢复应从日志头扫。\n\n**最小闭环**\n\n`BEGIN` → `UPDATE` 旧值 500，先写 undo（LSN 1000）再写 redo（LSN 1001）→ `COMMIT` 时 `flushedLSN ≥ 1001` 才回客户端 → `kill -9` 重启 → analysis 重建 ATT 与 DPT、redo 从最小 recLSN 重放、undo 改回 500 → 余额要么 500 要么 400。\n\n**验证**\n\n- **命令**：原文的 `BEGIN; UPDATE ...; COMMIT;` 最小例子。\n- **数**：`flushedLSN ≥ 1001` 才算提交；恢复起点是 DPT 最小 recLSN。\n- **基准**：ARIES 三阶段 analysis、redo、undo，顺序错则错。"
+    },
+    {
       "id": "DB01.10:body.s01",
       "type": "extension",
       "title": "第 9 章 日志与恢复：WAL、redo、undo、checkpoint",

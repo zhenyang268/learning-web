@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CS01.11:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：掩码即控制流",
+        "不保证：逻辑右移机器通过",
+        "失效：用 -x 或 if",
+        "闭环：造掩码→数据选择",
+        "验证：btest 全绿 + dlc 不报"
+      ],
+      "content": "**承诺**\n\n| 保证什么 | 不保证什么 |\n|---|---|\n| 13 题解法与逐题手算验证都在正文 | 不保证 ops 少等于对：`dlc` 只数操作符 |\n| `./btest` 全测 13 题并计 ops，`./dlc` 不报即合规 | 不保证逻辑右移机器仍过：两题依赖算术右移 |\n\n**接口**\n\n1. `int conditional(int x, int y, int z)` —— 返回 `(mask & y) | (~mask & z)`，掩码 `!!x << 31 >> 31`。\n2. `int isLessOrEqual(int x, int y)` —— 同号看 `y - x` 符号位，异号看 `sx`。\n3. `int howManyBits(int x)` —— 负数取反后按 16/8/4/2/1 右移累加，末位 `+1`。\n4. `unsigned floatScale2(unsigned uf)` —— 尾数左移、进位升规格化；阶码 +1。\n5. `./btest` / `./dlc bits.c` / `./ishow`、`./fshow` —— 对错、合规、位分解。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 用 `-x` 或 `if` | 违反允许操作符集 | `negate` 改回 `-x`，`./dlc` 应报错 |\n| 常量写 `0x7F800000` | 撞常量只 0–255 | 换裸常量，`./dlc` 应报错 |\n| 把 `>>` 当逻辑右移 | 两题出假错 | 逻辑右移重跑应不一致 |\n\n**最小闭环**\n\n六条规则 → 造条件掩码 → `conditional` 把 `if` 变成 `(mask & A) | (~mask & B)` → 同一掩码供 `isLessOrEqual`、`isAsciiDigit` 复用 → `./btest` 全绿、`./dlc` 不报。\n\n**验证**\n\n- 命令：`make btest && ./btest && ./dlc bits.c`。\n- 数：13 题全过，每题 ops 不超 Max ops（`bitXor` 14）。\n- 基准：正文实测 9 个整数题各 2 万组随机输入，零失败。"
+    },
+    {
       "id": "CS01.11:body.s01",
       "type": "extension",
       "title": "7 逐层设计（完整讲义）",

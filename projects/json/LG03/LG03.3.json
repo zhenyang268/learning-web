@@ -11,6 +11,20 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "LG03.3:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "level": 2,
+      "keywords": [
+        "承诺：预测损失来自配置",
+        "不保证：block 间顺序",
+        "接口：grid-stride loop",
+        "失效：block 非 32 倍数",
+        "验证：2^26 向量加 0.3 ms"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能说出 grid / block / warp 的包含关系：`__syncthreads()` 只同步一个 block | 不保证 block 间有执行顺序 |\n| 能凭 launch 配置预测损失来自占用率、尾部效应还是跨步访存 | 不给绝对耗时，文中数是量级示例 |\n| grid-stride loop 让配置与元素数解耦 | 不保证配置一次选对，128–256 只是起点 |\n\n**接口**\n\n1. 一维索引 `blockIdx.x * blockDim.x + threadIdx.x`。\n2. 二维索引：y 作行、x 作列，x 对应内存连续方向。\n3. grid-stride loop：`stride = blockDim.x * gridDim.x`。\n4. 硬约束：block 最多 1024 线程，取 32 的倍数，128–256 起步。\n\n**失效模式**\n\n- **条件**：block 不是 32 的倍数，如 100。**症状**：最后一个 warp 只剩 4 个有效 lane，浪费 20% 发射槽。**注入验证**：block 从 128 改 100，看耗时。\n- **条件**：block 数少于 SM 数。**症状**：部分 SM 空闲，带宽用不满。**注入验证**：N 缩到 2^16 仍用原 grid，耗时不再随 N 降。\n- **条件**：二维索引让 x 对应行。**症状**：warp 跨步访问，事务数按 stride 倍增。**注入验证**：交换 x / y 映射，看事务数。\n\n**最小闭环**\n\n一维索引算线程号 → 扩到二维、x 对应列 → 换 grid-stride loop 固定 grid → 向量加 N = 2^26 → 可见结果：两方案吞吐持平，后者配置与 N 无关；第 7 章 tile、第 8 章合并访存都复用这套约定。\n\n**验证**\n\n- **命令**：原文未给可跑命令，只有配置与耗时量级。\n- **数**：2^26 向量加，block = 256、grid = 262144 时 0.3 ms 量级。\n- **基准**：换 `grid = SM 数 × 32` 配 grid-stride loop，吞吐应与 A 持平。"
+    },
+    {
       "id": "LG03.3:body.s01",
       "type": "extension",
       "title": "第 2 章 CUDA 编程模型：grid / block / warp、索引计算与执行配置怎么选",

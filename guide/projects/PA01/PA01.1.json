@@ -26,7 +26,7 @@
   "connect": "并行执行模型与分组总览见（LG00.1），把同一套账算到 kernel 层是（LG03.1）。缓存层次与一致性归体系结构（CP02.1），测量口径与方法论归性能工程（EG03.1）。",
   "source": {
     "unit": "projects/json/PA01/PA01.1.json",
-    "unitSha": "4926a01ea003",
+    "unitSha": "62ebea146e93",
     "note": "notebook/projects/cs149/OUTLINE.md",
     "noteSha": "ef79499542e1"
   },

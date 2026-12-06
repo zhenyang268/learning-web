@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CS01.17:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：三级水位 50/80/85",
+        "不保证：mem_sbrk 能还内存",
+        "失效：漏 remove_free",
+        "闭环：malloc→分裂→free→合并",
+        "验证：mm_checkheap 全过"
+      ],
+      "content": "**承诺**\n\n| 保证什么 | 不保证什么 |\n|---|---|\n| 块格式、指针宏、四情况合并、`place` 分裂、`realloc` 都有可照抄的骨架 | 不保证是你仓里的代码：本地 `mm.c` 仍是 `mm-naive.c` |\n| 三级水位明确：隐式 ~50 → 显式 ~80 → 分离 85+ | 不保证 `mem_sbrk` 能还内存：只能增，空间靠合并省 |\n\n**接口**\n\n1. `mm_init / mm_malloc / mm_free / mm_realloc` —— 四个入口，换链表结构不改调用方。\n2. `PACK` / `HDRP` / `FTRP` / `NEXT_BLKP` —— 指针加减走 `(char *)`；`ASIZE` 算块大小。\n3. `mm_checkheap(int verbose)` —— 先写它，崩溃能定位到某次操作。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| `place` 分裂不判 `MIN_BLK` | 留下过小碎片 | 条件改 `> 0`，`mm_checkheap` 应报 |\n| 漏 `remove_free` / `insert_free` | 链表里出现已分配块 | 跳过那次 `remove_free`，应段错误 |\n| `realloc` 搬数据用新长度 | 越界读 | `memcpy` 长度改 `size`，后 2 个 trace 应崩 |\n\n**最小闭环**\n\n`mm_malloc(1)` → `ASIZE(1) = MAX(32, 16*((1+8+15)/16)) = 32` → `place` 分裂 → 堆指针前进 32 → `mm_free` 四情况 `coalesce` → `mm_checkheap` 扫一遍。\n\n**验证**\n\n- 命令：原文未给，需先补 handout。\n- 数：总分 20 + 35 + 10；`P = w*U + (1-w)*min(1, T/T_libc)`，`w = 0.6`。\n- 基准：隐式 ≈ 50–52、显式 ≈ mid-80s；`mm_malloc(1)` 手算 `asize = 32`。"
+    },
+    {
       "id": "CS01.17:body.s01",
       "type": "extension",
       "title": "7.7 malloclab · 逐层设计（Ch9）★核心·最难",

@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG02.2:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：core 里能读信号与出错地址",
+        "不保证：core 一定生成",
+        "失效：ulimit -c 为 0",
+        "闭环：空指针写→core→bt 落到源码行",
+        "验证：bt 打印 crash.c:1"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 空指针写留下 core，能读信号、出错地址、调用帧 | core 一定生成：`RLIMIT_CORE`、dumpable 会挡掉 |\n| `bt` 把栈还原到源码行 | 栈不失真：帧指针省略或符号 strip 后只剩地址 |\n| handler 抓现场不二次崩溃 | 能调任意函数：只限 async-signal-safe |\n\n**接口（4 条）**\n\n1. `ulimit -c unlimited` 后 `./crash` → 留 core\n2. `gdb -q ./crash core` 后 `bt` → 帧与源码行\n3. `p $_siginfo._sifields._sigfault.si_addr` → 出错地址\n4. `addr2line -e ./crash -f -C 0x...` → 地址转行号\n\n**失效模式**\n\n- **条件**：`ulimit -c` 为 0 或进程不可 dump。**症状**：cwd 下无 core。**注入验证**：`ulimit -c 0` 跑 `./crash`，应当无 core。\n- **条件**：handler 里调 `backtrace_symbols()`。**症状**：二次崩溃，它要 malloc。**注入验证**：换 `backtrace_symbols_fd()` 写 fd 2。\n- **条件**：栈溢出未用 `sigaltstack` 加 `SA_ONSTACK`。**症状**：handler 没栈。**注入验证**：去掉 `sigaltstack` 造深递归。\n\n**最小闭环**\n\n空指针写 → 内核投 `SIGSEGV` 并写 core → `gdb ./crash core` 读寄存器与 `NT_FILE` 映射 → `bt` 落到 `crash.c:1`、`si_addr` 为 `0x0`。断点章与 strace 章复用同一通路。\n\n**验证**\n\n- **命令**：`gdb -q ./crash core` 后 `bt`。\n- **数**：看到 `#0 main () at crash.c:1` 且 `si_addr` 为 `0x0` 算过。\n- **基准**：原文未给；需实测——同一 `-O0` 重跑应得同一帧。"
+    },
+    {
       "id": "EG02.2:body.s01",
       "type": "extension",
       "title": "第 1 章 从崩溃现场开始：signal、core dump、backtrace",

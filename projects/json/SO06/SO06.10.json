@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO06.10:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| 四个 namespace 一建容器就出来：`ps -ef` 只有自己、`hostname` 宿主不变、`ip addr` 只剩 `lo`。 | 它是安全边界——共享内核，一个内核 CVE 就是逃逸。 |\n| `cpu.max` 是硬上限（超了 throttle），`cpu.weight` 是相对份额。 | 配额会改 `/proc/cpuinfo`——`top` 照样看到宿主核数。 |\n| 启动只是建 namespace + 挂 overlay + `exec`，几十毫秒量级。 | 首次写大文件便宜——要整份 copy-up。 |\n\n### 接口\n\n- `unshare --pid --fork --mount-proc --uts --ipc --net --mount --map-root-user bash -c 'hostname c1; ps -ef; echo $$'` → 三条判据一次验完。\n- `memory.max`／`io.max`／`pids.max` → 写进去即生效；超 `memory.max` 触发 OOM。\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 容器 PID 1 是 `exec` 的进程 | `docker stop` 的 `SIGTERM` 没反应，十秒后才 `SIGKILL` | 不带 `--init` 起不装 handler 的 PID 1，发 `SIGTERM` 应当没反应 |\n| 用 `chroot` 代替 `pivot_root` | 保留旧根 fd 再 `fchdir` 能逃出去 | 留一个旧根 fd，`fchdir` 应当逃回宿主根 |\n| 把 `cpu.max` 当核数 | 老 JVM 按宿主核数算 GC 线程 | 设 `cpu.max` 后读 `/proc/cpuinfo`，核数应当不变 |\n\n### 最小闭环\n\n`dockerd` → `containerd` → `shim`（收僵尸、持 stdio）→ `runc` → 你的进程。第 9 章四种方案都拿它当基线比。\n\n### 验证\n\n命令：上面那条 `unshare`，可直接复制。数：启动几十毫秒量级。基准：三条判据全中才算生效。"
+    },
+    {
       "id": "SO06.10:body.s01",
       "type": "extension",
       "title": "第 8 章 容器：把边界画在 namespace 上",

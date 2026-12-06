@@ -11,6 +11,20 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "LG03.8:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "level": 2,
+      "keywords": [
+        "承诺：算术强度定带宽受限",
+        "不保证：tile 通用最优",
+        "接口：shared tiling 与两级屏障",
+        "失效：无 padding 32 路冲突",
+        "验证：8.6 GB 与 270 MB"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能算出朴素版算术强度 0.25 FLOP/B，断言它受限于带宽 | 不给绝对 TFLOPS，只有量级示例 |\n| 能说出 tiling 把全局流量降 T 倍、寄存器分块把每 FMA 的 shared load 降到 2/TM | 不给 tile 最优尺寸：8×8 附近是 FP32 甜点 |\n| 能把三版对应到峰值利用率量级 | 不保证 tiling 一定快：搬运写错会反过来 |\n\n**接口**\n\n1. 朴素版：一线程算一个输出，读 A 第 i 行与 B 第 j 列。\n2. `__shared__ float As[BM][BM + 1]`：+1 消 bank conflict。\n3. 搬运用 `tx + j*16`，让 warp 读连续 32 个 float，读写都合并。\n4. 两级屏障：搬完才算，算完才覆盖。\n\n**失效模式**\n\n- **条件**：搬运时 warp 内地址不连续。**症状**：tiling 收益被访存事务吃掉。**注入验证**：改掉 `tx + j*16`，看全局流量。\n- **条件**：`As[BM][BM]` 不加 padding。**症状**：按列访问时 32 线程落同一 bank，32 路冲突。**注入验证**：去掉 +1，看冲突计数。\n- **条件**：循环只留一次 `__syncthreads()`。**症状**：读到半成品，或覆盖没算完的缓冲区。**注入验证**：删掉第二次屏障，看结果是否错。\n\n**最小闭环**\n\nnaive（0.25 FLOP/B，1–2 TFLOPS）→ shared tiling T = 32（流量降 32 倍，10–15 TFLOPS）→ 寄存器分块 8×8（接近峰值）→ 可见结果：三档分别卡在带宽、shared 带宽、FMA 发射；第 9 章合并访存、第 5 章占用率都拿它当例。\n\n**验证**\n\n- **命令**：原文未给可跑命令，只有 N = 1024 的 SGEMM 与 block 16×16。\n- **数**：naive 流量 8.6 GB、利用率约 2%；tiling 约 270 MB、10–15 TFLOPS。\n- **基准**：RTX 4090 量级（FP32 约 80 TFLOPS、HBM 约 1 TB/s）三版对照可复现。"
+    },
+    {
       "id": "LG03.8:body.s01",
       "type": "extension",
       "title": "第 7 章 矩阵乘：从 naive 到 shared-memory tiling 再到寄存器分块",

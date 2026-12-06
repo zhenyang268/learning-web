@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG02.9:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 一条 trace 的日志能按 `trace_id` 跨 gw / order / pay 捞齐，按字段还原时序 | 不保证头部采样按概率 $p$ 丢弃的请求还能被事后查到 |\n| 日志 schema 固定（`ts` `level` `msg` `service` `trace_id` `span_id` `pid/tid` 业务主键 `err` 三段），能按字段聚合与告警 | 不保证 `grep \"timeout\"` 这类字符串检索算聚合 |\n| 从第一个异常 span 出发能压出一条能重跑的命令或一个失败单测 | 不保证单线程单请求仍复现不了的并发/时序问题能被压出来，那要用压力或 rr 重放 |\n| 跨线程、跨协程、跨队列投递的 trace 上下文明示携带后能续上 | 不保证裸用 ThreadLocal 时子任务还能拿到 `trace_id` |\n\n**接口（4 条）**\n\n1. `log.info(\"order.create\", order_id=oid, amount=amt)`：给字段不拼句子，encoder 负责序列化。\n2. `extract(req.headers.get(\"traceparent\"))` 解析 W3C 头 `00-<32 位 trace-id>-<16 位 parent-id>-<flags>`；`trace_context(ctx)` 把上下文绑到当前执行上下文，日志组件自动注入。\n3. `executor.submit(with_context(ctx, charge, oid))`：跨线程显式携带，不依赖隐式传播。\n4. `grep -h '\"trace_id\":\"<32 位十六进制>\"' /var/log/{gw,order,pay}/*.log`：一次捞齐跨服务链路。\n\n**失效模式**\n\n- **条件**：线程池提交、异步回调、消息队列投递三处之一漏了显式携带。**症状**：子任务日志里 `trace_id` 为空或串到别的请求上，链路断成两截，且断在最需要证据的跨服务段。**注入验证**：提交任务时不包 `with_context`，跑一次请求，该 span 的 `trace_id` 应当缺失。\n- **条件**：把 `user_id`、`request_id` 这类高基数字段做成索引标签/label。**症状**：时间序列基数爆炸。**注入验证**：原文未给命令；需实测——把 `request_id` 加进 label 后观察 series 数是否随请求数线性上涨。\n- **条件**：头部采样概率 $p$ 取小。**症状**：错误请求被丢掉，事后 grep 不到那条 trace。**注入验证**：$p$ 调小后跑一个稳定失败的请求，日志里应当查不到它的 `trace_id`。\n- **条件**：消息队列投递时没把 trace 上下文写进消息头。**症状**：消费端只能新建一条 trace，同一业务链路变成两条 `trace_id`。**注入验证**：投一条消息且不在头里放 `traceparent`，消费端日志应当出现一个全新的 `trace_id`。\n\n**最小闭环**\n\n入口从 `traceparent` 取上下文或新建 → 处理函数用字段式 `log` 写入业务主键 → 出错后按 `trace_id` 把 gw / order / pay 三份日志捞齐 → 找第一个异常 span（示例里是 pay 的 `TimeoutError`，上游已 `attempt:3`）→ 固定输入与下游延迟压成一个失败单测 → 这条「grep + 单测」通路在其它线上问题里反复复用。\n\n**验证**\n\n- **命令**：`grep -h '\"trace_id\":\"4bf92f3577b34da6a3ce929d0e0e4736\"' /var/log/{gw,order,pay}/*.log`\n- **数**：同一条 trace 应至少出现三条（gw 的 info、order 的 warn、pay 的 error），且能拼出 `attempt` 与 `elapsed_ms`；看到 `attempt:3` 配 `elapsed_ms:2870` 就是「重试把下游预算吃光」的形状。\n- **基准**：固定 `order_id=A17`、`amount=199`、下游延迟 3s、重试 3 次，用同一份代码跑单测应稳定复现，不再叫「偶发」。"
+    },
+    {
       "id": "EG02.9:body.s01",
       "type": "extension",
       "title": "第 8 章 日志与可观测性：结构化日志、trace id、最小复现",

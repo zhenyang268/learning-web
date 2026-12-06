@@ -11,6 +11,20 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "LG03.6:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "level": 2,
+      "keywords": [
+        "承诺：屏障作用域与原子顺序",
+        "不保证：跨 block 全局屏障",
+        "接口：atomicAdd 串行化",
+        "失效：屏障放进分支",
+        "验证：原子次数降三个数量级"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能说清 `__syncthreads()` 是 block 级屏障兼内存栅栏，并给出两条 grid 同步路径 | 不保证有全局屏障：拆 kernel 或 cooperative launch |\n| 能判断原子归约是否确定：同址 atomicAdd 顺序不定，固定顺序树形归约才定 | 原子不保证与其他内存操作的顺序，要顺序配 `__threadfence()` |\n| 能把全局原子从每线程一次降到每 block 一次 | 不保证浮点结果逐位复现，除非固定顺序 |\n\n**接口**\n\n1. `__syncthreads()`：block 内屏障，保证此前对 shared 的写对后续可见。\n2. `grid.sync()`：要求 cooperative launch，且 grid 规模不超同时驻留上限。\n3. `atomicAdd`：只保证单次读改写不可分割，同一地址的请求被串行化。\n\n**失效模式**\n\n- **条件**：屏障写进只有部分线程进入的分支。**症状**：挂死或未定义。**注入验证**：把它挪进 `if (t < stride)`，看是否卡住。\n- **条件**：每线程对同一地址做一次原子。**症状**：L2 同址串行化，比 shared 归约慢 5–10 倍。**注入验证**：换成每 block 一次，看耗时。\n- **条件**：把原子当顺序保证。**症状**：别的线程看不到这次写。**注入验证**：去掉 `__threadfence()`。\n\n**最小闭环**\n\n每线程一次全局原子（热点串行）→ 换 block 内 shared 树形归约，屏障放 `if` 外 → 每 block 只做一次 atomicAdd → 可见结果：原子次数降三个数量级；第 7 章归约 v0 到 v3 都复用这里的屏障与 shuffle 判据。\n\n**验证**\n\n- **命令**：原文未给可跑命令，只有 n = 16M、block = 256 与两段 kernel。\n- **数**：16M 元素、block = 256 时约 65536 个 block；B 版每 block 一次原子。\n- **基准**：A 版可能比 B 版慢 5–10 倍；同输入两遍，A 的 bit 可能不同。"
+    },
+    {
       "id": "LG03.6:body.s01",
       "type": "extension",
       "title": "第 5 章 同步与原子：__syncthreads、原子操作、浮点归约的非确定性",

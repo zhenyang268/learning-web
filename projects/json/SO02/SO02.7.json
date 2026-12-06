@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO02.7:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：sbrk 返回旧边界、fork 后父子独立",
+        "不保证：出错晚暴露（xv6 是 eager）",
+        "失效：先改边界后分配",
+        "闭环：growproc → uvmalloc → 写 → cowfault",
+        "验证：写函数指针页 scause 15"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| `sbrk(n)` 返回旧边界，之后那一段可读可写；`n` 为负时收缩 | 不保证出错晚暴露：xv6 是 eager，当场返回 -1；Linux 访问时才 fault |\n| `fork` 后父子各写各的互不影响 | 不保证 `fork` 便宜到底：COW 把复制推迟到真写，缺页成热路径 |\n| 栈撞到栈底没映射那页就崩，不静默写坏堆 | 不保证验「写代码段」有现成手段：xv6 没有 `mprotect` |\n| 不出现「能访问但没内存」：先分配成功才改 `p->sz` | 不保证 COW 只改一边：只清子不清父的 `W`，父会写穿 |\n\n**接口**\n\n1. `sys_sbrk(n)` → `growproc` → 返回旧 `p->sz`；失败回滚返回 -1。\n2. `shrink` / `uvmdealloc` 降边界。\n3. `copy` / `uvmcopy`：父 PTE 清 `W` 打 COW，子同权限映射同一页，计数加 1。\n4. `free_all(pagetable)` 整张表回收。\n5. `cowfault(va)`：查 PTE、`kalloc`、`memmove`、`uvmunmap` 拆旧、`mappages`、`kfree`。\n\n**失效模式**\n\n- **条件**：先改 `p->sz` 后分配。**症状**：能访问但没内存。**注入验证**：调反顺序，`sbrk` 超大值应成功而随后崩；正序返回 -1 且 `sz` 不变。\n- **条件**：`uvmcopy` 只改子不改父。**症状**：写穿。**注入验证**：只清子 PTE 的 `W`，父写一处子跟着变。\n- **条件**：`cowfault` 先 `mappages` 再拆旧。**症状**：panic。**注入验证**：调换两步，写 COW 页应 panic。\n\n**最小闭环**\n\n`sbrk` 提需求 → `growproc` → `uvmalloc` 立刻 `kalloc` 加 `mappages` → 可写、越界 fault → `fork` 走 `uvmcopy` 打 COW → 谁写谁 `scause=15` → `cowfault` 复制一页。被 B5 与 `exec` 借。\n\n**验证**\n\n- **命令**：`b growproc`（`p myproc()->sz` 前后加 `vmprint`）；`b cowfault`（旧 PTE 的 `W` 与 COW 位、计数）。\n- **数**：`sbrk` 超大值返回 -1 且 `sz` 不变；写函数指针页 `scause=15`。\n- **基准**：`forktest` 跑完空闲页回初值。"
+    },
+    {
       "id": "SO02.7:body.s01",
       "type": "extension",
       "title": "B3 地址空间",

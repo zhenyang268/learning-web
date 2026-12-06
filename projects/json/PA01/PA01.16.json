@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "PA01.16:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| 公式能算：s=0.25 上限 4×，1% 才够 100× | 公式能替你做决策——方向看 AI 落在哪侧 |\n| 等最慢线程、最慢 lane、DAG 等前驱都归到 D 项 | lock-free 更快——先量测再上 |\n| 带宽受限却提占用率 | 优化白干 | 在 saxpy（AI ~0.17）提占用率，时间应不变 |\n| MSI/MESI、false sharing、memory_order 能答题 | 事务内存能直接用——容量限制 + best-effort |\n\n### 接口\n\n1. `speedup = 1 / (s + (1-s)/p)`。\n2. `T_p <= W/p + D`。\n3. `可达到性能 = min(峰值算力, 带宽 × AI)`，屋脊点 `ridge = 算力/带宽`。\n4. `memory_order` 五档：relaxed/acquire/release/acq_rel/seq_cst。\n5. `struct alignas(64) PaddedCounter { int c; char pad[60]; }`：修 false sharing\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| coherence 与 consistency 混用 | DCLP 先见非空指针、后见未构造对象 | 去掉 acquire/release 读 instance，重排下应读到半成品 |\n| 八个计数器挤同一条 line | line 乒乓，性能掉一个数量级 | 去掉 `alignas(64)`/padding，写循环应掉一档 |\n\n### 最小闭环\n\n18 讲表 → Amdahl/work-span 算上限 → roofline 给 saxpy、LLM decode、大 GEMM 定位 → MESI 解释 PA01.10 → memory_order 接 PA01.11。\n\n### 验证\n\n- 命令：原文未给（讲座层无作业）\n- 数：H100 屋脊点 ≈ 300 FLOP/Byte；LLM decode AI ≈ 1；s=0.25 → 4×。\n- 基准：`T_p <= W/p + D` 与 `1/(s+(1-s)/p)` 两式互相对账。\n"
+    },
+    {
       "id": "PA01.16:body.s01",
       "type": "extension",
       "title": "12 课程讲座层：PA 没有覆盖的后半学期",

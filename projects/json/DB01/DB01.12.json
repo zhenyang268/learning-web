@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "DB01.12:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 分清语句/行复制、异步/半同步/组复制的保证边界 | 半同步不保证已应用：只保证日志到了至少一个从库的 relay log |\n| 把延迟定位到提交返回与重放完成之间的窗口，给三类补偿 | 2PC 不保证可用性：分区时它选择阻塞，不是最终一致 |\n| 2PC 卡在哪：prepare 后持锁，协调者单点 | 不覆盖 TCC、Saga 的实现细节 |\n\n**接口（4 条）**\n\n1. `SHOW MASTER STATUS` —— 看 `Executed_Gtid_Set` 与位点。\n2. `SHOW SLAVE STATUS` —— 看 `Retrieved_Gtid_Set` 与 `Executed_Gtid_Set` 的差集才是真延迟。\n3. `XA START`、`XA END`、`XA PREPARE` —— prepare 后行锁不释放。\n4. `XA RECOVER` —— 列出悬挂事务待裁决。\n\n**失效模式**\n\n- **条件**：把半同步当已应用。**症状**：切主后仍丢最近的读可见性。**注入验证**：半同步下主库提交后立刻去从库读，应读到旧值。\n- **条件**：协调者在两次 `XA PREPARE` 之间被 kill。**症状**：两个参与者一直持锁。**注入验证**：两次 PREPARE 后 kill 协调者，`XA RECOVER` 应列出悬挂事务。\n- **条件**：拿 `Seconds_Behind_Master` 当延迟。**症状**：大事务时严重失真。**注入验证**：跑大事务再看，应小于两集合差集。\n\n**最小闭环**\n\n主库 `BEGIN` → `UPDATE` → `COMMIT` 立即返回 → 从库 `SELECT` 读到旧值 1000（主库已 900）→ 比两个 GTID 集合算延迟 → 用强读主库、会话粘性、GTID 位点等待之一补偿 → 读己之写恢复。\n\n**验证**\n\n- **命令**：`SHOW MASTER STATUS`、`SHOW SLAVE STATUS`。\n- **数**：200ms 时余额 1000 对 900；两集合差集即真实延迟。\n- **基准**：2PC 全成或全败；两次 PREPARE 后 kill 协调者，锁不释放即符合。"
+    },
+    {
       "id": "DB01.12:body.s01",
       "type": "extension",
       "title": "第 11 章 复制与分布式事务：主从延迟、两阶段提交",

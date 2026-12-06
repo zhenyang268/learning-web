@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CS01.16:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：顺序避开 90% 的坑",
+        "不保证：只在机器忙复现",
+        "失效：handler 不 while",
+        "闭环：fork→addjob→回收",
+        "验证：16/16 trace 对齐"
+      ],
+      "content": "**承诺**\n\n| 保证什么 | 不保证什么 |\n|---|---|\n| 按「前台一条命令 → 异步回收 → 堵 fork 与 addjob 竞争」的顺序做 | 不保证顺序反了能靠调试补：`job` 会在 `addjob` 前被删 |\n| 16 个 trace 能与 `tshref.out` 逐字符对齐 | 不保证跑通等于格式对：多一个空格就失败 |\n\n**接口**\n\n1. `./sdriver.pl -t trace01.txt -s ./tsh -a \"-p\"` —— 跑一条并逐行对比。\n2. `eval(char *cmdline)` —— `parseline` 拆 `argv` 与 `bg`，`fork` + `execve`，`addjob`，`waitfg`。\n3. `kill(-pid, sig)` —— 发整个前台进程组，配合 `setpgid(0, 0)`。\n4. 内建 `quit` / `jobs` / `fg` / `bg` —— 不 `fork`，`fg` 先 `SIGCONT` 再 `waitfg`。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| handler 不用 `while` 回收 | `jobs` 残留僵尸 | 多命令同时结束，应残留 |\n| `fork` 前不阻塞 `SIGCHLD` | 极偶发 `Job not found` | 去掉 `SIG_BLOCK`，应偶发失败 |\n| `kill` 不带负号 | 只杀首个进程 | 改成 `kill(p, SIGINT)`，trace06–09 应失败 |\n\n**最小闭环**\n\n一行命令 → `parseline` 拆 `argv` 与 `bg` → `builtin_cmd` 否则 `fork` / `execve` → `addjob` → 前台 `waitfg` 或后台交 `sigchld_handler` 回收 → `sdriver.pl` 对比 `tshref.out`。\n\n**验证**\n\n- 命令：`make && ./sdriver.pl -t trace01.txt -s ./tsh -a \"-p\"`。\n- 数：16/16 trace 通过。\n- 基准：`tsh` 与 `tshref` 同 trace 输出相同。"
+    },
+    {
       "id": "CS01.16:body.s01",
       "type": "extension",
       "title": "7.6 shlab · 逐层设计（Ch8）★核心",

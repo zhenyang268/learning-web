@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.14:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能说清 `epoll_wait` 代价是 O(就绪数)，与总连接数无关。 | 不保证 epoll 零拷贝：就绪数组仍要 `copy_to_user`。 |\n| 能说清 ET 必须配 `O_NONBLOCK` 并循环读到 `EAGAIN`。 | 不保证只加 `EPOLLET` 就够：最后一次 `read` 卡住事件循环。 |\n| 能用 `fdinfo` 的 `tfd` 数与 established 数对齐查泄漏。 | 不保证 LT 不反复唤醒，也不保证改 `FD_SETSIZE` 就能扩上限。 |\n\n**接口**\n\n1. `epoll_create1(EPOLL_CLOEXEC)`；`epoll_ctl(ep, EPOLL_CTL_ADD, cfd, &ev)` 一次注册。\n2. `epoll_wait(ep, evs, 64, -1)`：只拷就绪项，返回 n。\n3. `EPOLLET` 加 `O_NONBLOCK`：循环 `read` 到 `EAGAIN`；`r == 0` 关 fd。\n4. `EPOLLONESHOT` 多线程处理同一连接必须用；`EPOLLEXCLUSIVE`（4.5+）防惊群。\n\n**失效模式**\n\n- 条件：ET 不读到 `EAGAIN`。症状：偶发不收数据。注入验证：ET 只读一次就返回，压测应出现「有数据但不再返回」。\n- 条件：LT 没读干净。症状：CPU 空转在 sys 态。注入验证：`strace -e trace=epoll_wait` 看是否马上返回同一批。\n- 条件：注册后忘 `EPOLL_CTL_DEL` 或 fd 已关没摘。症状：`tfd` 数远大于活跃连接。注入验证：对比两边的行数，应越差越多。\n\n**最小闭环**\n\n`epoll_create1` → `epoll_ctl ADD` 挂 `ep_poll_callback` → 数据到达 `sk_data_ready` 唤醒并挂 `rdllist` → `epoll_wait` 只拷就绪项 → ET 循环读到 `EAGAIN`；判据是 `tfd` 与 established 对齐。\n\n**验证**\n\n- 命令：`ss -s`、`ls -l /proc/PID/fd | grep -c 'eventpoll'`、`cat /proc/PID/fdinfo/<epfd>`。\n- 数：`FD_SETSIZE` 通常 1024；掩码 `1`/`4`/`80000000`。\n- 基准：`tfd` 行数与 established 行数应大致相等。"
+    },
+    {
       "id": "SO01.14:body.s01",
       "type": "extension",
       "title": "第 12 章〔网络〕IO 多路复用：select / poll / epoll 的差别与边缘触发",

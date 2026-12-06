@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "DB01.8:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：读不加锁",
+        "不保证：旧版本永在",
+        "失效：长事务卡 purge",
+        "闭环：版本链回溯",
+        "验证：10/20 并存"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能说出快照读为何不加锁：它沿版本链读历史版本 | 不保证旧版本永远在：purge 回收后只剩当前版本 |\n| 给 `trx_id` 与 Read View，能判可见性：自己、早于 `min_trx_id`、晚于 `max_trx_id`、在活跃列表 | 不保证 RC 与 RR 共用快照：RC 每条语句新建 |\n| 能说出长事务为何让 undo 膨胀：history list 卡在最早的 Read View | 不保证提交即清 undo：要等没有快照需要 |\n\n**接口（3 条）**\n\n1. 隐藏列：`DB_TRX_ID`（最后修改事务 id）、`DB_ROLL_PTR`（指向 undo 上一版本）。\n2. Read View 四字段：`m_ids`、`min_trx_id`、`max_trx_id`、`creator_trx_id`。\n3. 回溯：不可见就顺 `DB_ROLL_PTR` 回退再判，直到可见或链尾；`FOR UPDATE` 等属当前读。\n\n**失效模式**\n\n- **条件**：A 在 RR 下第二次普通 `SELECT`。**症状**：仍读 `10`，而 `FOR UPDATE` 读 `20`。**注入验证**：原文两会话脚本，应同时得到 `10` 与 `20`。\n- **条件**：长事务一直不提交。**症状**：`history list length` 只增不减、undo 膨胀、回溯链变长。**注入验证**：开长事务再压写入，该计数应持续上升。\n- **条件**：把「MVCC 解决幻读」当全称。**症状**：当前读仍需 next-key 锁。**注入验证**：RR 下范围 `FOR UPDATE` 后插入应被挡；去掉锁应能插入。\n\n**最小闭环**\n\n建 `t(1,10)` → A 开 RR 事务读 `10` → B 改 `20` 并提交 → A 再读仍 `10`、`FOR UPDATE` 读 `20` → 用「`DB_TRX_ID` 落在 `m_ids` ⇒ 回退 undo 得 `10`」解释两个读数。\n\n**验证**\n\n- **命令**：原文给了建表与两会话 SQL，可直接执行。\n- **数**：`10` 与 `20` 两个读数同时成立。\n"
+    },
+    {
       "id": "DB01.8:body.s01",
       "type": "extension",
       "title": "第 7 章 MVCC：版本链、快照与回滚段",

@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO02.17:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：七类问题各有断点与一个值",
+        "不保证：断点跨版本不动",
+        "失效：用断点快照查竞态",
+        "闭环：问题 → 断点 → 取值 → 归块",
+        "验证：cowfault 处计数 >1"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 七类问题各有断点与一个值：段归属、边界、COW、现场、分派、事务、包所有权（对应见接口） | 不保证断点跨版本不动：符号随源码走 |\n| 停下就能说出这条访问属于哪一段（`va`、PTE、低 5 位） | 不保证一个断点答两个问题：每行只归一块 |\n| COW 有没有真复制能当场看出来（`$stval`、旧 PTE、计数） | 不保证静态快照能抓竞态：B0 已声明 gdb 看不到 |\n\n**接口**\n\n1. `b walk` → `va`、PTE、低 5 位（B2）。\n2. `b growproc` → `p->sz` 前后（B3）。\n3. `b cowfault` → `$stval`、旧 PTE、计数（B3/B5）。\n4. `b usertrap` → `$scause`、`$satp`、trapframe（B4）；`b syscall` → `trapframe->a7`（B6）。\n5. `b commit`/`b write_head` → `log.lh.n`、第几次写头（B8）；`b e1000_recv` → `RDT`/`RDH`/`DD`（B9）。\n\n**失效模式**\n\n- **条件**：停错上下文（`b walk` 停在 init）。**症状**：PTE 与预期不符，误判成映射错。**注入验证**：需实测——同一 `va` 在两个进程各停一次，PTE 应不同。\n- **条件**：把 `b cowfault` 处的计数当页状态。**症状**：计数大于 1 就以为没复制。**注入验证**：停在 `cowfault` 时计数应大于 1，走完再停已换页。\n- **条件**：用快照查竞态。**症状**：漏减与并发提交都可能看不出。**注入验证**：多轮 `forktest` 加数空闲页，页数应不回初值。\n\n**最小闭环**\n\n问题 → 查表选断点 → 停一次取一个值（`$scause` / `p->sz` / `log.lh.n` / `RDT`）→ 用这个值判归属块 → 回到该块检查点。后续每块的验证都复用这条「停一次、取一个值」。\n\n**验证**\n\n- **命令**：`b walk`、`b growproc`、`b cowfault`、`b usertrap`、`b syscall`、`b commit`、`b write_head`、`b e1000_recv`。\n- **数**：`$scause` 的 8/13/15；`log.lh.n` 第几次写头；`RDT`/`RDH`/`DD`。\n- **基准**：`b cowfault` 处旧 PTE 的 `W` 与 COW 位，计数大于 1。"
+    },
+    {
       "id": "SO02.17:body.s01",
       "type": "extension",
       "title": "附录 B 断点速查",

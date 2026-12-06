@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO02.12:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| `write` 返回的字节数就是「进了文件」的字节数 | 写返回等于落盘：`log_write` 只登记，数据还在缓存与日志里 |\n| 写大文件途中断电，重启后长度要么旧的要么新的，不是半截 | 缓冲区缓存是必需：删掉它正确性不变，只是每次读写都落盘 |\n| `fork`/`dup` 后的 fd 共享 offset，父子读同一 fd 会互相推进 | 两次 `open` 共享 offset：它们是两个独立 description |\n| 一次事务的多处修改由一个日志头保证原子 | `begin_op` 不用预留日志空间：日志满只能 panic |\n\n**接口**\n\n1. `open` / `close`。\n2. `read` / `write(fd, buf, n)`：offset 来自 `struct file`。\n3. `mkdir` / `link`：命名空间操作。\n4. 「写成功的，重启后还在」。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| `begin_op` 不预留日志空间（`LOGSIZE` 30、单事务 `MAXOPBLOCKS` 10） | 写到一半日志满，无法原子收尾，只能 panic | 让一个事务写超过 `MAXOPBLOCKS` 的块，看是否 panic |\n| 把提交点认成第一次 `write_head` | 崩溃时机判错，恢复动作选反 | 在 `install_trans` 中途 `Ctrl-a x` 杀 QEMU，重启应重放并看到新内容 |\n| 以为两次 `open` 共享 offset | 多写者互相覆盖，或按共享假设算出的字节数不对 | `fork` 后父子对同一 fd `read`，总字节应等于文件大小；两次 `open` 则应各读到全量 |\n\n**最小闭环**\n\n`write` → `filewrite` 推进 offset → `writei` → `bmap` 缺块时 `balloc` → `bread` 命中缓存 → `log_write` 只登记 → `end_op` 提交时 `write_log` 与 `install_trans` → `virtio_disk_rw` 落盘 → 重启看到新内容。B5 的 fd 表与 `exec` 读 ELF 借这条链。\n\n**验证**\n\n命令：`b filewrite` → `b bmap` → `b virtio_disk_rw`，再加 `b commit` 与 `b write_head`；数：`write_head` 命中两次、第二次参数为 0，`bmap` 只在跨块时被调用；基准：写大文件途中 `Ctrl-a x` 杀 QEMU（不是 `Ctrl-C` kill make），重启后长度不半截。"
+    },
+    {
       "id": "SO02.12:body.s01",
       "type": "extension",
       "title": "B8 文件系统",

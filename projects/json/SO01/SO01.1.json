@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 内存带口径：VSS/RSS/PSS/USS 不可互换，`PSS = USS + Σ shared_i / n_i`。 | 不保证容器里 `/proc` 口径不漂移：需换 cgroup 计数器。 |\n| CPU 带基准：`%CPU` 单核 100% 计，整机占比 `%CPU / (100 × N核)`。 | 不保证跨机比 `%CPU` 有意义：结论可能反向。 |\n| 每条结论配「若假应观察到什么」。 | 不保证 `strace` 能测性能：它放大延迟。 |\n\n**接口**\n\n1. `pmap -x` 与 `/proc/PID/smaps` 的 `Pss` → 把几十 GB RSS 的结论翻过来。\n2. `top -H` 加 `pidstat -u -t` → 拆到线程级。\n3. `ss -tan state time-wait` 加 `netstat -s` overflow → 判端口耗尽还是 backlog。\n\n**失效模式**\n\n- 条件：容器里读 `Pss`。症状：与宿主 page cache 混算。注入验证：不换 cgroup 计数器，应与 `memory.current` 对不上。\n- 条件：跨机比 `%CPU`。症状：结论可能反向。注入验证：32 核与 4 核配额跑同一进程，含义应不同。\n- 条件：短采样抓抖动。症状：窗口内看不见。注入验证：故障周期大于采样窗口，`pidstat -u -t` 应全绿漏采。\n\n**最小闭环**\n\n现象（RSS 几十 GB / `%CPU` 300% / TIME_WAIT 堆积）→ 口径（PSS/USS、线程 utime/stime、`sk_state`）→ 判据（`voluntary_ctxt_switches` 不增就倾向自旋）→ 验证（smaps / pidstat / ss）→ 归到六个内核决定；SO01.10–14 复用。\n\n**验证**\n\n- 命令：`pmap -x`、`top -H`、`pidstat -u -t`、`ss -tan state time-wait`。\n- 数：`%CPU` 300% 在 32 核等于 3 核满载。\n- 基准：`backlog_eff = min(listen backlog, somaxconn)`。"
+    },
+    {
       "id": "SO01.1:body.s01",
       "type": "extension",
       "title": "一、它解决什么问题",

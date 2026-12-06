@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO06.9:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：设备模型/块层/迁移三块",
+        "不保证：写设备驱动",
+        "失效：BQL 串行化多核 I/O",
+        "闭环：backing chain 的 map 前后对比",
+        "验证：qemu-img info + 多一个 cluster"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能说清设备模型的三件套（类型注册 / 总线 / 状态机 + `MemoryRegion`）与一次 MMIO 写的完整路径 | 能写一个 QEMU 新设备（那是驱动与设备侧的活） |\n| 能判断一段设备 I/O 会不会被 `BQL` 串行化，以及 iothread / vhost 各自挪走了哪部分 | 覆盖 QEMU 全部子系统：显示、音频、TCG 只在本章出现名字 |\n| 能说出 qcow2 的三个特性（稀疏 / 快照 / backing chain）各自来自哪张结构表 | qcow2 的完整格式规范与所有扩展 |\n| 能判断一次迁移是否会收敛，以及「固定机器类型」为什么是生产的硬要求 | 具体迁移带宽的实测数字（取决于机器与网络，必须实测） |\n\n**接口（5 条）**\n\n1. `qemu-img info <img>` —— 看 `backing file`、`cluster_size`、`snapshots`。\n2. `qemu-img create -f qcow2 -b base.qcow2 -F qcow2 over.qcow2` —— 造一条 backing chain。\n3. `qemu-img map <img>` —— 看镜像实际分配了哪些 cluster（未分配的落在 backing 文件上）。\n4. `-object iothread -device virtio-blk,iothread=...` —— 把块 I/O 挪进不占 `BQL` 的线程。\n5. `qemu_mutex_lock_iothread`（`BQL`）—— 判断某条路径是否持大锁、因而被串行化。\n\n**失效模式**\n\n- **条件一**：多 vCPU 跑大量 MMIO/PIO 的设备 I/O。\n- **症状一**：路径全部串行化在 `BQL` 上，多核扩展性消失——这就是「virtio + vhost 不是性能锦上添花，而是多核 I/O 的前提」的原因。\n- **注入验证一**：两个 vCPU 跑设备 I/O 密集负载，对比开/关 iothread 的吞吐；纯计算负载下两者应当无差别（说明瓶颈确实在锁上）。\n\n- **条件二**：没开 `cache.direct=on`，宿主页缓存与 guest 页缓存叠成两层。\n- **症状二**：guest 的 `fsync` 没有真的落到盘上，迁移与故障恢复的语义失真。\n- **注入验证二**：`qemu-img info` 看 `cache.direct` 是否生效；在写后立即断电重启，未开的会丢最近写的数据。\n\n**最小闭环**\n\n`qemu-img create -b base.qcow2 over.qcow2` → `qemu-img map` 看到全是未分配 → 往 guest 写 4KB → 再 `qemu-img map` 多出一个 cluster，且 `qemu-img info` 的 `refcount` 表也多一个 cluster。\n\n四步，能解释「为什么 `over.qcow2` 一开始只有几十 KB」：它只存自己写过的 cluster，其余读写落到 `base.qcow2`。\n\n**验证**\n\n- **一条命令**：`qemu-img info over.qcow2` 必须显示 `backing file: base.qcow2`。\n- **一个数**：写 4KB 后 `qemu-img map` 的已分配 cluster 数 +1；`over.qcow2` 的文件大小增长在 `cluster_size` 量级（默认 64KB），不是 4KB。\n- **一个基准**：连造 10 层 backing chain，`qemu-img info` 能读出完整链、启动不报错——说明链长不影响读取路径，只影响落盘位置。\n"
+    },
+    {
       "id": "SO06.9:body.s01",
       "type": "extension",
       "title": "第 7 章 QEMU 的工程形态：设备模型、块层、迁移",

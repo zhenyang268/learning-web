@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO06.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "### 承诺\n\n| 保证 | 不保证 |\n|---|---|\n| 性能现象都能归到\"哪一次跨界、几次、每次带多少活、谁在 host 侧干\"。 | 产品名级的结论。 |\n| 每条量级数字都标\"量级\"并给测法，没实测就不背别人的数字。 | 平台调优参数大全——参数会过时。 |\n| 容器与 VM 放同一张边界表：前者内核软件强制且共享内核，后者硬件强制。 | 容器隔离等于内存不可见——共享页缓存时侧信道成立。 |\n\n### 接口\n\n- `/dev/kvm` 的 `ioctl`：建 VM、建 vCPU、注册内存槽、设寄存器、`KVM_RUN`；它的返回码就是事件循环。\n- 注册内存槽：访问 RAM 不退出，访问 `0xFEE00000`（APIC）必然退出。\n- `ioeventfd`：guest 写某个 MMIO／PIO 地址 → 内核 `eventfd_signal`，QEMU 不参与。\n- `irqfd`：往 `eventfd` 写一次等于注入一个中断。\n\n### 失效模式\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 没有虚拟化扩展或 BIOS 关了 VT | 成本单位变成翻译块命中率 | 关掉 VT 跑同一负载，`vmexit/s` 应当归零而耗时按 TCG 重算 |\n| `ioeventfd` 未命中 | 每次 kick 退回全模拟 | 不注册那个地址，每次 kick 应当看到一次 VM exit |\n| 后端线程被调度延迟 | 台阶越高越快前提破，`p99` 可能更差 | 把后端限流，`p99` 应当变差 |\n\n### 最小闭环\n\nguest 写描述符、更新 `avail->idx`、对 `QueueNotify` 写一次 → 命中 `ioeventfd` → vhost 线程 `pread` 并写回 guest 内存 → `irqfd` 注入中断 → guest 看到 `used->idx` 推进。第 5 章四级台阶、第 6 章接口面、第 10 章度量都再走它。\n\n### 验证\n\n命令：`perf kvm stat live` 看 `vmexit/s`。数：单次退出数百到上千周期量级。基准：同一负载换全模拟、virtio、直通，`vmexit/s` 应随台阶下降；反例是 vhost-user 超分下 `p99` 更差。"
+    },
+    {
       "id": "SO06.1:intro.s01",
       "type": "introduction",
       "title": "",

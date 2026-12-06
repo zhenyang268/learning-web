@@ -11,6 +11,20 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "LG03.5:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "level": 2,
+      "keywords": [
+        "承诺：分歧与占用率互换代价",
+        "不保证：高占用率就快",
+        "接口：occupancy 计算与 launch bounds",
+        "失效：按 lane 分派分支",
+        "验证：50% 到 100%"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能判断瓶颈是分歧还是占用率不足，说出互换代价 | 占用率高不等于快：只决定多少 warp 藏延迟 |\n| 能按分派粒度预测代价：按 lane 分派接近路径之和，按 warp 无分歧 | 不给绝对耗时，只有量级示例 |\n| 能算出每 block 寄存器用量与每 SM 常驻块数 | 不保证压寄存器划算：spill 会变成本地内存流量 |\n\n**接口**\n\n1. `cudaOccupancyMaxActiveBlocksPerMultiprocessor` 算每 SM 驻留块数。\n2. `__launch_bounds__(maxThreadsPerBlock, minBlocksPerMultiprocessor)` 反推寄存器预算。\n3. 分歧判据：条件在 warp 内是否一致，如 `(threadIdx.x >> 5) & 1`。\n4. 同看 `Warps Eligible` 与本地流量，判买卖亏不亏。\n\n**失效模式**\n\n- **条件**：按 lane 分派分支，如 `i & 1`。**症状**：每个 warp 两条路径都执行，指令数约两倍。**注入验证**：改按 warp 分派，耗时应回到无分支基准线。\n- **条件**：为冲满占用率硬压寄存器。**症状**：溢出到本地内存，流量涨，更慢。**注入验证**：加 `__launch_bounds__(256, 8)`，看本地流量涨而收益不涨。\n- **条件**：把占用率当目标。**症状**：算力已满时再抬它没有收益。**注入验证**：固定输入只改 block 尺寸，看耗时。\n\n**最小闭环**\n\n按 lane 分派的 branchy（每 warp 两路径串行）→ 改按 warp 分派 → 量寄存器用量折出占用率 → 可见结果：耗时近 2 倍差、占用率 50% 到 100%；第 7 章 8×8 分块是占用率 25% 仍划算的反例。\n\n**验证**\n\n- **命令**：原文未给可跑命令，只有 `block = 256`、n = 2^24 与 `__launch_bounds__`。\n- **数**：branchy 指令数约两倍；64 寄存器乘 256 线程得 4 块，32 warp、50%。\n- **基准**：压到 32 寄存器应达 8 块、100%。"
+    },
+    {
       "id": "LG03.5:body.s01",
       "type": "extension",
       "title": "第 4 章 线程束与分歧：warp divergence、占用率（occupancy）的真实取舍",

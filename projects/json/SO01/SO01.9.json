@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "SO01.9:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| `O_APPEND` 的定位与写入在内核同一把锁下完成，多进程追加只有它安全 | 单次 `read`/`write` 拿满 n：管道、socket、终端随时短读短写 |\n| `O_CREAT` 与 `O_EXCL` 同用时创建判定原子，不做 `access` 加 `open` 的 TOCTOU | 阻塞调用不被打断：信号处理后 `read`/`accept` 可返回 -1 |\n| `dup`/`fork` 后两个 fd 共享同一 description，`fdinfo` 的 `pos` 相同 | `EMFILE` 与 `ENFILE` 同义：前者是本进程 fd 表满，后者是系统 `file-max` 满 |\n| `open` 返回进程内最小可用 fd | `close` 失败可重试：fd 已释放，重试可能关掉别人的同号 fd |\n\n**接口**\n\n1. `open(path, flags, ...)`：失败 -1，`errno` 区分路径、权限、fd 表满。\n2. `read`/`write`：返回 0 才是 EOF，单次上限 `0x7ffff000`。\n3. `lseek(fd, off, whence)`：作用于共享的 `f_pos`。\n4. `dup`/`dup2`：复制 fd 表项，仍指向同一 description。\n5. `cat /proc/$PID/fdinfo/3`：`pos:` 与八进制 `flags:` 直接给偏移与标志。\n\n**失效模式**\n\n| 条件 | 症状 | 注入验证 |\n|---|---|---|\n| 只调一次 `write` 不循环 | 短写，尾部静默丢失 | 往管道写超过其缓冲的字节，看返回值小于 n 且剩余字节没进去 |\n| 信号处理函数不带 `SA_RESTART` | `read`/`accept` 返回 -1，连接或数据被丢 | 装一个不带 `SA_RESTART` 的处理函数，在该阻塞调用上递信号，看 `errno` 是否 `EINTR` |\n| 用 `lseek` 加 `write` 追加而不是 `O_APPEND` | 两个进程各自 open 后互相覆盖 | 两个进程交替 lseek 到末尾再 write，检查行是否被覆盖 |\n\n**最小闭环**\n\n`open` 带 `O_APPEND`、`O_CLOEXEC` → 循环 `write` 处理短写与 EINTR → `cat /proc/$PID/fdinfo/N` 看 `pos` 与 `02000` 标志 → 文件内容完整、`lsof -p` 里该路径的 fd 计数归零。第 10 章讲 page cache 与 writeback 的单元复用这条写通路。\n\n**验证**\n\n命令：`cat /proc/$PID/fdinfo/3`；数：两个 fd 的 `pos` 相同即共享同一 description，`flags` 里 `02000` 是 `O_APPEND`；基准：`fork` 后父子交替写，总字节数应等于写入量而非翻倍。"
+    },
+    {
       "id": "SO01.9:body.s01",
       "type": "extension",
       "title": "第 7 章 文件 IO 与 fd 语义：open 标志、偏移、原子性与 EINTR",

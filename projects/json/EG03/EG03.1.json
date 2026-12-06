@@ -11,6 +11,12 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "EG03.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 给定 `p99_ms` `qps` `error_rate` `timeout_ms` 四个字段，能判达标 / 到饱和点 / 要扩容，判据是 P99 < 200 ms 且吞吐不再上升而排队延迟出现拐点 | 不保证换了 p99 bucket、采样频率、开闭环或重试次数后结论还可比 |\n| 单次跑分差异能用「独立重复 N 次 + 中位数 + 区间」区分收益与噪声 | 不保证微基准通过等于端到端快 |\n| on-CPU 与 off-CPU 对照能把「算得慢」与「等锁/等 IO」分开 | 不保证一张 on-CPU 火焰图的宽度就是根因，宽度只是采样占比 |\n| 强/弱扩展与 Amdahl 能推出加机器不线性的上界 | 不保证 profiling 无扰动；开销按实现与负载而定 |\n\n**接口（5 条）**\n\n1. SLO 四字段 `p99_ms` / `qps` / `error_rate` / `timeout_ms`：一组数就能出达标判定。\n2. `wrk -t4 -c64 -d30s --latency http://127.0.0.1:8080/ping`：`--latency` 输出完整分位表，扫 `c` 得 QPS–延迟曲线。\n3. `perf stat -e cycles,instructions,cache-misses,LLC-load-misses` 与 `perf c2c record` + `perf c2c report`：前者给同窗口计数，后者指认 HITM 热点行。\n4. `iostat` 的 `await`/`util`/`queue` 与 `perf lock`：区分 IO 等待与锁等待。\n5. `./bench --iters 1000000 --warmup-iters 100000 --json >> runs.jsonl`：每条一行 `ns_per_op`，可直接做中位数与 bootstrap 区间。\n\n**失效模式**\n\n- **条件**：口径悄悄换了（p99 bucket、perf 采样频率、closed/open loop、重试次数）。**症状**：两次结论不可比；retry 的尝试请求被计入，压测「达标」是假达标。**注入验证**：把成功判据从「成功请求」改成「尝试请求」，同一份数据应当从达标翻成不达标。\n- **条件**：只看一张 on-CPU 火焰图就改代码。**症状**：`futex_wait`/`epoll_wait` 的等待被折叠进「算得慢」，改完绕开真正的等待点。**注入验证**：造一段锁竞争让线程进 `futex_wait`，只采 on-CPU，热点栈里应当看不到这段等待。\n- **条件**：`perf_event_open` 缺 `CAP_PERFMON`/`ptrace`。**症状**：返回 `EPERM`，采样为空，on/off-CPU 对照缺失。**注入验证**：去掉权限跑 `perf record`，应当直接 `EPERM`。\n\n**最小闭环**\n\n定口径（吞吐 = 满足 SLO 的请求数，延迟用直方图报 P50/P90/P99/P999 加样本数）→ warmup 与隔离后做 `c` 扫描记 QPS 与 p99 → perf 采样并补 off-CPU 对照，分出等待点 → `iostat`/`perf lock`/缓存计数定位到具体层 → 用 $L=\\lambda W$ 与强/弱扩展算容量边界 → 结论按「口径 / 样本 / 环境 / 失效条件」四栏写回报告。这条链在 benchmark、火焰图、IO 与锁、容量估算四块里各走一遍。\n\n**验证**\n\n- **命令**：`wrk -t4 -c16|64|256|1024 -d30s --latency http://127.0.0.1:8080/ping` 四条连跑。\n- **数**：示意值 c=16 约 48k req/s、p99 1.1ms；c=64 约 50k、p99 1.6ms；c=256 约 49k、p99 8ms；c=1024 约 41k、p99 42ms。看到 QPS 见顶回落且 p99 从 1.6ms 跳到 8ms，拐点就在 c=64 到 256 之间；p99/p50 由 3.8 涨到 13 比「p99=42ms」本身更是长尾变差的信号。\n- **基准**：纯函数 10 次独立进程，基线 `median=42.1 ns/op, 95% CI=[41.6, 43.4]`；改动后 CI 不与基线重叠才可宣称提升，重叠只能说「本次分辨率下没观察到差异」。"
+    },
+    {
       "id": "EG03.1:body.s01",
       "type": "extension",
       "title": "一、它解决什么问题",
