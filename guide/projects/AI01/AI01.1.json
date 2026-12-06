@@ -22,7 +22,7 @@
   "connect": "它的估算链是推理工程与并行那两条线的入口：算力与访存的取舍在这里定下基线（EG03.1），显存与算子排布在设备侧展开（LG03.1）；稀疏与稀疏化之后，参数效率回到数值结构那里复核（CD07.1）。",
   "source": {
     "unit": "projects/json/AI01/AI01.1.json",
-    "unitSha": "f8c8e6fc8a5e",
+    "unitSha": "a0715178d185",
     "note": "notebook/projects/ai/OUTLINE.md",
     "noteSha": "29a2047c3e1b"
   },

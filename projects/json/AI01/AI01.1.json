@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "AI01.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "估算链：形状→参数→显存",
+        "不保证时延同序",
+        "漏 KV cache 会 OOM",
+        "permute 后 view 报错",
+        "1.54e8 对 2.8e4"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 每个结构能写出形状、参数量与字节数 | FLOPs 排序等于时延、精度数字 |\n| 报 MACs 时说清 batch、`seq_len`、bias | MoE 总参数与激活参数可比 |\n\n**接口（5 条）**\n\n1. `broadcast_shape((2,1,4),(3,4))` → `(2,3,4)`，否则抛错。\n2. `conv_out(224,3,1,2)` → `112`。\n3. `receptive_field([3,3,3],[1,1,1])` → `7`。\n4. `linear`：$(B,d)$ 进 $(B,)$ 出，参数 $d+1$。\n5. `numel()*itemsize` 与 `memory_allocated()` 同口径。\n\n**失效模式**\n\n- **条件**：漏数 KV cache。**症状**：`CUDA out of memory`，形状不报错。**注入验证**：扣掉 `2*L*d*batch*seq_len*dtype_bytes` 重估，差额应正是它。\n- **条件**：`permute` 后接 `view`。**症状**：抛 `RuntimeError`，`reshape` 静默拷贝后数值全错。**注入验证**：$(8,512,64)$ 经 `permute` 后 `view(8,64*512)` 应报错。\n- **条件**：MACs 口径没写。**症状**：`FlopCountAnalysis` 与论文口径差 2 倍。**注入验证**：`batch` 改一倍，MACs 应同比例变。\n\n**最小闭环**\n\n$224\\times224\\times3$ → 第 2 章 $(1,150528)$ → 第 3–4 章 $1.54\\times10^{8}$ → 第 8 章与 $3\\times3$ 卷积（$2.8\\times10^{4}$）并列 → 说清归纳偏置的性价比。\n\n**验证**\n\n- **命令**：原文未给；`broadcast_shape` 应输出 `(2,3,4)`。\n- **数**：$d=512$ 块 $3.15$M、12 层 $37.7$M。\n- **基准**：$1.54\\times10^{8}$ 对 $2.8\\times10^{4}$，差三个量级。"
+    },
+    {
       "id": "AI01.1:body.s01",
       "type": "extension",
       "title": "一、它解决什么问题",

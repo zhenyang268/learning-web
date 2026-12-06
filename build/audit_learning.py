@@ -337,6 +337,18 @@ def audit_doc_card(site: str, code: str, path: Path, d: dict, findings: list):
         else:
             if not ({"body", "intro"} & kinds):
                 add("WARN", "no-body", f"kinds={sorted(kinds)}")
+    # CONTENT §5.1：应试考点要有「判据步骤」与「易错」两件
+    if site == "cs408" and not code.endswith(".0"):
+        if not (kinds & {"jubu", "buzhou", "steps"}):
+            add("WARN", "missing-jubu", f"kinds={sorted(kinds)}")
+        if "counterexample" not in {e.get("type") for e in entries} and "keng" not in kinds:
+            add("WARN", "missing-keng")
+    # CONTENT §5.2：工程线块单元要有五件结构头（承诺/接口/失效模式/闭环/验证）
+    if site == "projects":
+        kind = (d.get("meta") or {}).get("kind", "")
+        if kind not in ("project-group", "project-extra", "project-index"):
+            if "brief" not in kinds:
+                add("WARN", "missing-brief")
     # doc-card 暂无统一 reviewed 字段，跳过审核状态
 
 
