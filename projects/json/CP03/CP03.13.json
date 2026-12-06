@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP03.13:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "四桶和解释总周期",
+        "不保证：桶和=总周期",
+        "失效：只报 IPC 不归因",
+        "闭环：两版 rob→四桶→预测→重跑",
+        "验证：+rob=32 / +rob=128 两行"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 同一 microbench 跑两版参数，各报出 cycles / ipc / 四桶占比一行 | 不保证四桶之和恰好等于总周期：解释不了的部分就是你缺的计数器 |\n| 改一处结构后，桶占比能按事先写下的预测移动 | 不保证只报 IPC 就说清瓶颈：没有归因，下一次改动只能试 |\n| 前端受限与错误投机受限能被分开，不靠感觉 | 不保证 IPC 低就是结构问题：先看前端桶、再看投机桶，两者都低才轮到后端 |\n\n**接口（4 条）**\n\n1. `./obj_dir/sim +rob=32 +bench=memcpy` 与 `./obj_dir/sim +rob=128 +bench=memcpy` —— 同 bench 两版参数。\n2. 输出行格式：`cycles, ipc, front%, badspec%, backend%, retiring%`。\n3. 埋的计数器：`cycles`、`instret`、`fetch_stall`、`rob_full`、`rs_full`、`lsq_full`、`branch_mispredict`、`icache_miss`、`dcache_miss`。\n4. 四桶归类：retiring / bad speculation / front-end bound / back-end bound。\n\n**失效模式**\n\n- **条件**：四桶之和与总周期差得多还当结论。**症状**：缺口被当噪声，缺的计数器永远补不上。**注入验证**：拿掉一个计数器重跑，缺口应当变大；不变得更大说明归类有重叠。\n- **条件**：只打印 IPC。**症状**：说不出瓶颈在哪，改动无法证伪。**注入验证**：只打 ipc 跑两版参数，「改一处结构桶占比按预期移动」这一条就没法验。\n- **条件**：不先写预测就改结构。**症状**：改完也能编出一套解释，等于没分析。**注入验证**：原文未给跑法；需实测：先写「加深 ROB 则 backend 降」，再跑 `+rob=128` 看该桶是否降。\n\n**最小闭环**\n\n`./obj_dir/sim +rob=32 +bench=memcpy` → 计数器按四桶归类 → 输出六列 → 看哪桶占比最高 → 写「改 X 则 Y 桶应降」→ 换 `+rob=128` 重跑对比。这条「跑两版 → 归因 → 预测 → 重跑」是下一次结构改动的前置：不给归因，下一次只能试。\n\n**验证**\n\n- **命令**：`./obj_dir/sim +rob=32 +bench=memcpy` 与 `+rob=128` 两版。\n- **数**：四桶之和与总周期的偏差在可解释范围内；`front% + badspec% + backend% + retiring%` 要对得上总周期。\n- **基准**：加深 ROB 应降 back-end bound、提高 BTB 命中应降 bad speculation。\n"
+    },
+    {
       "id": "CP03.13:body.s01",
       "type": "extension",
       "title": "S10 性能归因（可选，收口章）",

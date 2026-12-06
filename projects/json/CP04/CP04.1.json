@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP04.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "四层指标不混用",
+        "不保证：百分比无基线也算数",
+        "失效：UB 当 pass bug",
+        "闭环：.ll→opt→.s→perf",
+        "验证：bisect 与 print-changed"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 给「只有 `-O2` 才崩」的现场，能用 `-opt-bisect-limit=N` 二分出首个引入错误的 pass | 不保证二分结果就是 pass 的 bug：严格别名、有符号溢出、越界会被优化放大，先要排除源码 UB |\n| 给一个「快 15%」的 PR，能问出基线、噪声范围、指标名与量纲 | 不保证有百分比就算数：没有基线与噪声范围的百分比最先被扣分 |\n| 给一个跨 C / Rust 的 24 字节结构体调用，能读 IR 里的 `sret` / `byval` 与反汇编里的 `sub rsp, N` | 不保证链接通过代表调用约定一致：ABI 错了链接不报错、运行才崩 |\n| 能说清指标分四层：正确性、变换效果、运行时、成本，且不混用 | 不保证一层好等于整体好：IR 指令数降 20% 而动态指令数不变，降的多半是不热的路径 |\n\n**接口（5 条）**\n\n原文给的是命令行开关与 IR 属性，无函数签名：\n\n1. `opt -opt-bisect-limit=N`：只执行前 N 个 pass 实例，二分出引入 bug 的那个。\n2. `opt -print-after=<pass> -print-changed`：看该 pass 前后的 IR 差异，只打变化。\n3. `opt -verify-each`：每个 pass 后跑 verifier，非法 SSA / `phi` 当场暴露。\n4. `llvm-lit` 配 `FileCheck`：用断言锁住 pass 的期望 IR 形态。\n5. `perf stat` 的 cycles / instructions 与 `llvm-mca` 的 uops/cycle：运行时与建模两侧的口径，按原文 `llvm-mca` 可用 `perf stat` 替代。\n\n**失效模式**\n\n- **条件**：源码有 UB 却直接判优化器坏了。**症状**：`-O0` 正常、`-O2` 错值，`-print-changed` 显示 GVN 或循环变换把错误放大，归因从 pass bug 变成源码契约破。**注入验证**：加 `-fsanitize=undefined` 与 `-fno-strict-aliasing` 做对照，错值应消失或改换出现位置。\n- **条件**：测量时丢了 `taskset`、时钟源漂移。**症状**：IPC 与 15% 加速比被噪声淹没，改动前后不可复现。**注入验证**：同一 microbench 不绑核再跑，同一改动的收益应落进噪声。\n- **条件**：提交 pass 改动时没有 `-verify-each`。**症状**：非法 IR 以「下游 pass 崩溃」的形式暴露，排查从 pass diff 变成后端堆栈。**注入验证**：故意产出非法 `phi`，加 `-verify-each` 应在该 pass 后立即停，不加则拖到 `llc`。\n- **条件**：改整条 `-O2` 管线却说不出依赖前序哪个 pass 的输出形式。**症状**：canonicalize 一改，后面的匹配规则失效，改动脆弱。**注入验证**：在依赖点前插一个改 IR 形态的 pass，原改动应失效。\n\n**最小闭环**\n\n`clang -emit-llvm -S` 出 `.ll` → `opt` 把 `alloca` 提升成 SSA 并在合流处插 `phi` → `opt -print-changed` 看到 `alloca` / `load` / `store` 被 `phi` 替代 → `llc` 出 `.s`、`perf stat` 给 cycles / instructions → 「IR 差异 + 运行时数」两样对上才算归因完。这条「源码 → IR → 机器码 → 计数」在后续每一章都再走一次。\n\n**验证**\n\n- **命令**：`opt -opt-bisect-limit=N`、`opt -print-after=<pass> -print-changed`、`opt -verify-each`；原文给的是开关名，完整 run line 原文未给。\n- **数**：`opt -stats` 的 pass 触发计数、`perf stat` 的 cycles / instructions；判据是同一输入、同一 `target triple` 下改动前后各跑一次。\n- **基准**：`llvm-lit` 配 `FileCheck` 的用例通过率，加 `opt -verify-each` 不报错。\n"
+    },
+    {
       "id": "CP04.1:body.s01",
       "type": "extension",
       "title": "一、它解决什么问题",

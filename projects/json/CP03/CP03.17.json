@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP03.17:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "六组命令可直接粘贴",
+        "不保证：覆盖全部用法",
+        "失效：lint 当编译通过",
+        "闭环：lint→build→hex→yosys→sta",
+        "验证：四个产物落盘"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 六组命令（lint / 仿真 / 测试程序 / 参考模型 / 综合时序 / 波形）能直接复制粘贴 | 不保证覆盖所有用法：只列这六组，参数含义回各自节看 |\n| 每条命令都对应一个具体产物（`obj_dir/sim`、`imem.hex`、`netlist.v`、`wave.vcd`） | 不保证给出「看到什么算过」：判据在各节正文，这里只给命令 |\n| `sta -exit sta.tcl` 的入口形式给全，约束写在 `sta.tcl` 里 | 不保证 `sta.tcl` 正文：本章不给约束文件内容 |\n\n**接口（5 条）**\n\n1. `verilator --lint-only -Wall --top-module Top rtl/*.sv` —— 只查不编。\n2. `verilator --cc --exe --build -j 0 --trace --top-module Top -Mdir obj_dir rtl/*.sv sim/sim_main.cpp -o sim` —— 编出 `obj_dir/sim`。\n3. `make -j RISCV_PREFIX=riscv-none-elf-`（riscv-tests）+ `elf2hex 4 65536 <elf> 0x80000000 > imem.hex`（或 `objcopy -O binary`）。\n4. `spike --isa=rv32i -l --log-commits <elf>` —— 参考模型。\n5. 收口三连：`yosys -p \"read_verilog -sv rtl/*.sv; synth -top Top; stat; write_verilog -noattr netlist.v\"`、`sta -exit sta.tcl`、`gtkwave wave.vcd &`。\n\n**失效模式**\n\n- **条件**：拿 `--lint-only` 当编译通过。**症状**：`obj_dir/` 不存在，`./obj_dir/sim` 跑不起来。**注入验证**：只跑 lint 后 `ls obj_dir/sim`，应当不存在。\n- **条件**：`elf2hex` 的宽度、深度、基址与内存不符。**症状**：`imem.hex` 错位，程序跑飞。**注入验证**：原文未给跑法；需实测：把 `4 65536 0x80000000` 换成别的值，仿真起点应对不上。\n- **条件**：`sta` 前没有 `sta.tcl`。**症状**：无时序报告，只有工具报错。**注入验证**：在无该文件时跑 `sta -exit sta.tcl`，应当报错退出。\n\n**最小闭环**\n\n`--lint-only` 跑完 → `--cc --exe --build` 出 `obj_dir/sim` → `elf2hex` 把 ELF 转 `imem.hex` → 仿真吃 hex → `yosys` 出 `netlist.v` 与 `stat` → `sta -exit sta.tcl` 出时序 → `gtkwave wave.vcd` 看波形。每一步都能在本章找到对应行，六组产物各落盘一次。\n\n**验证**\n\n- **命令**：本章每一行都可直接粘贴执行。\n- **数**：四个产物落盘——`obj_dir/sim`、`imem.hex`、`netlist.v`、`wave.vcd`。\n- **基准**：原文未给「看到什么算过」，判据在各节正文。\n"
+    },
+    {
       "id": "CP03.17:body.s01",
       "type": "extension",
       "title": "附录 C 命令速查",

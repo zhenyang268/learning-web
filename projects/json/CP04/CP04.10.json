@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP04.10:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "debug info 是元数据",
+        "不保证：优化后变量还在",
+        "失效：release 等 debug-only",
+        "闭环：插桩→报错→符号化",
+        "验证：0x7FFF8000 与行号"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 给一个崩溃地址与带 `-g` 的二进制，`llvm-symbolizer` 能还原成 `file:line` | 不保证优化后还能看到变量值：变量被提升到寄存器、拆成多个 SSA 值、内联改了行号，debug info 必然失真 |\n| 给 `-fsanitize=address` 出的 IR，能指出 `p>>3 + 0x7FFF8000` 的影子地址与 `__asan_report_load4` 慢路径 | 不保证开销是常数：官方文档给的量级是 2 倍，实际按程序而定 |\n| `-debug-only=foo` 什么都不输出时，能判断是 release 构建把 `LLVM_DEBUG` 编空 | 不保证任何构建都能开：要 `LLVM_ENABLE_ASSERTIONS=ON` 的非 `NDEBUG` 构建，且 pass 里真写了该 type 的日志 |\n| 给「只有 `-O2` 才错」的现场，能用 `-opt-bisect-limit=N` 二分到首个可疑 pass | 不保证二分即结论：还要 `-print-after` 看 IR diff，才知是 pass 的 bug 还是源码 UB |\n\n**接口（5 条）**\n\n原文给的是编译开关与运行时符号，无函数签名：\n\n1. `-gline-tables-only`：`DICompileUnit` 的 `emissionKind` 设成 `LineTablesOnly`，只留行号，没有变量与类型。\n2. `-fsanitize=address` / `undefined` / `thread` / `memory`；`-fno-sanitize-recover=all` 把 UBSan 从打印继续改成 trap。\n3. `-print-after-all` / `-print-before-all` / `-print-changed`：看 IR，或只看变化的 diff。\n4. `-debug-pass-manager` 看调度顺序；`-debug-only=<type>` 看 pass 内部日志（需断言构建）。\n5. `-opt-bisect-limit=N` 二分；`-verify-each` 每 pass 后验证；`-Rpass=inline` 说明某调用点为何没内联。\n\n**失效模式**\n\n- **条件**：release 构建（定义 `NDEBUG`）里等 `-debug-only=foo` 打日志。**症状**：什么也没有，误判成 pass 没走到。**注入验证**：同一 pass 在 `LLVM_ENABLE_ASSERTIONS=ON` 的构建上应打出该 type 的日志，release 构建应静默。\n- **条件**：用默认的 `-fsanitize=undefined` 却当成会停机。**症状**：打印后继续跑，程序照常产出错误结果。**注入验证**：去掉 `-fno-sanitize-recover=all`，同一用例应只打印不 trap；加上应中止。\n- **条件**：插桩放到大部分优化之前。**症状**：检查被后续 pass 优化掉，或与重排后的内存布局错位。**注入验证**：原文未给跑法；需实测：对比插桩在指令选择前后的 IR，看 `__asan_report_*` 是否还在。\n- **条件**：不带 `-g` 就想定位线上崩溃。**症状**：只剩符号表里的函数名，缺 DWARF 只能看汇编。**注入验证**：同一二进制去掉 `-g` 重编，`llvm-symbolizer` 应只剩函数名、没有行号。\n\n**最小闭环**\n\n`clang -O1 -g -fsanitize=address -S -emit-llvm` 出 IR → `%r = load ...` 挂到 `!dbg` 指向的 `DILocation(line:1, column:28)` → 运行触发越界、走 `__asan_report_load4` → `llvm-symbolizer` 把地址还原成 `f` 的第 1 行第 28 列。这条「插桩 → 报错 → 符号化」在查优化 bug 时与 `-opt-bisect-limit` 并行走一次。\n\n**验证**\n\n- **命令**：`clang -O1 -fsanitize=address -S -emit-llvm`，原文给的这条，加 `-g` 才有 `!dbg`。\n- **数**：`2147450880 = 0x7FFF8000`；影子字节由 `p>>3 + offset` 取；ASan 开销按官方文档约 2 倍。\n- **基准**：同一段 IR 里 `%r` 那行带 `!dbg !12`，`!12 = !DILocation(line: 1, column: 28, scope: !9)`。\n"
+    },
+    {
       "id": "CP04.10:body.s01",
       "type": "extension",
       "title": "第 9 章 可观测性：debug info、sanitizer 插桩、opt 的调试开关",

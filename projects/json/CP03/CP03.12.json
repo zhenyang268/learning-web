@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP03.12:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "综合→面积→关键路径三段可分段跑",
+        "不保证：含布局布线/PVT 角",
+        "失效：组合路径当关键路径",
+        "闭环：yosys→sta→改 RTL→四数",
+        "验证：clk→clk 路径 + slack 过零"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 一条 `yosys` synth 之后，手上有门级网表 `netlist.v` 与一个 μm^2 面积数 | 不保证门数可比：`stat` 的门数只是 proxy，跨设计只能比 μm^2 |\n| `sta` 在给定 liberty 与 `create_clock -period` 下报 slack，收紧周期到违例那一点就是 fmax 估计 | 不保证这是真实频率：这是综合后估计，不含布局布线、时钟树与 PVT 角 |\n| `report_checks` 能报出一条起点终点都是 `clk` 的寄存器到寄存器路径 | 不保证输入到输出的组合路径也算在内：它不算 fmax |\n| 每改一次结构，能重报 IPC / 面积 / fmax / 结论四数 | 不保证与商用核可比：工艺、流程、结构三处都不同，只能比同工艺下的面积-性能点 |\n\n**接口（4 条）**\n\n1. `yosys -p \"read_verilog -sv rtl/*.sv; synth -top Top; stat; write_verilog -noattr netlist.v\"` —— 一次给面积与网表。\n2. `sta -exit sta.tcl`，脚本四步固定：`read_liberty` → `read_verilog netlist.v` → `link_design Top` → `create_clock -name clk -period 5.0 [get_ports clk]`。\n3. `report_checks -path_delay max -digits 3` 配 `report_tns` / `report_wns`。\n4. 三个可改的结构点：ALU 进位链、保留站唤醒与选择、重命名读端口。\n\n**失效模式**\n\n- **条件**：把输入到输出的组合路径当关键路径。**症状**：fmax 报错方向、口径不对。**注入验证**：只看 `report_checks` 的起点与终点是否都是 `clk`，不是就不用它算 fmax。\n- **条件**：只读 slack 数值，不看起点、终点与逻辑级数。**症状**：知道违例却指不出改哪一级。**注入验证**：原文未给跑法；需实测：同一条路径在 `-digits 3` 下能否点出经过哪几级。\n- **条件**：面积只报门数就下结论。**症状**：两设计排序与 μm^2 排序不一致。**注入验证**：同一网表同时报 μm^2 与门数，两者应给出不同排序。\n- **条件**：拿教学核频率与商用核比。**症状**：结论整段作废。**注入验证**：原文未给跑法；需实测：工艺、流程、结构三项缺一项就不许下结论。\n\n**最小闭环**\n\nRTL → `yosys` synth 出 `netlist.v` 与面积 → `sta` 读 liberty 加 `create_clock` → `report_checks` 报出一条 `clk`→`clk` 路径 → 收紧周期到违例得 fmax → 回去改一处结构（拆流水级 / 超前进位 / 分 bank / 减发射宽度）→ 重报四数。四数表每改一次重出一遍，这是本节唯一可复用的产物。\n\n**验证**\n\n- **命令**：`yosys -p \"read_verilog -sv rtl/*.sv; synth -top Top; stat; write_verilog -noattr netlist.v\"`，再 `sta -exit sta.tcl | tee sta.log`。\n- **数**：slack 由正收紧到负的那个周期即 fmax 估计；报出的路径起点终点都是 `clk`。\n- **基准**：`yosys` 的 `check` 干净（无 latch、无未驱动、无多驱动），且四数表每次只动一个变量。\n"
+    },
+    {
       "id": "CP03.12:body.s01",
       "type": "extension",
       "title": "S9 时序与面积闭环",
