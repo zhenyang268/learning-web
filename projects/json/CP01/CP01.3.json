@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP01.3:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：读反汇编的最小集",
+        "不保证：8 位写等于 32 位写",
+        "失效：al 不清高半",
+        "闭环：get→mov+add→31",
+        "验证：scale 只 1/2/4/8"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 拿到一段反汇编，能按宽度别名认出 `rax/eax/ax/al` 是同一个寄存器 | 不保证 8/16 位写等于 32 位写：只有写 32 位才零扩展清高半 |\n| 看到 `(%rdi,%rsi,4)` 能读出 base、index、scale、disp 四槽，并说出 scale=4 对应 4 字节的 `int` | 不保证覆盖完整指令集：原文只列十来条常用指令的最小集 |\n| 看到 `add [rdi], eax` 能判定它在 AArch64 上必须拆成 `ldr` 加 `add` | 不保证两架构指令数相同：CISC 读-改-写对 load/store 两三条 |\n\n**接口（5 条）**\n\n1. `mov rax, [rdi+8]`：读 `rdi+8` 处的 8 字节。\n2. `lea rax, [rdi+rsi*4]`：只算地址不访存，可当乘加用。\n3. `cmp rax, rbx` 与 `test rax, rax`：只置 ZF/SF/CF/OF，不改寄存器。\n4. `call` 与 `ret`：`call` 压返回地址、`ret` 弹栈，栈指针各动 8。\n5. `movzx` 与 `movsx eax, byte [rdi]`：零扩展 / 符号扩展加载。\n\n**失效模式**\n\n- **条件**：想清空整个寄存器却写 `mov al, 1`。**症状**：只改最低字节，其余位保留，后续读 `rax` 带旧值依赖。**注入验证**：先 `mov rax, -1` 再 `mov al, 1`，`rax` 应当不是 1。\n- **条件**：寻址里把 scale 写成 3。**症状**：编码装不下，汇编器拒绝。**注入验证**：写 `[rdi+rsi*3]`，应当汇编失败。\n- **条件**：以为 `x*5` 会生成 `imul`。**症状**：`-O2` 下实际是 `lea eax, [rdi+rdi*4]`。**注入验证**：编译 `int f(int x){return x*5;}` 看反汇编，应当只有一条 `lea`。\n\n**最小闭环**\n\n`int get(int *a, int i){return a[i]+1;}` → `-O2` 得 `movslq`、`mov (%rdi,%rsi,4),%eax`、`add`、`ret` → 从寻址式读出这是 `a[i]`、scale 取 4 因 `int` 是 4 字节 → 同样函数在 AArch64 上变成 `ldr` 加 `add` 两条，可见结果就是这份逐条对照；后续读栈帧与内联汇编时复用这条「先认寻址、再认宽度」的读法。\n\n**验证**\n\n- **命令**：原文未给可复制的编译命令，只给了 `-O2` 的产物。\n- **数**：16 个通用寄存器；scale 只能取 1/2/4/8；指令长 1–15 字节。\n- **基准**：`a[i]+1` 在 `-O2` 下应产出 `mov (%rdi,%rsi,4),%eax`，寻址里 disp 为 0。\n"
+    },
+    {
       "id": "CP01.3:body.s01",
       "type": "extension",
       "title": "第 2 章 x86-64 汇编基础：寄存器、寻址模式与常用指令",

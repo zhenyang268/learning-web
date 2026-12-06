@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CD07.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "承诺：nnz 与平均行长定格式",
+        "不保证：稀疏一定省内存",
+        "失效：整行换 L 破坏结构",
+        "闭环：Poisson→CSR→SpMV→CG",
+        "验证：n=1e4 稠密 8e8 B"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 给定 `nnz` 与平均行长，能选出稠密或 CSR 并给出切换临界点 | 不保证稀疏省内存：密度约 12–20% 时两种表示同等 |\n| 一次 matmul 的访存次数能算到「次数」这一层 | 不保证 blocking 一定赢：`n` 小到三份数据全进 cache 时收益为零 |\n| 每个分解能说出失效输入与异常类别 | 不保证 SVD 的奇异值到 eps 精度：`A^H A` 路线只有根号 eps 量级 |\n| 能给同一对象的两种表示写出成本表与失效条件 | 不保证 CG 检查 SPD：库不检查，只靠残差停滞与 `maxIter` 兜底 |\n\n**接口（5 条）**\n\n1. `Matrix`：`data[i*cols + j]`；`Transpose()` 是一次 `O(n^2)` 拷贝。\n2. `TensorView`：`Slice` 与 `Permute` 零搬运，非连续 `Reshape` 抛错。\n3. `CSR`：`values`/`colIdx`/`rowPtr`，第 `i` 行是 `[rowPtr[i], rowPtr[i+1])`。\n4. `cholesky`：`A = L·L^H`，对角取正，非正定抛 `runtime_error`。\n5. CG 只认 `apply` 模板参数：乘一下就行，不引入 `LinearOperator`。\n\n**失效模式**\n\n- **条件**：LU 换行时把 `L` 整行跟着搬。**症状**：单位下三角的 1 被搬到上三角，解看着合理但错。**注入验证**：只搬 `[0, upto)` 段与整行各跑一次，整行版对拍应当红。\n- **条件**：CSR 用容差判零而非精确等于零。**症状**：同一矩阵两种容差下 `nnz` 不同，性能对照失去意义。**注入验证**：两个容差各 `FromDense` 一次，`nnz` 应当不同。\n- **条件**：用 `abs2` 传播 Dual 的导数。**症状**：只读 value 槽，二阶导静默变 0。**注入验证**：拿 `Dual<Dual<T>>` 探针跑同一函数，二阶导应当红。\n\n**最小闭环**\n\n1D Poisson 网格 → 装配直接产出规范形式 CSR（`rowPtr`、`colIdx`、`values`）→ SpMV 内层只走 `[rowPtr[i], rowPtr[i+1])` → CG 三个短递推每步一次 matvec → 可见结果：相对 2-范数残差降到 tol，`iters` 与最终残差一并报出；CSR 与 SpMV 在第八节的两表示表里继续被引用。\n\n**验证**\n\n- **命令**：原文未给可复制命令，只给「跑一个 1D Poisson 给收敛曲线」这个动作。\n- **数**：`n = 1e4` 时 `nnz` 约 `3e4`，稠密矩阵本体约 `8e8` B；三对角 `n = 1e5` 时 CSR 约 3.6 MB、稠密约 `8e10` B。\n- **基准**：`N = 8` 的 FFT 第一层蝶形只有加减，因旋转因子全为 1。\n"
+    },
+    {
       "id": "CD07.1:intro.s01",
       "type": "introduction",
       "title": "",

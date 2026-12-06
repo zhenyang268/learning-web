@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP01.9:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "内核只映射、ld.so 解析",
+        "不保证：ASLR 挡 ROP",
+        "失效：ET_EXEC 基址固定",
+        "闭环：PT_LOAD→RELATIVE→AT_ENTRY",
+        "验证：低 12 位恒 0x1a9"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能说出 `execve` 到 `main` 之间内核只做映射、符号解析全在 `ld.so` | 不保证 PIE 必须开 ASLR 才跑：不开只是基址固定 |\n| 同一 PIE 程序跑两次，能验证 `main` 基址变、低 12 位不变 | 不保证 ASLR 挡住 ROP：只随机基址、不隐藏内容 |\n| 给出 `-no-pie` 产物，能判定 `main` 恒在 `0x400000` 段 | 不保证 AArch64 的 PLT stub 指令序列固定：随 binutils 版本变化 |\n| 看到 `R_*_RELATIVE`，能说出加载器只加基址、不查符号表 | 不保证两架构随机化范围相同：x86-64 是 47 位 VA，AArch64 常见 48 位 |\n\n**接口（5 条）**\n\n1. `readelf -h a.out | grep Type` → `DYN`。\n2. `readelf -r a.out | grep -m1 RELATIVE` → `R_X86_64_RELATIVE`。\n3. 读 `/proc/sys/kernel/randomize_va_space`：0 关、1 部分、2 全开。\n4. 加载链：`execve` → `PT_INTERP` → `ld.so` → 辅助向量 `AT_PHDR`/`AT_ENTRY`/`AT_BASE`。\n5. `-no-pie` 编译后，`main` 两次都是 `0x4011a9`。\n\n**失效模式**\n\n- **条件**：产物是非 PIE 的 `ET_EXEC`。**症状**：`main` 基址恒 `0x400000`，ASLR 只剩库、栈、堆在动。**注入验证**：`-no-pie` 编两次跑，`main` 两次应相同、`puts` 两次应不同，才算分段验证。\n- **条件**：把 PIE 当安全保证。**症状**：一次地址泄露（格式化字符串、越界读）就换算回全段绝对地址。**注入验证**：原文未给跑法，只给机理。\n- **条件**：在 `-no-pie` 上套「`main = 基址 + 0x11a9`」。**症状**：公式仍成立，但基址不随机，看不出 ASLR 生效。**注入验证**：同上，对比两次 `&main` 即可。\n\n**最小闭环**\n\nELF header → `PT_INTERP` 把 `ld.so` 一并映射 → 按 `PT_LOAD` 与 `ET_DYN` 挑随机基址 → `RELATIVE` 重定位只加基址 → 跳到 `AT_ENTRY` → 两次运行打印 `&main`，低 12 位都是 `0x1a9`。这条「基址 + 页内偏移」口径在 `cpu-microarchitecture/` 的 TLB 与页表遍历一章复用。\n\n**验证**\n\n- **命令**：`readelf -h a.out | grep Type`。\n- **数**：`&main = 基址 + 0x11a9`，低 12 位恒 `0x1a9`。\n- **基准**：run1 `&main = 0x5555_5555_51a9`、run2 `0x5f3c_2b91_21a9`；`-no-pie` 两次都是 `0x4011a9`。\n"
+    },
+    {
       "id": "CP01.9:body.s01",
       "type": "extension",
       "title": "第 8 章 装载与运行时：动态加载器、地址空间布局、PIE 与 ASLR",

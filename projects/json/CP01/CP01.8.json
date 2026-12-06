@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP01.8:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "静态：链接期算死地址",
+        "不保证：.a 反复扫",
+        "失效：-lfoo 在 main.o 前",
+        "闭环：PLT→GOT 写回",
+        "验证：f-4/g-8 两条重定位"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 静态链接在链接期把符号解析与重定位一次做完，产物里不留待填地址 | 不保证 `.a` 会被反复扫：归档只按命令行顺序扫一遍 |\n| 动态链接产物里只有 `DT_NEEDED` 与未定义符号名，地址由 ld.so 填 | 不保证首次调用前 GOT 已指向真函数：默认是延迟绑定 |\n| 同名全局符号冲突时，能说出按装载顺序 BFS、先遇到的胜出 | 不保证 `.so` 内绝对寻址与 copy relocation 的副本一致 |\n| 能说清 PLT 与 GOT 为何是两张表：代码段只读、数据段可写 | 不保证静态链接省内存：代码段不能跨进程共享 |\n\n**接口（5 条）**\n\n1. `gcc -c main.c -o main.o && readelf -r main.o`。\n2. `objdump -d main.o`：`call` 后 4 字节 `00 00 00 00` 即待填的洞。\n3. `gcc main.o -L. -lfoo`：目录里是 `libfoo.so` 时 `readelf -d` 只剩 `NEEDED libfoo.so`。\n4. `objdump -d` 再看调用点变成 `<f@plt>`。\n5. `-fvisibility=hidden` / `-Bsymbolic` / version script 三招隔离符号；`LD_PRELOAD` 反用 interposition。\n\n**失效模式**\n\n- **条件**：`-lfoo` 写在 `main.o` 之前。**症状**：扫库时还没有未解析符号，库被整包跳过，报 `undefined reference to 'f'`。**注入验证**：`gcc -lfoo main.o` 应报错；改成 `gcc main.o -lfoo` 应当全绿。\n- **条件**：两个 `.so` 导出同名全局符号。**症状**：后装载的永远轮不到，被 interposition 遮蔽。**注入验证**：`LD_PRELOAD` 一个同名实现，应看到劫持生效。\n- **条件**：可执行文件引用 `.so` 的数据符号。**症状**：copy relocation 复制一份，`.so` 内绝对寻址与副本不一致。**注入验证**：原文未给跑法。\n\n**最小闭环**\n\n`main.c` → `gcc -c` → `readelf -r` 见 `PLT32 f - 4` 与 `PC32 g - 8` → `gcc main.o -L. -lfoo` → `objdump -d` 见 `<f@plt>` → 首次调用 `push 索引` → `PLT0` → `_dl_runtime_resolve` 写回 GOT → 第二次起一次间接跳。下一章装载把这条链接上 `ld.so`。\n\n**验证**\n\n- **命令**：`gcc -c main.c -o main.o && readelf -r main.o`。\n- **数**：两条重定位 `f - 4`、`g - 8`；`call` 后 4 字节全零。\n- **基准**：只有 `libfoo.a` 且命令写成 `gcc -lfoo main.o` 时，报 `undefined reference to 'f'`。\n"
+    },
+    {
       "id": "CP01.8:body.s01",
       "type": "extension",
       "title": "第 7 章 静态链接与动态链接：符号解析、PLT/GOT、延迟绑定",

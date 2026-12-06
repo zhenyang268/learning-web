@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP02.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "归因：慢→四级之一",
+        "不保证：未公开结构参数",
+        "失效：事件数超计数器",
+        "闭环：一条 mov→多线程→roofline",
+        "验证：IPC 0.3 + I*=4"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 给定一段慢代码，能在十分钟内定出瓶颈属前端受限、错误投机、后端算力还是访存受限 | 不保证给未公开的 ROB 项数、保留站大小、miss 惩罚周期：一律「按实现而定」 |\n| 能把 `cycles` 的增长归到一条计数器上（`cache-misses`/`branch-misses`/`TLB-misses`/`stalled-cycles-backend`） | 不保证冷启动、I/O 与锁竞争主导的场景：这些先排除再谈微架构 |\n| 用 roofline 判断算术强度 `I` 落在平衡点哪一侧 | 不保证单线程口径用于多租户：SMT 邻居与带宽争用会让它失效 |\n| 每个结构能说出删掉后哪条承诺破（必要性表逐行可查） | 不写 RTL、difftest、综合与时序：那是 `riscv-core/` |\n\n**接口（5 条）**\n\n1. `perf stat -e cycles,instructions,cache-misses,LLC-load-misses ./a.out`。\n2. `perf stat`/`perf record` 事件 + Top-down 四分类：retiring、bad speculation、front-end bound、back-end bound。\n3. 主指标 `IPC = instructions/cycles` 与 MPKI（每千条指令的 miss 数）。\n4. `AMAT = t_hit + m × t_miss`。\n5. roofline `P = min(π·I, β)`，拐点 `I* = π/β`。\n\n**失效模式**\n\n- **条件**：事件数超过硬件计数器个数。**症状**：多路复用后得到按比例缩放的估计，短程序不可信。**注入验证**：同一内核加事件数、缩短运行，计数应开始漂移。\n- **条件**：只看 IPC 不看指令数。**症状**：向量化后指令数暴涨，IPC 降而程序更快，归因反向。**注入验证**：同一内核向量化前后各测一次，应出现 IPC 降、时间也降。\n- **条件**：只盯 cache miss 不看 TLB。**症状**：页表遍历开销被记到不相干指标上，循环分块改了没效果。**注入验证**：不开大页跑同一分块实验，收益应消失。\n\n**最小闭环**\n\n单条 `mov rax,[rbx]` → `perf_event_open` 读 `instructions`/`cycles`/`cache-misses`/`TLB-misses` → 扩到 `syscall`/`CR3` 切换加 `TLB-misses` → 扩到含 `jmp`/`call`/`SIMD` 的流加 `branch-misses`/`stalled-cycles-backend` → 第十章用 roofline 判 `I` 在哪一侧 → 十分钟内给出瓶颈类别。\n\n**验证**\n\n- **命令**：`perf stat -e cycles,instructions,cache-misses,LLC-load-misses ./a.out`。\n- **数**：IPC 只有 0.3 且 `LLC-load-misses` 很高 → 先怀疑带宽与预取，别急着改计算内核。\n- **基准**：`π = 100` GFLOP/s、`β = 25` GB/s 时 `I* = 4` FLOP/Byte，分块 `b = 32` 恰好平衡。\n"
+    },
+    {
       "id": "CP02.1:intro.s01",
       "type": "introduction",
       "title": "",

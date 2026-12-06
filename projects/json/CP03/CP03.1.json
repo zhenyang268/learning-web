@@ -11,6 +11,19 @@
   "notebook_dirty": true,
   "entries": [
     {
+      "id": "CP03.1:brief.s01",
+      "type": "introduction",
+      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+      "keywords": [
+        "四个数：IPC/面积/fmax/值不值",
+        "不保证：能跑就算过",
+        "失效：difftest 留到最后",
+        "闭环：add→Spike→判据表",
+        "验证：rv32ui-p-* 全过"
+      ],
+      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 每个微架构改动都填得满判据表：改动 / IPC / 面积 / fmax / 关键路径 / 结论 | 不保证「能跑程序」算过：验收是分档四条，不是单条 |\n| 每条提交指令与 Spike 逐条比对，差异定位到第 N 条提交、PC、寄存器期望与实际 | 不保证自己写 RTL 是必做：RTL 是备注档，可借成熟核跑综合 |\n| 能指着 STA 报告说出 fmax 卡在哪一级哪条路径（加分档） | 不保证跑 Linux、多核、浮点向量、功耗签核：都不做 |\n| 周期精确模型能扫参数：ROB 32→128 在模型里几分钟，在 RTL 上几天 | 不保证跳过模型还能权衡：只会「能跑」不会说「值不值」 |\n\n**接口（5 条）**\n\n1. `verilator --lint-only -Wall` 无告警，能 dump VCD 看到时钟翻转。\n2. riscv-tests 的 `rv32ui-p-*` 全过（`p` 表示自检通过、`tohost` 报 1）。\n3. Spike 提交日志逐条比 `PC`、指令、写回寄存器。\n4. 判据表模板四行：基线（五级 + BHT）/ + BTB / D-cache 4KB 直接映射 / ROB 32 → 128。\n5. Yosys 综合 + OpenSTA 在 sky130 上出关键路径 ns、面积、fmax。\n\n**失效模式**\n\n- **条件**：difftest 留到最后。**症状**：S3 的判据自己就依赖它，后面 bug 无法归因。**注入验证**：故意打开 `x0` 写使能，difftest 抓不到即验证无效。\n- **条件**：跳过周期模型直接写 RTL。**症状**：窗口 32→64 只能说「加了」，说不出 IPC、面积、fmax 三个数。**注入验证**：该改动填不满判据表就必须停。\n- **条件**：顺序流水线没干净就上乱序。**症状**：出错时定位不到 ROB 还是保留站。**注入验证**：顺序版测试挂一条时上乱序，应无法归因。\n\n**最小闭环**\n\n一条 `add` 的语义 → 单周期核 → difftest 逐条比 Spike → 五级加转发、预测、cache → 周期模型扫 ROB 32→128 出 IPC 曲线 → Yosys + OpenSTA 报关键路径与 fmax → 判据表四个数说「值不值」。S8 的 IPC 表与 S9 的时序报告都回填同一张表。\n\n**验证**\n\n- **命令**：riscv-tests 的 `rv32ui-p-*`；`verilator --lint-only -Wall`。\n- **数**：IPC、面积 μm^2、fmax MHz、关键路径 ns，四个数一起报。\n- **基准**：判据表四行——基线（五级 + BHT）、+ BTB、D-cache 4KB 直接映射、ROB 32 → 128。\n"
+    },
+    {
       "id": "CP03.1:intro.s01",
       "type": "introduction",
       "title": "",
