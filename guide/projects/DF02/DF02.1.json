@@ -26,7 +26,7 @@
   "connect": "同组的课堂版见 DF01.1，两边的不变量一致，差别只在替身被换成真网络与真介质。上游的协议定义见 DF00.1，操作系统侧的调用界面见 SO01.1，并发正确性的对照见 EG01.1。",
   "source": {
     "unit": "projects/json/DF02/DF02.1.json",
-    "unitSha": "62e668a30670",
+    "unitSha": "72e6f947727b",
     "note": "notebook/projects/raft/cpp/OUTLINE.md",
     "noteSha": "2231f991cb07"
   },

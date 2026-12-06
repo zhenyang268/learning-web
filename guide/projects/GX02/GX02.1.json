@@ -22,7 +22,7 @@
   "connect": "与本份互证的是光栅化那条路径，出图结果逐像素对照（GX01.1）；顶点与曲线来源在几何（GX03.1）；把单帧压到预算内在引擎（GX04.1）；量级与阈值口径沿用性能工程（EG03.1）。",
   "source": {
     "unit": "projects/json/GX02/GX02.1.json",
-    "unitSha": "0953b6dcd81d",
+    "unitSha": "a37eb0ea78bb",
     "note": "notebook/projects/cg/raytrace/OUTLINE.md",
     "noteSha": "3be04216527b"
   },

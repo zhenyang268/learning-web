@@ -22,7 +22,7 @@
   "connect": "定位完要归因与量化，方法在性能工程（EG03.1）；取证链路与符号化在调试（EG02.1）；这些边界如何折算成容量与阈值在系统设计（EG04.1）。",
   "source": {
     "unit": "projects/json/EG05/EG05.1.json",
-    "unitSha": "5fa4f4d3c71c",
+    "unitSha": "2d5fa707359b",
     "note": "notebook/projects/eng/latent-issues/OUTLINE.md",
     "noteSha": "bf52a03d1f92"
   },

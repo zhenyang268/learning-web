@@ -22,7 +22,7 @@
   "connect": "它的产物紧接着要看汇编（CP01.1）与运行时计数（CP02.1），取舍约束来自自己写核那一侧（CP03.1）；跨语言的调用边界在系统编程那一篇有对应实验（CS01.1）。",
   "source": {
     "unit": "projects/json/CP04/CP04.1.json",
-    "unitSha": "180361e392ec",
+    "unitSha": "920d123bc562",
     "note": "notebook/projects/cpu/compiler/OUTLINE.md",
     "noteSha": "fb1c20598faa"
   },
