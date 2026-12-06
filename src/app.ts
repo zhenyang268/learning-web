@@ -24,6 +24,7 @@ import {
   selftestScope,
 } from './content/selftest';
 import { patchHeaderProgress, renderHeader, type NavBlock } from './shell/header';
+import { initTheme, onThemeChange } from './modules/theme';
 import { isIndexUnit, patchSidebarMastery, readingOrder, renderSidebar } from './shell/sidebar';
 import { breadcrumbHtml, renderPager } from './shell/pager';
 import { patchAsideMastery, renderAside } from './shell/aside';
@@ -217,6 +218,8 @@ const failed = new Map<string, LoadIssue[]>();
 let graph: Graph = buildGraphFromMeta([]);
 let issues: LoadIssue[] = [];
 let fatal: string | null = null;
+/** 主题订阅只挂一次：boot 会被「切站 / 手动重载」重复调用 */
+let themeHooked = false;
 
 const byCode = new Map<string, UnitMeta>();
 const currentCode = (): string => location.hash.replace(/^#\/?/, '');
@@ -1418,6 +1421,17 @@ function scopeOfProbeKey(key: string): string {
 }
 
 export async function boot(subject: Subject = MATH): Promise<void> {
+  // 主题先于任何渲染：首帧内联脚本只保证「第一次进站不闪」，reboot（切站/重载）
+  // 时这里要重放一次，否则 data-theme 会停在上一站的选择。
+  initTheme();
+  // 切主题后要重画 canvas 演示图：viz 的颜色是**绘制时**从 CSS 变量读的
+  // （src/viz/kit.ts 的 getter），已渲染的画布不会自己跟随。apply() 会重建
+  // 当前路由（reader / docView），viz 也随之重挂；resetRouteScroll 对同一
+  // code 不复位滚动，所以读者不会被打回顶部。
+  if (!themeHooked) {
+    themeHooked = true;
+    onThemeChange(() => apply());
+  }
   // 滚动复位由 resetRouteScroll 统一负责；交给浏览器的历史恢复会把
   // 「上一篇读到结尾」的偏移搬到下一篇（用户实测的共用滚动条问题）。
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

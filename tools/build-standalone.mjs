@@ -125,12 +125,22 @@ const page = (title, style, shim, app) => `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('learning-web:theme'); } catch (e) { }
+      if (t !== 'cold' && t !== 'warm' && t !== 'paper' && t !== 'sepia') {
+        t = (typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: light)').matches)
+          ? 'paper' : 'cold';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <title>${title}</title>
   <style>${style}</style>
 </head>
 
 <body>
-  <div class="aurora"><i></i><i></i><i></i></div>
   <header id="header"></header>
   <div class="frontier" id="frontier"></div>
   <main>

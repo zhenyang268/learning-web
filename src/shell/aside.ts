@@ -61,15 +61,22 @@ export function patchAsideMastery(host: HTMLElement, mastery: number): void {
   if (num) num.textContent = `L${mastery}`;
 }
 
+/**
+ * 依赖 / 被用于的代号 chip（2026-12-06）。
+ *
+ * 超过 6 个时先只铺前 6 个，其余收进原生 `<details>`：右栏 232px，13 个 chip
+ * 会铺成四行、把「检验题」整块推到首屏之外。用 `<details>` 而不是自定义浮层：
+ * 键盘可达、无定位与关闭逻辑，且不新增事件绑定。
+ */
 function chips(codes: string[], cls: string, empty: string): string {
   if (!codes.length) return `<p class="dim">${escapeHtml(empty)}</p>`;
-  return codes
-    .map(
-      (c) =>
-        // data-goto 用内部码（路由/取数），按钮文本用显示码（单单元章补 .1）
-        `<button class="chip ${cls}" data-goto="${escapeHtml(c)}">${escapeHtml(displayCode(c))}</button>`,
-    )
-    .join('');
+  // data-goto 用内部码（路由/取数），按钮文本用显示码（单单元章补 .1）
+  const btn = (c: string): string =>
+    `<button class="chip ${cls}" data-goto="${escapeHtml(c)}">${escapeHtml(displayCode(c))}</button>`;
+  const head = codes.slice(0, 6).map(btn).join('');
+  const rest = codes.slice(6);
+  if (!rest.length) return head;
+  return `${head}<details class="morechips"><summary>+${rest.length}</summary>${rest.map(btn).join('')}</details>`;
 }
 
 /**

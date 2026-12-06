@@ -1,6 +1,7 @@
 import { escapeHtml } from '../renderers/markdown';
 import { attrEscape } from '../modules/attr';
 import { snapshotMissing, type SiteLink } from '../subjects';
+import { THEME_OPTIONS, setTheme, themeChoice, type ThemeChoice } from '../modules/theme';
 
 /**
  * 顶栏的一个入口块。
@@ -63,6 +64,8 @@ export interface HeaderModel {
 let searchEl: HTMLInputElement | null = null;
 /** 窄屏 `<select>` 与其宿主：监听只绑一次，重渲染只换选项 */
 let navSelect: HTMLSelectElement | null = null;
+/** 主题 `<select>`：同 navSelect，change 只绑一次 */
+let themeSelect: HTMLSelectElement | null = null;
 
 const pct = (n: number): string => (n * 100).toFixed(0);
 
@@ -232,6 +235,10 @@ export function renderHeader(host: HTMLElement, model: HeaderModel): void {
       <label class="search">
         <span class="ico">🔍</span>
         <input type="search" placeholder="筛选单元代号 / 标题…" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="theme" title="主题：跟随系统，或固定一种配色（暗色/亮色各两套）">
+        <span class="theme-ico" aria-hidden="true">◐</span>
+        <select class="theme-sel" aria-label="主题与配色"></select>
       </label>`;
     searchEl = host.querySelector('input[type=search]') as HTMLInputElement;
     searchEl.addEventListener('input', () => model.onSearch(searchEl!.value));
@@ -266,6 +273,22 @@ export function renderHeader(host: HTMLElement, model: HeaderModel): void {
   const abtn = host.querySelector<HTMLElement>('.graphbtn[data-angles]');
   if (abtn) abtn.classList.toggle('on', model.current === 'angles');
   if (searchEl.value !== model.query) searchEl.value = model.query;
+
+  // 主题：选项是常量，值随存储变化（别处也可能改，所以每次重渲染都同步一次）
+  const tsel = host.querySelector<HTMLSelectElement>('.theme-sel');
+  if (tsel) {
+    if (tsel !== themeSelect) {
+      tsel.innerHTML = THEME_OPTIONS.map(
+        (o) => `<option value="${attrEscape(o.id)}">${escapeHtml(o.label)}</option>`,
+      ).join('');
+      themeSelect = tsel;
+      tsel.addEventListener('change', () => {
+        setTheme(tsel.value as ThemeChoice);
+      });
+    }
+    const want = themeChoice();
+    if (tsel.value !== want) tsel.value = want;
+  }
 }
 
 /**

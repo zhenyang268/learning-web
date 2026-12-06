@@ -1,85 +1,190 @@
-/* 视觉基准：mockup/A1.3.html（深色极光 + 玻璃拟态）。变量集中在此，暗色优先。 */
-:root {
-  --bg: #070b16;
-  --bg2: #0b1120;
-  --glass: rgba(148, 163, 255, .055);
-  --glass2: rgba(148, 163, 255, .09);
-  --line: rgba(148, 163, 255, .14);
-  --line2: rgba(148, 163, 255, .28);
-  --tx: #dbe4ff;
-  --tx2: #8b96c4;
-  --tx3: #5a6490;
-  /*
-   * 辅助正文（自测的「会标准」「当前级别」这类**要读的字**）专用色。
-   *
-   * 为什么不用 --tx3：它只是装饰级灰度（暗色下对 --bg2 只有 3.28:1、
-   * 亮色下 2.99:1），低于 WCAG AA 正文 4.5:1。自测区的说明与判据是要逐字读的，
-   * 不能跟装饰同级。这里取 #a3adcf：暗色 8.46:1、亮色 5.32:1，两端都过线。
-   */
-  --tx-soft: #a3adcf;
-  --cyan: #5ee6ff;
+/*
+ * 视觉基准：纸面 + 细线 + 灰阶（2026-12-06 重构，取代 mockup/A1.3 的深色极光/玻璃拟态）。
+ *
+ * 主题 = 一组命名 token 块，由 <html data-theme> 选择，默认 cold。首帧由各入口
+ * <head> 的内联脚本写入（「跟随系统」是脚本层的概念），所以这里没有
+ * `prefers-color-scheme` 的 media query —— 四套块互不重复，切换只改自定义属性，
+ * 不触发重排。
+ *
+ * 两条硬约束：
+ *   1. --cyan / --violet / --pink / --green / --yellow / --red 仍被
+ *      src/viz/kit.ts 的 cssColor() 读去画 canvas，任何主题都必须给值，不许删。
+ *   2. --tx3 只做装饰（3–4:1）；要逐字读的辅助文字一律用 --tx2（≥4.5:1）。
+ *      两者都有对比度实测记录，改色前先算，别凭眼睛。
+ */
+:root,
+:root[data-theme="cold"] {
+  color-scheme: dark;
+  --bg: #181818;
+  --bg2: #1f1f1f;
+  --card: #1f1f1f;
+  --glass: rgba(255, 255, 255, .028);
+  --glass2: rgba(255, 255, 255, .055);
+  --line: #2b2b2b;
+  --line2: #3c3c3c;
+  --tx: #cccccc;
+  --tx2: #9d9d9d;
+  --tx3: #6e7681;
+  /* 兼容别名：旧代码里的 --tx-soft 一律走 tx2（已过 4.5:1），不再单设灰阶 */
+  --tx-soft: var(--tx2);
+  --accent: #4da3ff;
+  --accent-weak: rgba(77, 163, 255, .08);
+  --code-bg: #1b1b1b;
+  --kw: #569cd6;
+  --str: #ce9178;
+  --num: #b5cea8;
+  --com: #6a9955;
+  --ok: #89d185;
+  --warn: #cca700;
+  --err: #f14c4c;
+  /* viz / 旧语义色（kit.ts 直接读） */
+  --cyan: #4da3ff;
   --violet: #a78bfa;
-  --pink: #f472b6;
-  --green: #4ade80;
-  --yellow: #facc15;
-  --red: #f87171;
+  --pink: #d19a66;
+  --green: #89d185;
+  --yellow: #cca700;
+  --red: #f14c4c;
+  /* 排版 token：正文 16/30 对齐整数栅格，测宽 40rem = 640px = 40 汉字 */
+  --fs: 16px;
+  --lh: 30px;
+  --measure: 40rem;
+  --ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --book: "Songti SC", "Hiragino Mincho ProN", Georgia, serif;
   --math: "STIX Two Math", "Cambria Math", Georgia, serif;
-  --mono: "SF Mono", ui-monospace, Menlo, monospace;
-  /* 玻璃面板底色（header/aside/卡片共用）：暗色下是深色半透明 */
-  --panel: rgba(7, 11, 22, .72);
-  --panel-solid: #0b1120;
-  /* viz 画布专用（canvas 不能直接 var()，由 kit.ts 的 cssColor 读取）：
-     网格/轴线/暗文字/默认填充/画布底/画布前景 */
-  --viz-grid: rgba(148, 163, 255, .08);
-  --viz-axis: rgba(148, 163, 255, .32);
-  --viz-dim: rgba(139, 150, 196, .9);
-  --viz-fill: color-mix(in srgb, var(--cyan) 12%, transparent);
-  --viz-bg: #070b16;
+  /* 画布（canvas 不能直接 var()，由 kit.ts 的 cssColor 读取） */
+  --viz-grid: rgba(204, 204, 204, .08);
+  --viz-axis: rgba(204, 204, 204, .32);
+  --viz-dim: rgba(157, 157, 157, .9);
+  --viz-fill: rgba(77, 163, 255, .14);
+  --viz-bg: #1f1f1f;
   --viz-fg: #ffffff;
+  /* 面板底色：header / aside / 卡片共用，实色不透明（不再玻璃） */
+  --panel: #181818;
+  --panel-solid: #1f1f1f;
 }
 
-/* 亮色主题：跟随系统（TASKBOOK §8 第8条）。结构同暗色，玻璃拟态改浅色适配。 */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #eef1fa;
-    --bg2: #f8f9fd;
-    --glass: rgba(70, 90, 180, .05);
-    --glass2: rgba(70, 90, 180, .09);
-    --line: rgba(60, 80, 170, .18);
-    --line2: rgba(60, 80, 170, .34);
-    --tx: #1c2340;
-    --tx2: #525d85;
-    --tx3: #8790b5;
-    /* 亮色下同样要过 4.5:1（对 --bg2 #f8f9fd 为 5.32:1） */
-    --tx-soft: #5f6890;
-    --cyan: #0e7fa8;
-    --violet: #7c5cd6;
-    --pink: #c93e86;
-    --green: #1a8a4a;
-    --yellow: #a87b0a;
-    --red: #c74343;
-    --panel: rgba(255, 255, 255, .78);
-    --panel-solid: #ffffff;
-    /* 亮色画布：网格/轴线用深色调，底色=浅面板，前景=深文字色 */
-    --viz-grid: rgba(60, 80, 170, .10);
-    --viz-axis: rgba(60, 80, 170, .38);
-    --viz-dim: rgba(82, 93, 133, .95);
-    --viz-fill: rgba(14, 127, 168, .10);
-    --viz-bg: #f8f9fd;
-    --viz-fg: #1c2340;
-  }
+/* 暖色夜读：Gruvbox Soft。背景偏暖、正文米白，长时间夜读刺眼度最低。 */
+:root[data-theme="warm"] {
+  color-scheme: dark;
+  --bg: #1d2021;
+  --bg2: #282828;
+  --card: #282828;
+  --glass: rgba(255, 255, 255, .028);
+  --glass2: rgba(255, 255, 255, .055);
+  --line: #3c3836;
+  --line2: #504945;
+  --tx: #ebdbb2;
+  --tx2: #c9b99a;
+  --tx3: #928374;
+  --tx-soft: var(--tx2);
+  --accent: #83a598;
+  --accent-weak: rgba(131, 165, 152, .10);
+  --code-bg: #1d2021;
+  --kw: #fabd2f;
+  --str: #b8bb26;
+  --num: #d3869b;
+  --com: #928374;
+  --ok: #b8bb26;
+  --warn: #fabd2f;
+  --err: #fb4934;
+  --cyan: #83a598;
+  --violet: #b48ead;
+  --pink: #d3869b;
+  --green: #b8bb26;
+  --yellow: #fabd2f;
+  --red: #fb4934;
+  --viz-grid: rgba(235, 219, 178, .08);
+  --viz-axis: rgba(235, 219, 178, .30);
+  --viz-dim: rgba(201, 185, 154, .9);
+  --viz-fill: rgba(131, 165, 152, .16);
+  --viz-bg: #282828;
+  --viz-fg: #ebdbb2;
+  --panel: #1d2021;
+  --panel-solid: #282828;
+}
 
-  .aurora i:nth-child(1) {
-    background: radial-gradient(circle, #a8c4f066, transparent 65%);
-  }
+/* 亮色默认：GitHub Light。 */
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f6f8fa;
+  --bg2: #ffffff;
+  --card: #ffffff;
+  --glass: rgba(0, 0, 0, .018);
+  --glass2: rgba(0, 0, 0, .04);
+  --line: #d1d9e0;
+  --line2: #b8c0c8;
+  --tx: #1f2328;
+  --tx2: #59636e;
+  --tx3: #818b98;
+  --tx-soft: var(--tx2);
+  --accent: #0969da;
+  --accent-weak: rgba(9, 105, 218, .07);
+  --code-bg: #f6f8fa;
+  --kw: #cf222e;
+  --str: #0a3069;
+  --num: #0550ae;
+  --com: #6e7781;
+  --ok: #1a7f37;
+  --warn: #9a6700;
+  --err: #cf222e;
+  --cyan: #0969da;
+  --violet: #8250df;
+  --pink: #bc4c00;
+  --green: #1a7f37;
+  --yellow: #9a6700;
+  --red: #cf222e;
+  --viz-grid: rgba(31, 35, 40, .08);
+  --viz-axis: rgba(31, 35, 40, .30);
+  --viz-dim: rgba(89, 99, 110, .95);
+  --viz-fill: rgba(9, 105, 218, .10);
+  --viz-bg: #ffffff;
+  --viz-fg: #1f2328;
+  --panel: #ffffff;
+  --panel-solid: #ffffff;
+}
 
-  .aurora i:nth-child(2) {
-    background: radial-gradient(circle, #cdb4ec55, transparent 65%);
-  }
-
-  .aurora i:nth-child(3) {
-    background: radial-gradient(circle, #a6dce644, transparent 65%);
-  }
+/* 米黄纸面：Solarized 系，白天长读最像纸。 */
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f2ebd8;
+  --bg2: #fdf6e3;
+  --card: #fdf6e3;
+  --glass: rgba(0, 0, 0, .02);
+  --glass2: rgba(0, 0, 0, .045);
+  --line: #e0d8c0;
+  --line2: #cfc6ac;
+  --tx: #3f4b4e;
+  /* 原 #586e75 对 bg 只有 4.52:1（贴线），压深到 5.24:1 留出余量。 */
+  --tx2: #4f646b;
+  /* 原 Solarized 的 base1 #93a1a1 对米黄底只有 2.25:1，连装饰都偏淡；
+     提到 #6b7878（3.85/4.25）保留低对比观感又看得见。 */
+  --tx3: #6b7878;
+  --tx-soft: var(--tx2);
+  --accent: #1c6fa8;
+  --accent-weak: rgba(28, 111, 168, .08);
+  --code-bg: #f5efdc;
+  --kw: #859900;
+  --str: #2aa198;
+  --num: #d33682;
+  --com: #93a1a1;
+  --ok: #859900;
+  --warn: #b58900;
+  --err: #dc322f;
+  --cyan: #1c6fa8;
+  --violet: #6c71c4;
+  --pink: #d33682;
+  --green: #859900;
+  --yellow: #b58900;
+  --red: #dc322f;
+  --viz-grid: rgba(63, 75, 78, .09);
+  --viz-axis: rgba(63, 75, 78, .30);
+  --viz-dim: rgba(88, 110, 117, .95);
+  --viz-fill: rgba(28, 111, 168, .12);
+  --viz-bg: #fdf6e3;
+  --viz-fg: #3f4b4e;
+  --panel: #fdf6e3;
+  --panel-solid: #fdf6e3;
 }
 
 * {
@@ -91,7 +196,8 @@
 body {
   background: var(--bg);
   color: var(--tx);
-  font: 15px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: var(--fs) / var(--lh) var(--ui);
+  letter-spacing: .008em;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -106,56 +212,15 @@ body {
 
 .dim {
   color: var(--tx2);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
-/* 极光背景 */
-.aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-}
-
-.aurora i {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: .5;
-  animation: drift 26s ease-in-out infinite alternate;
-}
-
-.aurora i:nth-child(1) {
-  width: 56vw;
-  height: 56vw;
-  left: -18vw;
-  top: -22vw;
-  background: radial-gradient(circle, #1d3a8a88, transparent 65%);
-}
-
-.aurora i:nth-child(2) {
-  width: 44vw;
-  height: 44vw;
-  right: -14vw;
-  top: 8vh;
-  background: radial-gradient(circle, #5b2b8a66, transparent 65%);
-  animation-delay: -8s;
-}
-
-.aurora i:nth-child(3) {
-  width: 40vw;
-  height: 40vw;
-  left: 26vw;
-  bottom: -24vw;
-  background: radial-gradient(circle, #0e5a6a55, transparent 65%);
-  animation-delay: -16s;
-}
-
-@keyframes drift {
-  to {
-    transform: translate(6vw, 4vh) scale(1.12);
-  }
-}
+/*
+ * 极光背景已删除（2026-12-06）：三个 40–56vw 圆球叠 filter: blur(90px)
+ * 加 26s 无限动画，每帧都要重新栅格化；header 的 backdrop-filter 又压在
+ * 它们上面，等于滚动时整条顶栏每帧重采样。它们是全站唯一的持续 GPU 开销，
+ * 而纸面语言不需要随主题变的背景层。HTML 里的 .aurora 节点同步移除。
+ */
 
 /* 顶栏 */
 header {
@@ -164,21 +229,17 @@ header {
   z-index: 50;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 12px 28px;
+  gap: 16px;
+  padding: 11px 24px;
   background: var(--panel);
-  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
 
 .logo {
-  font-weight: 800;
-  font-size: 17px;
-  letter-spacing: .5px;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .04em;
+  color: var(--tx);
 }
 
 .chapters {
@@ -251,9 +312,9 @@ header {
   min-width: 34px;
   text-align: center;
   padding: 3px 0;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 13px;
-  color: var(--tx3);
+  color: var(--tx2);
   cursor: pointer;
   position: relative;
   transition: .25s;
@@ -277,7 +338,8 @@ header {
   bottom: 1px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  background: var(--accent);
+  opacity: .5;
   transform-origin: left;
 }
 
@@ -298,10 +360,10 @@ header {
   gap: 8px;
   color: var(--tx3);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 4px 12px;
+  border-radius: 6px;
+  padding: 4px 10px;
   font-size: 13px;
-  transition: .2s;
+  transition: border-color .15s;
 }
 
 .search:focus-within {
@@ -321,7 +383,7 @@ header {
   outline: none;
   color: var(--tx);
   font: inherit;
-  width: 190px;
+  width: 180px;
   padding: 3px 0;
 }
 
@@ -329,15 +391,57 @@ header {
   color: var(--tx3);
 }
 
+/* 主题选择（2026-12-06）：原生 <select>，不弹自定义浮层 ——
+   四个选项 + 跟随系统，不值得一套定位/关闭/焦点管理。
+   select 的下拉列表底色由各主题的 color-scheme 决定，暗色下不会白底。 */
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 6px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--tx2);
+}
+
+.theme:hover {
+  border-color: var(--line2);
+}
+
+.theme-ico {
+  font-size: 12px;
+  line-height: 1;
+  opacity: .7;
+}
+
+.theme-sel {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: none;
+  color: var(--tx2);
+  font: 11.5px/1 var(--mono);
+  height: 100%;
+  padding-right: 2px;
+  cursor: pointer;
+  outline: none;
+}
+
+.theme-sel:hover {
+  color: var(--tx);
+}
+
 .search input::-webkit-search-cancel-button {
   filter: invert(.7);
 }
 
-/* frontier 横幅 */
+/* frontier 横幅：纸面上的一条提示带，不再是渐变描边的玻璃条 */
 .frontier {
-  margin: 22px auto 0;
-  max-width: 1460px;
-  padding: 0 28px;
+  margin: 20px auto 0;
+  max-width: 1280px;
+  padding: 0 24px;
 }
 
 .frontier .inner {
@@ -347,19 +451,18 @@ header {
      不换行时说明段被压成竖排单字（390 视口实测）。 */
   flex-wrap: wrap;
   gap: 8px 16px;
-  padding: 13px 20px;
-  border-radius: 16px;
-  border: 1px solid transparent;
-  background: linear-gradient(var(--bg2), var(--bg2)) padding-box, linear-gradient(100deg, color-mix(in srgb, var(--cyan) 33%, transparent), color-mix(in srgb, var(--violet) 27%, transparent), color-mix(in srgb, var(--pink) 20%, transparent)) border-box;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: var(--card);
 }
 
 .frontier .pulse {
-  width: 9px;
-  height: 9px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 12px var(--cyan);
-  animation: pulse 2s infinite;
+  background: var(--accent);
 }
 
 @keyframes pulse {
@@ -369,7 +472,7 @@ header {
 }
 
 .frontier b {
-  color: var(--cyan);
+  color: var(--tx);
   font-weight: 600;
 }
 
@@ -381,26 +484,59 @@ header {
 /* 三栏 */
 main {
   display: grid;
-  grid-template-columns: 225px minmax(0, 1fr) 285px;
-  gap: 22px;
-  max-width: 1460px;
-  margin: 18px auto 60px;
-  padding: 0 28px;
+  grid-template-columns: 208px minmax(0, 1fr) 232px;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 16px auto 60px;
+  padding: 0 24px;
+}
+
+/*
+ * 阅读列 = 一张纸。整页只有这一层容器，页头 / 导读 / 正文 / 页底导航都落在
+ * 同一张纸的同一左缘上（「单轴对齐」）。宽度 = 测宽 + 左右各 40 的留白，
+ * 所以正文恒为 40 汉字，与视口无关。窄屏在媒体查询里收 padding。
+ */
+#reader {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 30px 40px;
+  max-width: calc(var(--measure) + 80px);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+/* 单列后纸面占满轨道。这里必须写 `max-width: 100%` 且清掉 auto margin：
+   网格子项一旦有 `margin-inline: auto`，尺寸就从「拉伸」变成 fit-content，
+   max-width:none 会让它按内容撑到 1000px+（390 视口实测整页横向溢出）。 */
+@media (max-width: 1240px) {
+  #reader {
+    max-width: 100%;
+    margin-inline: 0;
+  }
+}
+
+/* 窄屏：40px 的左右留白吃掉 1/5 的屏幕宽度，收到 18。 */
+@media (max-width: 700px) {
+  #reader {
+    padding: 20px 18px;
+    border-radius: 8px;
+  }
 }
 
 /* 左导航 */
 nav .box {
-  background: var(--glass);
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 14px 10px;
+  border-radius: 10px;
+  padding: 12px 8px;
   position: sticky;
-  top: 76px;
+  top: 72px;
   /* 目录独立滚动：137 个单元的目录比视口高，若与正文共享 body 滚动条，
      滚目录会把正文一起推走、滚正文目录又跟着跑（用户实测的「互相影响」）。
      sticky + 自身 overflow-y 才是两个独立滚动区；
      overscroll-behavior: contain 是关键——滚到底/到顶时不把滚动链传给父级。 */
-  max-height: calc(100vh - 96px);
+  max-height: calc(100vh - 92px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -456,19 +592,30 @@ nav .grphead {
 }
 nav .grplabel {
   font-size: 11px;
-  letter-spacing: 3px;
+  letter-spacing: 1.5px;
   color: var(--tx2);
   opacity: .8;
+  white-space: nowrap;
+}
+/* 侧栏 208px：「408 考纲 + 4 域 · 25 章 · 137 单元」同行放不下，
+   旧版没约束就让每个字单独换行（390 与桌面都会）。统一 nowrap + 省略。 */
+nav .grphead {
+  flex-wrap: nowrap;
 }
 nav .grpmeta {
   font-size: 10px;
-  opacity: .45;
+  opacity: .5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 nav .domhead {
   position: relative;
   display: flex;
   align-items: baseline;
+  flex-wrap: nowrap;
   gap: 6px;
   padding: 8px 10px 9px;
   margin-top: 8px;
@@ -476,15 +623,24 @@ nav .domhead {
   overflow: hidden;
 }
 
+/* 208px 窄栏：域名字（「代码设计与实现」）与「7 域 · 38 章 · 256 单元」同行放不下，
+   旧版没约束就按字断行，读起来像竖排。名字让位（省略号），元数据保完整。 */
 nav .domlabel {
   font-size: 12px;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   color: var(--tx2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 nav .dommeta {
   font-size: 10.5px;
   letter-spacing: 0;
+  white-space: nowrap;
+  flex: none;
+  opacity: .6;
 }
 
 /* 域总进度：与章的 cbar 同一条视觉语言，贴在 domhead 底边 */
@@ -517,8 +673,8 @@ nav .domhead .dbar {
   bottom: 2px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
-  opacity: .55;
+  background: var(--accent);
+  opacity: .45;
   transform-origin: left center;
   transition: transform .3s;
 }
@@ -547,19 +703,21 @@ nav details.chap[open] > summary .chcode {
   color: var(--cyan);
 }
 
-/* 章行是读者扫目录时的**第一层可读文字**，原先 11.5px + --tx3（装饰灰）
-   让它比单元行（13.5px + --tx2）弱出一档，等于「章名比单元名更不重要」。
-   2026-11-29 提到 12.5px + --tx2：仍低于单元行，但不再低于可读阈值。 */
+/* 章行是读者扫目录时的**第一层可读文字**：原先 12.5px + --tx2 比单元行
+   （13.5px）弱一档，等于「章名比单元名更不重要」。2026-12-06 起章/单元
+   同字号，层级只由「章 600 + tx2 / 单元 400 + tx」区分。 */
 nav .chcode {
-  font-family: var(--mono, ui-monospace, monospace);
-  font-size: 12px;
-  color: var(--tx2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--tx3);
   letter-spacing: 0;
   flex: none;
+  width: 34px;
 }
 
 nav .chtitle {
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--tx2);
   white-space: nowrap;
   overflow: hidden;
@@ -570,7 +728,8 @@ nav details.chap .units {
   padding-left: 6px;
 }
 
-/* 章节进度：一条贴着 h4/summary 底边的细条，scaleX 表示该章平均掌握度 */
+/* 章节进度：一条贴着 summary 底边的细条，scaleX 表示该章平均掌握度。
+   2026-12-06 去掉青紫渐变：一条进度条用两种色相只会让侧栏更花。 */
 nav h4 .cbar,
 nav details.chap .cbar {
   position: absolute;
@@ -579,53 +738,54 @@ nav details.chap .cbar {
   bottom: 3px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  background: var(--accent);
+  opacity: .5;
   transform-origin: left center;
   transition: transform .3s;
 }
 
 nav .node.done .code {
-  color: var(--green);
+  color: var(--ok);
 }
 
 nav .node.done .m {
-  color: var(--green);
-  border-color: color-mix(in srgb, var(--green) 25%, transparent);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 25%, transparent);
 }
 
 nav .node {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  font-size: 13.5px;
-  color: var(--tx2);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--tx);
   cursor: pointer;
   transition: .2s;
 }
 
 nav .node:hover {
   background: var(--glass2);
-  color: var(--tx);
 }
 
 nav .node.on {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--cyan) 14%, transparent), color-mix(in srgb, var(--violet) 10%, transparent));
+  background: var(--accent-weak);
   color: var(--tx);
-  border-left: 2px solid var(--cyan);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 
 nav .node .code {
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--tx3);
-  width: 38px;
+  width: 40px;
   flex: none;
+  font-variant-numeric: tabular-nums;
 }
 
 nav .node.on .code {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 nav .node .ttl {
@@ -641,20 +801,32 @@ nav .m {
   color: var(--tx3);
 }
 
-/* 卡片通用 */
+/* 卡片通用：纸面。圆角 10、一像素细边、无阴影——分层靠边框与留白，不靠投影。 */
 .card {
-  background: var(--glass);
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 26px 30px;
-  margin-bottom: 26px;
+  border-radius: 10px;
+  padding: 30px 40px;
+  margin-bottom: 24px;
   position: relative;
   overflow: hidden;
-  transition: border-color .3s;
 }
 
-.card:hover {
-  border-color: var(--line2);
+/* 阅读列本身就是一张纸（见下面的 #reader 规则）：卡内元素不再各自套框，
+   否则「纸 → 页头卡 → 导读卡」三层容器嵌套，正文宽度被吃掉两遍 padding。
+   导读卡例外（`:not(.guide)`）：它本来就靠左竖线 + 淡底表达「这是导语」。 */
+#reader > .card:not(.guide) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 30px;
+  overflow: visible;
+}
+
+#reader > .card.pagehead {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .pagehead {
@@ -662,36 +834,41 @@ nav .m {
 }
 
 /* 导读层（guide-card/v1）：页头之后、正文之前的一段教师导语。
-   默认展开、不进 tab；左边框只用一条 cyan，避免和正文卡片抢层级。 */
+   左边框只用一条 accent，避免和正文抢层级。 */
 .guide {
-  border-left: 3px solid var(--cyan);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--cyan) 5%, transparent), transparent 42%);
+  border: 0;
+  border-left: 2px solid var(--accent);
+  background: none;
+  padding: 0 0 0 20px;
+  border-radius: 0;
 }
 
 .guidelead p {
   font-size: 17px;
-  line-height: 1.68;
+  line-height: 32px;
   color: var(--tx);
   margin: 0 0 10px;
 }
 
+/* 原先 13.5px + 青色，比 15px 正文还小 —— 标题不得小于正文。 */
 .guidewhy h3 {
-  font-size: 13.5px;
-  letter-spacing: .02em;
-  color: var(--cyan);
-  margin: 16px 0 4px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tx);
+  margin: 24px 0 6px;
 }
 
 .guidewhy .guidewhyp p {
-  margin: 0 0 8px;
+  margin: 0 0 15px;
   color: var(--tx2);
-  line-height: 1.78;
+  line-height: 30px;
 }
 
 .guidepr {
-  border-left: 2px solid var(--violet);
-  padding: 2px 0 2px 12px;
-  margin: 14px 0 10px;
+  border-left: 2px solid var(--line2);
+  padding: 2px 0 2px 14px;
+  margin: 15px 0 15px;
 }
 
 .guidepr p {
@@ -761,27 +938,27 @@ nav .m {
 
 .pagehead h1 {
   font-size: 27px;
-  font-weight: 800;
-  letter-spacing: .5px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -.01em;
 }
 
+/* 标题不再用渐变文字：渐变在深色底上降低可读性，也让标题看起来像链接。 */
 .pagehead h1 em {
   font-style: normal;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 
 .pagehead .meta {
   display: flex;
-  gap: 14px;
+  gap: 10px;
   align-items: center;
   flex-wrap: wrap;
   margin-top: 8px;
-  font-size: 12.5px;
-  color: var(--tx3);
+  font-size: 11.5px;
+  color: var(--tx2);
   font-family: var(--mono);
+  letter-spacing: .04em;
 }
 
 /* 考点页页头「← 本章讲义」：收成小号 chip，别把 meta 行撑高 */
@@ -793,22 +970,24 @@ nav .m {
 }
 
 .tag {
-  font-size: 10.5px;
-  padding: 2px 9px;
-  border-radius: 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
   border: 1px solid var(--line2);
   color: var(--tx2);
 }
 
 .tag.ok {
-  color: var(--green);
-  border-color: color-mix(in srgb, var(--green) 33%, transparent);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 33%, transparent);
 }
 
 .tag.err {
-  color: var(--red);
-  border-color: color-mix(in srgb, var(--red) 33%, transparent);
-  background: color-mix(in srgb, var(--red) 8%, transparent);
+  color: var(--err);
+  border-color: color-mix(in srgb, var(--err) 33%, transparent);
+  background: color-mix(in srgb, var(--err) 8%, transparent);
 }
 
 /* 定理卡头部 */
@@ -856,7 +1035,7 @@ nav .m {
   display: block;
   height: 100%;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  background: var(--accent);
   transition: width .25s;
 }
 
@@ -926,11 +1105,11 @@ nav .m {
   font-size: 12px;
 }
 
-/* 段落间距 6px → 9px（2026-11-29）：词条正文常是 4–8 段连续 prose，
-   6px 间距下段落边界与行距（1.75）几乎重合，读者要靠首行缩进猜段落在哪断。 */
+/* 段距 = 1 个行高（30px）。旧值 9px 只有行高 1/3，长文里段落边界和行距重合，
+   读者只能靠首行缩进猜段落在哪断。 */
 .entry .body p,
 .entry .body li {
-  margin: 9px 0;
+  margin: 15px 0 30px;
 }
 
 .entry .body ul,
@@ -943,34 +1122,35 @@ nav .m {
 }
 
 .seed {
-  border-left: 2px solid var(--violet);
-  padding: 4px 12px;
-  margin: 8px 0;
+  border-left: 2px solid var(--line2);
+  padding: 4px 14px;
+  margin: 15px 0;
   color: var(--tx2);
-  font-size: 13px;
-  background: color-mix(in srgb, var(--violet) 6%, transparent);
-  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  line-height: 26px;
+  background: var(--glass);
+  border-radius: 0 6px 6px 0;
 }
 
 /* ------------------------------------------------------------ 连续阅读
    2026-12-05：entry-card 不再用卡片/tab，正文是一篇连续文档。
-   这里只做「文章」的层级与间距，不加卡片阴影/圆角——读者要的是 Markdown 式阅读。 */
+   2026-12-06：分隔改为「一级横线 + 留白」，不再给每节套框（框中有框）。 */
 .readdoc {
-  margin: 0 0 30px;
+  margin: 0;
 }
 
 .readgroup {
-  margin: 0 0 38px;
+  margin: 0 0 45px;
 }
 
 .readgroup-head {
-  font-size: 21px;
-  line-height: 1.35;
-  font-weight: 700;
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 600;
   color: var(--tx);
-  margin: 30px 0 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  margin: 45px 0 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
 }
 
 .readgroup-headwrap {
@@ -984,25 +1164,29 @@ nav .m {
   flex: none;
 }
 
+/* 首页第一个组不加横线：页面顶端不需要一条「从无到有」的分隔。 */
 .readgroup:first-of-type .readgroup-head {
-  margin-top: 6px;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .readsec {
-  margin: 18px 0 24px;
+  margin: 15px 0 30px;
 }
 
 .readhead {
-  font-size: 16px;
-  line-height: 1.45;
-  font-weight: 650;
+  font-size: 15.5px;
+  line-height: 30px;
+  font-weight: 600;
   color: var(--tx);
-  margin: 22px 0 8px;
+  margin: 30px 0 0;
 }
 
+/* 词条之间只留留白与实线；dashed 在中文正文里像表格边，很吵。 */
 .readdoc .entry {
-  padding: 4px 0 14px;
-  border-bottom: 1px dashed var(--line);
+  padding: 0 0 30px;
+  border-bottom: 1px solid var(--line);
 }
 
 .readdoc .entry:last-child {
@@ -1019,20 +1203,22 @@ nav .m {
 }
 
 .readdoc table.q {
-  min-width: 620px;
+  min-width: 600px;
 }
 
 .readtoc {
-  margin: 0 0 26px;
-  padding: 16px 20px;
+  margin: 0 0 30px;
+  padding: 15px 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--glass);
 }
 
 .readtoc h2 {
-  font-size: 13px;
-  letter-spacing: .06em;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
   color: var(--tx3);
   margin: 0 0 10px;
 }
@@ -1082,50 +1268,50 @@ nav .m {
   color: var(--tx3);
 }
 
+/* 表格只留行横线：完整网格（每格四条边）在中文正文里像一张 Excel，
+   视线先去数格子。列宽固定，数字用 tabular-nums 才能竖直对齐。 */
 table.q {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0 6px;
-  font-size: 13.5px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
 }
 
 table.q th {
   text-align: left;
   font-size: 11.5px;
-  color: var(--tx3);
+  color: var(--tx2);
   font-weight: 500;
-  padding: 2px 12px;
-  letter-spacing: 1px;
+  padding: 0 10px 8px;
+  letter-spacing: .08em;
+  font-family: var(--mono);
 }
 
 table.q td {
-  background: var(--glass);
-  padding: 11px 12px;
+  padding: 10px;
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 
+table.q tr:last-child td {
+  border-bottom: 1px solid var(--line);
+}
+
 table.q td:first-child {
-  border-left: 1px solid var(--line);
-  border-radius: 12px 0 0 12px;
   width: 34%;
 }
 
 table.q td:last-child {
-  border-right: 1px solid var(--line);
-  border-radius: 0 12px 12px 0;
   width: 24%;
 }
 
 table.q tr.qrow {
   cursor: pointer;
-  transition: .2s;
 }
 
 table.q tr.qrow:hover td {
-  background: var(--glass2);
-  border-color: var(--line2);
+  background: var(--glass);
 }
 
 table.q .caret {
@@ -1137,53 +1323,78 @@ table.q .caret {
 
 table.q tr.open .caret {
   transform: rotate(90deg);
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 table.q .fn {
   font-family: var(--math);
   font-style: italic;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 table.q tr.detail td {
-  background: color-mix(in srgb, var(--cyan) 4%, transparent);
-  border-radius: 12px;
-  border: 1px solid var(--line);
+  background: var(--accent-weak);
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
 }
 
 /* 正文里的 markdown 表格 */
 .mdtable {
   overflow-x: auto;
-  margin: 10px 0;
+  margin: 15px 0;
 }
 
 .mdtable table {
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 13.5px;
+  line-height: 22px;
   width: 100%;
+  font-variant-numeric: tabular-nums;
 }
 
 .mdtable th,
 .mdtable td {
-  border: 1px solid var(--line);
-  padding: 7px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 8px;
   text-align: left;
 }
 
+.mdtable td:first-child {
+  padding-left: 0;
+}
+
 .mdtable th {
-  color: var(--tx3);
+  color: var(--tx2);
   font-weight: 500;
-  background: var(--glass2);
+  background: none;
+  border-bottom: 1px solid var(--line2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+/* 首列通常是代号 / 域 / 条件这类短标签：允许它按自然宽度排，
+   否则「代数与几何」会被挤成「代数与几 / 何」。正文长句列仍可换行。 */
+.mdtable td:first-child {
+  white-space: nowrap;
+}
+
+/* 第二列在「域 / 名称 / 一句话 / 章数」这类四列表里是短标签（「代数与几何」），
+   自动布局会把它压到 4 个字宽、在第 5 个字处折断。给一个下限不影响长句列。 */
+.mdtable td:nth-child(2) {
+  min-width: 7em;
 }
 
 /* viz */
 .viz {
-  margin-top: 16px;
+  margin-top: 15px;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px;
-  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  border-radius: 8px;
+  padding: 15px;
+  background: var(--code-bg);
 }
 
 .viz .vhead {
@@ -1236,9 +1447,8 @@ table.q tr.detail td {
 }
 
 .chip.vizmode.on {
-  color: var(--cyan);
-  border-color: var(--cyan);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--cyan) 13%, transparent);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .slider {
@@ -1256,7 +1466,7 @@ input[type=range] {
   appearance: none;
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  background: var(--line2);
   outline: none;
 }
 
@@ -1265,10 +1475,9 @@ input[type=range]::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #fff;
-  border: 3px solid var(--cyan);
+  background: var(--card);
+  border: 3px solid var(--accent);
   cursor: pointer;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 53%, transparent);
 }
 
 .readout {
@@ -1309,57 +1518,89 @@ input[type=range]::-webkit-slider-thumb {
 
 /* 右栏 */
 aside .box {
-  background: var(--glass);
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 18px;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
   position: sticky;
-  top: 76px;
+  top: 72px;
   /* 与左栏同理：probe 多 / 依赖 chip 多时右栏会超视口，给它自己的滚动区 */
-  max-height: calc(100vh - 96px);
+  max-height: calc(100vh - 92px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--line2) transparent;
 }
 
-/* 右栏栏目标题（掌握度 / 依赖 / 检验题 / 本节元信息）：
-   12px + --tx3（3.28:1）在 285px 宽的窄栏里既小又灰，是右栏「看不清」的主因。 */
+/* 右栏栏目标题：小字号 + mono + 字间距，像编辑器的 section 标签，
+   但颜色用 --tx2（旧版 --tx3 只有 3.28:1，是可读性问题）。 */
 aside h4 {
-  font-size: 12.5px;
-  color: var(--tx-soft);
-  letter-spacing: 1.5px;
-  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--tx2);
+  letter-spacing: .08em;
+  margin-bottom: 10px;
 }
 
 .chip {
-  display: inline-block;
-  margin: 0 6px 8px 0;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  margin: 0 6px 6px 0;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
   font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   border: 1px solid var(--line2);
   color: var(--tx2);
   background: none;
   cursor: pointer;
-  transition: .2s;
+  transition: border-color .15s, color .15s;
 }
 
 .chip:hover {
-  color: var(--cyan);
-  border-color: var(--cyan);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--cyan) 13%, transparent);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .chip.dep {
-  border-color: color-mix(in srgb, var(--violet) 33%, transparent);
+  border-color: var(--line);
 }
 
 .chip.dep:hover {
-  color: var(--violet);
-  border-color: var(--violet);
+  color: var(--tx);
+  border-color: var(--line2);
+}
+
+/* 「+N」：超出的依赖 chip 收进原生 details，展开后与普通 chip 并列。 */
+.morechips {
+  display: inline-block;
+}
+
+.morechips > summary {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  margin: 0 6px 6px 0;
+  padding: 0 8px;
+  border: 1px dashed var(--line2);
+  border-radius: 6px;
+  font: 11.5px/1 var(--mono);
+  color: var(--tx2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.morechips > summary::-webkit-details-marker {
+  display: none;
+}
+
+.morechips > summary:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .ring {
@@ -1413,9 +1654,8 @@ aside h4 {
 }
 
 .probe.done .cb {
-  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  background: var(--accent);
   border-color: transparent;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 27%, transparent);
 }
 
 .probe.done .txt {
@@ -1711,7 +1951,7 @@ p .badge {
   padding-top: 4px;
 }
 
-@media(max-width:1150px) {
+@media (max-width: 1240px) {
   main {
     /* 必须是 minmax(0,1fr) 而不是 1fr：1fr 的下限是 min-content，
        单列堆叠时 #reader 里一条长公式/长串会把轨道撑到 767px，
@@ -2007,35 +2247,43 @@ a.sitemenu-item.on {
 /* ───────────────────────── 总纲文档页（#graph 路由，2026-09-26 替换原图谱视图） */
 
 .docview {
-  line-height: 1.75;
+  line-height: var(--lh);
+}
+
+/* 文档标题不再用彩色：层级由字号与留白决定，颜色只留给状态与链接。 */
+.docview h2.md-h,
+.docview h3.md-h,
+.docbody h2.md-h,
+.docbody h3.md-h {
+  color: var(--tx);
+  margin: 45px 0 15px;
+  letter-spacing: 0;
+  font-weight: 600;
 }
 
 .docview h2.md-h,
-.docview h3.md-h {
-  color: var(--cyan);
-  margin: 22px 0 10px;
-  letter-spacing: 0.02em;
+.docbody h2.md-h {
+  font-size: 19px;
+  line-height: 30px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
 }
 
-.docview h2.md-h {
-  font-size: 1.18rem;
-  padding-bottom: 6px;
-  border-bottom: 1px solid color-mix(in srgb, var(--cyan) 26%, transparent);
-}
-
-.docview h3.md-h {
-  font-size: 1.02rem;
-  margin-top: 16px;
+.docview h3.md-h,
+.docbody h3.md-h {
+  font-size: 15.5px;
+  line-height: 30px;
+  margin-top: 30px;
 }
 
 .docview hr {
   border: 0;
   border-top: 1px solid var(--line);
-  margin: 18px 0;
+  margin: 30px 0;
 }
 
 .docview ul {
-  margin: 8px 0;
+  margin: 15px 0;
   padding-left: 1.3em;
 }
 
@@ -2049,7 +2297,7 @@ a.sitemenu-item.on {
 }
 
 .docview ul li.task .cb {
-  color: var(--cyan);
+  color: var(--accent);
   margin-right: 4px;
 }
 
@@ -2063,7 +2311,27 @@ a.sitemenu-item.on {
 }
 
 .docview p {
-  margin: 8px 0;
+  margin: 15px 0 30px;
+}
+
+/* doc-card 的正文住在 `.docbody`（不在 `.docview` 里）：段落间距、列表、
+   正文里的小标题都要单独给，否则段落之间只有行距、读起来是一整块灰。 */
+.docbody p {
+  margin: 15px 0 30px;
+}
+
+.docbody > :first-child {
+  margin-top: 0;
+}
+
+.docbody ul,
+.docbody ol {
+  margin: 15px 0 30px;
+  padding-left: 1.3em;
+}
+
+.docbody li {
+  margin: 6px 0;
 }
 
 /*
@@ -2095,63 +2363,113 @@ a.sitemenu-item.on {
   overflow-wrap: anywhere;
 }
 
-/* 总纲附篇（2026-09-27 并入）：引用块与围栏代码块 */
-.docview blockquote {
-  margin: 10px 0;
-  padding: 8px 14px;
-  border-left: 3px solid var(--cyan);
-  background: color-mix(in srgb, var(--cyan) 8%, transparent);
-  border-radius: 0 10px 10px 0;
+/* 正文里的行内 code 与围栏代码块（2026-12-06）：此前只有 `.docview` 作用域里有
+   `pre.md-pre` 的样式，doc-card 的 `.docbody` 与阅读流的 `.entry .body` 都吃不到，
+   于是代码块按浏览器默认（白底黑字、13px 无边框）渲染，在暗色主题上直接刺眼。 */
+#reader code,
+.docview code,
+.docbody code {
+  font-family: var(--mono);
+  font-size: .92em;
+  line-height: inherit;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 4px;
 }
 
-.docview pre.md-pre {
-  margin: 10px 0;
+#reader pre,
+.docview pre,
+.docbody pre {
+  margin: 15px 0;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
-  font-size: 12.5px;
-  line-height: 1.6;
+  border-radius: 6px;
+  background: var(--code-bg);
+  font: 13.5px/24px var(--mono);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+#reader pre code,
+.docview pre code,
+.docbody pre code {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* 正文的 .008em 字间距是为中英混排加的；公式内部不能继承它，
+   否则 KaTeX 的符号间距会被再放宽一档。 */
+.katex {
+  letter-spacing: 0;
+}
+
+/* 总纲附篇（2026-09-27 并入）：引用块与围栏代码块 */
+.docview blockquote,
+.docbody blockquote {
+  margin: 15px 0;
+  padding: 8px 16px;
+  border-left: 2px solid var(--line2);
+  background: var(--glass);
+  border-radius: 0 6px 6px 0;
+}
+
+.docview pre.md-pre,
+.docbody pre.md-pre {
+  margin: 15px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-size: 13.5px;
+  line-height: 24px;
   overflow-x: auto;
   white-space: pre;
 }
 
 .docview h4.md-h {
-  color: var(--pink);
-  margin: 14px 0 6px;
-  font-size: 0.98rem;
+  color: var(--tx2);
+  margin: 30px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 /* ---------------------------------------------------------- doc-card 文档 */
 /* 搬运来的内容按「节」排，不做卡片分页：标题层级沿用 level，正文复用 markdown 渲染。 */
+/* 2026-12-06：去掉 `padding-left: 12px` + 左边框 —— 它让标题比正文右移 12px，
+   整页出现两条左缘；竖线只留给引用块和导读。 */
 .docsec {
-  margin: 0 0 20px;
-  padding-left: 12px;
-  border-left: 2px solid transparent;
+  margin: 0 0 30px;
+  padding-left: 0;
 }
 
 .docsec-heading {
   margin-bottom: 8px;
-  border-left-color: var(--line);
 }
 
 /* 标题层级（2026-11-29）：原先 h2/h3/h4 共用 1.02rem，一条长文档
    （NOTES / 408 讲义常有 level 2/3 两层）读起来全是同一档字号，层级全靠编号猜。
-   现在按 `docsec-lN` 分级：l0 章导语 / l2 大节 / l3 小节。 */
+   现在按 `docsec-lN` 分级：l0 章导语 / l2 大节 / l3 小节。
+   2026-12-06：颜色退出层级（粉紫只留状态与链接），三档改为字号 + 字重。 */
 .dochead {
-  margin: 22px 0 8px;
-  font-size: 1.06rem;
-  line-height: 1.45;
-  color: var(--pink);
+  margin: 30px 0 6px;
+  font-size: 15px;
+  line-height: 30px;
+  font-weight: 600;
+  color: var(--tx2);
 }
 
 .docsec-l2 > .dochead {
-  font-size: 1.22rem;
+  font-size: 19px;
+  color: var(--tx);
+  margin-top: 45px;
 }
 
 .docsec-l3 > .dochead {
-  font-size: 1rem;
-  color: color-mix(in srgb, var(--pink) 72%, var(--tx));
+  font-size: 15.5px;
+  color: var(--tx);
 }
 
 .docsec-l0 > .docbody > :first-child,
@@ -2169,17 +2487,19 @@ a.sitemenu-item.on {
 }
 
 .docsec .mirror:hover {
-  color: var(--pink);
+  color: var(--accent);
 }
 
 /* ---------------------------------------------------------- 考点自测（工程线） */
+/* 自测区是「段落之间的一个区块」，用顶部一条线分隔，不再套完整边框。 */
 .selftest,
 .interviewq {
-  margin-top: 28px;
-  padding: 16px 18px;
-  border: 1px solid var(--line, #2a2a35);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  margin-top: 45px;
+  padding: 15px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
 }
 
 /*
@@ -2237,8 +2557,8 @@ a.sitemenu-item.on {
 }
 
 .stq.done {
-  border-color: var(--ok, #4ade80);
-  background: rgba(74, 222, 128, 0.06);
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
 }
 
 .sttag {
@@ -2396,8 +2716,8 @@ a.sitemenu-item.on {
 }
 
 .pstep.now {
-  border-left: 2px solid var(--cyan);
-  background: rgba(94, 230, 255, 0.06);
+  border-left: 2px solid var(--accent);
+  background: var(--accent-weak);
 }
 
 .pstepstep {
@@ -2584,9 +2904,9 @@ a.sitemenu-item.on {
 .chapkps {
   margin-top: 30px;
   padding: 16px 18px;
-  border: 1px solid var(--line, #2a2a35);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--glass);
 }
 
 .chapkps h2 {
@@ -2645,9 +2965,9 @@ a.sitemenu-item.on {
 .projchildren {
   margin-top: 30px;
   padding: 16px 18px;
-  border: 1px solid var(--line, #2a2a35);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--glass);
 }
 
 .projchildren h2 {
@@ -2720,6 +3040,19 @@ a.sitemenu-item.on {
 
 .nowhere {
   color: var(--cyan);
+}
+
+/* 701–1100：顶栏一行放不下 logo + 域条 + 总纲/路线 + 搜索 + 主题
+   （768 实测主题控件被挤出视口 258px）。允许换行，比把它藏掉更省事。 */
+@media (max-width: 1100px) {
+  header {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .search input {
+    width: 150px;
+  }
 }
 
 @media (max-width: 700px) {
@@ -2912,7 +3245,7 @@ body.nav-collapsed #sidebar {
   display: none;
 }
 
-@media (max-width: 1150px) {
+@media (max-width: 1240px) {
   /* 窄屏默认收起：目录不进文档流，正文直接开始（旧版整条目录压在正文前，
      换一个单元要先滚过几百行）。
      注意选择器必须是 `#sidebar`：顶栏那排站内链接也是 `<nav class="sitenav">`，
@@ -2931,10 +3264,8 @@ body.nav-collapsed #sidebar {
     overflow-y: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    background: var(--panel-solid);
   }
 
   /* 外层已经有框与底色，内层卡片去掉自己的框、限高与底色（否则两层框套着） */
@@ -2978,7 +3309,7 @@ body.nav-collapsed #sidebar {
   gap: 6px;
   padding: 14px 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--glass);
   color: var(--tx);
   font: inherit;
@@ -3256,4 +3587,56 @@ details.doclecture > .docbody {
 
 a.ref.cross {
   color: var(--violet);
+}
+
+/* ============================ 打印（2026-12-06） ============================
+   暗色主题直接打印会是一张黑纸。打印一律强制浅色纸面、去掉导航与交互控件，
+   并放开纸宽（40 汉字是为屏幕定的，纸上按页宽排）。 */
+@media print {
+  /* 必须同时写 `:root[data-theme]`：四套主题块的特异度是 (0,2,0)，
+     只用 `:root`（(0,1,0)）压不住它们，打印会继续用暗色 token。 */
+  :root,
+  :root[data-theme] {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --tx: #000000;
+    --tx2: #333333;
+    --tx3: #666666;
+    --line: #cccccc;
+    --line2: #999999;
+    --accent: #000000;
+  }
+
+  header,
+  .frontier,
+  #sidebar,
+  #aside,
+  .pager,
+  .readtoc,
+  .selftest,
+  .viz,
+  .mastery,
+  .navtoggle {
+    display: none !important;
+  }
+
+  main {
+    display: block;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  #reader {
+    border: 0;
+    padding: 0;
+    max-width: none;
+    background: none;
+  }
+
+  .docsec,
+  .readsec,
+  .readdoc .entry {
+    break-inside: avoid-page;
+  }
 }

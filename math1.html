@@ -4,11 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* 主题首帧脚本（2026-12-06）：必须在 <head> 内同步执行 —— 放进 main.ts 会闪一帧。
+       值缺省 = 跟随系统；键名与 src/modules/theme.ts 一致。 */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('learning-web:theme'); } catch (e) { }
+      if (t !== 'cold' && t !== 'warm' && t !== 'paper' && t !== 'sepia') {
+        t = (typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: light)').matches)
+          ? 'paper' : 'cold';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <title>learning-web · 数一考研</title>
 </head>
 
 <body>
-  <div class="aurora"><i></i><i></i><i></i></div>
   <header id="header"></header>
   <div class="frontier" id="frontier"></div>
   <main>

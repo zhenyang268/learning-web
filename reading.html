@@ -56,10 +56,11 @@
     #toc a:hover { color: var(--accent); }
     #toc a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
 
-    /* ---- 正文：单栏，宽度按可读行宽 ---- */
+    /* ---- 正文：单栏，宽度按可读行宽 ----
+       44em/17px ≈ 44 汉字，超出主站定的 40 字舒适区；收到 40em 与主站同口径。 */
     #doc {
       flex: 1 1 auto;
-      max-width: 44em;
+      max-width: 40em;
       padding: 46px 40px 120px;
     }
 
