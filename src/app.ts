@@ -120,7 +120,7 @@ const elOverlay = document.getElementById('overlay-root')!;
  *   · 窄屏：`body.nav-open` = 展开（默认收起，展开后目录自己限高滚动）。
  * 用 `matchMedia` 而不是 `innerWidth`：旋转屏/分屏拖动时能收到 change，不用监听 resize。
  */
-const NAV_MQ = '(max-width: 1150px)';
+const NAV_MQ = '(max-width: 1240px)';
 // `matchMedia` 不是所有宿主都有（jsdom 验收台就没有）：缺了就按宽屏处理，
 // 窄屏的展开由 CSS 断点决定，不该因为一个查询 API 让整页崩掉。
 const navMq: MediaQueryList | null =
@@ -171,6 +171,41 @@ function setNavOpen(open: boolean, opts: { restoreScroll?: boolean } = {}): void
 
 function toggleNav(): void {
   setNavOpen(!navOpen);
+}
+
+/**
+ * 右栏（信息 / 笔记）开合（2026-12-07）。
+ *
+ * 与左栏不同，右栏在窄屏是**正文下方的一整块**，默认展开会把页底拉长；
+ * 这颗开关只管「显示/隐藏」，不改宽度、不做抽屉 —— 版式仍是一条文档流。
+ */
+const ASIDE_KEY = 'learning-web:aside';
+
+function readAsideOpen(): boolean {
+  try {
+    return window.localStorage.getItem(ASIDE_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+let asideOpen = readAsideOpen();
+
+function setAsideOpen(open: boolean): void {
+  asideOpen = open;
+  try {
+    window.localStorage.setItem(ASIDE_KEY, open ? 'on' : 'off');
+  } catch {
+    /* 隐私模式：只在本次会话生效 */
+  }
+  document.body.classList.toggle('aside-collapsed', !open);
+  document
+    .querySelectorAll<HTMLElement>('[data-asidetoggle]')
+    .forEach((b) => b.setAttribute('aria-expanded', String(open)));
+}
+
+function toggleAside(): void {
+  setAsideOpen(!asideOpen);
 }
 
 if (navMq) {
@@ -603,6 +638,8 @@ function refreshChrome(): void {
     },
     onGoto: (target) => goTo(target),
   });
+  // 顶栏重建后把右栏开关的 aria 拉回真实状态（模板默认 true）
+  setAsideOpen(asideOpen);
   mountOverlay(elOverlay, { issues, fatal, onReload: () => void boot() });
   renderFrontier();
   refreshSidebar();
@@ -1495,6 +1532,29 @@ document.addEventListener('click', (ev) => {
     toggleNav();
     return;
   }
+  const asideBtn = (ev.target as HTMLElement).closest<HTMLElement>('[data-asidetoggle]');
+  if (asideBtn) {
+    ev.preventDefault();
+    toggleAside();
+    return;
+  }
+  // 目录里的章：点标题 = 去本章总览（第一个单元），点右侧箭头 = 只展开/收起。
+  // 箭头在 summary 里面，必须先拦它，否则会被当成「点标题」而跳到总览。
+  const chapCaret = (ev.target as HTMLElement).closest<HTMLElement>('[data-chaptoggle]');
+  if (chapCaret) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const chap = chapCaret.closest('details');
+    if (chap) chap.open = !chap.open;
+    return;
+  }
+  const chapSum = (ev.target as HTMLElement).closest<HTMLElement>('summary[data-chapgoto]');
+  if (chapSum) {
+    ev.preventDefault(); // 不要同时展开：跳过去之后当前章会自动展开
+    const to = chapSum.dataset.chapgoto;
+    if (to) goTo(to);
+    return;
+  }
   // 五站互链里的**当前站**不自跳（`aria-current` + `data-current`）。
   // 只拦当前站：别的站是真链接，file:// 与 dev 都由浏览器整页跳转完成，
   // 不经过任何路由代码（这也是 standalone 快照能互链的原因）。
@@ -1574,6 +1634,8 @@ document.addEventListener('kb:mastery', (ev) => {
 document.addEventListener('keydown', (ev) => {
   // 窄屏展开的目录：Esc 先收起目录，再谈「文档页回程」——同一颗键上，目录最该先让开
   if (ev.key === 'Escape' && navOpen && isNarrow()) {
+    const t = ev.target as HTMLElement | null;
+    if (t?.closest('input, textarea, select, [contenteditable]')) return;
     ev.preventDefault();
     setNavOpen(false);
     return;

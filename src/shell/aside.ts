@@ -3,6 +3,7 @@ import type { Graph } from '../modules/graph';
 import { escapeHtml, renderInline } from '../renderers/markdown';
 import { schemaLabel } from '../renderers/doc';
 import { isProbeDone, toggleProbe } from '../modules/state';
+import { noteOf, saveNote } from '../modules/notes';
 import { displayCode } from '../modules/codes';
 
 export interface AsideModel {
@@ -138,6 +139,12 @@ export function renderAside(host: HTMLElement, model: AsideModel): void {
   const showProgress = model.showProgress !== false;
   host.innerHTML = `
     <div class="box">
+      <section class="notes" aria-label="我的笔记">
+        <h4>我的笔记</h4>
+        <textarea class="notearea" rows="6" spellcheck="false"
+          placeholder="这一段的想法、卡点、要回看的地方…（只存本机）"></textarea>
+        <p class="notehint"><span>自动保存在本机浏览器</span><span class="notestate" aria-live="polite"></span></p>
+      </section>
       ${
         showProgress
           ? `<h4>掌握度 · 难度</h4>
@@ -199,6 +206,25 @@ export function renderAside(host: HTMLElement, model: AsideModel): void {
           : ''
       }
     </div>`;
+
+  // 笔记：值用 JS 写（不拼进 HTML，避免转义与 `</textarea>` 问题）；
+  // 输入 400ms 防抖落盘，失焦立即落盘；存储失败时明确提示，不假装保存成功。
+  const ta = host.querySelector<HTMLTextAreaElement>('.notearea');
+  if (ta) {
+    ta.value = noteOf(code);
+    const state = host.querySelector<HTMLElement>('.notestate');
+    let timer = 0;
+    const flush = (): void => {
+      const ok = saveNote(code, ta.value);
+      if (state) state.textContent = ok ? '已保存' : '未保存（本机存储不可用）';
+    };
+    ta.addEventListener('input', () => {
+      if (state) state.textContent = '输入中…';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(flush, 400);
+    });
+    ta.addEventListener('blur', flush);
+  }
 
   host.querySelectorAll<HTMLElement>('[data-probe]').forEach((el) => {
     el.addEventListener('click', () => {

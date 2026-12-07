@@ -327,11 +327,15 @@ function renderChapter(
   const items = open
     ? units.map((u) => nodeHtml(u, model.current, model.masteryOf, show)).join('')
     : '';
+  // 2026-12-07：章标题本身**直接去本章总览**（第一个单元），不再只做展开；
+  // 展开/收起改由右侧小箭头承担（`data-chaptoggle`），两者各一次点击。
+  const first = units[0]?.code ?? '';
   return `<details class="chap${muted ? ' indexed' : ''}" data-chap="${escapeHtml(chap)}"${open ? ' open' : ''}>
-      <summary title="${escapeHtml(chapterHint(units))}">
+      <summary data-chapgoto="${escapeHtml(first)}" title="${escapeHtml(chapterHint(units))}">
         <span class="chcode">${escapeHtml(chap)}</span>
         <span class="chtitle">${escapeHtml(chapterHint(units))}</span>
         ${show ? `<i class="cbar" style="transform:scaleX(${avg.toFixed(3)})"></i>` : ''}
+        <button class="chcaret" type="button" data-chaptoggle="1" aria-label="展开或收起本章单元" title="展开 / 收起">▸</button>
       </summary>
       <div class="units"${open ? '' : ' data-lazy="1"'}>${items}</div>
     </details>`;

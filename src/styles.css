@@ -645,6 +645,8 @@ header {
 }
 
 .logo {
+  flex: none;
+  white-space: nowrap;
   font-weight: 600;
   font-size: 16px;
   letter-spacing: .04em;
@@ -1987,6 +1989,69 @@ aside h4 {
 .chip.dep:hover {
   color: var(--tx);
   border-color: var(--line2);
+}
+
+/* 右栏「我的笔记」（2026-12-07）：私人批注，只存本机。
+   字号跟正文区分（13/20），因为它是输入区不是阅读区。 */
+.notes {
+  margin: 0 0 16px;
+}
+
+.notearea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--tx);
+  font: 13px/20px var(--ui);
+  outline: none;
+}
+
+.notearea::placeholder {
+  color: var(--tx3);
+}
+
+.notearea:focus {
+  border-color: var(--accent);
+}
+
+.notehint {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 0;
+  font: 10.5px/16px var(--mono);
+  color: var(--tx3);
+}
+
+.notehint .notestate {
+  color: var(--tx2);
+}
+
+/* 章行右侧的展开箭头：点标题去总览，点它只展开/收起 */
+.chcaret {
+  margin-left: auto;
+  flex: none;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--tx3);
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .15s, color .15s;
+}
+
+.chcaret:hover {
+  color: var(--tx);
+}
+
+details.chap[open] > summary .chcaret {
+  transform: rotate(90deg);
 }
 
 /* 「+N」：超出的依赖 chip 收进原生 details，展开后与普通 chip 并列。 */
@@ -3655,13 +3720,25 @@ html {
   }
 }
 
-/* 桌面：收起左栏 */
+/* 桌面：收起左栏 / 右栏（2026-12-07 右栏也可收） */
 body.nav-collapsed main {
-  grid-template-columns: minmax(0, 1fr) 285px;
+  grid-template-columns: minmax(0, 1fr) 232px;
 }
 
 body.nav-collapsed #sidebar {
   display: none;
+}
+
+body.aside-collapsed main {
+  grid-template-columns: 208px minmax(0, 1fr);
+}
+
+body.aside-collapsed #aside {
+  display: none;
+}
+
+body.nav-collapsed.aside-collapsed main {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (max-width: 1240px) {
@@ -4006,6 +4083,35 @@ details.doclecture > .docbody {
 
 a.ref.cross {
   color: var(--violet);
+}
+
+/* 窄屏顶栏压缩（2026-12-07）：加了「右栏」开关后 390 视口一度到 4 行 215px，
+   正文要滚过大半屏才出现。收紧品牌字号 / 内边距 / 主题选择器宽度，回到 3 行。 */
+@media (max-width: 700px) {
+  header {
+    padding: 8px 12px;
+    gap: 6px 8px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
+  .navtoggle {
+    padding: 5px 7px;
+  }
+
+  .theme-ico {
+    display: none;
+  }
+
+  .theme-sel {
+    max-width: 84px;
+  }
+
+  .search input {
+    width: 120px;
+  }
 }
 
 /* ============================ 打印（2026-12-06） ============================
