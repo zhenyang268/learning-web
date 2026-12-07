@@ -1,11 +1,9 @@
 /**
- * 主题与正文字体（2026-12-06 建，2026-12-07 扩到 14 套）。
+ * 主题（2026-12-06 建，2026-12-07 扩到 14 套）。
  *
  * 约定：
- *   · CSS 侧由 `<html data-theme="…">` 选择 token 块，没写就是 cold（见 styles.css 顶部）；
- *     字体由 `<html data-font="sans|serif">` 选择，没写就是黑体。
+ *   · CSS 侧由 `<html data-theme="…">` 选择 token 块，没写就是 cold（见 styles.css 顶部）。
  *   · 首帧由各入口 HTML 的 `<head>` 内联脚本写 data-theme（避免 FOUC）。
- *     字体不必进首帧脚本：页面骨架由 JS 渲染，`initTheme()` 在首次渲染前就写好了。
  *   · 存储键沿用现有前缀 `learning-web:`；值缺省 = 跟随系统（不是存 'auto'），
  *     这样清掉键就等价于恢复默认，不会和数据层其它键混淆。
  *   · matchMedia 在 jsdom 验收台里不存在（tools/dom-harness.mjs 只给窄屏 mount
@@ -28,10 +26,8 @@ export type ThemeName =
   | 'ghdark'
   | 'rosedawn';
 export type ThemeChoice = 'auto' | ThemeName;
-export type FontName = 'sans' | 'serif';
 
 const KEY = 'learning-web:theme';
-const FONT_KEY = 'learning-web:font';
 /** 跟随系统时的默认：暗色环境 → 冷灰，亮色环境 → 纸白。 */
 const DARK_DEFAULT: ThemeName = 'cold';
 const LIGHT_DEFAULT: ThemeName = 'paper';
@@ -72,11 +68,6 @@ export const THEME_OPTIONS: ReadonlyArray<{ id: ThemeChoice; label: string }> = 
   ...THEME_GROUPS.flatMap((g) => g.items),
 ];
 
-export const FONT_OPTIONS: ReadonlyArray<{ id: FontName; label: string }> = [
-  { id: 'sans', label: '黑体' },
-  { id: 'serif', label: '宋体' },
-];
-
 const NAMES: ReadonlySet<string> = new Set(THEME_OPTIONS.map((o) => o.id));
 
 function isThemeName(v: string | null | undefined): v is ThemeName {
@@ -113,20 +104,10 @@ export function effectiveTheme(choice: ThemeChoice = themeChoice()): ThemeName {
   return prefersLight() ? LIGHT_DEFAULT : DARK_DEFAULT;
 }
 
-export function fontChoice(): FontName {
-  const raw = storage()?.getItem(FONT_KEY) ?? null;
-  return raw === 'serif' ? 'serif' : 'sans';
-}
-
 /** 只写 DOM 属性，不落盘、不通知 —— 首帧脚本与本模块共用这一个动作。 */
 export function applyThemeName(name: ThemeName): void {
   if (typeof document === 'undefined') return;
   document.documentElement.setAttribute('data-theme', name);
-}
-
-function applyFontName(name: FontName): void {
-  if (typeof document === 'undefined') return;
-  document.documentElement.setAttribute('data-font', name);
 }
 
 type Listener = (name: ThemeName) => void;
@@ -147,13 +128,6 @@ export function setTheme(choice: ThemeChoice): ThemeName {
   return name;
 }
 
-/** 字体切换不涉及 canvas 配色，因此不走 onThemeChange，只写属性 + 落盘。 */
-export function setFont(name: FontName): FontName {
-  storage()?.setItem(FONT_KEY, name);
-  applyFontName(name);
-  return name;
-}
-
 let inited = false;
 
 /**
@@ -164,7 +138,6 @@ export function initTheme(): void {
   if (inited) return;
   inited = true;
   applyThemeName(effectiveTheme());
-  applyFontName(fontChoice());
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
   try {
     const mq = window.matchMedia('(prefers-color-scheme: light)');

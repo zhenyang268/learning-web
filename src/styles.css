@@ -596,17 +596,6 @@
   --panel-solid: #fffaf3;
 }
 
-/*
- * 正文字体（2026-12-07）：黑体 / 宋体两档。
- * 宋体走 `--book`（本机有 Songti SC；Windows 落 SimSun，Linux 落 Noto Serif CJK）。
- * 宋体的字面比黑体小、笔画细，同字号下看起来更小，所以字号提 0.5px；
- * 行高仍保持 30px，正文行数不变。
- */
-:root[data-font="serif"] {
-  --ui: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
-  --fs: 16.5px;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -836,8 +825,7 @@ header {
   opacity: .7;
 }
 
-.theme-sel,
-.font-sel {
+.theme-sel {
   appearance: none;
   -webkit-appearance: none;
   border: 0;
@@ -855,8 +843,7 @@ header {
   max-width: 132px;
 }
 
-.theme-sel:hover,
-.font-sel:hover {
+.theme-sel:hover {
   color: var(--tx);
 }
 

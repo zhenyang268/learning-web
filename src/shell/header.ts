@@ -1,16 +1,7 @@
 import { escapeHtml } from '../renderers/markdown';
 import { attrEscape } from '../modules/attr';
 import { snapshotMissing, type SiteLink } from '../subjects';
-import {
-  FONT_OPTIONS,
-  THEME_GROUPS,
-  fontChoice,
-  setFont,
-  setTheme,
-  themeChoice,
-  type FontName,
-  type ThemeChoice,
-} from '../modules/theme';
+import { THEME_GROUPS, setTheme, themeChoice, type ThemeChoice } from '../modules/theme';
 
 /**
  * 顶栏的一个入口块。
@@ -73,9 +64,8 @@ export interface HeaderModel {
 let searchEl: HTMLInputElement | null = null;
 /** 窄屏 `<select>` 与其宿主：监听只绑一次，重渲染只换选项 */
 let navSelect: HTMLSelectElement | null = null;
-/** 主题 / 字体 `<select>`：同 navSelect，change 只绑一次 */
+/** 主题 `<select>`：同 navSelect，change 只绑一次 */
 let themeSelect: HTMLSelectElement | null = null;
-let fontSelect: HTMLSelectElement | null = null;
 
 const pct = (n: number): string => (n * 100).toFixed(0);
 
@@ -250,10 +240,7 @@ export function renderHeader(host: HTMLElement, model: HeaderModel): void {
         <span class="theme-ico" aria-hidden="true">◐</span>
         <select class="theme-sel" aria-label="主题与配色"></select>
       </label>
-      <label class="theme" title="正文字体：黑体（默认）或宋体（长文更像纸书）">
-        <span class="theme-ico" aria-hidden="true">A</span>
-        <select class="font-sel" aria-label="正文字体"></select>
-      </label>`;
+`;
     searchEl = host.querySelector('input[type=search]') as HTMLInputElement;
     searchEl.addEventListener('input', () => model.onSearch(searchEl!.value));
   }
@@ -313,21 +300,7 @@ export function renderHeader(host: HTMLElement, model: HeaderModel): void {
     if (tsel.value !== want) tsel.value = want;
   }
 
-  // 正文字体：黑体 / 宋体，只写 data-font，不触发重渲染
-  const fsel = host.querySelector<HTMLSelectElement>('.font-sel');
-  if (fsel) {
-    if (fsel !== fontSelect) {
-      fsel.innerHTML = FONT_OPTIONS.map(
-        (o) => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.label)}</option>`,
-      ).join('');
-      fontSelect = fsel;
-      fsel.addEventListener('change', () => {
-        setFont(fsel.value as FontName);
-      });
-    }
-    const wantFont = fontChoice();
-    if (fsel.value !== wantFont) fsel.value = wantFont;
-  }
+
 }
 
 /**
