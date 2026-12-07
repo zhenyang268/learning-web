@@ -2820,7 +2820,10 @@ a.sitemenu-item.on {
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--code-bg);
-  font: 13.5px/24px var(--mono);
+  /* 行距取 22（1.63）：VS Code 的 20 偏紧、旧值 24 偏散；
+     代码块里常夹中文注释，20 会让中英混排行显得挤。 */
+  font: 13.5px/22px var(--mono);
+  font-variant-ligatures: none;
   overflow-x: auto;
   white-space: pre;
 }
@@ -2858,9 +2861,10 @@ a.sitemenu-item.on {
   border-radius: 6px;
   background: var(--code-bg);
   font-size: 13.5px;
-  line-height: 24px;
+  line-height: 22px;
   overflow-x: auto;
   white-space: pre;
+  font-variant-ligatures: none;
 }
 
 .docview h4.md-h {
