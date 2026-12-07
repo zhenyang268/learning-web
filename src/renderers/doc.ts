@@ -9,7 +9,7 @@ import {
   type JobTier,
   type ProjectRoute,
 } from '../content/project-routes';
-import { escapeHtml, renderContent, renderInline } from './markdown';
+import { escapeHtml, renderContent, renderInline, type RenderCtx } from './markdown';
 import { renderGuideHtml } from './guide';
 
 /**
@@ -89,13 +89,13 @@ export function lectureSectionMarkdown(chapter: EntryFile, seq: number, title: s
   return null;
 }
 
-function lectureBlock(lec: LectureSection): string {
+function lectureBlock(lec: LectureSection, ctx: RenderCtx): string {
   const bare = lec.title.replace(/^\d+\.\s*/, '');
   return `<details class="doclecture" open>
   <summary><b>知识讲解</b><span class="dlsub">本章讲义 第 ${lec.seq} 节「${escapeHtml(bare)}」</span><span class="dlhint">读完可直接往下看这个考点怎么考；整章在 ${escapeHtml(
     lec.unit,
   )}</span></summary>
-  <div class="docbody">${renderContent(lec.markdown)}</div>
+  <div class="docbody">${renderContent(lec.markdown, ctx)}</div>
 </details>`;
 }
 
@@ -205,6 +205,8 @@ export function renderDocHtml(
 ): string {
   const code = file.code ?? '';
   const meta = docMeta(file);
+  // 整页共用一个自动编号计数器：编号框跨「讲义 / 各节」连续，不按节重置
+  const ctx: RenderCtx = { calloutSeq: { n: 0 } };
   const parts: string[] = [];
   // 考点页 → 本章讲义的回头路：章首页现在是「讲义 + 考点」的入口，
   // 读者从章页点进某个考点后，页头给一颗按钮回得去（不新增路由）。
@@ -231,7 +233,7 @@ export function renderDocHtml(
   // 导语插在页头之后、正文之前：先回答「为什么有它」，再进考法与真题。
   if (guide) parts.push(renderGuideHtml(guide));
   // 考点页：本节讲解（章讲义里对应的那一节）——先看讲解，再看考法。
-  if (lecture) parts.push(lectureBlock(lecture));
+  if (lecture) parts.push(lectureBlock(lecture, ctx));
   const toc = docTocNav(file);
   if (toc) parts.push(toc);
 
@@ -243,7 +245,7 @@ export function renderDocHtml(
     const head = level === 0 || !title
       ? ''
       : `<h${Math.min(level + 1, 6)} class="dochead">${renderInline(title)}${mirror}</h${Math.min(level + 1, 6)}>`;
-    const content = body ? `<div class="docbody">${renderContent(body)}</div>` : '';
+    const content = body ? `<div class="docbody">${renderContent(body, ctx)}</div>` : '';
     const cls = ['docsec', `docsec-l${level}`, e.type === 'heading' ? 'docsec-heading' : '']
       .filter(Boolean)
       .join(' ');

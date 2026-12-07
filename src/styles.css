@@ -2888,6 +2888,49 @@ a.sitemenu-item.on {
   letter-spacing: 0;
 }
 
+/* 正文编号框（`:::box`，2026-12-07）：把一段「定义 / 结论 / 易错」从段落流里抬出来，
+   但不做成卡片墙 —— 只有作者显式写 `:::box` 的块才加框。框语言与代码块一致：
+   1px 边 + 稍亮的底 + 8px 圆角；标题行用细线分隔，编号用强调色。 */
+.callout {
+  margin: 30px 0;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--glass2);
+}
+
+.callout > figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line);
+  font: 11.5px/16px var(--mono);
+  color: var(--tx2);
+  letter-spacing: .04em;
+}
+
+.callout-num {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.callout-title {
+  font: 600 13.5px/20px var(--ui);
+  color: var(--tx);
+  letter-spacing: 0;
+}
+
+/* 框内第一/最后一段去掉外边距：否则顶部多 15px、底部多 30px 空白 */
+.callout-body > :first-child {
+  margin-top: 0;
+}
+
+.callout-body > :last-child {
+  margin-bottom: 0;
+}
+
 /* 总纲附篇（2026-09-27 并入）：引用块与围栏代码块 */
 .docview blockquote,
 .docbody blockquote {

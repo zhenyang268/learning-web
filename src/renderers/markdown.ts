@@ -59,6 +59,12 @@ export interface RenderCtx {
   text?(escaped: string): string;
   /** 表格类名（限定词表取 `q`，走 mockup 的 .qrow/.detail 样式） */
   tableClass?: string;
+  /**
+   * `:::box` 的自动编号计数器（2026-12-07）。
+   * 同一页共用一个对象 → 编号跨词条连续；不传则每次 renderContent 各自从 01 开始。
+   * 显式写编号（`:::box 2.1 标题`）时用作者给的号，不占用自动序号。
+   */
+  calloutSeq?: { n: number };
 }
 
 /**
@@ -212,6 +218,44 @@ function splitRow(line: string): string[] {
   return cells.map((c) => c.trim());
 }
 
+/**
+ * 编号框 `:::box [2.1] [标题]` … `:::`（2026-12-07）。
+ *
+ * 为什么需要：长文里一段「定义 / 结论 / 易错」需要从正文里**抬出来**，
+ * 但全篇套卡片又会回到「卡墙」。所以做成作者可选：默认的段落流不动，
+ * 只有显式写 `:::box` 的块才加框与标号。
+ *
+ * 编号规则：首段若以数字开头（`2.1`、`3`）就用作者的号（可对章节号）；
+ * 否则用页内自动号（01、02…，由 `ctx.calloutSeq` 保证跨词条连续）。
+ * 容器内的正文仍走 `renderContent`，所以段落 / 列表 / 表格 / 公式都可用。
+ */
+function renderCallout(
+  label: string,
+  inner: string,
+  ctx: RenderCtx | undefined,
+  seq: { n: number },
+): string {
+  const m = label.match(/^(\d+(?:\.\d+)*)[.、:：]?\s*(.*)$/);
+  let num = '';
+  let title = label;
+  if (m) {
+    num = m[1];
+    title = m[2];
+  } else {
+    // 不写标题也编号：`:::box` 单独一行也有 01，行为可预期
+    seq.n += 1;
+    num = String(seq.n).padStart(2, '0');
+  }
+  const head =
+    num || title
+      ? `<figcaption>${num ? `<span class="callout-num">${escapeHtml(num)}</span>` : ''}${
+          title ? `<span class="callout-title">${renderInline(title, ctx)}</span>` : ''
+        }</figcaption>`
+      : '';
+  const body = inner.trim() ? renderContent(inner, ctx) : '';
+  return `<figure class="callout">${head}<div class="callout-body">${body}</div></figure>`;
+}
+
 /** 管道表格（首行表头 + 可选 --- 分隔行） */
 function renderTable(lines: string[], ctx?: RenderCtx): string {
   const rows = lines.filter((l) => !isSepRow(l));
@@ -283,6 +327,8 @@ function normalizeMathDelims(s: string): string {
 /** 极简 markdown → HTML：段落 / 列表 / 表格 / 行间公式 / 行内公式 */
 export function renderContent(src: string, ctx?: RenderCtx): string {
   if (!src) return '';
+  // 一次渲染内共享的自动编号（跨词条连续；无 ctx 时只在本块内连续）
+  const seq = ctx?.calloutSeq ?? { n: 0 };
   const raw = src.replace(/\r\n/g, '\n').split(/\n{2,}/);
   // 未闭合围栏跨块合并：总关系图这类 ASCII 图里有空行，\n{2,} 会把一个围栏
   // 切成「开围栏块 + …+ 闭围栏块」，后半段掉进段落分支（~~~ 裸奔、图断成两截）。
@@ -306,10 +352,30 @@ export function renderContent(src: string, ctx?: RenderCtx): string {
     joined.push(b);
   }
   if (pending !== null) joined.push(pending);
+  // `:::box` 容器跨空行合并（2026-12-07）：必须放在围栏合并**之后**，
+  // 否则代码块里恰好以 `:::box` 开头的行会被误当成容器。
+  const merged: string[] = [];
+  for (let i = 0; i < joined.length; i += 1) {
+    const b = joined[i];
+    if (/^\s*(```|~~~)/.test(b) || !/^\s*:::\s*\S/.test(b)) {
+      merged.push(b);
+      continue;
+    }
+    let acc = b;
+    let j = i;
+    const closed = (t: string): boolean =>
+      t.split('\n').slice(1).some((l) => /^\s*:::\s*$/.test(l));
+    while (!closed(acc) && j + 1 < joined.length) {
+      j += 1;
+      acc += '\n\n' + joined[j];
+    }
+    merged.push(acc);
+    i = j;
+  }
   // 标题行独占拆块：总纲里「### 2.1 三基对比」下面**不空行**直接跟表格/列表，
   // 不拆的话标题会把整块拖进段落分支（表格/列表消失）。把每个标题行拆成独立块。
   const blocks: string[] = [];
-  for (const b of joined) {
+  for (const b of merged) {
     // 围栏块整体不拆（块内的 # / | / > 行是图/代码的一部分）
     if (!/^#{1,4}\s/m.test(b) || /^\s*(```|~~~)/.test(b)) {
       blocks.push(b);
@@ -335,6 +401,14 @@ export function renderContent(src: string, ctx?: RenderCtx): string {
       if (!/^\s*(```|~~~)/.test(b)) b = normalizeMathDelims(b);
       let lines = b.split('\n');
       // 标题（总纲文档用）：## → h2、### → h3（# 已由页头承载，同样降为 h2）
+      // 编号框 `:::box [编号] [标题]` … `:::`（2026-12-07）：放在围栏之前，
+      // 否则第一行的 `:::` 会被段落分支吃掉。
+      const call = lines[0].match(/^:::\s*([A-Za-z][\w-]*)\s*(.*)$/);
+      if (call && ['box', 'note', 'callout'].includes(call[1].toLowerCase())) {
+        const closeAt = lines.findIndex((l, idx) => idx > 0 && /^\s*:::\s*$/.test(l));
+        const inner = lines.slice(1, closeAt === -1 ? lines.length : closeAt).join('\n');
+        return renderCallout(call[2].trim(), inner, ctx, seq);
+      }
       // 围栏代码块（``` 或 ~~~，总纲附篇的「总关系图」是 ASCII 树）：
       // 必须在最前面截获，否则块内的 # / | / > 行会被别的分支吃掉。
       if (/^\s*(```|~~~)/.test(lines[0])) {

@@ -297,7 +297,7 @@ function makeRefTools(file: EntryFile, index: KbIndex): RefTools {
       return whole;
     });
 
-  return { ctx: { text, tableClass: 'q' }, refsIn };
+  return { ctx: { text, tableClass: 'q', calloutSeq: { n: 0 } }, refsIn };
 }
 
 /* ------------------------------------------------------------------ 卡片 */

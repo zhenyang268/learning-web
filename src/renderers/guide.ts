@@ -1,5 +1,5 @@
 import type { GuideCard } from '../types';
-import { escapeHtml, renderContent, renderInline } from './markdown';
+import { escapeHtml, renderContent, renderInline, type RenderCtx } from './markdown';
 
 /**
  * 导读层（guide-card/v1）的渲染。
@@ -26,22 +26,24 @@ function readingLink(card: GuideCard): string {
 }
 
 export function renderGuideHtml(card: GuideCard): string {
+  // 一篇导读共用一个编号计数器：`:::box` 在 lead / why / principle 之间连续
+  const ctx: RenderCtx = { calloutSeq: { n: 0 } };
   const why = card.why
     .map(
       (w) => `<div class="guidewhy">
   <h3>${renderInline(w.h)}</h3>
-  <div class="guidewhyp">${renderContent(w.p)}</div>
+  <div class="guidewhyp">${renderContent(w.p, ctx)}</div>
 </div>`,
     )
     .join('\n');
   const principle = card.principle
-    ? `<div class="guidepr">${renderContent(card.principle)}</div>`
+    ? `<div class="guidepr">${renderContent(card.principle, ctx)}</div>`
     : '';
   return `<section class="card guide" data-guide="${escapeHtml(card.code)}" data-scope="${escapeHtml(card.scope)}">
-  <div class="guidelead">${renderContent(card.lead)}</div>
+  <div class="guidelead">${renderContent(card.lead, ctx)}</div>
   ${why}
   ${principle}
-  <div class="guideconnect">${renderContent(card.connect)}</div>
+  <div class="guideconnect">${renderContent(card.connect, ctx)}</div>
   ${readingLink(card)}
 </section>`;
 }
