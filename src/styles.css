@@ -3,8 +3,13 @@
  *
  * 主题 = 一组命名 token 块，由 <html data-theme> 选择，默认 cold。首帧由各入口
  * <head> 的内联脚本写入（「跟随系统」是脚本层的概念），所以这里没有
- * `prefers-color-scheme` 的 media query —— 四套块互不重复，切换只改自定义属性，
+ * `prefers-color-scheme` 的 media query —— 各套块互不重复，切换只改自定义属性，
  * 不触发重排。
+ *
+ * 目前 14 套：cold/warm/paper/sepia 是自选基准，其余按 VS Code 官方
+ * （Dark/Light High Contrast）与主流第三方（One Dark Pro / Dracula / Nord /
+ * Tokyo Night / Catppuccin / Solarized Dark / GitHub Dark / Rosé Pine Dawn）取色。
+ * 新增一套的最低要求：--tx 与 --tx2 对 --card ≥4.5:1，六个别名色给全。
  *
  * 两条硬约束：
  *   1. --cyan / --violet / --pink / --green / --yellow / --red 仍被
@@ -185,6 +190,421 @@
   --viz-fg: #3f4b4e;
   --panel: #fdf6e3;
   --panel-solid: #fdf6e3;
+}
+
+/* ── 以下 10 套按 VS Code 官方主题与主流第三方主题取色（2026-12-07）。
+   规则同前：--tx / --tx2 ≥ 4.5:1（对 card），--tx3 只做装饰；
+   --cyan/--violet/--pink/--green/--yellow/--red 必须给值（viz 画布读）。 */
+
+/* VS Code 官方 · Dark High Contrast */
+:root[data-theme="hc"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg2: #0b0b0b;
+  --card: #0b0b0b;
+  --glass: rgba(255, 255, 255, .03);
+  --glass2: rgba(255, 255, 255, .07);
+  --line: #4a4a4a;
+  --line2: #6fc3df;
+  --tx: #ffffff;
+  --tx2: #d6d6d6;
+  --tx3: #9a9a9a;
+  --tx-soft: var(--tx2);
+  --accent: #6fc3df;
+  --accent-weak: rgba(111, 195, 223, .12);
+  --code-bg: #000000;
+  --kw: #569cd6;
+  --str: #ce9178;
+  --num: #b5cea8;
+  --com: #7ca668;
+  --ok: #89d185;
+  --warn: #ffd700;
+  --err: #ff6b6b;
+  --cyan: #6fc3df;
+  --violet: #c586c0;
+  --pink: #d19a66;
+  --green: #89d185;
+  --yellow: #ffd700;
+  --red: #ff6b6b;
+  --viz-grid: rgba(255, 255, 255, .10);
+  --viz-axis: rgba(255, 255, 255, .40);
+  --viz-dim: rgba(214, 214, 214, .9);
+  --viz-fill: rgba(111, 195, 223, .14);
+  --viz-bg: #0b0b0b;
+  --viz-fg: #ffffff;
+  --panel: #000000;
+  --panel-solid: #0b0b0b;
+}
+
+/* VS Code 官方 · Light High Contrast */
+:root[data-theme="hclight"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg2: #ffffff;
+  --card: #ffffff;
+  --glass: rgba(0, 0, 0, .02);
+  --glass2: rgba(0, 0, 0, .05);
+  --line: #767676;
+  --line2: #000000;
+  --tx: #000000;
+  --tx2: #2b2b2b;
+  --tx3: #6b6b6b;
+  --tx-soft: var(--tx2);
+  --accent: #0f4a85;
+  --accent-weak: rgba(15, 74, 133, .08);
+  --code-bg: #f2f2f2;
+  --kw: #0000ff;
+  --str: #a31515;
+  --num: #098658;
+  --com: #008000;
+  --ok: #107c10;
+  --warn: #7a4f01;
+  --err: #a1260d;
+  --cyan: #0f4a85;
+  --violet: #6f42c1;
+  --pink: #b4005a;
+  --green: #107c10;
+  --yellow: #7a4f01;
+  --red: #a1260d;
+  --viz-grid: rgba(0, 0, 0, .12);
+  --viz-axis: rgba(0, 0, 0, .45);
+  --viz-dim: rgba(43, 43, 43, .95);
+  --viz-fill: rgba(15, 74, 133, .10);
+  --viz-bg: #ffffff;
+  --viz-fg: #000000;
+  --panel: #ffffff;
+  --panel-solid: #ffffff;
+}
+
+/* 第三方 · One Dark Pro（Atom 系，正文对比 6.6:1，是这批里最低的） */
+:root[data-theme="onedark"] {
+  color-scheme: dark;
+  --bg: #21252b;
+  --bg2: #282c34;
+  --card: #282c34;
+  --glass: rgba(255, 255, 255, .03);
+  --glass2: rgba(255, 255, 255, .06);
+  --line: #3b4048;
+  --line2: #4b5263;
+  --tx: #abb2bf;
+  --tx2: #9aa3b2;
+  --tx3: #5c6370;
+  --tx-soft: var(--tx2);
+  --accent: #61afef;
+  --accent-weak: rgba(97, 175, 239, .12);
+  --code-bg: #21252b;
+  --kw: #c678dd;
+  --str: #98c379;
+  --num: #d19a66;
+  --com: #5c6370;
+  --ok: #98c379;
+  --warn: #e5c07b;
+  --err: #e06c75;
+  --cyan: #56b6c2;
+  --violet: #c678dd;
+  --pink: #e06c75;
+  --green: #98c379;
+  --yellow: #e5c07b;
+  --red: #e06c75;
+  --viz-grid: rgba(171, 178, 191, .08);
+  --viz-axis: rgba(171, 178, 191, .30);
+  --viz-dim: rgba(154, 163, 178, .9);
+  --viz-fill: rgba(97, 175, 239, .14);
+  --viz-bg: #282c34;
+  --viz-fg: #abb2bf;
+  --panel: #1b1f24;
+  --panel-solid: #282c34;
+}
+
+/* 第三方 · Dracula Official */
+:root[data-theme="dracula"] {
+  color-scheme: dark;
+  --bg: #21222c;
+  --bg2: #282a36;
+  --card: #282a36;
+  --glass: rgba(255, 255, 255, .03);
+  --glass2: rgba(255, 255, 255, .06);
+  --line: #3d4050;
+  --line2: #4d5066;
+  --tx: #f8f8f2;
+  --tx2: #bdc2d4;
+  --tx3: #6272a4;
+  --tx-soft: var(--tx2);
+  --accent: #bd93f9;
+  --accent-weak: rgba(189, 147, 249, .12);
+  --code-bg: #21222c;
+  --kw: #ff79c6;
+  --str: #f1fa8c;
+  --num: #bd93f9;
+  --com: #6272a4;
+  --ok: #50fa7b;
+  --warn: #f1fa8c;
+  --err: #ff5555;
+  --cyan: #8be9fd;
+  --violet: #bd93f9;
+  --pink: #ff79c6;
+  --green: #50fa7b;
+  --yellow: #f1fa8c;
+  --red: #ff5555;
+  --viz-grid: rgba(248, 248, 242, .08);
+  --viz-axis: rgba(248, 248, 242, .30);
+  --viz-dim: rgba(189, 194, 212, .9);
+  --viz-fill: rgba(189, 147, 249, .14);
+  --viz-bg: #282a36;
+  --viz-fg: #f8f8f2;
+  --panel: #21222c;
+  --panel-solid: #282a36;
+}
+
+/* 第三方 · Nord */
+:root[data-theme="nord"] {
+  color-scheme: dark;
+  --bg: #272c36;
+  --bg2: #2e3440;
+  --card: #2e3440;
+  --glass: rgba(255, 255, 255, .03);
+  --glass2: rgba(255, 255, 255, .06);
+  --line: #3b4252;
+  --line2: #4c566a;
+  --tx: #eceff4;
+  --tx2: #b6c0d0;
+  --tx3: #7b88a1;
+  --tx-soft: var(--tx2);
+  --accent: #88c0d0;
+  --accent-weak: rgba(136, 192, 208, .12);
+  --code-bg: #272c36;
+  --kw: #81a1c1;
+  --str: #a3be8c;
+  --num: #b48ead;
+  --com: #616e88;
+  --ok: #a3be8c;
+  --warn: #ebcb8b;
+  --err: #bf616a;
+  --cyan: #88c0d0;
+  --violet: #b48ead;
+  --pink: #bf616a;
+  --green: #a3be8c;
+  --yellow: #ebcb8b;
+  --red: #bf616a;
+  --viz-grid: rgba(236, 239, 244, .08);
+  --viz-axis: rgba(236, 239, 244, .30);
+  --viz-dim: rgba(182, 192, 208, .9);
+  --viz-fill: rgba(136, 192, 208, .14);
+  --viz-bg: #2e3440;
+  --viz-fg: #eceff4;
+  --panel: #272c36;
+  --panel-solid: #2e3440;
+}
+
+/* 第三方 · Tokyo Night */
+:root[data-theme="tokyo"] {
+  color-scheme: dark;
+  --bg: #16161e;
+  --bg2: #1a1b26;
+  --card: #1a1b26;
+  --glass: rgba(255, 255, 255, .03);
+  --glass2: rgba(255, 255, 255, .06);
+  --line: #2a2e42;
+  --line2: #3b4261;
+  --tx: #c0caf5;
+  --tx2: #a9b1d6;
+  --tx3: #565f89;
+  --tx-soft: var(--tx2);
+  --accent: #7aa2f7;
+  --accent-weak: rgba(122, 162, 247, .12);
+  --code-bg: #16161e;
+  --kw: #bb9af7;
+  --str: #9ece6a;
+  --num: #ff9e64;
+  --com: #565f89;
+  --ok: #9ece6a;
+  --warn: #e0af68;
+  --err: #f7768e;
+  --cyan: #7dcfff;
+  --violet: #bb9af7;
+  --pink: #f7768e;
+  --green: #9ece6a;
+  --yellow: #e0af68;
+  --red: #f7768e;
+  --viz-grid: rgba(192, 202, 245, .08);
+  --viz-axis: rgba(192, 202, 245, .30);
+  --viz-dim: rgba(169, 177, 214, .9);
+  --viz-fill: rgba(122, 162, 247, .14);
+  --viz-bg: #1a1b26;
+  --viz-fg: #c0caf5;
+  --panel: #16161e;
+  --panel-solid: #1a1b26;
+}
+
+/* 第三方 · Catppuccin Mocha */
+:root[data-theme="catppuccin"] {
+  color-scheme: dark;
+  --bg: #181825;
+  --bg2: #1e1e2e;
+  --card: #1e1e2e;
+  --glass: rgba(255, 255, 255, .03);
+  --glass2: rgba(255, 255, 255, .06);
+  --line: #313244;
+  --line2: #45475a;
+  --tx: #cdd6f4;
+  --tx2: #a6adc8;
+  --tx3: #6c7086;
+  --tx-soft: var(--tx2);
+  --accent: #89b4fa;
+  --accent-weak: rgba(137, 180, 250, .12);
+  --code-bg: #181825;
+  --kw: #cba6f7;
+  --str: #a6e3a1;
+  --num: #fab387;
+  --com: #6c7086;
+  --ok: #a6e3a1;
+  --warn: #f9e2af;
+  --err: #f38ba8;
+  --cyan: #89dceb;
+  --violet: #cba6f7;
+  --pink: #f5c2e7;
+  --green: #a6e3a1;
+  --yellow: #f9e2af;
+  --red: #f38ba8;
+  --viz-grid: rgba(205, 214, 244, .08);
+  --viz-axis: rgba(205, 214, 244, .30);
+  --viz-dim: rgba(166, 173, 200, .9);
+  --viz-fill: rgba(137, 180, 250, .14);
+  --viz-bg: #1e1e2e;
+  --viz-fg: #cdd6f4;
+  --panel: #181825;
+  --panel-solid: #1e1e2e;
+}
+
+/* 第三方 · Solarized Dark（强调色由官方 #268bd2 提亮到 4.9:1） */
+:root[data-theme="soldark"] {
+  color-scheme: dark;
+  --bg: #002b36;
+  --bg2: #073642;
+  --card: #073642;
+  --glass: rgba(255, 255, 255, .03);
+  --glass2: rgba(255, 255, 255, .06);
+  --line: #0f4552;
+  --line2: #18606f;
+  --tx: #a8b8b8;
+  --tx2: #93a1a1;
+  --tx3: #657b83;
+  --tx-soft: var(--tx2);
+  --accent: #55a8d0;
+  --accent-weak: rgba(85, 168, 208, .14);
+  --code-bg: #002b36;
+  --kw: #859900;
+  --str: #2aa198;
+  --num: #d33682;
+  --com: #586e75;
+  --ok: #859900;
+  --warn: #b58900;
+  --err: #dc322f;
+  --cyan: #2aa198;
+  --violet: #6c71c4;
+  --pink: #d33682;
+  --green: #859900;
+  --yellow: #b58900;
+  --red: #dc322f;
+  --viz-grid: rgba(168, 184, 184, .08);
+  --viz-axis: rgba(168, 184, 184, .30);
+  --viz-dim: rgba(147, 161, 161, .9);
+  --viz-fill: rgba(85, 168, 208, .14);
+  --viz-bg: #073642;
+  --viz-fg: #a8b8b8;
+  --panel: #002b36;
+  --panel-solid: #073642;
+}
+
+/* 第三方 · GitHub Dark */
+:root[data-theme="ghdark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --card: #161b22;
+  --glass: rgba(255, 255, 255, .03);
+  --glass2: rgba(255, 255, 255, .06);
+  --line: #30363d;
+  --line2: #444c56;
+  --tx: #e6edf3;
+  --tx2: #8b949e;
+  --tx3: #6e7681;
+  --tx-soft: var(--tx2);
+  --accent: #4493f8;
+  --accent-weak: rgba(68, 147, 248, .12);
+  --code-bg: #0d1117;
+  --kw: #ff7b72;
+  --str: #a5d6ff;
+  --num: #79c0ff;
+  --com: #8b949e;
+  --ok: #3fb950;
+  --warn: #d29922;
+  --err: #f85149;
+  --cyan: #39c5cf;
+  --violet: #bc8cff;
+  --pink: #ff7b72;
+  --green: #3fb950;
+  --yellow: #d29922;
+  --red: #f85149;
+  --viz-grid: rgba(230, 237, 243, .08);
+  --viz-axis: rgba(230, 237, 243, .30);
+  --viz-dim: rgba(139, 148, 158, .95);
+  --viz-fill: rgba(68, 147, 248, .14);
+  --viz-bg: #161b22;
+  --viz-fg: #e6edf3;
+  --panel: #0d1117;
+  --panel-solid: #161b22;
+}
+
+/* 第三方 · Rosé Pine Dawn */
+:root[data-theme="rosedawn"] {
+  color-scheme: light;
+  --bg: #faf4ed;
+  --bg2: #fffaf3;
+  --card: #fffaf3;
+  --glass: rgba(0, 0, 0, .02);
+  --glass2: rgba(0, 0, 0, .045);
+  --line: #e4dcd4;
+  --line2: #d8cfc7;
+  --tx: #575279;
+  --tx2: #6e6a86;
+  --tx3: #9893a5;
+  --tx-soft: var(--tx2);
+  --accent: #286983;
+  --accent-weak: rgba(40, 105, 131, .07);
+  --code-bg: #faf4ed;
+  --kw: #286983;
+  --str: #56949f;
+  --num: #d7827e;
+  --com: #9893a5;
+  --ok: #56949f;
+  --warn: #ea9d34;
+  --err: #b4637a;
+  --cyan: #56949f;
+  --violet: #907aa9;
+  --pink: #d7827e;
+  --green: #56949f;
+  --yellow: #ea9d34;
+  --red: #b4637a;
+  --viz-grid: rgba(87, 82, 121, .08);
+  --viz-axis: rgba(87, 82, 121, .30);
+  --viz-dim: rgba(110, 106, 134, .95);
+  --viz-fill: rgba(40, 105, 131, .10);
+  --viz-bg: #fffaf3;
+  --viz-fg: #575279;
+  --panel: #faf4ed;
+  --panel-solid: #fffaf3;
+}
+
+/*
+ * 正文字体（2026-12-07）：黑体 / 宋体两档。
+ * 宋体走 `--book`（本机有 Songti SC；Windows 落 SimSun，Linux 落 Noto Serif CJK）。
+ * 宋体的字面比黑体小、笔画细，同字号下看起来更小，所以字号提 0.5px；
+ * 行高仍保持 30px，正文行数不变。
+ */
+:root[data-font="serif"] {
+  --ui: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --fs: 16.5px;
 }
 
 * {
@@ -416,7 +836,8 @@ header {
   opacity: .7;
 }
 
-.theme-sel {
+.theme-sel,
+.font-sel {
   appearance: none;
   -webkit-appearance: none;
   border: 0;
@@ -429,7 +850,13 @@ header {
   outline: none;
 }
 
-.theme-sel:hover {
+/* 主题名最长到「高对比 · Light HC」；超长时截断，避免把搜索框挤走 */
+.theme-sel {
+  max-width: 132px;
+}
+
+.theme-sel:hover,
+.font-sel:hover {
   color: var(--tx);
 }
 
@@ -3042,9 +3469,10 @@ a.sitemenu-item.on {
   color: var(--cyan);
 }
 
-/* 701–1100：顶栏一行放不下 logo + 域条 + 总纲/路线 + 搜索 + 主题
-   （768 实测主题控件被挤出视口 258px）。允许换行，比把它藏掉更省事。 */
-@media (max-width: 1100px) {
+/* ≤1240：顶栏一行放不下 logo + 域条 + 站内互链 + 总纲/路线 + 搜索 + 主题 + 字体
+   （1101 视口实测溢出 66px）。允许换行，比把控件藏掉更省事。
+   断点与三栏收起同一条线：1240 以下本来就是单列阅读。 */
+@media (max-width: 1240px) {
   header {
     flex-wrap: wrap;
     gap: 8px 12px;
