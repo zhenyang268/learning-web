@@ -22,7 +22,7 @@
   "connect": "型上与波动方程相对照（EQ02.6），判型依据仍在主部符号（EQ02.5）。有界区间上同一条方程改用级数与边界条件处理（EQ02.10），方向反号的不适定性与反问题相连（EQ02.15）。数值侧的隐式格式无条件稳定源自这里的频域行为（EQ04.2）。",
   "source": {
     "unit": "emath/json/EQ02/EQ02.7.json",
-    "unitSha": "ad8699b792a6",
+    "unitSha": "5b35f2a28d28",
     "note": "notebook/math/ode2.tex",
     "noteSha": "b71c71b169ad"
   },

@@ -26,7 +26,7 @@
   "connect": "往前，行列式为零判定可逆，这里换成把一个倍数减掉后判零（TL06.1）。往后，同样的主方向思路让矩阵分解成为正交因子的乘积（TL06.4），二次型沿主方向的符号在 AN09.1 的度量视角下继续展开。",
   "source": {
     "unit": "json/TL06/TL06.3.json",
-    "unitSha": "dcd212effaf6",
+    "unitSha": "5e8e2268337b",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

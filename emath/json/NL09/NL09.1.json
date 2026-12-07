@@ -43,7 +43,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "$\\mathrm{Hat}(u)b$ 与显式叉积逐分量对拍；$\\mathrm{Hat}$ 的反对称性逐元素查。"
+      "content": ":::box 判据\n$\\mathrm{Hat}(u)b$ 与显式叉积逐分量对拍；$\\mathrm{Hat}$ 的反对称性逐元素查。\n:::"
     },
     {
       "id": "NL09.1:body.s05",
@@ -143,7 +143,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "往返 $\\mathrm{Exp}(\\mathrm{Log}(R))$ 与 $R$ 的差；$\\theta$ 很小时（$10^{-8}$）仍应给出非零轴角。"
+      "content": ":::box 判据\n往返 $\\mathrm{Exp}(\\mathrm{Log}(R))$ 与 $R$ 的差；$\\theta$ 很小时（$10^{-8}$）仍应给出非零轴角。\n:::"
     },
     {
       "id": "NL09.1:body.s05-3",

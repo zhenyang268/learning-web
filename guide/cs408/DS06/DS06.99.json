@@ -28,7 +28,7 @@
     "talk": "build/reading/talk/408-kp-0600.md",
     "talkSha": "866681524edc",
     "unit": "cs408/json/DS06/DS06.99.json",
-    "unitSha": "341d309a0b33"
+    "unitSha": "36a699afe0e2"
   },
   "fixes": [
     "talk 的「五种结构」未提散列，而 unit 与源都把散列列为绕开比较的另一条路；按 408-DS-0600 与 DS06.7 的定位在 connect 里补上散列的接入方向。",

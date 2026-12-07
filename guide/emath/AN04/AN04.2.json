@@ -22,7 +22,7 @@
   "connect": "往前，这是把移导数从技巧升格为定义，逐点判据的失效理由逐个被绕开（AN04.1）。往后，「导数仍可积」堆出带范数又完备的空间，成为弱解住址（AN04.3），也支撑分片试函数在边界导数断开的计算场景。再放宽一层就落到分布，跳跃的导数由点上质量接住（AN02.5）。",
   "source": {
     "unit": "emath/json/AN04/AN04.2.json",
-    "unitSha": "0b1fbe715fa6",
+    "unitSha": "08fad582e5f3",
     "note": "notebook/math/A_analysis.tex",
     "noteSha": "514939e36b8e"
   },

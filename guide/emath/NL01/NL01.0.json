@@ -22,7 +22,7 @@
   "connect": "依赖网里每个箭头都对应一条真实上游：绝对误差累积推到条件数与主元选择（NL02.1），正交性与重正交的阈值接在 NL05.1 那一组条目之后。往下 NL14.1 把这些条目收成六个动作，NL01.8 再核对哪些位置还是空的。",
   "source": {
     "unit": "emath/json/NL01/NL01.0.json",
-    "unitSha": "245dca0e5c8e",
+    "unitSha": "faeb89c51c45",
     "note": "notebook/math/survey/p1-overview.tex",
     "noteSha": "a0eb1f276268"
   },

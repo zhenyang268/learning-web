@@ -43,7 +43,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "二阶导数用嵌套 $\\mathrm{Dual\\langle Dual\\rangle}$：$v+d_1\\varepsilon_1+e\\varepsilon_2+(\\partial^{2})\\varepsilon_1\\varepsilon_2$。"
+      "content": ":::box 判据\n二阶导数用嵌套 $\\mathrm{Dual\\langle Dual\\rangle}$：$v+d_1\\varepsilon_1+e\\varepsilon_2+(\\partial^{2})\\varepsilon_1\\varepsilon_2$。\n:::"
     },
     {
       "id": "NL07.1:body.s05",
@@ -93,7 +93,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "与解析导数对拍；$n$ 元连乘的 $O(n)$ 版本与朴素 $O(n^{2})$ 版本互相对拍。"
+      "content": ":::box 判据\n与解析导数对拍；$n$ 元连乘的 $O(n)$ 版本与朴素 $O(n^{2})$ 版本互相对拍。\n:::"
     },
     {
       "id": "NL07.1:body.s05-2",

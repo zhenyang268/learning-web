@@ -136,14 +136,14 @@
       "type": "proof",
       "title": "关键结论",
       "level": 3,
-      "content": "成立条件：$X,Y$ 独立（不相关不够）；$\\varphi$ 存在（即分布有定义）。"
+      "content": ":::box 结论\n成立条件：$X,Y$ 独立（不相关不够）；$\\varphi$ 存在（即分布有定义）。\n:::"
     },
     {
       "id": "NL06.1:body.s04-3",
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "与直接卷积对拍；离散情形用 H3 的循环卷积要注意补零（H4）。"
+      "content": ":::box 判据\n与直接卷积对拍；离散情形用 H3 的循环卷积要注意补零（H4）。\n:::"
     },
     {
       "id": "NL06.1:body.s05-3",

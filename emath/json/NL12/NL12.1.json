@@ -36,14 +36,14 @@
       "type": "proof",
       "title": "关键结论",
       "level": 3,
-      "content": "必须**从后往前**算（行主序）。成立条件：$r\\ge1$；$\\text{shape}[d]\\ge0$。"
+      "content": ":::box 结论\n必须**从后往前**算（行主序）。成立条件：$r\\ge1$；$\\text{shape}[d]\\ge0$。\n:::"
     },
     {
       "id": "NL12.1:body.s04",
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "$\\{2,3,4\\}\\Rightarrow\\text{strides}=\\{12,4,1\\}$。"
+      "content": ":::box 判据\n$\\{2,3,4\\}\\Rightarrow\\text{strides}=\\{12,4,1\\}$。\n:::"
     },
     {
       "id": "NL12.1:body.s05",

@@ -211,7 +211,7 @@
         "line_end": 340
       },
       "fill_hint": "原文原话「这就是 AN02『正交分解定理』的算法版」；本条解释母子关系与最小二乘落点，links 按用户规则指向 AN02。",
-      "content": "身份：QR（背后的 GS）就是 AN02 **正交分解定理**的算法版。\n\n**定理（AN02.2）**：Hilbert 空间里任何向量 $v$ 可唯一分解为\n$$v=\\operatorname{proj}_{M}v+\\operatorname{proj}_{M^\\perp}v\\qquad(\\text{影子在闭子空间}M\\text{内}，\\text{残差}\\in M^{\\perp})$$\n\n**算法（本单元）**：GS 的每一步就是一次小规模正交分解——$v_2=\\underbrace{\\tfrac{\\langle v_2,u_1\\rangle}{\\langle u_1,u_1\\rangle}u_1}_{\\in\\operatorname{span}(u_1)}+\\underbrace{u_2}_{\\perp u_1}$（worked-example 的 $v_2=\\tfrac32u_1+u_2$）。定理说「**存在**这样的分解」，算法告诉你「**怎么逐个算出来**」。\n\n最值钱的下游：**最小二乘**。$Ax\\approx b$ 无解时，取 $b$ 在列空间 $\\operatorname{col}(A)$ 上的影子：残差 $b-Ax\\perp\\operatorname{col}(A)$ 的条件就是正规方程 $A^TAx=A^Tb$（TL06.2 的应用条目），用 QR 求解即 $R x=Q^Tb$——机器学习回归、测量平差（AN02.2）、渲染中的拟合（CG02.1）全走这条路。\n\n注意（无穷维的代价）：AN02 的版本要求子空间**闭**（完备性，Hilbert 而非一般内积空间）——有限维（本单元）自动满足，所以手算时看不见这个条件。",
+      "content": "身份：QR（背后的 GS）就是 AN02 **正交分解定理**的算法版。\n\n**定理（AN02.2）**：Hilbert 空间里任何向量 $v$ 可唯一分解为\n$$v=\\operatorname{proj}_{M}v+\\operatorname{proj}_{M^\\perp}v\\qquad(\\text{影子在闭子空间}M\\text{内}，\\text{残差}\\in M^{\\perp})$$\n\n**算法（本单元）**：GS 的每一步就是一次小规模正交分解——$v_2=\\underbrace{\\tfrac{\\langle v_2,u_1\\rangle}{\\langle u_1,u_1\\rangle}u_1}_{\\in\\operatorname{span}(u_1)}+\\underbrace{u_2}_{\\perp u_1}$（worked-example 的 $v_2=\\tfrac32u_1+u_2$）。定理说「**存在**这样的分解」，算法告诉你「**怎么逐个算出来**」。\n\n最值钱的下游：**最小二乘**。$Ax\\approx b$ 无解时，取 $b$ 在列空间 $\\operatorname{col}(A)$ 上的影子：残差 $b-Ax\\perp\\operatorname{col}(A)$ 的条件就是正规方程 $A^TAx=A^Tb$（TL06.2 的应用条目），用 QR 求解即 $R x=Q^Tb$——机器学习回归、测量平差（AN02.2）、渲染中的拟合（CG02.1）全走这条路。\n\n:::box 注意\n注意（无穷维的代价）：AN02 的版本要求子空间**闭**（完备性，Hilbert 而非一般内积空间）——有限维（本单元）自动满足，所以手算时看不见这个条件。\n:::",
       "links": [
         "AN02.2",
         "TL06.2",

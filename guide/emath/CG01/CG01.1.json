@@ -22,7 +22,7 @@
   "connect": "往下 CG03.1 的路径贡献要用到这里产出的法向与面积，布料与软体的弯曲力也建立在同一份权重上；顶点的法向与曲率估计再接滤波与降噪。上游读法是分部积分与对称谱语言两套工具，分别落在 AN02.2 与 AN02.4，合起来才说明权重为什么长成这样。",
   "source": {
     "unit": "emath/json/CG01/CG01.1.json",
-    "unitSha": "ab5656d56296",
+    "unitSha": "53edf66ce753",
     "note": "notebook/math/H_cg.tex",
     "noteSha": "529e5ab57f95"
   },

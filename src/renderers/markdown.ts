@@ -253,7 +253,9 @@ function renderCallout(
         }</figcaption>`
       : '';
   const body = inner.trim() ? renderContent(inner, ctx) : '';
-  return `<figure class="callout">${head}<div class="callout-body">${body}</div></figure>`;
+  // 易错是全站唯一带彩色左线的类型（其余用正文墨色，见 styles.css）
+  const kind = label === '易错' ? ' data-kind="易错"' : '';
+  return `<figure class="callout"${kind}>${head}<div class="callout-body">${body}</div></figure>`;
 }
 
 /** 管道表格（首行表头 + 可选 --- 分隔行） */

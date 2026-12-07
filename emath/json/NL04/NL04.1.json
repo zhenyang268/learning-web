@@ -36,7 +36,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "判复数相等必须逐分量比实虚两槽；$\\mathrm{abs2}$ 只能判模长（L5）。"
+      "content": ":::box 判据\n判复数相等必须逐分量比实虚两槽；$\\mathrm{abs2}$ 只能判模长（L5）。\n:::"
     },
     {
       "id": "NL04.1:body.s05",
@@ -86,7 +86,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "用例：同量级大数相除应为 $1$；$\\left\\lvert c\\right\\rvert ,\\left\\lvert d\\right\\rvert \\sim10^{-200}$ 时不出现 inf/nan。"
+      "content": ":::box 判据\n用例：同量级大数相除应为 $1$；$\\left\\lvert c\\right\\rvert ,\\left\\lvert d\\right\\rvert \\sim10^{-200}$ 时不出现 inf/nan。\n:::"
     },
     {
       "id": "NL04.1:body.s05-2",

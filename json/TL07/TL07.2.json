@@ -279,7 +279,7 @@
         "line_end": 376
       },
       "fill_hint": "逐字转写原文条目（t=tan(x/2)，保险手段）；三件套公式与单射条件为标准内容。",
-      "content": "三角有理式为什么总能化成有理分式？\n\n万能替换（Weierstrass 替换）：令 $t=\\tan\\frac x2$，则\n\n$$\\sin x=\\frac{2t}{1+t^2},\\qquad \\cos x=\\frac{1-t^2}{1+t^2},\\qquad dx=\\frac{2\\,dt}{1+t^2}$$\n\n于是**任何** $\\sin x,\\cos x$ 的有理函数都变成 $t$ 的有理函数，再走部分分式（links TL02.4）必能积出——这就是「保险」的含义：总能落地，但不保证计算量小（常产生高次分母）。\n\n**成立条件：** $t=\\tan\\frac x2$ 只在**长度 $<2\\pi$ 且不含 $x=\\pi$（奇数倍）**的区间上单射——$x=\\pi$ 处 $t$ 发散到 $\\infty$。跨 $\\pi$ 的区间必须先用周期性平移拆分（失效数值演示见 weierstrass.misuse）。",
+      "content": "三角有理式为什么总能化成有理分式？\n\n万能替换（Weierstrass 替换）：令 $t=\\tan\\frac x2$，则\n\n$$\\sin x=\\frac{2t}{1+t^2},\\qquad \\cos x=\\frac{1-t^2}{1+t^2},\\qquad dx=\\frac{2\\,dt}{1+t^2}$$\n\n:::box 要点\n于是**任何** $\\sin x,\\cos x$ 的有理函数都变成 $t$ 的有理函数，再走部分分式（links TL02.4）必能积出——这就是「保险」的含义：总能落地，但不保证计算量小（常产生高次分母）。\n:::\n\n**成立条件：** $t=\\tan\\frac x2$ 只在**长度 $<2\\pi$ 且不含 $x=\\pi$（奇数倍）**的区间上单射——$x=\\pi$ 处 $t$ 发散到 $\\infty$。跨 $\\pi$ 的区间必须先用周期性平移拆分（失效数值演示见 weierstrass.misuse）。",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",

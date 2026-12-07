@@ -126,6 +126,29 @@ function routeBlock(model: AsideModel): string {
       ${rows.join('\n')}`;
 }
 
+/**
+ * 边注第一块：本页编号框目录（2026-12-07，D40）。
+ *
+ * 数据从**已渲染的 DOM** 取（`.callout` 的编号 + 标签），不新增字段、不复制正文。
+ * 同时给每个框写 `data-box`，点击目录项时按序号滚动过去；`scroll-margin-top`
+ * 在 CSS 里留出 sticky 顶栏的高度。
+ */
+function boxJumpHtml(): string {
+  const boxes = [...document.querySelectorAll<HTMLElement>('#reader .callout')];
+  if (!boxes.length) return '';
+  const rows = boxes
+    .map((el, i) => {
+      el.dataset.box = String(i);
+      const num = el.querySelector('.callout-num')?.textContent?.trim() ?? '';
+      const title = el.querySelector('.callout-title')?.textContent?.trim() ?? '';
+      return `<button class="boxlink" type="button" data-box-jump="${i}">
+        <span class="bn">${escapeHtml(num)}</span><span class="bt">${escapeHtml(title)}</span>
+      </button>`;
+    })
+    .join('');
+  return `<nav class="boxjump" aria-label="本页编号框"><h4>本页编号框</h4>${rows}</nav>`;
+}
+
 export function renderAside(host: HTMLElement, model: AsideModel): void {
   const { file, graph, masteryOf, difficulty } = model;
   const code = file.code ?? '';
@@ -141,10 +164,13 @@ export function renderAside(host: HTMLElement, model: AsideModel): void {
     <div class="box">
       <section class="notes" aria-label="我的笔记">
         <h4>我的笔记</h4>
-        <textarea class="notearea" rows="6" spellcheck="false"
+        <textarea class="notearea" rows="8" spellcheck="false"
           placeholder="这一段的想法、卡点、要回看的地方…（只存本机）"></textarea>
         <p class="notehint"><span>自动保存在本机浏览器</span><span class="notestate" aria-live="polite"></span></p>
       </section>
+      ${boxJumpHtml()}
+      <details class="sideinfo">
+        <summary>本页信息</summary>
       ${
         showProgress
           ? `<h4>掌握度 · 难度</h4>
@@ -173,6 +199,7 @@ export function renderAside(host: HTMLElement, model: AsideModel): void {
       <h4 style="margin-top:14px">被用于 ▸</h4>
       ${chips(graph.usedBy.get(code) ?? [], '', '暂无反向引用')}
 
+      </details>
       ${
         // 没有检验题就**整块不渲染**：原先固定输出「检验题 · 0」+「本节暂无检验题」，
         // 右栏凭空多出一节零信息内容，还把「本节元信息」往下推（CS01.1 / QK06.1 都是 0）。

@@ -1538,6 +1538,20 @@ document.addEventListener('click', (ev) => {
     toggleAside();
     return;
   }
+  // 边注「本页编号框」：滚到对应框，不改 hash（hash 是路由）
+  const boxLink = (ev.target as HTMLElement).closest<HTMLElement>('[data-box-jump]');
+  if (boxLink) {
+    ev.preventDefault();
+    const idx = boxLink.dataset.boxJump ?? '';
+    const el = document.querySelector<HTMLElement>(`#reader .callout[data-box="${idx}"]`);
+    if (el) {
+      const reduce =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    }
+    return;
+  }
   // 目录里的章：点标题 = 去本章总览（第一个单元），点右侧箭头 = 只展开/收起。
   // 箭头在 summary 里面，必须先拦它，否则会被当成「点标题」而跳到总览。
   const chapCaret = (ev.target as HTMLElement).closest<HTMLElement>('[data-chaptoggle]');

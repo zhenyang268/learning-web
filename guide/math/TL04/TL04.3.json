@@ -22,7 +22,7 @@
   "connect": "往前，两个收敛性判据分别来自单调有界与对数放缩（TL04.1、TL03.2），最后那一版的等价替换来自 TL04.2。往后，指数函数在 TL07.1 被重新定义，一阶数值格式的收敛性则还原成同一个极限（TL09.2），二项分布取极限时出现的衰减常数也走这条路。",
   "source": {
     "unit": "json/TL04/TL04.3.json",
-    "unitSha": "fdb6faa56ec0",
+    "unitSha": "e58f9e083f6a",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },

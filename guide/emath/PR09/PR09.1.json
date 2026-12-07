@@ -26,7 +26,7 @@
   "connect": "往下走是 PR09.2：那六项技术全都在减小同一个方差常数，不动样本数的指数。CG04.1 把误差公式当成噪声预算的准则，CG03.1 的路径积分则是它唯一还必须成立的场合，因为维数高到只剩抽样可用。",
   "source": {
     "unit": "emath/json/PR09/PR09.1.json",
-    "unitSha": "ee9ea1ec8dc9",
+    "unitSha": "f5854faddd4b",
     "note": "notebook/math/C_prob.tex",
     "noteSha": "3b88280c8a2e"
   },

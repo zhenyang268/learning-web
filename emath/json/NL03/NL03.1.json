@@ -36,7 +36,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "主元判零用 $\\mathrm{abs2}(p)\\le\\mathrm{tol}^{2}$，$\\mathrm{tol}=\\mathrm{DefaultTol}(n)=8n\\varepsilon$。"
+      "content": ":::box 判据\n主元判零用 $\\mathrm{abs2}(p)\\le\\mathrm{tol}^{2}$，$\\mathrm{tol}=\\mathrm{DefaultTol}(n)=8n\\varepsilon$。\n:::"
     },
     {
       "id": "NL03.1:body.s05",
@@ -50,7 +50,7 @@
       "type": "extension",
       "title": "常见误解",
       "level": 3,
-      "content": "以为选主元是为了「更准」。它首先是为了**不炸**；精度提升是副产品。"
+      "content": ":::box 误解\n以为选主元是为了「更准」。它首先是为了**不炸**；精度提升是副产品。\n:::"
     },
     {
       "id": "NL03.1:merged.s02",

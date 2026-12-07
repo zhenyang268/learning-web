@@ -157,7 +157,7 @@
         "line_end": 278
       },
       "fill_hint": "原文原话「严格证明：把 e^{iθ} 定义为幂级数，实部／虚部分别就是 cos、sin 的级数」。本条按此路线写全分步推导。",
-      "content": "严格路线：把 $e^{i\\theta}$ **定义为**幂级数，再对账。\n\n1. 定义：$e^{i\\theta}=\\displaystyle\\sum_{k=0}^{\\infty}\\frac{(i\\theta)^k}{k!}$。（理由：这是 $e^z$ 的定义在虚轴上的取值；级数绝对收敛，重排自由。）\n\n2. 幂次分家：$i^2=-1,\\ i^3=-i,\\ i^4=1$，幂按 $\\bmod 4$ 循环——\n- 偶次项 $k=2j$：$(i\\theta)^{2j}=(-1)^j\\theta^{2j}$，是**实数**；\n- 奇次项 $k=2j+1$：$(i\\theta)^{2j+1}=i\\cdot(-1)^j\\theta^{2j+1}$，是**纯虚数**。\n\n3. 实部对账：$\\displaystyle\\sum_{j=0}^{\\infty}\\frac{(-1)^j\\theta^{2j}}{(2j)!}=\\cos\\theta$ 的 Maclaurin 级数（TL07.1 必背表）。\n\n4. 虚部对账：$\\displaystyle i\\sum_{j=0}^{\\infty}\\frac{(-1)^j\\theta^{2j+1}}{(2j+1)!}=i\\sin\\theta$。\n\n合并即 $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$。\n\n易错点：这不是循环论证——$\\cos,\\sin$ 的级数是其自身的（独立）展开，Euler 公式是三方（指数、余弦、正弦）的对账单。依赖链：幂级数定义 → Euler 公式 → De Moivre → 单位根。",
+      "content": "严格路线：把 $e^{i\\theta}$ **定义为**幂级数，再对账。\n\n1. 定义：$e^{i\\theta}=\\displaystyle\\sum_{k=0}^{\\infty}\\frac{(i\\theta)^k}{k!}$。（理由：这是 $e^z$ 的定义在虚轴上的取值；级数绝对收敛，重排自由。）\n\n2. 幂次分家：$i^2=-1,\\ i^3=-i,\\ i^4=1$，幂按 $\\bmod 4$ 循环——\n- 偶次项 $k=2j$：$(i\\theta)^{2j}=(-1)^j\\theta^{2j}$，是**实数**；\n- 奇次项 $k=2j+1$：$(i\\theta)^{2j+1}=i\\cdot(-1)^j\\theta^{2j+1}$，是**纯虚数**。\n\n3. 实部对账：$\\displaystyle\\sum_{j=0}^{\\infty}\\frac{(-1)^j\\theta^{2j}}{(2j)!}=\\cos\\theta$ 的 Maclaurin 级数（TL07.1 必背表）。\n\n4. 虚部对账：$\\displaystyle i\\sum_{j=0}^{\\infty}\\frac{(-1)^j\\theta^{2j+1}}{(2j+1)!}=i\\sin\\theta$。\n\n合并即 $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$。\n\n:::box 易错\n易错点：这不是循环论证——$\\cos,\\sin$ 的级数是其自身的（独立）展开，Euler 公式是三方（指数、余弦、正弦）的对账单。依赖链：幂级数定义 → Euler 公式 → De Moivre → 单位根。\n:::",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",

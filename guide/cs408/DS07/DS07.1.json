@@ -23,7 +23,7 @@
     "talk": "build/reading/talk/408-kp-0701.md",
     "talkSha": "d13934ad6548",
     "unit": "cs408/json/DS07/DS07.1.json",
-    "unitSha": "5464eb113f4a"
+    "unitSha": "80cf83328280"
   },
   "fixes": [
     "talk 写「外部排序优化方向是加大归并路数、减少初始归并段数」，与 notebook 源一致，但源未给出外部排序的后续代号；两处按 _map.json 落到 DS07.8。",

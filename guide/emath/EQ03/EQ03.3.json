@@ -22,7 +22,7 @@
   "connect": "这条动作的教科书形态在 EQ02.13 的 Laplace 变换，离散一侧的对应物是幂级数基，见 EQ03.10；把 s 的位置读到解的形态，是紧接着的 EQ03.4；矩阵版本则在 EQ03.6 与 EQ03.9 中给出。",
   "source": {
     "unit": "emath/json/EQ03/EQ03.3.json",
-    "unitSha": "4f5b7ec5e283",
+    "unitSha": "4bdb22978ce3",
     "note": "notebook/math/ode3.tex",
     "noteSha": "dc67f60afdf6"
   },

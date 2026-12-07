@@ -160,7 +160,7 @@
         "line_end": 262
       },
       "fill_hint": "原文只给「旋转矩阵的乘法」一句话；本条是完整推导骨架（几何合成＝矩阵相等）。易错点段为使用层面补充。",
-      "content": "推导骨架（每步给理由）：\n\n1. 写出乘积：\n$$R(A)R(B)=\\begin{pmatrix}\\cos A&-\\sin A\\\\ \\sin A&\\cos A\\end{pmatrix}\\begin{pmatrix}\\cos B&-\\sin B\\\\ \\sin B&\\cos B\\end{pmatrix}$$\n（理由：这是两个几何变换的复合。）\n\n2. 几何事实：先转 $B$ 再转 $A$ 等于直接转 $A+B$，故 $R(A)R(B)=R(A+B)$（理由：平面上角度可加；平面旋转群是交换的）。\n\n3. 逐元素对照：\n$(1,1)$：$\\cos A\\cos B-\\sin A\\sin B=\\cos(A+B)$；$(2,1)$：$\\sin A\\cos B+\\cos A\\sin B=\\sin(A+B)$。（理由：矩阵相等 ⟺ 元素相等。）\n\n4. 差角版：代入 $B\\mapsto -B$，用 $\\sin(-B)=-\\sin B,\\ \\cos(-B)=\\cos B$。（理由：奇偶性。）\n\n依赖链：旋转矩阵 → 和角公式 → 倍角（特例）→ 积化和差（线性组合）。学完 TL05.2 后还有一条压缩路线：$e^{i(A+B)}=e^{iA}e^{iB}$，一个复数乘法同时给出四个和角公式。\n\n易错点：①$-\\sin$ 的位置在 $(1,2)$ 元（不是 $(2,1)$）；②$\\cos$ 的公式是**减**、$\\sin$ 的公式是**加**；③别把「和角＝角度相加」误读成「函数值相加」。",
+      "content": "推导骨架（每步给理由）：\n\n1. 写出乘积：\n$$R(A)R(B)=\\begin{pmatrix}\\cos A&-\\sin A\\\\ \\sin A&\\cos A\\end{pmatrix}\\begin{pmatrix}\\cos B&-\\sin B\\\\ \\sin B&\\cos B\\end{pmatrix}$$\n（理由：这是两个几何变换的复合。）\n\n2. 几何事实：先转 $B$ 再转 $A$ 等于直接转 $A+B$，故 $R(A)R(B)=R(A+B)$（理由：平面上角度可加；平面旋转群是交换的）。\n\n3. 逐元素对照：\n$(1,1)$：$\\cos A\\cos B-\\sin A\\sin B=\\cos(A+B)$；$(2,1)$：$\\sin A\\cos B+\\cos A\\sin B=\\sin(A+B)$。（理由：矩阵相等 ⟺ 元素相等。）\n\n4. 差角版：代入 $B\\mapsto -B$，用 $\\sin(-B)=-\\sin B,\\ \\cos(-B)=\\cos B$。（理由：奇偶性。）\n\n依赖链：旋转矩阵 → 和角公式 → 倍角（特例）→ 积化和差（线性组合）。学完 TL05.2 后还有一条压缩路线：$e^{i(A+B)}=e^{iA}e^{iB}$，一个复数乘法同时给出四个和角公式。\n\n:::box 易错\n易错点：①$-\\sin$ 的位置在 $(1,2)$ 元（不是 $(2,1)$）；②$\\cos$ 的公式是**减**、$\\sin$ 的公式是**加**；③别把「和角＝角度相加」误读成「函数值相加」。\n:::",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -342,7 +342,7 @@
         "line_end": 266
       },
       "fill_hint": "原文原文「和角两式相加减即得」；本条按此路线完整算一遍 sinAsinB（TL05.3 证明的直系依赖），另两条一笔带过。",
-      "content": "以 $\\sin A\\sin B$ 为例（和角两式相加减即得）：\n\n1. 写下和角/差角两条（TL05.1 和角公式）：\n$$\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B$$\n$$\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B$$\n\n2. **相减**（消去 $\\cos A\\cos B$）：$\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B$，即 $\\sin A\\sin B=\\tfrac12[\\cos(A-B)-\\cos(A+B)]$。（理由：线性消元。）\n\n3. 同法：$\\sin A\\cos B$ 用 $\\sin(A+B)$ 与 $\\sin(A-B)$ **相加**消去 $\\cos A\\sin B$ 项；$\\cos A\\cos B$ 用 $\\cos(A+B)$ 与 $\\cos(A-B)$ **相加**消去 $\\sin A\\sin B$ 项。\n\n依赖链：和角公式 → 积化和差 → TL05.3 正交性证明（$\\sin m\\theta\\sin n\\theta$ 拆成 $\\cos((m{-}n)\\theta)-\\cos((m{+}n)\\theta)$，正是第 2 步的 $A=m\\theta,B=n\\theta$）。\n\n易错点：$\\sin A\\sin B$ 那条是 $\\cos(A-B)$ **减** $\\cos(A+B)$（低频减高频），方向写反则 TL05.3 里 $m=n$ 行会算出 $-\\pi$；数值自检 $A=B=\\pi/2$：左边 $1$，右边 $\\tfrac12[\\cos 0-\\cos\\pi]=\\tfrac12[1-(-1)]=1$【已核验:1|0.5*(cos(0)-cos(pi))】。",
+      "content": "以 $\\sin A\\sin B$ 为例（和角两式相加减即得）：\n\n1. 写下和角/差角两条（TL05.1 和角公式）：\n$$\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B$$\n$$\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B$$\n\n2. **相减**（消去 $\\cos A\\cos B$）：$\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B$，即 $\\sin A\\sin B=\\tfrac12[\\cos(A-B)-\\cos(A+B)]$。（理由：线性消元。）\n\n3. 同法：$\\sin A\\cos B$ 用 $\\sin(A+B)$ 与 $\\sin(A-B)$ **相加**消去 $\\cos A\\sin B$ 项；$\\cos A\\cos B$ 用 $\\cos(A+B)$ 与 $\\cos(A-B)$ **相加**消去 $\\sin A\\sin B$ 项。\n\n依赖链：和角公式 → 积化和差 → TL05.3 正交性证明（$\\sin m\\theta\\sin n\\theta$ 拆成 $\\cos((m{-}n)\\theta)-\\cos((m{+}n)\\theta)$，正是第 2 步的 $A=m\\theta,B=n\\theta$）。\n\n:::box 易错\n易错点：$\\sin A\\sin B$ 那条是 $\\cos(A-B)$ **减** $\\cos(A+B)$（低频减高频），方向写反则 TL05.3 里 $m=n$ 行会算出 $-\\pi$；数值自检 $A=B=\\pi/2$：左边 $1$，右边 $\\tfrac12[\\cos 0-\\cos\\pi]=\\tfrac12[1-(-1)]=1$【已核验:1|0.5*(cos(0)-cos(pi))】。\n:::",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",

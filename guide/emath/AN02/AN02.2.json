@@ -22,7 +22,7 @@
   "connect": "往后，投影系数逐项算出要靠正交基与完备正交系，能量账目由 Parseval 结清（AN02.3）；同一个内积几何在算子一侧变成自伴与谱分解，主方向与主增益随之出现（AN02.4）。下游的拟合与光照预计算都只是这条定理的算法外壳。",
   "source": {
     "unit": "emath/json/AN02/AN02.2.json",
-    "unitSha": "98f49ecb7a33",
+    "unitSha": "6707981eaf0c",
     "note": "notebook/math/A_analysis.tex",
     "noteSha": "514939e36b8e"
   },

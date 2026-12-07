@@ -24,7 +24,7 @@
     "talk": "build/reading/talk/english1-wr-05.md",
     "talkSha": "22723a50c7a0",
     "unit": "english1/json/WR01/WR01.1.json",
-    "unitSha": "fdfbb7666516"
+    "unitSha": "3c7d9feca24f"
   },
   "generated": {
     "model": "coding-agent",

@@ -22,7 +22,7 @@
   "connect": "上游是单参数李群与无穷小生成元的定义（EQ02.1）；下游拿着决定方程组解出的生成元去查标准解法（EQ02.3），再走降阶流程（EQ02.4）。谱系上它是常微分方程降阶思路的推广，与一阶方程的积分因子同源（EQ01.3）。",
   "source": {
     "unit": "emath/json/EQ02/EQ02.2.json",
-    "unitSha": "6f083d8b7b87",
+    "unitSha": "d1644d85e02b",
     "note": "notebook/math/ode2.tex",
     "noteSha": "b71c71b169ad"
   },

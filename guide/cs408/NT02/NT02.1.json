@@ -27,7 +27,7 @@
     "talk": "build/reading/talk/408-kp-NET-0201.md",
     "talkSha": "60fa0930928e",
     "unit": "cs408/json/NT02/NT02.1.json",
-    "unitSha": "74b2d9fa502e"
+    "unitSha": "2471ba632952"
   },
   "generated": {
     "model": "coding-agent",

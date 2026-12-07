@@ -29,7 +29,7 @@
       "type": "proof",
       "title": "关键结论",
       "level": 3,
-      "content": "旋转因子 $e^{-2\\pi ikn/N}$ 对应 C3 的复指数；$X_k$ 是 $x$ 在频率 $k$ 上的**内积**$\\langle e_k,x\\rangle $（严格说要共轭，方向由符号约定决定）。成立条件：$N\\ge1$；信号按 $N\\times1$ 列向量（D19）。"
+      "content": ":::box 结论\n旋转因子 $e^{-2\\pi ikn/N}$ 对应 C3 的复指数；$X_k$ 是 $x$ 在频率 $k$ 上的**内积**$\\langle e_k,x\\rangle $（严格说要共轭，方向由符号约定决定）。成立条件：$N\\ge1$；信号按 $N\\times1$ 列向量（D19）。\n:::"
     },
     {
       "id": "NL05.1:body.s04",
@@ -86,7 +86,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "往返 $\\left\\lVert \\mathrm{IFFT}(\\mathrm{FFT}(x))-x\\right\\rVert _{\\infty}\\le10^{-13}$。"
+      "content": ":::box 判据\n往返 $\\left\\lVert \\mathrm{IFFT}(\\mathrm{FFT}(x))-x\\right\\rVert _{\\infty}\\le10^{-13}$。\n:::"
     },
     {
       "id": "NL05.1:body.s05-2",

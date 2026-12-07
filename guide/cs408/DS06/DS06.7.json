@@ -28,7 +28,7 @@
     "talk": "build/reading/talk/408-kp-0607.md",
     "talkSha": "f0d672acb775",
     "unit": "cs408/json/DS06/DS06.7.json",
-    "unitSha": "f997c4459596"
+    "unitSha": "9c68a9cca8e7"
   },
   "fixes": [
     "talk 只写装填因子决定成败，未区分两种失败长度的分母；按 notebook 源补上「成功除以记录数、失败除以散列地址个数」这一条（408-DS-0607 考法 2、考法 3）。",

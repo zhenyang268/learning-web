@@ -82,7 +82,7 @@
         "line_end": 299
       },
       "fill_hint": "原文公式逐字转写（补上教科书惯例的 +C）。三条公式的推导见 half-angle.proof。",
-      "content": "**为什么平方项积不出来，降一次幂就能积？**\n\n常用三角积分（【必】，公式逐字，补 $+C$）：\n\n$$\\int\\sin^2x\\,dx=\\frac x2-\\frac{\\sin2x}{4}+C,\\qquad \\int\\cos^2x\\,dx=\\frac x2+\\frac{\\sin2x}{4}+C$$\n$$\\int\\sin x\\cos x\\,dx=\\frac{\\sin^2x}{2}+C$$\n\n成立条件：$x$ 以弧度计（系数 $\\tfrac12,\\tfrac14$ 全部由弧度制下的降幂恒等式决定，见 quantifiers 表）。结构一眼读出：平方函数的原函数 = 「线性项 $\\tfrac x2$」＋「倍频振荡项」——线性项是均值 $\\tfrac12$ 的累积，振荡项是交流分量的原函数。\n\n注意 $\\int\\sin x\\cos x\\,dx$ 有一族等价答案：$\\tfrac{\\sin^2x}{2}$、$-\\tfrac{\\cos^2x}{2}$、$-\\tfrac{\\cos2x}{4}$（互相只差常数），这里采用 $\\tfrac{\\sin^2x}{2}$（凑微分 $\\sin x\\,dx=-d\\cos x$ 的另一面：$\\cos x\\,dx=d\\sin x$，一眼出结果）。",
+      "content": "**为什么平方项积不出来，降一次幂就能积？**\n\n常用三角积分（【必】，公式逐字，补 $+C$）：\n\n$$\\int\\sin^2x\\,dx=\\frac x2-\\frac{\\sin2x}{4}+C,\\qquad \\int\\cos^2x\\,dx=\\frac x2+\\frac{\\sin2x}{4}+C$$\n$$\\int\\sin x\\cos x\\,dx=\\frac{\\sin^2x}{2}+C$$\n\n成立条件：$x$ 以弧度计（系数 $\\tfrac12,\\tfrac14$ 全部由弧度制下的降幂恒等式决定，见 quantifiers 表）。结构一眼读出：平方函数的原函数 = 「线性项 $\\tfrac x2$」＋「倍频振荡项」——线性项是均值 $\\tfrac12$ 的累积，振荡项是交流分量的原函数。\n\n:::box 注意\n注意 $\\int\\sin x\\cos x\\,dx$ 有一族等价答案：$\\tfrac{\\sin^2x}{2}$、$-\\tfrac{\\cos^2x}{2}$、$-\\tfrac{\\cos2x}{4}$（互相只差常数），这里采用 $\\tfrac{\\sin^2x}{2}$（凑微分 $\\sin x\\,dx=-d\\cos x$ 的另一面：$\\cos x\\,dx=d\\sin x$，一眼出结果）。\n:::",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",
@@ -134,7 +134,7 @@
         "line_end": 299
       },
       "fill_hint": "原文无证明；推导按 TL05.1 依赖链写全（降幂→逐项积分），第三条给两条路线。",
-      "content": "推导骨架（每步给理由）：\n\n**第一条** $\\int\\sin^2x\\,dx$：\n\n1. 降幂（TL05.1 倍角公式反解）：$\\sin^2x=\\dfrac{1-\\cos2x}{2}$。（理由：$\\cos2x=1-2\\sin^2x$ 移项除 2。）\n2. 逐项积分：$\\displaystyle\\int\\frac{1-\\cos2x}{2}dx=\\frac x2-\\frac{\\sin2x}{4}+C$。（理由：线性性；$\\int\\cos(kx)dx=\\tfrac{\\sin(kx)}{k}$，链式法则补偿 $k=2$。）\n\n**第二条** $\\int\\cos^2x\\,dx$：同款，降幂 $\\cos^2x=\\tfrac{1+\\cos2x}{2}$，得 $\\tfrac x2+\\tfrac{\\sin2x}{4}+C$。\n\n**第三条** $\\int\\sin x\\cos x\\,dx$，两条路线：\n\n- 路线 A（倍角）：$\\sin x\\cos x=\\tfrac{\\sin2x}{2}$（TL05.1 倍角公式），积分得 $-\\tfrac{\\cos2x}{4}+C$——与 $\\tfrac{\\sin^2x}{2}+C$ 差常数 $\\tfrac14$（用 $\\sin^2x=\\tfrac{1-\\cos2x}{2}$ 对账即知）；\n- 路线 B（凑微分）：$\\cos x\\,dx=d(\\sin x)$，故积分 $=\\tfrac{\\sin^2x}{2}+C$（常用的答案）。\n\n易错点：①降幂后频率是 $2x$ 不是 $x$（见 half-angle.misuse 的 0.5 vs 1 对拍）；②出口补 $+C$；③两条路线答案不同属正常（差常数）。",
+      "content": "推导骨架（每步给理由）：\n\n**第一条** $\\int\\sin^2x\\,dx$：\n\n1. 降幂（TL05.1 倍角公式反解）：$\\sin^2x=\\dfrac{1-\\cos2x}{2}$。（理由：$\\cos2x=1-2\\sin^2x$ 移项除 2。）\n2. 逐项积分：$\\displaystyle\\int\\frac{1-\\cos2x}{2}dx=\\frac x2-\\frac{\\sin2x}{4}+C$。（理由：线性性；$\\int\\cos(kx)dx=\\tfrac{\\sin(kx)}{k}$，链式法则补偿 $k=2$。）\n\n**第二条** $\\int\\cos^2x\\,dx$：同款，降幂 $\\cos^2x=\\tfrac{1+\\cos2x}{2}$，得 $\\tfrac x2+\\tfrac{\\sin2x}{4}+C$。\n\n**第三条** $\\int\\sin x\\cos x\\,dx$，两条路线：\n\n- 路线 A（倍角）：$\\sin x\\cos x=\\tfrac{\\sin2x}{2}$（TL05.1 倍角公式），积分得 $-\\tfrac{\\cos2x}{4}+C$——与 $\\tfrac{\\sin^2x}{2}+C$ 差常数 $\\tfrac14$（用 $\\sin^2x=\\tfrac{1-\\cos2x}{2}$ 对账即知）；\n- 路线 B（凑微分）：$\\cos x\\,dx=d(\\sin x)$，故积分 $=\\tfrac{\\sin^2x}{2}+C$（常用的答案）。\n\n:::box 易错\n易错点：①降幂后频率是 $2x$ 不是 $x$（见 half-angle.misuse 的 0.5 vs 1 对拍）；②出口补 $+C$；③两条路线答案不同属正常（差常数）。\n:::",
       "generated_by": {
         "model": "deepseek-v4.1-flash",
         "date": "2026-09-24",

@@ -186,7 +186,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "原文未给——`solve.hpp`的「三」段没有展开这条链，属于缺口。"
+      "content": ":::box 判据\n原文未给——`solve.hpp`的「三」段没有展开这条链，属于缺口。\n:::"
     },
     {
       "id": "NL01.0:body.s05-4",
@@ -286,7 +286,7 @@
       "type": "proof",
       "title": "判据",
       "level": 3,
-      "content": "三次 $h$ 减半的比值落在区间内（P1 取 $[3.8,4.2]$）；Euler 减半降 2 倍、RK4 降 16 倍。"
+      "content": ":::box 判据\n三次 $h$ 减半的比值落在区间内（P1 取 $[3.8,4.2]$）；Euler 减半降 2 倍、RK4 降 16 倍。\n:::"
     },
     {
       "id": "NL01.0:body.s05-6",

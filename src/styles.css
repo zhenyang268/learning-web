@@ -900,8 +900,8 @@ header {
 /* 三栏 */
 main {
   display: grid;
-  grid-template-columns: 208px minmax(0, 1fr) 232px;
-  gap: 24px;
+  grid-template-columns: 192px minmax(0, 1fr) 208px;
+  gap: 40px;
   max-width: 1280px;
   margin: 16px auto 60px;
   padding: 0 24px;
@@ -915,8 +915,8 @@ main {
 #reader {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 30px 40px;
+  border-radius: 0;
+  padding: 32px 40px;
   max-width: calc(var(--measure) + 80px);
   margin-inline: auto;
   min-width: 0;
@@ -936,7 +936,7 @@ main {
 @media (max-width: 700px) {
   #reader {
     padding: 20px 18px;
-    border-radius: 8px;
+    border-radius: 0;
   }
 }
 
@@ -1560,12 +1560,12 @@ nav .m {
 }
 
 .readgroup-head {
-  font-size: 19px;
-  line-height: 30px;
+  font-size: 20px;
+  line-height: 32px;
   font-weight: 600;
   color: var(--tx);
-  margin: 45px 0 15px;
-  padding-top: 15px;
+  margin: 40px 0 12px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
 }
 
@@ -1592,7 +1592,7 @@ nav .m {
 }
 
 .readhead {
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 30px;
   font-weight: 600;
   color: var(--tx);
@@ -1626,8 +1626,8 @@ nav .m {
   margin: 0 0 30px;
   padding: 15px 18px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--glass);
+  border-radius: 0;
+  background: none;
 }
 
 .readtoc h2 {
@@ -1769,22 +1769,27 @@ table.q tr.detail td {
   font-variant-numeric: tabular-nums;
 }
 
+/* 三线表（2026-12-07，D40）：顶 1.5px 墨线、表头下 1px、底 1.5px；
+   没有竖线、没有斑马纹。 */
 .mdtable th,
 .mdtable td {
   border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 7px 8px;
   text-align: left;
 }
 
-.mdtable td:first-child {
-  padding-left: 0;
+.mdtable th {
+  padding: 8px 10px;
+}
+
+.mdtable td {
+  padding: 6px 10px;
 }
 
 .mdtable th {
   color: var(--tx2);
   font-weight: 500;
   background: none;
+  border-top: 1.5px solid var(--tx);
   border-bottom: 1px solid var(--line2);
   font-family: var(--mono);
   font-size: 11.5px;
@@ -1792,10 +1797,8 @@ table.q tr.detail td {
   white-space: nowrap;
 }
 
-/* 首列通常是代号 / 域 / 条件这类短标签：允许它按自然宽度排，
-   否则「代数与几何」会被挤成「代数与几 / 何」。正文长句列仍可换行。 */
-.mdtable td:first-child {
-  white-space: nowrap;
+.mdtable tbody tr:last-child td {
+  border-bottom: 1.5px solid var(--tx);
 }
 
 /* 第二列在「域 / 名称 / 一句话 / 章数」这类四列表里是短标签（「代数与几何」），
@@ -1808,7 +1811,7 @@ table.q tr.detail td {
 .viz {
   margin-top: 15px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 15px;
   background: var(--code-bg);
 }
@@ -1934,11 +1937,11 @@ input[type=range]::-webkit-slider-thumb {
 
 /* 右栏 */
 aside .box {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 16px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 0;
   position: sticky;
   top: 72px;
   /* 与左栏同理：probe 多 / 依赖 chip 多时右栏会超视口，给它自己的滚动区 */
@@ -1994,7 +1997,78 @@ aside h4 {
 /* 右栏「我的笔记」（2026-12-07）：私人批注，只存本机。
    字号跟正文区分（13/20），因为它是输入区不是阅读区。 */
 .notes {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 本页编号框目录（2026-12-07）：边注的第一块，点击滚到对应的框 */
+.boxjump {
+  padding: 14px 0;
+}
+
+.boxlink {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--tx2);
+  font: 12.5px/18px var(--ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.boxlink:hover {
+  color: var(--tx);
+}
+
+.boxlink .bn {
+  flex: none;
+  min-width: 20px;
+  font: 11.5px/18px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.boxlink .bt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 本页信息：默认收起，边注只留一块细线分隔 */
+.sideinfo {
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.sideinfo > summary {
+  list-style: none;
+  font: 11px/16px var(--mono);
+  letter-spacing: .08em;
+  color: var(--tx2);
+  cursor: pointer;
+}
+
+.sideinfo > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 没有三角也要有「可以点」的暗示 */
+.sideinfo > summary::before {
+  content: '▸';
+  margin-right: 6px;
+}
+
+.sideinfo[open] > summary::before {
+  content: '▾';
+}
+
+.sideinfo[open] > summary {
+  margin-bottom: 12px;
 }
 
 .notearea {
@@ -2004,8 +2078,8 @@ aside h4 {
   resize: vertical;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--code-bg);
+  border-radius: 0;
+  background: none;
   color: var(--tx);
   font: 13px/20px var(--ui);
   outline: none;
@@ -2339,7 +2413,7 @@ p .badge {
   display: inline-block;
   font-size: 10px;
   padding: 1px 7px;
-  border-radius: 20px;
+  border-radius: 4px;
   margin: 0 2px;
   vertical-align: baseline;
   white-space: nowrap;
@@ -2742,15 +2816,16 @@ a.sitemenu-item.on {
 
 .docview h2.md-h,
 .docbody h2.md-h {
-  font-size: 19px;
-  line-height: 30px;
-  padding-top: 15px;
+  font-size: 20px;
+  line-height: 32px;
+  margin: 40px 0 12px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
 }
 
 .docview h3.md-h,
 .docbody h3.md-h {
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 30px;
   margin-top: 30px;
 }
@@ -2888,38 +2963,45 @@ a.sitemenu-item.on {
   letter-spacing: 0;
 }
 
-/* 正文编号框（`:::box`，2026-12-07）：把一段「定义 / 结论 / 易错」从段落流里抬出来，
-   但不做成卡片墙 —— 只有作者显式写 `:::box` 的块才加框。框语言与代码块一致：
-   1px 边 + 稍亮的底 + 8px 圆角；标题行用细线分隔，编号用强调色。 */
+/* 正文编号框（`:::box`，2026-12-07；v2 论文式，D40）：
+   不套框、不铺底，只用一条 2px 左墨线把一段「结论 / 判据 / 易错」从段落流里抬出来。
+   零圆角、无阴影 —— 与代码块/表格同一套「论文纸面」语言。 */
 .callout {
   margin: 30px 0;
-  padding: 15px 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--glass2);
+  padding: 2px 0 2px 18px;
+  border: 0;
+  border-left: 2px solid var(--tx);
+  background: none;
+  border-radius: 0;
+  scroll-margin-top: 88px;
+}
+
+/* 全站唯一允许的彩色线：易错用它 */
+.callout[data-kind="易错"] {
+  border-left-color: var(--err);
 }
 
 .callout > figcaption {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 12px;
-  padding: 0 0 8px;
-  border-bottom: 1px solid var(--line);
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
   font: 11.5px/16px var(--mono);
   color: var(--tx2);
-  letter-spacing: .04em;
+  letter-spacing: .08em;
 }
 
 .callout-num {
-  color: var(--accent);
+  color: var(--tx2);
   font-variant-numeric: tabular-nums;
 }
 
 .callout-title {
-  font: 600 13.5px/20px var(--ui);
+  font: 600 13px/20px var(--ui);
   color: var(--tx);
-  letter-spacing: 0;
+  letter-spacing: .02em;
 }
 
 /* 框内第一/最后一段去掉外边距：否则顶部多 15px、底部多 30px 空白 */
@@ -3765,7 +3847,7 @@ html {
 
 /* 桌面：收起左栏 / 右栏（2026-12-07 右栏也可收） */
 body.nav-collapsed main {
-  grid-template-columns: minmax(0, 1fr) 232px;
+  grid-template-columns: minmax(0, 1fr) 208px;
 }
 
 body.nav-collapsed #sidebar {
@@ -3773,7 +3855,7 @@ body.nav-collapsed #sidebar {
 }
 
 body.aside-collapsed main {
-  grid-template-columns: 208px minmax(0, 1fr);
+  grid-template-columns: 192px minmax(0, 1fr);
 }
 
 body.aside-collapsed #aside {
@@ -3848,7 +3930,7 @@ body.nav-collapsed.aside-collapsed main {
   gap: 6px;
   padding: 14px 18px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--glass);
   color: var(--tx);
   font: inherit;
@@ -3975,8 +4057,8 @@ body.nav-collapsed.aside-collapsed main {
   margin: 0 0 24px;
   padding: 14px 18px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--glass);
+  border-radius: 0;
+  background: none;
   /* 27 节的页面目录若整段摊开，会把正文推到第二屏之后。
      限高滚动：目录是「查」的，不是「读」的。 */
   max-height: 320px;
@@ -4076,16 +4158,19 @@ body.nav-collapsed.aside-collapsed main {
  * 数据来自章讲义正文里对应的那一节（`meta.lecture_section`），正文只有一份；
  * 默认展开 —— 读者点进考点先要看到「这节讲什么」，再往下才是考法。
  * `summary` 整行可点：长讲义（3000–6000 字）折叠后仍留一行标题，不挡考法。 */
+/* 知识讲解：与编号框同一套论文语言 —— 零圆角、不铺底、只用一条左线 */
 details.doclecture {
-  margin: 16px 0 20px;
-  border: 1px solid color-mix(in srgb, var(--cyan) 26%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--cyan) 5%, transparent);
+  margin: 30px 0;
+  padding: 0 0 0 18px;
+  border: 0;
+  border-left: 2px solid var(--line2);
+  border-radius: 0;
+  background: none;
 }
 
 details.doclecture > summary {
   cursor: pointer;
-  padding: 10px 14px;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -4110,7 +4195,7 @@ details.doclecture .dlhint {
 }
 
 details.doclecture > .docbody {
-  padding: 0 14px 10px;
+  padding: 8px 0 0;
 }
 
 /* 跨站 chip（数学 ↔ 工程数学）：真链接，用下划线而不是按钮的悬停态区分 */

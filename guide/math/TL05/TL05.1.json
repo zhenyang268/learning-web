@@ -22,7 +22,7 @@
   "connect": "往前，配方与符号处理是同一套代数手法（TL02.2）。往后，和角的复合结构在复数乘法里重新出现（TL05.2），降幂形式直接支撑常用三角积分（TL05.4），正交性的证明则要借积化和差（TL05.3）。",
   "source": {
     "unit": "json/TL05/TL05.1.json",
-    "unitSha": "0fbfeb7c25bd",
+    "unitSha": "aa7852607693",
     "note": "notebook/math/P_computation.tex",
     "noteSha": "eb5a5d840b8b"
   },
