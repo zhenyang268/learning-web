@@ -24,6 +24,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAP_PATH = path.join(ROOT, 'src/content/content-map.json');
 const JSON_DIR = path.join(ROOT, 'json');
 const GRAPHICS = path.resolve(ROOT, '..', 'graphics');
+// D31（2026-12-07）：notebook 是历史源，缺席时 5c 跳过，不拖垮 web 独立运行。
+const NB_DIR = path.resolve(ROOT, '..', 'notebook');
 
 let pass = 0;
 let fail = 0;
@@ -195,14 +197,20 @@ if (fs.existsSync(GRAPHICS)) {
   const missing = libRefs.filter((r) => !fs.existsSync(path.join(GRAPHICS, r.file)));
   check('5b 库文件在 graphics 仓真实存在', missing.length === 0, missing.map((m) => `${m.code}:${m.file}`).join('、'));
 
+} else {
+  skip += 1;
+  console.log('SKIP 5b —— 找不到 ../graphics（本仓被单独拷走时正常）');
+}
+
+if (fs.existsSync(NB_DIR)) {
   const bridgeRefs = numeric
     .filter((c) => typeof c.bridgeFile === 'string')
     .map((c) => ({ code: c.code, file: c.bridgeFile.replace(/^notebook\//, '') }));
-  const missingBridge = bridgeRefs.filter((r) => !fs.existsSync(path.resolve(ROOT, '..', 'notebook', r.file)));
+  const missingBridge = bridgeRefs.filter((r) => !fs.existsSync(path.join(NB_DIR, r.file)));
   check('5c 桥接源文件在 notebook 仓真实存在', missingBridge.length === 0, missingBridge.map((m) => `${m.code}:${m.file}`).join('、'));
 } else {
-  skip += 2;
-  console.log('SKIP 5b/5c —— 找不到 ../graphics 或 ../notebook（本仓被单独拷走时正常）');
+  skip += 1;
+  console.log('SKIP 5c —— 找不到 ../notebook（历史源已退场时正常）');
 }
 
 /* ------------------------------------------------- 5d/5e 现代号章清单只许有一份 */

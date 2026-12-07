@@ -6,11 +6,21 @@
 > **判据**：删掉 `notebook/` 后，`npm run check` 与 `npm run build` 仍全绿，
 > 页面不出现坏链接/「源不存在」。
 >
-> **当前状态：进行中**。内容已可直接在 web 改（`CONTENT.md`）；下列依赖尚未全部拆除。
+> **当前状态：依赖已拆完（2026-12-07）**。内容可直接在 web 改（`CONTENT.md`）；
+> notebook 不在的机器上 `npm run check` / `npm run build` 均可跑通（`check-guide` 与
+> `verify_docs` 都加了 `--no-notebook` 旁路，见下节收尾记录）。
+
+## 0. 2026-12-07 收尾记录
+
+- `tools/check-guide.mjs`：notebook 不可用（或 `--no-notebook`）时跳过「历史源存在性 / sha」，结构判据不放松。
+- `build/verify_docs.py`：`src` / `notebook_commit` 改为可选历史字段；`--legacy-source` 才强制 notebook 形态。
+- `build/reading/*.py`：去掉 `/Users/apple/...` 绝对路径，改仓库相对；入口加 `require_notebook()` 给出人话。
+- 父仓 `README.md`、`docs/INDEX.md` 与本文 `DESIGN.md` §16.2：口径改为「notebook = 历史源」。
+- **仍未归档**：`build/guide/make_map.py`、`build/reading/gen_*.py` 两条生成线（不在 check/build 链，保留用于从历史源重建）。
 
 ---
 
-## 1. 还依赖 notebook 的地方
+## 1. 2026-12-05 原始清单（历史记录）
 
 | # | 位置 | 依赖形态 | 退场动作 | 阻塞 |
 |---|---|---|---|---|
@@ -56,7 +66,10 @@
 ## 4. 验收命令（退场后应全绿）
 
 ```bash
-# 模拟 notebook 不存在
+# 不移动目录的判据（2026-12-07 起）：两个闸门走「历史源缺席」分支
+npm run verify:standalone
+
+# 真实验收（需要用户确认；移的是独立仓）
 mv ../notebook ../notebook.off
 npm run check
 npm run build

@@ -28,7 +28,8 @@ WEB = Path(__file__).resolve().parents[1]
 NB = WEB.parent / "notebook"
 # 2026-12-05（D31）：内容真源是 web，doc-card 的正文可以不再等于 notebook 源。
 # 默认只跑结构校验；`--legacy-source` 才跑「源一致性 / 无损 / 源侧覆盖」的考古判据。
-HAS_NB = NB.exists()
+# `--no-notebook` 让「notebook 不在的机器」与真实缺席走同一条路径（可测）。
+HAS_NB = NB.exists() and "--no-notebook" not in sys.argv
 LEGACY_SOURCE = "--legacy-source" in sys.argv
 IMPORTER = WEB / "build" / "importer"
 sys.path.insert(0, str(IMPORTER))
@@ -70,17 +71,26 @@ def load_docs(root: Path) -> list[tuple[Path, dict]]:
 
 def check_structure(p: Path, d: dict) -> None:
     rel = p.relative_to(WEB)
-    for key in ("code", "chapter", "title", "src", "notebook_commit", "entries"):
+    # D31：`src` / `notebook_commit` 是可选的**历史溯源**字段，web 新内容只写结构字段。
+    # `--legacy-source`（考古模式）才要求它们齐全且指向 notebook。
+    for key in ("code", "chapter", "title", "entries"):
         if key not in d:
             crit(f"{rel}: 缺字段 {key}")
+    if LEGACY_SOURCE:
+        for key in ("src", "notebook_commit"):
+            if key not in d:
+                crit(f"{rel}: 缺字段 {key}")
     code = d.get("code", "")
     if not CODE_RE.match(code):
         crit(f"{rel}: 代号不合规 {code}")
     if d.get("chapter") != code.split(".")[0]:
         crit(f"{rel}: chapter={d.get('chapter')} 与代号前缀不符")
     src = d.get("src") or {}
-    if not src.get("file") or not str(src.get("file")).startswith("notebook/"):
-        crit(f"{rel}: src.file 必须是 notebook/… 形式")
+    if src:
+        if not src.get("file"):
+            crit(f"{rel}: src.file 为空")
+        elif LEGACY_SOURCE and not str(src.get("file")).startswith("notebook/"):
+            crit(f"{rel}: src.file 必须是 notebook/… 形式（考古模式）")
     entries = d.get("entries")
     if not isinstance(entries, list) or not entries:
         crit(f"{rel}: entries 为空")

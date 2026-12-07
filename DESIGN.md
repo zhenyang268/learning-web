@@ -580,7 +580,7 @@ json/
     <code>.json         # 一个 \subsubsection（小目）一个文件，如 A1.3.json
 ```
 
-- 章节信息真源 = `../notebook/*.tex`（A–R 16 篇 + `partN` + `de1–4` + `lie1–3`）。
+- 章节信息**历史源** = `../notebook/*.tex`（A–R 16 篇 + `partN` + `de1–4` + `lie1–3`）；2026-12-05 起内容真源是 web，见 D31，本行仅考古用。
 - **代号只到两级**（`AGENTS.md` §1.3）：`A1.3.json` 合法，`A1.3.2.json` 非法。
 - 一个文件 = 笔记里一个小目的全部词条；词条用 `id` 区分（见 16.3）。
 

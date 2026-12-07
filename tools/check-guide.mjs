@@ -17,6 +17,12 @@ import crypto from 'node:crypto';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const NB_ROOT = path.resolve(ROOT, '..');
 const GUIDE_ROOT = path.join(ROOT, 'guide');
+/*
+ * notebook 退场（D31，2026-12-07）：`_map.json` 的 `src` 是历史源路径。
+ * notebook 不在（或显式 `--no-notebook`）时，跳过「历史源存在性 / sha」这两类校验，
+ * 其余结构判据一条不放松 —— 这样 web 可以在没有 notebook 的机器上独立跑闸门。
+ */
+const HAS_NB = fs.existsSync(path.join(NB_ROOT, 'notebook')) && !process.argv.includes('--no-notebook');
 
 const SITE_JSON = {
   math: 'json',
@@ -139,9 +145,12 @@ function validateCard(card, ctx) {
   const src = card.source;
   if (!src || typeof src !== 'object') add('source 缺失');
   else {
-    if (!src.unit) add('source.unit 缺失（应指向单元 json）');
-    else if (src.unit !== ctx.unitPath) add(`source.unit 路径不符：${src.unit} ≠ ${ctx.unitPath}`);
-    if (src.unitSha !== ctx.unitSha) add(`unit sha 漂移：${String(src.unitSha)} ≠ ${ctx.unitSha}`);
+    // notebook 不可用时 `__site` 的 unit 指针是历史源，跳过存在性/drift 两类判定
+    if (ctx.hasLegacySource !== false) {
+      if (!src.unit) add('source.unit 缺失（应指向单元 json）');
+      else if (src.unit !== ctx.unitPath) add(`source.unit 路径不符：${src.unit} ≠ ${ctx.unitPath}`);
+      if (src.unitSha !== ctx.unitSha) add(`unit sha 漂移：${String(src.unitSha)} ≠ ${ctx.unitSha}`);
+    }
 
     if (!ctx.isSite && !ctx.modeS) {
       if (!src.talk) add('source.talk 缺失');
@@ -240,14 +249,14 @@ function runSite(site, opts) {
       crit += 1;
       continue;
     }
-    // unit 永远是单元 json；__site 没有单元 json，沿用 README。
-    const unitAbs = isSite ? path.resolve(NB_ROOT, item.src ?? '') : unitJsonPath;
-    if (!fs.existsSync(unitAbs)) {
+    // unit 永远是单元 json；__site 没有单元 json，沿用 README（notebook 里的历史文件）。
+    const unitAbs = isSite ? (HAS_NB ? path.resolve(NB_ROOT, item.src ?? '') : null) : unitJsonPath;
+    if (unitAbs && !fs.existsSync(unitAbs)) {
       console.log(`✗ ${code} unit 源不存在：${isSite ? item.src : path.relative(ROOT, unitAbs)}`);
       crit += 1;
       continue;
     }
-    const noteAbs = !isSite && !item.talk ? path.resolve(NB_ROOT, item.src ?? '') : null;
+    const noteAbs = HAS_NB && !isSite && !item.talk ? path.resolve(NB_ROOT, item.src ?? '') : null;
     if (noteAbs && !fs.existsSync(noteAbs)) {
       console.log(`✗ ${code} note 源不存在：${item.src}`);
       crit += 1;
@@ -261,7 +270,8 @@ function runSite(site, opts) {
       modeS: !item.talk && !isSite,
       unitCodes,
       unitPath: isSite ? String(item.src) : path.relative(ROOT, unitAbs).split(path.sep).join('/'),
-      unitSha: sha12(unitAbs),
+      unitSha: unitAbs ? sha12(unitAbs) : '',
+      hasLegacySource: !isSite || HAS_NB,
       talkPath: item.talk ?? '',
       talkSha: talkAbs ? sha12(talkAbs) : '',
       notePath: noteAbs ? String(item.src) : '',
@@ -358,6 +368,9 @@ if (args.includes('--self-test')) process.exit(selfTest());
 const sites = opts.site === 'all'
   ? (fs.existsSync(GUIDE_ROOT) ? fs.readdirSync(GUIDE_ROOT).filter((s) => fs.existsSync(path.join(GUIDE_ROOT, s, '_map.json'))) : [])
   : [opts.site];
+if (!HAS_NB) {
+  console.log('[check-guide] notebook 不可用：跳过历史源存在性 / sha 校验（web 独立模式）');
+}
 if (!sites.length) {
   console.log('[check-guide] 没有已开工的站点（guide/*/_map.json），跳过');
   process.exit(0);

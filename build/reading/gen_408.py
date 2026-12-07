@@ -28,10 +28,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from common import Ctx, NOTEBOOK, check, emit, inline, sha8  # noqa: E402
+from common import Ctx, NOTEBOOK, check, emit, inline, require_notebook, sha8
+
+require_notebook()
 
 SRC = NOTEBOOK / "kaoyan/syllabus/408.md"
-OUT = Path("/Users/apple/develop/learning/learning-web/readable/cs408")
+OUT = Path(__file__).resolve().parents[2] / "readable/cs408"
 LINE = "cs408"
 TOP = re.compile(r"^##\s+(.*)$")
 CHAP = re.compile(r"^###\s+(.*)$")

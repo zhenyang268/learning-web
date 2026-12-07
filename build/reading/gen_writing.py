@@ -20,10 +20,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from common import Ctx, NOTEBOOK, check, emit, read_blocks, sha8  # noqa: E402
+from common import Ctx, NOTEBOOK, check, emit, read_blocks, require_notebook, sha8
+
+require_notebook()
 
 SRC = NOTEBOOK / "kaoyan/english1"
-OUT = Path("/Users/apple/develop/learning/learning-web/readable/english1")
+OUT = Path(__file__).resolve().parents[2] / "readable/english1"
 LINE = "english1"
 
 # 00-词汇 是单词总览，已由 gen_words 覆盖；README 是目录说明

@@ -29,6 +29,7 @@
     "audit:learning": "uv run python build/audit_learning.py",
     "release": "npm run build && node tools/sync-release.mjs",
     "check:guide": "node tools/check-guide.mjs --site all",
+    "verify:standalone": "node tools/check-guide.mjs --site all --no-notebook && uv run python build/verify_docs.py --no-notebook",
     "audit:guide": "node tools/audit-guide-content.mjs"
   },
   "dependencies": {

@@ -13,7 +13,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-ROOT = Path("/Users/apple/develop/learning/learning-web/readable")
+ROOT = Path(__file__).resolve().parents[2] / "readable"
 
 LINES = [
     # 讲解稿在前、笔记清理稿在后：先听「这块怎么长出来的」，再听原笔记

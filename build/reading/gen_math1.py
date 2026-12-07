@@ -17,10 +17,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from common import Ctx, NOTEBOOK, check, emit, read_blocks, sha8  # noqa: E402
+from common import Ctx, NOTEBOOK, check, emit, read_blocks, require_notebook, sha8
+
+require_notebook()
 
 SRC = NOTEBOOK / "kaoyan/note/math1"
-OUT = Path("/Users/apple/develop/learning/learning-web/readable/math1")
+OUT = Path(__file__).resolve().parents[2] / "readable/math1"
 LINE = "math1"
 SUBJECT = {"hs": "高等数学", "la": "线性代数", "ps": "概率统计"}
 ORDER = {"hs": 0, "la": 1, "ps": 2}

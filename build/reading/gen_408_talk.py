@@ -34,10 +34,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from common import Ctx, check, emit, read_blocks, sha8  # noqa: E402
+from common import Ctx, check, emit, read_blocks, require_notebook, sha8  # noqa: E402
+
+require_notebook()
 
 TALK = Path(__file__).parent / "talk"
-OUT_ROOT = Path("/Users/apple/develop/learning/learning-web/readable")
+OUT_ROOT = Path(__file__).resolve().parents[2] / "readable"
 
 # 前缀 → (站点, 分组, 排序权重)
 GROUPS: list[tuple[str, str, str, int]] = [

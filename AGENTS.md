@@ -271,8 +271,9 @@ npm run dev                 # Vite，proxy /api → :5000
 npm run check               # 类型 + content-map + graph + sem-sync + viz + 六站全量 DOM 断言
 npm run check:content-map   # 内容总图闸门：章覆盖 / 组归属 / survey 编号全集 / 落点 / 站点唯一
 npm run audit:learning      # **内容标准体检**（CONTENT.md：结构/反模式/公式/审核状态）
-npm run verify:docs         # doc-card/v1 四类校验：结构 / 覆盖 / 源一致性 / 无损
+npm run verify:docs         # doc-card/v1 结构 / 覆盖（源一致性 / 无损需加 --legacy-source）
 npm run check:guide         # 导读侧车（guide-card/v1）结构与覆盖闸门
+npm run verify:standalone   # notebook 缺席时的独立运行判据（两闸门加 --no-notebook 跑一遍）
 npm run check:cs408         # 408 子站复用同一套闸门（--subject cs408）
 npm run check:emath         # 工程数学站复用同一套闸门（--subject emath）
 npm run audit               # 前端全量体检（只读，产出 build/logs/health-frontend-*.md）

@@ -39,7 +39,19 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-NOTEBOOK = Path("/Users/apple/develop/learning/notebook")
+# 2026-12-07：不再写死绝对路径。`WEB` = learning-web 根，`NOTEBOOK` = 同级历史仓。
+# notebook 退场后（D31）这组生成线只用于「从历史源重建 readable/」，不在 check/build 链里。
+WEB = Path(__file__).resolve().parents[2]
+NOTEBOOK = WEB.parent / "notebook"
+
+
+def require_notebook() -> None:
+    """生成线入口自检：notebook 不在时给一句人话，而不是 FileNotFoundError。"""
+    if not NOTEBOOK.exists():
+        raise SystemExit(
+            "notebook 已退场：`build/reading/gen_*.py` 只用于从历史源重建 readable/；"
+            "web 内容请直接改 json/ 与 readable/。"
+        )
 
 # ---------------------------------------------------------------------------
 # 一、字符级替换：中文夹注符号与数学符号
