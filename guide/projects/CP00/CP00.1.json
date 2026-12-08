@@ -22,13 +22,13 @@
   "connect": "组内从读得懂走到做得出来：汇编、微架构、自造核、编译器四个子项目按判据各自成篇（CP01.1、CP02.1、CP03.1、CP04.1）。性能与测试方法论回落到 EG03.1 与 EG01.1。",
   "source": {
     "unit": "projects/json/CP00/CP00.1.json",
-    "unitSha": "c3268b4d4c45",
+    "unitSha": "99af4a7d8b26",
     "note": "notebook/projects/cpu/OUTLINE.md",
     "noteSha": "ec79b8a89dc3"
   },
   "generated": {
     "model": "coding-agent",
-    "date": "2026-11-20",
+    "date": "2026-12-08",
     "reviewed": true
   }
 }
