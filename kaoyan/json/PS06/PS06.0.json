@@ -43,7 +43,7 @@
       "type": "counterexample",
       "title": "细节与陷阱",
       "level": 2,
-      "content": ":::box 易错\n- `M1-PS-0601` 〔高频〕$S^2$ 分母是 $n-1$ 才无偏；$E(S^2)=\\sigma^2$　原因：分母写 $n$\n:::"
+      "content": ":::box 陷阱\n- `M1-PS-0601` 〔高频〕$S^2$ 分母是 $n-1$ 才无偏；$E(S^2)=\\sigma^2$　原因：分母写 $n$\n:::"
     }
   ],
   "meta": {

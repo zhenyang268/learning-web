@@ -166,6 +166,8 @@ CSS（覆盖现有 `.callout` 全部规则）：
 
 - `≤1240`：单列；边注在正文下方，宽度 100%；左栏抽屉沿用现有 `nav-open`。
 - `≤700`：纸面 `padding: 20px 18px`；顶栏保持现有压缩（3 行、logo 14px）。
+- 行内公式比行宽时（390 实测会把布局视口撑到 487px），由 `#reader p/li { overflow-x: auto }`
+  做**段落级**横向滚动：不改段落高度、不给正常段落加滚动条。
 - 打印：沿用现有 `@media print`，新增 `.callout { border-left-color: #000 }`，
   `.callout[data-kind="易错"] { border-left-color: #000 }`。
 

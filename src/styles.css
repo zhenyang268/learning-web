@@ -2917,6 +2917,16 @@ a.sitemenu-item.on {
   overflow-wrap: anywhere;
 }
 
+/*
+ * 行内公式比行宽时（390 视口实测：单个 $…$ 把布局视口撑到 487px，整页被缩小一档），
+ * 让段落/列表项自己做横向滚动。`overflow-x: auto` 只建立局部滚动宿主，
+ * 不改段落高度与后续元素位置（实测 120px 不变），也不会给正常段落加滚动条。
+ */
+#reader p,
+#reader li {
+  overflow-x: auto;
+}
+
 /* 正文里的行内 code 与围栏代码块（2026-12-06）：此前只有 `.docview` 作用域里有
    `pre.md-pre` 的样式，doc-card 的 `.docbody` 与阅读流的 `.entry .body` 都吃不到，
    于是代码块按浏览器默认（白底黑字、13px 无边框）渲染，在暗色主题上直接刺眼。 */
@@ -3017,10 +3027,11 @@ a.sitemenu-item.on {
 .docview blockquote,
 .docbody blockquote {
   margin: 15px 0;
-  padding: 8px 16px;
+  padding: 2px 0 2px 16px;
+  border: 0;
   border-left: 2px solid var(--line2);
-  background: var(--glass);
-  border-radius: 0 6px 6px 0;
+  background: none;
+  border-radius: 0;
 }
 
 .docview pre.md-pre,
