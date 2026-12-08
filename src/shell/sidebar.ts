@@ -1,7 +1,7 @@
 import type { UnitMeta } from '../types';
 import { escapeHtml } from '../renderers/markdown';
 import { codeKey } from '../modules/graph';
-import { displayCode, titleWithoutCode } from '../modules/codes';
+import { displayCode, plainTitle, titleWithoutCode } from '../modules/codes';
 import { attrEscape } from '../modules/attr';
 import {
   chapterOf,
@@ -292,7 +292,7 @@ function nodeHtml(
   const done = showProgress && m >= 3 ? ' done' : '';
   // 行首已经有 `.code` 列，标题里再带一遍代号就是「DS01 DS01 绪论」。
   // 408 / 数一的章单元（`X.0`）数据里就是这么写的（47 处），剥在渲染层。
-  const title = titleWithoutCode(u.title, u.code);
+  const title = plainTitle(titleWithoutCode(u.title, u.code));
   return `<div class="node${u.code === current ? ' on' : ''}${done}"
     data-goto="${escapeHtml(u.code)}" role="button" tabindex="0" title="${escapeHtml(u.title)}">
     <span class="code">${escapeHtml(displayCode(u.code))}</span>
@@ -305,7 +305,7 @@ function nodeHtml(
 function chapterHint(units: UnitMeta[]): string {
   const u = units[0];
   if (!u) return '';
-  return titleWithoutCode(u.title, u.code) || u.title;
+  return plainTitle(titleWithoutCode(u.title, u.code) || u.title);
 }
 
 /**

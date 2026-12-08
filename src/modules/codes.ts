@@ -37,6 +37,19 @@ export function displayCode(code: string): string {
  * 不是「包含」判断：`AN01 黎曼积分的本质` 这类**正文式**标题里即使出现代号也不动
  * （只在开头匹配，代价是漏掉极少数前置代号，收益是绝不误伤标题正文）。
  */
+/**
+ * 导航用的纯文本标题（2026-12-08）：侧栏/目录不跑 Markdown，`$L^p$` 与反引号
+ * 会原样显示成美元符号。这里只去掉**定界符**，保留里面的表达式（L^p 仍可读）。
+ * 正文标题仍走 renderInline，公式照常排版。
+ */
+export function plainTitle(title: string): string {
+  return (title ?? '')
+    .replace(/\$([^$]*)\$/g, '$1')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/\*\*/g, '')
+    .trim();
+}
+
 export function titleWithoutCode(title: string, code = ''): string {
   const raw = (title ?? '').trim();
   if (!raw || !code) return raw;

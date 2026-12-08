@@ -242,9 +242,12 @@ export function renderDocHtml(
     const title = (e.title ?? '').trim();
     const body = (e.content ?? '').trim();
     const mirror = mirrorLink(e);
+    // 标题层级直接吃数据里的 level：l2 → h2、l3 → h3，与页面唯一的 h1 构成
+    // 连续大纲（旧实现统一 +1，导致 h1 后面直接跳 h3，读屏与文档大纲都断档）。
+    const tag = Math.min(Math.max(level, 2), 6);
     const head = level === 0 || !title
       ? ''
-      : `<h${Math.min(level + 1, 6)} class="dochead">${renderInline(title)}${mirror}</h${Math.min(level + 1, 6)}>`;
+      : `<h${tag} class="dochead">${renderInline(title)}${mirror}</h${tag}>`;
     const content = body ? `<div class="docbody">${renderContent(body, ctx)}</div>` : '';
     const cls = ['docsec', `docsec-l${level}`, e.type === 'heading' ? 'docsec-heading' : '']
       .filter(Boolean)
