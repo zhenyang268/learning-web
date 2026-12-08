@@ -3081,13 +3081,16 @@ a.sitemenu-item.on {
 }
 
 .docsec-l2 > .dochead {
-  font-size: 19px;
+  font-size: 20px;
+  line-height: 32px;
   color: var(--tx);
-  margin-top: 45px;
+  margin-top: 40px;
 }
 
+/* l3 是「小节」：必须比正文（16）大一档，否则层级反而比正文弱 */
 .docsec-l3 > .dochead {
-  font-size: 15.5px;
+  font-size: 16.5px;
+  line-height: 30px;
   color: var(--tx);
 }
 

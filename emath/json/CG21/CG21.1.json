@@ -148,7 +148,7 @@
       "id": "CG21.1:coherence.proof",
       "type": "proof",
       "subject": "coherence",
-      "title": "证明：干涉项从 ⟨|E1+E2|²⟩ 自己掉出来，可见度只是它的极值",
+      "title": "证明：干涉项从 ⟨|E1+E2|⟩ 的模平方 自己掉出来，可见度只是它的极值",
       "keywords": [
         "入口：展开 ⟨|E1+E2|^2⟩",
         "积木①I_i=Γ_ii(0)",

@@ -49,14 +49,17 @@ export function titleWithoutCode(title: string, code = ''): string {
     const rest = raw.slice(prefix.length);
     if (/^[A-Za-z0-9]/.test(rest)) continue;
     const trimmed = rest.replace(/^[\s·\-—:：]+/, '').trim();
-    if (trimmed.length >= 2 && trimmed.length < raw.length) return trimmed;
+    // 允许单字标题（「DS05 图」→「图」）：旧版要求 ≥2 字，导致这类标题原样显示成
+    // 「DS05.0 DS05 图」；也不能在长前缀已经匹配后回退到短前缀（会切出「.0 图」）。
+    if (trimmed.length >= 1 && trimmed.length < raw.length) return trimmed;
+    if (prefix === code) break;
   }
   // 大小写不敏感的第二轮（数据里偶见 ds01 / DS01 混写）
   for (const prefix of [code, chap]) {
     if (!prefix) continue;
     if (!norm(raw).startsWith(norm(prefix))) continue;
     const rest = raw.slice(prefix.length).replace(/^[\s·\-—:：]+/, '').trim();
-    if (rest.length >= 2 && rest.length < raw.length) return rest;
+    if (rest.length >= 1 && rest.length < raw.length) return rest;
   }
   return raw;
 }
