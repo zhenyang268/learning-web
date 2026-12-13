@@ -21,7 +21,7 @@
   "principle": "先数清手上给了几个数，再决定答不等式还是答定律；方向由事件那一侧定。",
   "connect": "往下接 PS05.2，中心极限定理补上形状：不只说平均会贴住中心，还给出它贴在附近时的具体分布。再往后 PS06.1 里样本矩贴住总体矩，靠的正是这里这条概率收敛。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0501.md",
+    "talk": "build/talk/math1-PS-0501.md",
     "talkSha": "38e641c1e960",
     "unit": "kaoyan/json/PS05/PS05.1.json",
     "unitSha": "1c00d2359e47"

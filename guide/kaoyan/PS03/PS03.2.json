@@ -21,7 +21,7 @@
   "principle": "先看支撑能否分离，能分离再比 $f(x,y)$ 与 $f_X(x)f_Y(y)$ 是否恒等。",
   "connect": "往下接 PS03.3 二维函数的分布：合成变量的沿线积分上下限直接由这里的条件截面给出。再往后是重期望，做法就是把联合拆成边缘乘条件，逐层算。另可与 PS04.1 的协方差对照，那里只看线性成分。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0302.md",
+    "talk": "build/talk/math1-PS-0302.md",
     "talkSha": "ae8f462cb14e",
     "unit": "kaoyan/json/PS03/PS03.2.json",
     "unitSha": "a5acb602404c"

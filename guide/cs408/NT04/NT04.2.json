@@ -26,7 +26,7 @@
   "connect": "算法本身与转发、路由的分界在 NT04.1，这里只把它们装进各自的报文；再往后，前缀怎么划分与聚合才会让这些表变小，那是 NT04.3 的地址分段，报文的实际拆分则交给 NT04.4。",
   "fixes": [],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0402.md",
+    "talk": "build/talk/408-kp-NET-0402.md",
     "talkSha": "a395b56dd3e2",
     "unit": "cs408/json/NT04/NT04.2.json",
     "unitSha": "6ecd7ba62426"

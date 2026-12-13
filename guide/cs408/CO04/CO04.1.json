@@ -24,7 +24,7 @@
   ],
   "connect": "切字段的想法往下天天出现：指令字里切出寻址方式字段，就成了下一单元的寻址方式（CO04.2）；切出寄存器编号那一小段，等于把寄存器个数写进编码。再往后到指令执行与数据通路，每个周期的微操作都按这几段字段各走各的路。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0401.md",
+    "talk": "build/talk/408-kp-CO-0401.md",
     "talkSha": "b6ecb74b572a",
     "unit": "cs408/json/CO04/CO04.1.json",
     "unitSha": "e019ca67e106"

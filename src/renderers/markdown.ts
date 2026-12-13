@@ -327,6 +327,21 @@ function normalizeMathDelims(s: string): string {
 }
 
 /** 极简 markdown → HTML：段落 / 列表 / 表格 / 行间公式 / 行内公式 */
+/**
+ * 图示 SVG 的清洗：只允许我们自己写的静态图形。
+ *
+ * 为什么不做完整白名单解析：`:::figure` 的内容只来自本仓 json（无用户输入），
+ * 这里只需挡掉脚本、事件属性与外部链接三种能执行/外连的东西。
+ */
+function sanitizeSvg(svg: string): string {
+  return svg
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, '')
+    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, '')
+    .replace(/\s(href|xlink:href)\s*=\s*"(?:https?:)?\/\/[^"]*"/gi, '')
+    .replace(/\s(href|xlink:href)\s*=\s*'(?:https?:)?\/\/[^']*'/gi, '');
+}
+
 export function renderContent(src: string, ctx?: RenderCtx): string {
   if (!src) return '';
   // 一次渲染内共享的自动编号（跨词条连续；无 ctx 时只在本块内连续）
@@ -406,6 +421,17 @@ export function renderContent(src: string, ctx?: RenderCtx): string {
       // 编号框 `:::box [编号] [标题]` … `:::`（2026-12-07）：放在围栏之前，
       // 否则第一行的 `:::` 会被段落分支吃掉。
       const call = lines[0].match(/^:::\s*([A-Za-z][\w-]*)\s*(.*)$/);
+      if (call && ['figure', 'fig', 'svg'].includes(call[1].toLowerCase())) {
+        const closeAt = lines.findIndex((l, idx) => idx > 0 && /^\s*:::\s*$/.test(l));
+        const inner = lines.slice(1, closeAt === -1 ? lines.length : closeAt).join('\n').trim();
+        if (!/^<svg[\s>]/i.test(inner)) {
+          return `<pre class="md-pre">${escapeHtml(inner)}</pre>`;
+        }
+        const cap = call[2].trim();
+        return `<figure class="md-figure">${sanitizeSvg(inner)}${
+          cap ? `<figcaption>${renderInline(cap, ctx)}</figcaption>` : ''
+        }</figure>`;
+      }
       if (call && ['box', 'note', 'callout'].includes(call[1].toLowerCase())) {
         const closeAt = lines.findIndex((l, idx) => idx > 0 && /^\s*:::\s*$/.test(l));
         const inner = lines.slice(1, closeAt === -1 ? lines.length : closeAt).join('\n');

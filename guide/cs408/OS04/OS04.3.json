@@ -25,7 +25,7 @@
   "principle": "机械盘的代价记在磁头位置上，所以有排序；固态盘的代价记在页与块的不对称上，所以有映射与均衡。",
   "connect": "调度只解决排队，块落在哪个柱面归文件系统的块分配，那层映射在 OS04.2 里讲。上一讲 OS04.1 的名字到索引翻译提供了被调度的地址。再往下，页置换沿用同一副骨架：拿访问历史代替物理代价排序。",
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0403.md",
+    "talk": "build/talk/408-kp-OS-0403.md",
     "talkSha": "970119614e75",
     "unit": "cs408/json/OS04/OS04.3.json",
     "unitSha": "1bebeefc9cea"

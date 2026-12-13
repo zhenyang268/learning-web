@@ -5,8 +5,8 @@
 不是 talk 的搬运，不是单元正文的摘要，不是考法/坑的重复。
 
 ## 两种模式
-- T（有逐单元 reading）：408、英一+数一。talk 只作脚手架，事实以 unit json + notebook 源为准。
-- S（无 reading）：工程线、数学系+工程数学。从 unit json + notebook 源合成。
+- T（有逐单元口述源）：408、英一+数一。`build/talk/` 只作脚手架，事实以 unit json 为准。
+- S（无逐单元口述源）：工程线、数学系+工程数学。从 unit json 合成。
 
 ## JSON
 {

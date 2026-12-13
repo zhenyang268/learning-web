@@ -21,7 +21,7 @@
   "principle": "期望与方差是两本账，样本固定时的结论也回答不了样本变大的问题。",
   "connect": "往后接区间估计：既然估计量有抖动，就不该只报一个点，而要报一段把它包进去的区间（PS07.3）。再往后接假设检验，那里判一个说法站不站得住，用的仍是抖动有多大这笔账（PS08.1）。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0702.md",
+    "talk": "build/talk/math1-PS-0702.md",
     "talkSha": "e15cf025bade",
     "unit": "kaoyan/json/PS07/PS07.2.json",
     "unitSha": "2a675b689921"

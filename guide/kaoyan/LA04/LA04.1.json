@@ -21,7 +21,7 @@
   "principle": "齐次的一切答案出自一次比较：秩比列数，差就是自由量，等号只在方阵上换成行列式。",
   "connect": "往后 LA04.2 到非齐次方程组，右端不为零，多出一个有没有解的判断，而它仍回到同一个秩上。再往后 LA04.3 问同解与公共解，实质是两片解集能否用同一组基础解系拼出来。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0401.md",
+    "talk": "build/talk/math1-LA-0401.md",
     "talkSha": "f99fcc6f665f",
     "unit": "kaoyan/json/LA04/LA04.1.json",
     "unitSha": "50aa596374bd"

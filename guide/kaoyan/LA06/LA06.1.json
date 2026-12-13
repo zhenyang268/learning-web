@@ -21,7 +21,7 @@
   "principle": "两条路给的系数可以完全不同，正负个数必须一模一样；坐标变换只做单边，合同关系就毁了。",
   "connect": "往上接 LA05.3：那边要的正交矩阵，正好是这里正交变换法用的垂直轴。往下接 LA06.2 与 LA06.3，正定是负号项一个都没有的特例，合同与相似的分家比的正是符号分布与倍数这两批不同的量。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0601.md",
+    "talk": "build/talk/math1-LA-0601.md",
     "talkSha": "8e78c08774be",
     "unit": "kaoyan/json/LA06/LA06.1.json",
     "unitSha": "8df5bc6e2a53"

@@ -25,7 +25,7 @@
   "principle": "先问这一步在翻地址还是在取数据，答案自然分到两边。",
   "connect": "这条两级通道往前走，是多级页表为什么省空间、缺页之后操作系统怎么接手，落在操作系统那一章。往旁边看，它和缓存那一节靠主语区分：问地址怎么变出来，还是问数据在不在那一层（CO03.5）。再往后，访存次数要进流水线的停顿账（CO05.6）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0306.md",
+    "talk": "build/talk/408-kp-CO-0306.md",
     "talkSha": "9387c5db4cd1",
     "unit": "cs408/json/CO03/CO03.6.json",
     "unitSha": "c9feab4602b7"

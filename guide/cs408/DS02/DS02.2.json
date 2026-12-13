@@ -25,7 +25,7 @@
   "principle": "按位定位是常数，其余操作线性，差别全在要不要搬动后面的元素。",
   "connect": "往后链表用丢掉连续来换常数插入，两条路线的比价在 DS02.3 展开；同一套地址算术会在 DS03.3 摊平多维数组，并在 DS05.1 让堆按层序直接落进数组。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0202.md",
+    "talk": "build/talk/408-kp-0202.md",
     "talkSha": "838c8e5fa146",
     "unit": "cs408/json/DS02/DS02.2.json",
     "unitSha": "26dde7557708"

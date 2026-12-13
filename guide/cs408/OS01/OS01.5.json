@@ -21,7 +21,7 @@
   "principle": "监控器只分机器之间，不管机器之内。",
   "connect": "被打下来的敏感动作，回到 OS01.3 那套态与指令归属里处理；虚拟机器之间的隔离，是地址空间隔离的放大版，到内存管理的分段分页时讲的是同一个边界。命令解释程序的位置则与 OS01.4 的核内核外之分同一口径。",
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0105.md",
+    "talk": "build/talk/408-kp-OS-0105.md",
     "talkSha": "affe6bf218ea",
     "unit": "cs408/json/OS01/OS01.5.json",
     "unitSha": "a5572090dad9"

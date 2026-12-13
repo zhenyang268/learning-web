@@ -28,7 +28,7 @@
     "talk 称「所有叶结点同层」是两类都有的要求、叶链才是 B+ 树的差别，与 notebook 源的坑二一致；talk 提到的「B+ 树」在 card 中统一写作 unit 用的 B+ 树，不改术语。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-0606.md",
+    "talk": "build/talk/408-kp-0606.md",
     "talkSha": "b2b695760b4a",
     "unit": "cs408/json/DS06/DS06.6.json",
     "unitSha": "1c91c5e39c20"

@@ -21,7 +21,7 @@
   "principle": "问重不重合走行向量组，问交集走联立；列数相同是谈同解的前提。",
   "connect": "往上接 LA04.2：那边的两个秩换成这里竖着摞起来的秩，判的还是同一件事。往下接 LA05.1，那里也在数一片解空间的维数，数的是某个倍数对应的方向有几条。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0403.md",
+    "talk": "build/talk/math1-LA-0403.md",
     "talkSha": "2f51a5415091",
     "unit": "kaoyan/json/LA04/LA04.3.json",
     "unitSha": "de303885a1f9"

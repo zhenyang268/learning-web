@@ -25,7 +25,7 @@
   "principle": "位置记录量只有一种含义，判空判满与进出四条语句必须成套使用。",
   "connect": "下一站是队列：同样砍掉一端，但砍的是另一端，于是次序从逆序变回原序（DS03.2）。同一形状还会在 DS04.2 的树的遍历、DS05.1 的深度优先搜索里反复出现。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0301.md",
+    "talk": "build/talk/408-kp-0301.md",
     "talkSha": "19df854fd8f2",
     "unit": "cs408/json/DS03/DS03.1.json",
     "unitSha": "431fc8080e04"

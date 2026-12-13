@@ -21,7 +21,7 @@
   "principle": "行列式只由两件事决定：各行是否线性无关，以及一路动过几次行、提过几次因子。",
   "connect": "往后是按行按列展开接出的 LA01.2：技巧再多样，最后仍落在把某一行消出孤立的非零元。再往后到 LA02.2，代数余子式按位置转置成伴随，$|A^*|$ 的 $n-1$ 次幂就从这里长出来。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0101.md",
+    "talk": "build/talk/math1-LA-0101.md",
     "talkSha": "b16c06dbb1e3",
     "unit": "kaoyan/json/LA01/LA01.1.json",
     "unitSha": "6992f3c18a4e"

@@ -24,7 +24,7 @@
   ],
   "connect": "往后走，浮点数一节的尾数乘除就是先把这块走一遍，再补上对阶、规格化和舍入三步（CO02.7）；乘除时两个阶码字段相加还要减回一个偏置，别把字段值当阶码真值。再往后到控制器，这些拍会变成微操作序列，每一拍对应一组控制信号。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0205.md",
+    "talk": "build/talk/408-kp-CO-0205.md",
     "talkSha": "ac5113f0b3fd",
     "unit": "cs408/json/CO02/CO02.5.json",
     "unitSha": "811c021c145e"

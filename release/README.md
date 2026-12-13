@@ -12,35 +12,6 @@
 | `knowledge-math1.html` | 数一考研（章讲义 + 考点 + 拔高） | 106 |
 | `knowledge-projects.html` | 工程线（OUTLINE + NOTES） | 504 |
 | `knowledge-english1.html` | 英语一（考纲 + 题型讲义 + 词表） | 40 |
-| `reading.html` | **口述版（TTS）**：208 篇讲解稿 + 笔记清理稿 + 词表，共 321 单元 | 321 |
-
-`reading.html` 的三层结构（2026-11-18 完成）：
-
-| 层 | 内容 | 单元数 |
-|---|---|---|
-| 讲解稿（主力） | 408 四科导读 + 应试分层 + 112 个考点；数一 72 篇；英语六题型；工程线 13 篇方向大纲 | **208** |
-| 笔记清理稿 | 数一 72 篇原笔记的公式口语化版本（未改写成讲解） | 72 |
-| 词表与作文 | 英语 31 个主题词表（3996 词条）+ 6 篇原作文讲义 | 37 |
-
-`reading.html` 是**口述版（TTS）**，也是主站导读层（guide-card/v1）Mode T 的脚手架；
-主站单元页显示的是屏幕版（KaTeX），两处共用同一批 talk，不互相搬运正文。
-
-`reading.html` 与上面五份的形态差别（2026-11-18 落地，生成链见 `build/reading/`）：
-
-- **它是给耳朵的**，上面五份是给眼睛的。正文在构建期就把公式、缩写、下划线转成了
-  可朗读的口语文字（`$Q^{T}AQ$` → `Q 转置 A Q`、`epoll_wait` → `epoll wait`）。
-- **没有 tab、没有 KaTeX、没有交互**：朗读只读已在 DOM 里的文本，tab 懒渲染会让
-  未展开面板读不到，KaTeX 的双份 DOM 会读成重复或乱码。
-- **不登记进 `SUBJECTS`**：朗读稿没有代号、没有语义边、不记掌握度，是独立轻入口。
-
-重新生成：
-
-```bash
-for g in gen_math1 gen_408 gen_words gen_writing; do uv run python build/reading/$g.py; done
-uv run python build/reading/build_index.py
-node tools/build-reading-standalone.mjs
-node tools/check-reading.mjs     # 闸门：残留符号必须 0
-```
 
 ## 怎么用
 
@@ -54,7 +25,7 @@ node tools/check-reading.mjs     # 闸门：残留符号必须 0
 
 - `dist/` 是完整构建产物（约 27 MB）：四个入口页 + 四个数据根 + assets，**必须走 HTTP**，
   用于本地开发与部署。**不入 git**。
-- `release/` 只放五份自包含快照（约 9.7 MB），是**发给人看**的那一份。
+- `release/` 只放六站快照与索引页，是**发给人看**的那一份。
 
 ## 什么时候重新生成
 

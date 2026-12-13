@@ -29,7 +29,7 @@
     "talk 说三次握手算一个来回并把请求带在其中，unit 的写法是整体只算 1 个 RTT；导语不展开握手次数，只强调建连那一段不能与请求响应折成一件事。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0604.md",
+    "talk": "build/talk/408-kp-NET-0604.md",
     "talkSha": "970c88851fa5",
     "unit": "cs408/json/NT06/NT06.4.json",
     "unitSha": "e6363d2124f6"

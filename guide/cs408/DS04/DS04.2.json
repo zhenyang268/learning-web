@@ -21,7 +21,7 @@
   "principle": "先问这棵树的编号连不连续、序列里有没有中序，再决定能不能套公式、能不能唯一还原。",
   "connect": "空位那条线接下去是线索二叉树，把闲着的指针改成回头路（DS04.3）；中序与编号那条线接下去是哈夫曼树（DS04.5）；孩子兄弟表示法则把多叉结构压回两个指针（DS04.4）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0402.md",
+    "talk": "build/talk/408-kp-0402.md",
     "talkSha": "aa3013a1086c",
     "unit": "cs408/json/DS04/DS04.2.json",
     "unitSha": "656e4aba1c32"

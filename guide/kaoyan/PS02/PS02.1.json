@@ -21,7 +21,7 @@
   "principle": "累积量管端点、管衔接、管单调不减；密度只管非负与总量为一。",
   "connect": "往下接 PS02.2 常见分布：认准一族之后，累积与密度都不必现推，参数一给就定了。再往后到二维情形，联合分布函数是「两个坐标都不超过」的一整块，密度要对两个方向各求一次导。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0201.md",
+    "talk": "build/talk/math1-PS-0201.md",
     "talkSha": "532098fbe9c2",
     "unit": "kaoyan/json/PS02/PS02.1.json",
     "unitSha": "4d3b7b7ed0d1"

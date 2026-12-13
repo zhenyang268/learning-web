@@ -28,7 +28,7 @@
     "talk 与前序比较时提到折半查找，unit 不重复该对照；notebook 源的中序前驱取左子树最大，talk 同，card 不另写删除分型以免与 unit 的考法步骤重复。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-0603.md",
+    "talk": "build/talk/408-kp-0603.md",
     "talkSha": "9e05e50c8827",
     "unit": "cs408/json/DS06/DS06.3.json",
     "unitSha": "cb94e49b9367"

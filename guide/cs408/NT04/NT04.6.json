@@ -24,7 +24,7 @@
     "talk 把五乘三的格子逐一列出，导语只保留作用层这唯一分界线，不搬「哪几格不一样」。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0406.md",
+    "talk": "build/talk/408-kp-NET-0406.md",
     "talkSha": "c72c8170e4d1",
     "unit": "cs408/json/NT04/NT04.6.json",
     "unitSha": "5b99385e872f"

@@ -24,7 +24,7 @@
     "talk 说「一台机器在任一时刻只能跑一个联网程序」，unit 未展开；导语保留这句只作对照，不写 socket 计数的算法步骤。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0501.md",
+    "talk": "build/talk/408-kp-NET-0501.md",
     "talkSha": "0d096cd3927b",
     "unit": "cs408/json/NT05/NT05.1.json",
     "unitSha": "cf2825f78219"

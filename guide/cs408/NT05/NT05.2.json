@@ -28,7 +28,7 @@
     "talk 以一例逐个讲格子，导语只保留「不承诺」这一条线，并把伪首部长度与置零两条口径收进 principle，不搬分片算法步骤。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0502.md",
+    "talk": "build/talk/408-kp-NET-0502.md",
     "talkSha": "a1bbd9391ddc",
     "unit": "cs408/json/NT05/NT05.2.json",
     "unitSha": "8752ab6597eb"

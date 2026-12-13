@@ -23,7 +23,7 @@
     "talk 的「二派除以角的系数」改成 $2\\pi$ 除以角的系数，依据 unit 考法 3 的单一一次式说法"
   ],
   "source": {
-    "talk": "build/reading/talk/math1-HS-0101.md",
+    "talk": "build/talk/math1-HS-0101.md",
     "talkSha": "f6b3c55f42ff",
     "unit": "kaoyan/json/HS01/HS01.1.json",
     "unitSha": "33d02dc20260"

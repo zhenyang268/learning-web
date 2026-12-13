@@ -21,7 +21,7 @@
   "principle": "判相关永远是一次比较——秩跟向量个数比，其余问法都是这条的变装。",
   "connect": "往后到 LA03.2，那一步把剩下几个真的挑出来，叫极大无关组，个数仍等于秩。再往后 LA04.1 判齐次方程组，同一句比较换成秩与未知量个数，自由量就是没被钉死的列。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0301.md",
+    "talk": "build/talk/math1-LA-0301.md",
     "talkSha": "6f164a82ee69",
     "unit": "kaoyan/json/LA03/LA03.1.json",
     "unitSha": "55a4c6adece9"

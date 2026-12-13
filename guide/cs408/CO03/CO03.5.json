@@ -25,7 +25,7 @@
   "principle": "位置约束越紧，比较次数越少，冲突越多；三样一起变。",
   "connect": "这套「小块副本 + 地址切段 + 命中与否」的框架，往后就是虚拟存储那一层，副本换成页、切段换成虚页号与页内偏移（CO03.6）。再往前，主存芯片拼出来的是这一层的下层（CO03.3），地址如何定位到具体片子由它决定。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0305.md",
+    "talk": "build/talk/408-kp-CO-0305.md",
     "talkSha": "84c6c15b220e",
     "unit": "cs408/json/CO03/CO03.5.json",
     "unitSha": "c59813e9b50f"

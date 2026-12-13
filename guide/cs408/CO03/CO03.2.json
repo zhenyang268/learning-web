@@ -24,7 +24,7 @@
   ],
   "connect": "往后接，地址按行按列切开这件事在这里最后一次出现，之后就是 Cache 按标记、组号与块内地址的三段切法（CO03.5）。再往后是主存与处理部件的连接，靠编址单位与数据线宽度决定一次能搬运多少，也决定多片芯片怎么拼成一块内存条（CO03.3）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0302.md",
+    "talk": "build/talk/408-kp-CO-0302.md",
     "talkSha": "1aab3affe91d",
     "unit": "cs408/json/CO03/CO03.2.json",
     "unitSha": "218de4fe3227"

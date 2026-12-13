@@ -28,7 +28,7 @@
     "talk 说「两次换不来」只用能力方向论证，unit 另补了防止失效请求这一条，导语按 unit 两条并写；talk 的格子表不搬。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0503.md",
+    "talk": "build/talk/408-kp-NET-0503.md",
     "talkSha": "59e82a5d0b49",
     "unit": "cs408/json/NT05/NT05.3.json",
     "unitSha": "d64f354c9a85"

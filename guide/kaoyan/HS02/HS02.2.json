@@ -25,7 +25,7 @@
   "connect": "往下接 HS02.3 的泰勒公式，只取一个中间点还不够，把高阶信息拉进来才有更精确的近似。再往后 HS02.5 的不等式与方程根，用的还是这一步，只是终点被换成了别的结论。",
   "principle": "定理只保证至少存在一个点，不保证唯一，也不告诉你它在哪；要唯一必须再补单调性。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0202.md",
+    "talk": "build/talk/math1-HS-0202.md",
     "talkSha": "af8638e93f04",
     "unit": "kaoyan/json/HS02/HS02.2.json",
     "unitSha": "33436d34e546"

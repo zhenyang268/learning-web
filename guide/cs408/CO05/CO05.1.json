@@ -28,7 +28,7 @@
     "talk 说状态寄存器由运算一侧产生、由控制一侧消费，补一句它仍归运算一侧，依据 unit 考法 2 关于 PSW 归属的辨析"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0501.md",
+    "talk": "build/talk/408-kp-CO-0501.md",
     "talkSha": "0e0e30b48cce",
     "unit": "cs408/json/CO05/CO05.1.json",
     "unitSha": "560eefaa0670"

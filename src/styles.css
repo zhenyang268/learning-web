@@ -918,7 +918,10 @@ main {
   border-radius: 0;
   padding: 32px 40px;
   max-width: calc(var(--measure) + 80px);
-  margin-inline: auto;
+  /* 2026-12-13：左缘锚定，不再 auto 居中。
+     收起目录后轨道从 752 变 984，居中会把正文从 x=332 推到 216（跳 116px）；
+     锚定后收起落在 x=84，与 .frontier .inner 左缘同轴。 */
+  margin-inline: 0;
   min-width: 0;
 }
 
@@ -2523,6 +2526,7 @@ p .badge {
   nav .box,
   aside .box {
     position: static;
+    top: 96px;
     /* 单列堆叠时目录不再需要自己的滚动区：限高会把长目录切进一个小窗里，
        反而多出一个滚动条。交回整页滚动。 */
     max-height: none;
@@ -2871,7 +2875,7 @@ a.sitemenu-item.on {
 /* doc-card 的正文住在 `.docbody`（不在 `.docview` 里）：段落间距、列表、
    正文里的小标题都要单独给，否则段落之间只有行距、读起来是一整块灰。 */
 .docbody p {
-  margin: 15px 0 30px;
+  margin: 12px 0 22px;
 }
 
 .docbody > :first-child {
@@ -2880,12 +2884,16 @@ a.sitemenu-item.on {
 
 .docbody ul,
 .docbody ol {
-  margin: 15px 0 30px;
+  margin: 8px 0 20px;
   padding-left: 1.3em;
 }
 
 .docbody li {
-  margin: 6px 0;
+  margin: 2px 0;
+  line-height: 1.75;
+  /* li 自身是 overflow-x:auto 的滚动宿主（长公式不撑破纸面），
+     但 outline 标记在外部时会被这个滚动容器裁掉；改 inside 让圆点留在盒内。 */
+  list-style-position: inside;
 }
 
 /*
@@ -3012,6 +3020,29 @@ a.sitemenu-item.on {
   font: 600 13px/20px var(--ui);
   color: var(--tx);
   letter-spacing: .02em;
+}
+
+/* 静态图示（`:::figure`，2026-12-13）：内联 SVG 跟随主题色，无交互。
+   离线快照、file:// 与 14 套主题都不需要额外资源。 */
+.md-figure {
+  margin: 28px 0 30px;
+  text-align: center;
+}
+
+.md-figure svg {
+  width: 100%;
+  height: auto;
+  max-width: 720px;
+  display: block;
+  margin: 0 auto;
+  color: var(--tx);
+  font-family: var(--ui);
+}
+
+.md-figure figcaption {
+  margin-top: 10px;
+  font: 12.5px/19px var(--ui);
+  color: var(--tx2);
 }
 
 /* 框内第一/最后一段去掉外边距：否则顶部多 15px、底部多 30px 空白 */
@@ -3862,6 +3893,12 @@ html {
 /* 桌面：收起左栏 / 右栏（2026-12-07 右栏也可收） */
 body.nav-collapsed main {
   grid-template-columns: minmax(0, 1fr) 208px;
+  column-gap: 40px;
+}
+
+/* 收起后正文与横幅同轴（x=84），右栏留在最右；正文宽度不放大，守住 40 汉字测宽 */
+body.nav-collapsed #reader {
+  margin-inline: 0;
 }
 
 body.nav-collapsed #sidebar {

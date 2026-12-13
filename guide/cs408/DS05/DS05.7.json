@@ -25,7 +25,7 @@
   "principle": "最早一律取最大，最迟一律取最小；事件的账算完，工序的账从事件上抄。",
   "connect": "往上是拓扑排序，正推的顺序就是它排出来的次序，倒过来推最迟（DS05.6）。再往上是单源最短路，那边取最小值求最短，这里取最大值求最长（DS05.5）；图的起点与连通前提仍回到 DS05.1。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0507.md",
+    "talk": "build/talk/408-kp-0507.md",
     "talkSha": "e7552c53a73f",
     "unit": "cs408/json/DS05/DS05.7.json",
     "unitSha": "8eb2e53fd6f6"

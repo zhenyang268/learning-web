@@ -28,7 +28,7 @@
     "talk 把编码扩展说成报文体的写法改动，unit 明确它不改变 SMTP 的命令交互、也不是压缩；导语按 unit 保留这两条否定。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0603.md",
+    "talk": "build/talk/408-kp-NET-0603.md",
     "talkSha": "bfd54b5cb106",
     "unit": "cs408/json/NT06/NT06.3.json",
     "unitSha": "145068f243b9"

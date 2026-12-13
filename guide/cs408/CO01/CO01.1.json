@@ -25,7 +25,7 @@
   "principle": "先定器件，再让主存形态与软件形态跟着对号。",
   "connect": "这条线往下就是存储层次：缓存、主存、磁盘排成金字塔，讲的仍是把距离折短（CO03.1）。指令系统与流水线则把硬化换个名字，叫用硬件换并行（CO04.1）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0101.md",
+    "talk": "build/talk/408-kp-CO-0101.md",
     "talkSha": "49d04f16ae00",
     "unit": "cs408/json/CO01/CO01.1.json",
     "unitSha": "a013972dc20a"

@@ -28,7 +28,7 @@
     "talk 把序号账本的三格合并陈述，unit 的写法是逐条展开，导语只把「覆盖到哪、回哪个号、控制位占不占」收成 principle 一句，不搬算式。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0504.md",
+    "talk": "build/talk/408-kp-NET-0504.md",
     "talkSha": "873492d4e6e7",
     "unit": "cs408/json/NT05/NT05.4.json",
     "unitSha": "adc458d9a8e3"

@@ -26,7 +26,7 @@
   "connect": "这套分段喂给两步：往后最长前缀匹配要在若干不同长度的前缀里挑最具体的那条，由 NT04.2 建起的表来用；再往后同一条思路往上挪一层就是端口，分片的地址与长度则见 NT04.4。",
   "fixes": [],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0403.md",
+    "talk": "build/talk/408-kp-NET-0403.md",
     "talkSha": "73355d4523fd",
     "unit": "cs408/json/NT04/NT04.3.json",
     "unitSha": "4e7fb819dd56"

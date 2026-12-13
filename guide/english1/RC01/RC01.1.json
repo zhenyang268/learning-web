@@ -21,7 +21,7 @@
   "principle": "先让定位唯一，再用语义方向决定去留，读懂全文只是副产品。",
   "connect": "往回，这类题与完形的证据判定同源（CZ01.1）：那边空位的支点在句中，这边题干限定词多一层检索。往前是新题型（NT01.1），题型外壳从题干式判断换成语言单位之间的接缝。翻译（TR01.1）的切分与主干还原正是这里定位句的逆动作，写作（WR01.1、WR02.1）要避的换主体、扩范围，也出自同一组判断。",
   "source": {
-    "talk": "build/reading/talk/english1-wr-02.md",
+    "talk": "build/talk/english1-wr-02.md",
     "talkSha": "b716b20dbf34",
     "unit": "english1/json/RC01/RC01.1.json",
     "unitSha": "3a00a0f22e9e"

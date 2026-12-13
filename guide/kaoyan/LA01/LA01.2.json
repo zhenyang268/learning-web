@@ -21,7 +21,7 @@
   "principle": "主路对任何矩阵都成立，近道是形状认准了才成立的跳跃，跳过之后要么补符号要么补展开关系。",
   "connect": "往后递推那条会与差分方程撞上：同一个递推式，一边用阶说话，一边用特征根解，两条路给同一通项。特征值那支通向 LA05.2，行列式不只算一个数，含参数写进去就成了决定可对角化的那把钥匙。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0102.md",
+    "talk": "build/talk/math1-LA-0102.md",
     "talkSha": "275cb8dbeaa5",
     "unit": "kaoyan/json/LA01/LA01.2.json",
     "unitSha": "3548c1143454"

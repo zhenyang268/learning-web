@@ -24,7 +24,7 @@
   ],
   "connect": "边界划出来，下一问就是这一段有没有被改坏，交给差错控制（NT03.2）。多个站共用一条线时谁先发，是介质访问控制（NT03.4）；确认与重传的配合放到流量控制与可靠传输（NT03.3），链路的功能清单在 NT03.0。",
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0301.md",
+    "talk": "build/talk/408-kp-NET-0301.md",
     "talkSha": "e4fe443ea47b",
     "unit": "cs408/json/NT03/NT03.1.json",
     "unitSha": "6ad2f65e540f"

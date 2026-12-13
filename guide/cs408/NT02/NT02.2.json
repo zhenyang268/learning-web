@@ -24,7 +24,7 @@
   ],
   "connect": "介质这一格往后一直管带宽的天花板，速率上限怎么算见 NT02.1。会认帧头的设备把一整块切细，冲突域真正分开要接链路层设备与局域网（NT03.5、NT03.6）；同一块内部谁先发谁后发属于 NT03.4。",
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0202.md",
+    "talk": "build/talk/408-kp-NET-0202.md",
     "talkSha": "d52a599b98f1",
     "unit": "cs408/json/NT02/NT02.2.json",
     "unitSha": "41a201188aec"

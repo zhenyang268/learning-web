@@ -24,7 +24,7 @@
   ],
   "connect": "这套账往后一直在用：物理层算码元速率上限，链路层算最小帧长与退避时间，端到端那层用窗口与往返时间算可发量（NT02.1）。时延带宽积讲管道容量与滑动窗口时还会反复出现，分层口径由 NT01.2 给出。",
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0101.md",
+    "talk": "build/talk/408-kp-NET-0101.md",
     "talkSha": "ebc6b0f0baf1",
     "unit": "cs408/json/NT01/NT01.1.json",
     "unitSha": "7128099ba1f1"

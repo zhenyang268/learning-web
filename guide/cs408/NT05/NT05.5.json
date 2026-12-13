@@ -29,7 +29,7 @@
     "talk 说快恢复后「压到这一半附近直接进线性增长」，unit 记为有的教材再 +3 MSS；导语不写加数，只保留「减半后直接线性增长、不回起点」这一层。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0505.md",
+    "talk": "build/talk/408-kp-NET-0505.md",
     "talkSha": "d6942ed817e9",
     "unit": "cs408/json/NT05/NT05.5.json",
     "unitSha": "e7229c99d137"

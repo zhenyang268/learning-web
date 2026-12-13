@@ -29,7 +29,7 @@
     "talk 说向量处理器「带多路数据走」，补一句它按单指令多数据归类而非多核，依据 unit 中向量处理器定位的条目"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0507.md",
+    "talk": "build/talk/408-kp-CO-0507.md",
     "talkSha": "ad2ee9a4f292",
     "unit": "cs408/json/CO05/CO05.7.json",
     "unitSha": "038981544ce9"

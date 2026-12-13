@@ -21,7 +21,7 @@
   "principle": "筛选与比较是两件事：$AC-B^2$ 定性质，候选点排成一列定最值。",
   "connect": "判别式看的是可微点附近那一项二次近似，可微本身的判法在前一篇（HS05.1）。条件极值里目标与约束的梯度平行，用的正是同一个 $\\nabla f$（HS05.3）。有界闭区域上「内部、边界、角点都要查」这条，到重积分分片时还会再讲一次（HS06.1）。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0504.md",
+    "talk": "build/talk/math1-HS-0504.md",
     "talkSha": "e9ba015e6163",
     "unit": "kaoyan/json/HS05/HS05.4.json",
     "unitSha": "de949edeba0b"

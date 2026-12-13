@@ -21,7 +21,7 @@
   "principle": "垂直来自 $A=A^{T}$，不来自倍数互不相同。",
   "connect": "往上接 LA05.2：那边求逆是躲不掉的一步，这里的垂直把逆换成 $Q^{T}$。往下接 LA06.1，二次型的矩阵一开始就取成对称的，化标准形直接用互相垂直的轴，平方项的系数就是倍数本身。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0503.md",
+    "talk": "build/talk/math1-LA-0503.md",
     "talkSha": "4f2911db2333",
     "unit": "kaoyan/json/LA05/LA05.3.json",
     "unitSha": "0dafadf32e35"

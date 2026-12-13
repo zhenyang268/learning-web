@@ -21,7 +21,7 @@
   "principle": "先把所有危险点列全，每个点单独配一把幂函数比阶，最后把各自的条件交在一起。",
   "connect": "往下走是含参量的积分：危险点从一两个变成一批，每个点各写一条不等式再取交集，做法与这里一致。再往后进入二重与三重积分，无界区域与无界函数照样这么剪开，只是剪的对象从区间换成了平面区域。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0303.md",
+    "talk": "build/talk/math1-HS-0303.md",
     "talkSha": "f9fd2673699b",
     "unit": "kaoyan/json/HS03/HS03.3.json",
     "unitSha": "309e81e64956"

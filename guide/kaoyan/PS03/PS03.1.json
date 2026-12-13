@@ -21,7 +21,7 @@
   "principle": "先画区域再动笔：区域的形状决定上下限要不要分段。",
   "connect": "往下接 PS03.2 的条件分布，那里把这块联合密度直接切成条件与边缘的商，截面怎么取全用这里的画图结论。再往后接两个变量相加减的分布，仍是同一套在区域上积分的动作。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0301.md",
+    "talk": "build/talk/math1-PS-0301.md",
     "talkSha": "3d74d6faad50",
     "unit": "kaoyan/json/PS03/PS03.1.json",
     "unitSha": "14788cf61483"

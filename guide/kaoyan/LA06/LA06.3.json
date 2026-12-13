@@ -21,7 +21,7 @@
   "principle": "合同看符号分布，相似看特征值，两条判据互不推导。",
   "connect": "往回接 LA06.2：正定是合同格里满格正号、一个负号都没有的那一档。往后再接 LA06.1 的惯性定理，正号负号各几个从此就叫惯性指数。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0603.md",
+    "talk": "build/talk/math1-LA-0603.md",
     "talkSha": "b1bb9864c077",
     "unit": "kaoyan/json/LA06/LA06.3.json",
     "unitSha": "93dc023355e3"

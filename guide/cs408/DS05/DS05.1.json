@@ -21,7 +21,7 @@
   "principle": "只问点数和边数的判断与存法无关；一旦问某个具体的度、某两点是否相邻，答案就开始分家。",
   "connect": "往后选哪种存法直接决定遍历怎么写：按矩阵走是扫一层，按邻居链走是顺着链表推进；再往后求最短路径与最小生成树，每个算法都会先声明它假设图以什么形式给出。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0501.md",
+    "talk": "build/talk/408-kp-0501.md",
     "talkSha": "b56d50da6a90",
     "unit": "cs408/json/DS05/DS05.1.json",
     "unitSha": "cc2ebc22e469"

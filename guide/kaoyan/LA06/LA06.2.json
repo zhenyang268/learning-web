@@ -25,7 +25,7 @@
   "principle": "等价说法挑最便宜的那条走，边界取等一律按半正定处理。",
   "connect": "往回接 LA06.1 的惯性指数：正定就是正号项占满、负号项一个不剩的那个极端。往后到 LA06.3，合同只认符号分布，正定判定是它里面满格正号的那一格。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0602.md",
+    "talk": "build/talk/math1-LA-0602.md",
     "talkSha": "1efcbf8d5d6d",
     "unit": "kaoyan/json/LA06/LA06.2.json",
     "unitSha": "3298765c6b79"

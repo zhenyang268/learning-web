@@ -25,7 +25,7 @@
   "principle": "每一步都在最轻的边上做文章，区别只在候选池子有多大。",
   "connect": "往上是遍历与连通，选边前先要确认图连通、无向（DS05.3，前提在 DS05.1 已定）。往下是单源最短路，两者的目标不同：一侧管整棵树的权和，一侧管从起点到某点的距离（DS05.5）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0504.md",
+    "talk": "build/talk/408-kp-0504.md",
     "talkSha": "81ffaa045b16",
     "unit": "cs408/json/DS05/DS05.4.json",
     "unitSha": "ae291555828b"

@@ -28,7 +28,7 @@
     "talk 称「把微程序划给精简指令一侧正好把差别弄反」，补一句复杂指令功能太多才用微程序编排更省事，依据 unit 考法 1"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0404.md",
+    "talk": "build/talk/408-kp-CO-0404.md",
     "talkSha": "2add22104e8c",
     "unit": "cs408/json/CO04/CO04.4.json",
     "unitSha": "00bdb3507fb0"

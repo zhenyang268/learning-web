@@ -24,7 +24,7 @@
   ],
   "connect": "最短帧长这个数就是从争用期定出来的，它往下决定以太网帧格式（NT03.5）。无线的分歧点在避免这一步继续展开，设备把冲突域切开的界限见 NT03.6。链路层为何要做这一层调度，回到 NT03.1 的功能清单。",
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0304.md",
+    "talk": "build/talk/408-kp-NET-0304.md",
     "talkSha": "49e5978863ef",
     "unit": "cs408/json/NT03/NT03.4.json",
     "unitSha": "c5b0aa1cdade"

@@ -21,7 +21,7 @@
   "principle": "先定这一刀沿哪个方向切，再定切出来的那一层用哪套坐标写。",
   "connect": "「穿过哪张面、穿出哪张面」这套说法，到高斯公式会变成「这张面朝里还是朝外」，内部的量累加起来从表面流出去（HS06.4）。重积分本身的定限规矩与二重积分同一套，只是多一层（HS06.1）；球坐标那个角的正弦在立体以原点为心时最省事。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0602.md",
+    "talk": "build/talk/math1-HS-0602.md",
     "talkSha": "c5ab38144c4c",
     "unit": "kaoyan/json/HS06/HS06.2.json",
     "unitSha": "306c00a4d589"

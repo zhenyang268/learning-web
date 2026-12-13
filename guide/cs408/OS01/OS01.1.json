@@ -28,7 +28,7 @@
     "talk 说多道使处理器与设备重叠、利用率与吞吐量都上去，unit 的基准是单道的封闭性与可再现性被打破；导语按 unit 补上这条基准，不写具体数值。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0101.md",
+    "talk": "build/talk/408-kp-OS-0101.md",
     "talkSha": "da98c50ef62b",
     "unit": "cs408/json/OS01/OS01.1.json",
     "unitSha": "001ebd6a9b34"

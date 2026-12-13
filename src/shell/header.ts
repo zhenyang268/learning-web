@@ -51,6 +51,8 @@ export interface HeaderModel {
   syllabus?: { label: string; title: string } | null;
   /** 路线（`#angles`）入口；同样以「数据存在」为渲染条件 */
   angles?: { label: string; title: string } | null;
+  /** 图示（`#chart`）入口；只有 408 / 数一有数据 */
+  chart?: { label: string; title: string } | null;
   /**
    * 是否显示平均掌握度（块上的进度条 / 下拉里的百分比）。
    * 缺省 true；工程线显式 false —— 进度不在这套静态站里控制。
@@ -233,6 +235,13 @@ export function renderHeader(host: HTMLElement, model: HeaderModel): void {
             )}（一条具体的切入线，不是全学科总纲）">🧭 ${escapeHtml(model.angles.label)}</button>`
           : ''
       }
+      ${
+        model.chart
+          ? `<button class="graphbtn" data-chart="1" title="图示：${escapeHtml(
+              model.chart.title,
+            )}（速成版的得分地图）">🗺️ ${escapeHtml(model.chart.label)}</button>`
+          : ''
+      }
       <label class="search">
         <span class="ico">🔍</span>
         <input type="search" placeholder="筛选单元代号 / 标题…" autocomplete="off" spellcheck="false">
@@ -274,6 +283,8 @@ export function renderHeader(host: HTMLElement, model: HeaderModel): void {
   if (gbtn) gbtn.classList.toggle('on', model.current === 'graph');
   const abtn = host.querySelector<HTMLElement>('.graphbtn[data-angles]');
   if (abtn) abtn.classList.toggle('on', model.current === 'angles');
+  const cbtn = host.querySelector<HTMLElement>('.graphbtn[data-chart]');
+  if (cbtn) cbtn.classList.toggle('on', model.current === 'chart');
   if (searchEl.value !== model.query) searchEl.value = model.query;
 
   // 主题：选项是常量，值随存储变化（别处也可能改，所以每次重渲染都同步一次）

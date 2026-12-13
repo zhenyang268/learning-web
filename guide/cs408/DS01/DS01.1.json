@@ -21,7 +21,7 @@
   "principle": "先问这个名字描述的是元素之间的关系，还是元素在内存里的摆放方式。",
   "connect": "往后这一层在抽象数据类型处收口，只剩能做什么。线性表、树、图讲的是关系长什么样，顺序表、链表、邻接矩阵、邻接表讲的是拿什么装（DS02.1）；代价与增长趋势则要到算法评价那节才立起尺子（DS01.2）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0101.md",
+    "talk": "build/talk/408-kp-0101.md",
     "talkSha": "4d2a2e976165",
     "unit": "cs408/json/DS01/DS01.1.json",
     "unitSha": "0da65680f7c2"

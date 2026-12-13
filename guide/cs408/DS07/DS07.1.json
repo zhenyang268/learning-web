@@ -20,7 +20,7 @@
   ],
   "connect": "这五条代价之后会收成一张总表，各条路都塞进同一张表里比，稳定性与比较次数要到具体算法那边才长出判据。不能一次装完的情形展开成多路归并与最佳归并树，读写外存的次数成为账上的主项（DS07.8）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0701.md",
+    "talk": "build/talk/408-kp-0701.md",
     "talkSha": "d13934ad6548",
     "unit": "cs408/json/DS07/DS07.1.json",
     "unitSha": "80cf83328280"

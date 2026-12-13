@@ -28,7 +28,7 @@
     "talk 称哨兵可省掉越界判断，unit 与 notebook 源一致，但补明按 408 定义平均查找长度只数关键字比较，故不降低该指标；card 不写这一项以免与 unit 正文重复。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-0601.md",
+    "talk": "build/talk/408-kp-0601.md",
     "talkSha": "b10ca10e2059",
     "unit": "cs408/json/DS06/DS06.1.json",
     "unitSha": "e54ad4068b14"

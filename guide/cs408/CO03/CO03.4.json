@@ -24,7 +24,7 @@
   ],
   "connect": "三段账往后反复用：虚拟存储的缺页要把一页从磁盘搬进主存，代价按的就是这次访问（CO03.6）。再往后，缓存缺失代价里若提到磁盘那一级（CO03.5），算的仍是这条链上最慢的一段。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0304.md",
+    "talk": "build/talk/408-kp-CO-0304.md",
     "talkSha": "0b50feab014d",
     "unit": "cs408/json/CO03/CO03.4.json",
     "unitSha": "079c851f4e4f"

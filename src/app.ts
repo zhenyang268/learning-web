@@ -632,6 +632,7 @@ function refreshChrome(): void {
     // 时顶栏不出现「总纲」「路线」。工程线 2026-11-18 起有总纲，按钮随数据出现。
     syllabus: current.syllabus ? { label: '总纲', title: current.syllabus.title } : null,
     angles: current.angles ? { label: '路线', title: current.angles.title } : null,
+    chart: current.chart ? { label: '图示', title: current.chart.title } : null,
     onSearch: (q) => {
       searchQuery = q;
       refreshSidebar();
@@ -775,7 +776,7 @@ let searchQuery = '';
 function renderFrontier(): void {
   if (current.showProgress === false) {
     // 已经在本页时不再显示「看总纲 →」的回头按钮。
-    if (currentCode() === 'graph' || currentCode() === 'angles') {
+    if (currentCode() === 'graph' || currentCode() === 'angles' || currentCode() === 'chart') {
       elFrontier.innerHTML = '';
       return;
     }
@@ -1183,6 +1184,10 @@ function apply(): void {
     docView('angles');
     return;
   }
+  if (code === 'chart') {
+    docView('chart');
+    return;
+  }
   const meta = metaOf(code);
   if (!meta) {
     renderPending(code);
@@ -1310,12 +1315,14 @@ async function mountSiteGuide(holder: HTMLElement): Promise<void> {
   holder.replaceWith(renderGuideEl(card));
 }
 
-function docView(kind: 'graph' | 'angles'): void {
+function docView(kind: 'graph' | 'angles' | 'chart'): void {
   beginRender();
   elReader.dataset.ready = '1';
-  const doc = kind === 'angles' ? current.angles : current.syllabus;
+  const doc =
+    kind === 'angles' ? current.angles : kind === 'chart' ? current.chart : current.syllabus;
   // 2026-11-14：入口从「切入点」升级为「路线」—— 数学切入线（本页正文）+ 工程切入线（bridges 单元）
-  const label = kind === 'angles' ? '路线' : '总纲';
+  // 2026-12-13：新增「图示」（`#chart`），只服务 408 / 数一的速成得分地图。
+  const label = kind === 'angles' ? '路线' : kind === 'chart' ? '图示' : '总纲';
   if (!doc) {
     elReader.innerHTML = `<div class="card pagehead">
         <h1>📘 ${label} <em>${escapeHtml(current.title)}</em></h1>
@@ -1345,7 +1352,15 @@ function docView(kind: 'graph' | 'angles'): void {
     void mountSiteGuide(holder);
   }
   elAside.innerHTML =
-    kind === 'angles'
+    kind === 'chart'
+      ? `<div class="box">
+      <h4>这一页是什么</h4>
+      <p class="kv">速成版的<b>得分地图</b>：分值、四科/三科主线、评分路线与公式落点。</p>
+      <p class="kv">正文与算例在左侧「速成 · 概述」的本科页；复杂计算的完整步骤在「拔高」题线。</p>
+      <h4 style="margin-top:16px">怎么用</h4>
+      <p class="kv">先看<b>分值地图</b>定主战场，再看<b>主干图</b>回忆顺序，最后对着<b>必写清单</b>自查能不能写出中间步骤。</p>
+    </div>`
+      : kind === 'angles'
       ? `<div class="box">
       <h4>标记图例</h4>
       <p class="kv"><b style="color:var(--red)">⚠️</b> 校订过的地方（原文有硬伤，本版已改）</p>
@@ -1578,9 +1593,15 @@ document.addEventListener('click', (ev) => {
     return;
   }
   // 总纲 / 切入点 两个文档页共用一套开关逻辑：再点一次回上一个阅读单元
-  const docBtn = (ev.target as HTMLElement).closest<HTMLElement>('[data-graph],[data-angles]');
+  const docBtn = (ev.target as HTMLElement).closest<HTMLElement>(
+    '[data-graph],[data-angles],[data-chart]',
+  );
   if (docBtn) {
-    const target = docBtn.hasAttribute('data-angles') ? 'angles' : 'graph';
+    const target = docBtn.hasAttribute('data-chart')
+      ? 'chart'
+      : docBtn.hasAttribute('data-angles')
+        ? 'angles'
+        : 'graph';
     location.hash =
       currentCode() === target
         ? `#/${lastRead || frontierCode() || units[0]?.code || ''}`
@@ -1686,7 +1707,7 @@ document.addEventListener('keydown', (ev) => {
   // 用户只能用浏览器后退 —— 键盘用户尤其需要一条明文出口。
   if (ev.key === 'Escape') {
     const at = currentCode();
-    if (at !== 'graph' && at !== 'angles') return;
+    if (at !== 'graph' && at !== 'angles' && at !== 'chart') return;
     const back = lastRead || frontierCode() || units[0]?.code;
     if (!back) return;
     ev.preventDefault();

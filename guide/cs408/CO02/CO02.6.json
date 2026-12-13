@@ -25,7 +25,7 @@
   "principle": "读位串先按三段切开并看阶码的两头，再决定剩下的位怎么解释。",
   "connect": "往后接，三段划分直接进运算流程：对阶、尾数运算、规格化、舍入，每一步动的都是其中某一段（CO02.7）。规格化的两条路径能走多远，取决于阶码还剩多少余量，也就是这里范围那一头留下的空间。再往后，Cache 那套按标记、组号、块内地址的切法，同样是先切段再解释（CO03.5）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0206.md",
+    "talk": "build/talk/408-kp-CO-0206.md",
     "talkSha": "04137ac063cd",
     "unit": "cs408/json/CO02/CO02.6.json",
     "unitSha": "efde7a5b93dd"

@@ -21,7 +21,7 @@
   "principle": "可逆时伴随与逆只差一个数，不可逆时这一句失效，只剩秩与零矩阵两件工具。",
   "connect": "往后很多判断题给的是伴随而不是逆，一旦换成行列式乘逆，题就变成行列式的乘除。秩这条通向 LA03.1 的方程组解的判定：伴随的秩只是整套秩分档里的一个特例，多解与无解用的是同一套语言。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0202.md",
+    "talk": "build/talk/math1-LA-0202.md",
     "talkSha": "2fb20d796383",
     "unit": "kaoyan/json/LA02/LA02.2.json",
     "unitSha": "7e482265fe5f"

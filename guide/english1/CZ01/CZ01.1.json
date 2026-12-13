@@ -21,7 +21,7 @@
   "principle": "空位先受语法与方向约束，词义只在候选被约束收窄之后才参与。",
   "connect": "往后相邻的题型是阅读的小节：那边题干给出待查命题，原文供证据；这里原文给概念，空位只待补证，同一套定位与判向的活换成另一种穷举。再往后是新题型（NT01.1），证据从句子内延伸到两个语言单位的接缝。词与搭配留在词汇章（VO00.1），完形十题共十分的分差先在这里解决。",
   "source": {
-    "talk": "build/reading/talk/english1-wr-01.md",
+    "talk": "build/talk/english1-wr-01.md",
     "talkSha": "24216059bc85",
     "unit": "english1/json/CZ01/CZ01.1.json",
     "unitSha": "95e383fc2e9d"

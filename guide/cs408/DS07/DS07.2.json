@@ -25,7 +25,7 @@
   "principle": "时间由比较加移动两部分构成，改一个版本只能改其中之一，另一部分原封不动。",
   "connect": "三个版本之后是交换那一路，它不再整段搬移，只在两处对调，并靠一次划分把元素甩得很远（DS07.3）。再往后，序列已经基本有序这件事会反复成为前提，那时插入这一族近乎不用移动的优势才显出价值。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0702.md",
+    "talk": "build/talk/408-kp-0702.md",
     "talkSha": "4b3bc7e520e0",
     "unit": "cs408/json/DS07/DS07.2.json",
     "unitSha": "b313825d31bc"

@@ -24,7 +24,7 @@
     "talk 把「机器码不能直接跑」当作源码到运行缺的一环，改成汇编源文件与目标文件都不是处理器能直接执行的形态，只有装入内存的机器指令序列才是，依据 unit 考法 1"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0403.md",
+    "talk": "build/talk/408-kp-CO-0403.md",
     "talkSha": "ff9e989e8ecf",
     "unit": "cs408/json/CO04/CO04.3.json",
     "unitSha": "48a6c0328975"

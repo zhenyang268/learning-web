@@ -25,7 +25,7 @@
   "principle": "跳的距离是「已匹配长度」减去该处的相等前后缀长度，而不是数组里存下的那个值。",
   "connect": "串的存储方式与线性表同源，长度可变与否决定用定长数组、堆分配还是块链（DS02.3）。这套用已知前缀跳过必然失败尝试的思路，后面还会在树的遍历与图的搜索里以别的形状出现（DS04.2、DS05.1）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0204.md",
+    "talk": "build/talk/408-kp-0204.md",
     "talkSha": "d98fdfd02eae",
     "unit": "cs408/json/DS02/DS02.4.json",
     "unitSha": "9b4481b5c979"

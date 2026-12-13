@@ -25,7 +25,7 @@
   "principle": "窗口的尺寸由序号空间能否同时装下收发两方认的编号决定。",
   "connect": "这一条再往后走进端到端，窗口的另一半不再由接收端缓冲决定，而由网络拥塞决定，编号也换成按字节记（NT05.5）。回执丢不丢、帧坏没坏要先由差错控制判出来（NT03.2），一条线多人抢用时的排队在 NT03.4。",
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0303.md",
+    "talk": "build/talk/408-kp-NET-0303.md",
     "talkSha": "8706f838e396",
     "unit": "cs408/json/NT03/NT03.3.json",
     "unitSha": "756b87b1dafc"

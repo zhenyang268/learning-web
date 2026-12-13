@@ -28,7 +28,7 @@
     "talk 未给端口容量算法，补为地址线根数先算二的幂、再按编址单位折算，依据 notebook 源考法 3"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0701.md",
+    "talk": "build/talk/408-kp-CO-0701.md",
     "talkSha": "9e1e26300e9c",
     "unit": "cs408/json/CO07/CO07.1.json",
     "unitSha": "3b447c9becd7"

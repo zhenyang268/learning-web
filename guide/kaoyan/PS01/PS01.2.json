@@ -21,7 +21,7 @@
   "principle": "先判等可能，再决定用个数还是用测度，两把尺子都不能跨口径。",
   "connect": "往下接 PS01.3 的条件概率：范围被压进已知事件那一块，数点与量面积的手法原样搬过去。再往后到 PS01.4，重复试验把同一把尺子连用若干次。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0102.md",
+    "talk": "build/talk/math1-PS-0102.md",
     "talkSha": "42c5ef536bc2",
     "unit": "kaoyan/json/PS01/PS01.2.json",
     "unitSha": "f3fd353313c3"

@@ -21,7 +21,7 @@
   "principle": "分母碍事就积分，分子碍事就求导；逐项操作只在区间内部有保证。",
   "connect": "收敛域端点要判的还是数项级数那批尺子，回到上一节接着用即可（HS07.1）。往后再看傅里叶级数，系数换成三角函数，而区间端点上的收敛问题与这里同源（HS07.3）。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0702.md",
+    "talk": "build/talk/math1-HS-0702.md",
     "talkSha": "8bd914c7a34b",
     "unit": "kaoyan/json/HS07/HS07.2.json",
     "unitSha": "d298b1136f77"

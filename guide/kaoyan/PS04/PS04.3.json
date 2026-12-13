@@ -20,7 +20,7 @@
   ],
   "connect": "往回接 PS04.1 与 PS04.2 里那两条最常用的关系：平均值可以逐项相加，方差要独立才敢删协方差。再往后 PS05.1 的不等式只用平均值和方差这两个数，把概率压在一个上界之下。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0403.md",
+    "talk": "build/talk/math1-PS-0403.md",
     "talkSha": "039b064c5a21",
     "unit": "kaoyan/json/PS04/PS04.3.json",
     "unitSha": "b4ee642f7dfe"

@@ -21,7 +21,7 @@
   "principle": "英语往后退的成分，汉语要往前挪；英语省掉的成分，汉语要补出来。",
   "connect": "往回是新题型那个接缝判据（NT01.1）：切意群等于把接缝沿句内铺开一层，从属连词与指代标记的用途同源。往前接写作（WR01.1、WR02.1），名词化转动词、定语与同位语的安排在这里练的是同一批手段，只是方向相反。阅读那边的定位句到了这里要逐块落成汉语（RC01.1）。",
   "source": {
-    "talk": "build/reading/talk/english1-wr-04.md",
+    "talk": "build/talk/english1-wr-04.md",
     "talkSha": "3251609f7397",
     "unit": "english1/json/TR01/TR01.1.json",
     "unitSha": "2b41fbf2813f"

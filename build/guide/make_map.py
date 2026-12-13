@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PARENT = ROOT.parent  # notebook/ 在父仓，工程线 src.file 相对父仓
-TALK_DIR = ROOT / "build" / "reading" / "talk"
+TALK_DIR = ROOT / "build" / "talk"
 
 SRC_RE = re.compile(r"源：`([^`]+)`")
 

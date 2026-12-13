@@ -29,7 +29,7 @@
     "talk 说异常检测电路在通路上，补明它来自运算顺带产生的溢出、进位等标志，依据 unit 真题 2021 要点"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0503.md",
+    "talk": "build/talk/408-kp-CO-0503.md",
     "talkSha": "039aa38b45c2",
     "unit": "cs408/json/CO05/CO05.3.json",
     "unitSha": "6409ae7a1bbd"

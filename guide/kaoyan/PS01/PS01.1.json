@@ -25,7 +25,7 @@
   "principle": "一律先把中文读成区域，再谈数；补每翻一次就多一层风险。",
   "connect": "往下接 PS01.3 的条件概率与全概率：样本空间先按条件剪小，再按来源切开。再往后到 PS01.4，独立性把两块区域的关系换成一个乘法等式。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0101.md",
+    "talk": "build/talk/math1-PS-0101.md",
     "talkSha": "835c6b9a4cad",
     "unit": "kaoyan/json/PS01/PS01.1.json",
     "unitSha": "1e551f60b34d"

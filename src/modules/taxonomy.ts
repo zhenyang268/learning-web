@@ -40,6 +40,8 @@ export type GroupId =
   | 'exam1'
   | 'examEnglish1'
   | 'examKit'
+  | 'examQuick'
+  | 'examCalc'
   | 'project';
 
 export interface Group {
@@ -55,8 +57,26 @@ export const GROUPS: Group[] = [
   { id: 'computing', label: '计算', blurb: '数值方法与图形学：落到机器的部分' },
   { id: 'numeric', label: '数值库', blurb: '主仓数值库的镜像：每个模块讲清数学背景、设计取舍与数值判据' },
   { id: 'meta', label: '索引', blurb: '关于知识库本身：阶段、清单、教材对照' },
-  { id: 'exam408', label: '408 考纲', blurb: '数据结构 / 组成原理 / 操作系统 / 计算机网络' },
-  { id: 'exam1', label: '数一考纲', blurb: '高等数学 / 线性代数 / 概率统计' },
+  {
+    id: 'exam408',
+    label: '详细 · 408 分章',
+    blurb: '按课本分章：数据结构 / 组成原理 / 操作系统 / 计算机网络（含真题与拔高）',
+  },
+  {
+    id: 'exam1',
+    label: '详细 · 数一 分章',
+    blurb: '按课本分章：高等数学 / 线性代数 / 概率统计（含拔高）',
+  },
+  {
+    id: 'examQuick',
+    label: '速成 · 概述',
+    blurb: '每科一页：分值地图、得分计算全表、拿分点；另配一页图示',
+  },
+  {
+    id: 'examCalc',
+    label: '计算专题',
+    blurb: '按题线拆公式卡：题干给什么、求什么、公式、算例，再给拔高详解与配图',
+  },
   {
     id: 'examEnglish1',
     label: '英一考纲',
@@ -209,35 +229,35 @@ export const DOMAINS: Domain[] = [
   },
   {
     id: 'DL',
-    group: 'examKit',
-    label: '408 拔高题线',
-    blurb: '41–47 七条题线，冲刺满分用',
+    group: 'examCalc',
+    label: '计算专题 · 408',
+    blurb: '41–47 七条题线：公式卡 + 拔高详解 + 配图',
     legacyChapters: [],
   },
   {
     id: 'DM',
-    group: 'examKit',
-    label: '数一拔高题线',
-    blurb: '八条题型线（极限到中值证明）',
+    group: 'examCalc',
+    label: '计算专题 · 数一',
+    blurb: '八条题型线：公式卡 + 拔高详解 + 配图',
     legacyChapters: [],
   },
   {
     id: 'QK',
-    group: 'examKit',
-    label: '速学稿',
-    blurb: '一科一份：概括版 + 口语版',
+    group: 'examQuick',
+    label: '速成概述',
+    blurb: '一科一页：知识点、得分计算全表、拿分点与拔高分工',
     legacyChapters: [],
   },
   {
     id: 'SY',
-    group: 'examKit',
+    group: 'examQuick',
     label: '分层与索引',
-    blurb: 'T1/T2/T3 应试分层',
+    blurb: 'T1/T2/T3 应试分层：决定先拿哪一分',
     legacyChapters: [],
   },
   {
     id: 'GD',
-    group: 'examKit',
+    group: 'examQuick',
     label: '408 导读',
     blurb: '四科在考什么：职责 / 块表 / 线 / KP 映射 / 考试问法 vs 工程问法（KP 正文仍在各科条目）',
     legacyChapters: [],

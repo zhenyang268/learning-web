@@ -21,7 +21,7 @@
   "principle": "被估的参数在分母里露了头，就要从自由度上还回一份。",
   "connect": "往后区间估计与假设检验的分位点全在这里查：自由度写错等于用错了整张表（PS07.3、PS08.2）。再往后两个总体比较，两个样本方差之比直接变成 $F$，两个自由度一前一后都要写全（PS08.2）。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0602.md",
+    "talk": "build/talk/math1-PS-0602.md",
     "talkSha": "ea352db0501a",
     "unit": "kaoyan/json/PS06/PS06.2.json",
     "unitSha": "2914008adfe6"

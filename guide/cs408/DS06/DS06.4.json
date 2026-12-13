@@ -28,7 +28,7 @@
     "talk 写「插入最多一次调整，双旋也只算一次」，与 unit 与 notebook 源一致，但 card 不复制旋转种类名与步数，避免与 unit 考法正文重复。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-0604.md",
+    "talk": "build/talk/408-kp-0604.md",
     "talkSha": "8a0b0611cb40",
     "unit": "cs408/json/DS06/DS06.4.json",
     "unitSha": "1848d7e6b07b"

@@ -25,7 +25,7 @@
   "principle": "缺页是故障类异常，处理完要重新执行刚才那条指令；丢弃一页只是可能发生，不是必然。",
   "connect": "「最近这一段时间」是个滑动窗口，窗口怎么取往下接工作集模型与缺页率反馈。再往后抖动与页框分配合成一个判断：该不该再放一个进程进来。往回看，淘汰页的前提是前面那套分页地址变换（OS03.1）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0302.md",
+    "talk": "build/talk/408-kp-OS-0302.md",
     "talkSha": "08b5c78b257d",
     "unit": "cs408/json/OS03/OS03.2.json",
     "unitSha": "09e1fea1d2a7"

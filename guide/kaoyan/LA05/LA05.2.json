@@ -21,7 +21,7 @@
   "principle": "只验重根那一组方向够不够数；单根必然够一条，从不用验。",
   "connect": "往上接 LA05.1：特征值与特征向量只报倍数和方向，够不够数是这里才问的。往下接 LA05.3，对称矩阵方向永远够数、还能挑成互相垂直，求逆那一步一并省掉，再往后二次型化标准形用的就是那组轴。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0502.md",
+    "talk": "build/talk/math1-LA-0502.md",
     "talkSha": "29cfb90ed454",
     "unit": "kaoyan/json/LA05/LA05.2.json",
     "unitSha": "ec52f1c51e46"

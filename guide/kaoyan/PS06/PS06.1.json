@@ -21,7 +21,7 @@
   "principle": "先看式子里有没有未知参数，再问平均带走了几份自由。",
   "connect": "往下接 PS06.2 的三大抽样分布，自由度在那里第一次正式登场，说的就是这里被消耗的那一份信息。再往后点估计一章，两种分母会同时出现，一个来自最大似然，一个来自无偏要求。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0601.md",
+    "talk": "build/talk/math1-PS-0601.md",
     "talkSha": "67efd9b63bda",
     "unit": "kaoyan/json/PS06/PS06.1.json",
     "unitSha": "82b5f79afa86"

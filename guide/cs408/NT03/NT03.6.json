@@ -26,7 +26,7 @@
   "connect": "往前接 NT03.5 那一支的以太网帧与编号边界，往后接以太网交换机按目的地址直接出端口的那一段；跨设备通信要过网关，地址怎么对齐到网段由 NT04.3 交代。",
   "fixes": [],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0306.md",
+    "talk": "build/talk/408-kp-NET-0306.md",
     "talkSha": "df2bdabe4f93",
     "unit": "cs408/json/NT03/NT03.6.json",
     "unitSha": "2700c01c5c9d"

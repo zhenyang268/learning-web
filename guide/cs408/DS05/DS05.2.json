@@ -25,7 +25,7 @@
   "principle": "空间只分顶点数平方与顶点数加边数两种，时间只分直查与顺链两种。",
   "connect": "往上是基本概念，连通与度的语义在那边定（DS05.1）。往下存法定下写法：遍历顺着方阵扫一行、顺着链推到底（DS05.3），最小生成树与最短路径也各自声明图怎么给（DS05.4、DS05.5）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0502.md",
+    "talk": "build/talk/408-kp-0502.md",
     "talkSha": "aebee41d0dba",
     "unit": "cs408/json/DS05/DS05.2.json",
     "unitSha": "031aee470aa0"

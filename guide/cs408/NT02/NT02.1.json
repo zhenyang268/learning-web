@@ -24,7 +24,7 @@
   ],
   "connect": "这条线的账往后一直在用：链路层按它定最短帧与退避时间，端到端那层按它估窗口能填多满（NT05.4）。介质把带宽定死一部分，设备决定信号到哪里为止（NT02.2）；上一章的时延与速率指标在 NT01.1。",
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0201.md",
+    "talk": "build/talk/408-kp-NET-0201.md",
     "talkSha": "60fa0930928e",
     "unit": "cs408/json/NT02/NT02.1.json",
     "unitSha": "2471ba632952"

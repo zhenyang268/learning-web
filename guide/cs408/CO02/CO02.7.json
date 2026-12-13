@@ -24,7 +24,7 @@
   ],
   "connect": "往后走，这四步与溢出判断会被乘除沿用一半：阶码那一路改成字段加减后补回偏置，尾数那一路换成乘除，规格化与舍入原样搬过去。这一套默认操作数已是规格化数，若碰上非规格化数或特殊值，要先走表示那一节的判路径，四步流程不能直接套（CO02.6）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0207.md",
+    "talk": "build/talk/408-kp-CO-0207.md",
     "talkSha": "c389ad09be97",
     "unit": "cs408/json/CO02/CO02.7.json",
     "unitSha": "baa6b28d0b3c"

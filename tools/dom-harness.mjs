@@ -337,8 +337,7 @@ async function runUnit(bundleJs, code) {
     p('导语在正文之前', !!guideEl && !!firstBody &&
       (guideEl.compareDocumentPosition(firstBody) & 4) !== 0);
     const srcLink = guideEl?.querySelector('.guidesrc a');
-    p('朗读版链接可点（Mode T 才有）',
-      !srcLink || (srcLink.getAttribute('href') ?? '').startsWith('./reading.html#'));
+    p('不再渲染朗读版链接', !srcLink);
     p('导语公式无渲染错误', !!guideEl && !guideEl.querySelector('.katex-error') &&
       !textOf(guideEl).includes('$'));
   } else {
@@ -1310,6 +1309,26 @@ async function runStandalone(subj) {
       `got=${rd.querySelectorAll('[data-route]').length}`);
     dom.window.close();
     return;
+  }
+  // 2026-12-13：408 / 数一的速成图示页（#chart）
+  if (SUBJECT_ID === 'cs408' || SUBJECT_ID === 'math1') {
+    const grpLabels = [...d.querySelectorAll('#sidebar .grplabel')].map((x) => x.textContent.trim());
+    const three = grpLabels.filter(
+      (x) => x.startsWith('详细') || x.startsWith('速成') || x.startsWith('计算专题'),
+    );
+    check('侧栏为「详细 / 速成 / 计算专题」三组', three.length === 3, grpLabels.join(' / '));
+    check('顶栏有「图示」入口', !!d.querySelector('.graphbtn[data-chart]'));
+    dom.window.location.hash = '#chart';
+    await sleep(120);
+    const chartTxt = textOf(d.getElementById('reader'));
+    check('图示页能渲染（分值地图 + 得分/公式）',
+      chartTxt.includes('分值地图') && chartTxt.includes('得分'), chartTxt.slice(0, 60));
+    check('图示页表格已渲染', d.querySelectorAll('#reader .mdtable').length >= 2,
+      `tables=${d.querySelectorAll('#reader .mdtable').length}`);
+    check('图示页围栏图已渲染', d.querySelectorAll('#reader pre.md-pre').length >= 1,
+      `pre=${d.querySelectorAll('#reader pre.md-pre').length}`);
+    check('图示页内联 SVG 已渲染', d.querySelectorAll('#reader .md-figure svg').length >= 3,
+      `figures=${d.querySelectorAll('#reader .md-figure svg').length}`);
   }
   if (SUBJECT_ID !== 'math') {
     // 非数学站没有「数学大观」总纲与切入点：只验空态说明，不套数学的断言

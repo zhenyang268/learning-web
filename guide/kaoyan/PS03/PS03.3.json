@@ -21,7 +21,7 @@
   "principle": "先把新变量每个取值对应到平面上的一条线或一块区域，再收那块的份额。",
   "connect": "往前一站是 PS03.2，那里的条件截面正是这些积分段的来源。往下接 PS04.1 的矩与协方差：期望要的是一元分布，先合成再算。再往后到统计量，两个样本统计量合成后的分布用的还是同一条沿线积分。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0303.md",
+    "talk": "build/talk/math1-PS-0303.md",
     "talkSha": "a07df3988154",
     "unit": "kaoyan/json/PS03/PS03.3.json",
     "unitSha": "5f7a782b48b0"

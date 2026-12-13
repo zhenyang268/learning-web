@@ -24,7 +24,7 @@
     "talk 把优先级反转的解法写成让持有者临时继承高优先级，与本节分类考点的口径无冲突，保留但不扩写：源文件只讲收益与代价，不展开反转。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0102.md",
+    "talk": "build/talk/408-kp-OS-0102.md",
     "talkSha": "52814c8ff5b4",
     "unit": "cs408/json/OS01/OS01.2.json",
     "unitSha": "4f958d790197"

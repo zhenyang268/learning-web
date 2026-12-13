@@ -21,7 +21,7 @@
   "principle": "两种错都是条件概率，条件写在真实状态那一侧，不是写在判断结果那一侧。",
   "connect": "往后是各种具体检验：均值、方差、两总体比较，换个统计量而已，这本风险账的算法不动（PS08.2）。反方向接区间估计，落不落进那段区间与拒不拒绝是同一条不等式的两面（PS07.3）。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0801.md",
+    "talk": "build/talk/math1-PS-0801.md",
     "talkSha": "72f7f92c3e61",
     "unit": "kaoyan/json/PS08/PS08.1.json",
     "unitSha": "d409e3106c3e"

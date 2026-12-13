@@ -21,7 +21,7 @@
   "principle": "把通项读成一个负次幂，指数与 $1$ 比；恰好相等就换一把更细的尺子。",
   "connect": "往后是幂级数：通项换成带变量的形式，判敛就成了求收敛半径，收敛域端点上要判的还是这几个数项级数（HS07.2）。再往后是傅里叶级数，系数算完之后同样要回到这里判断收敛（HS07.3）。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0701.md",
+    "talk": "build/talk/math1-HS-0701.md",
     "talkSha": "22ab598b18e2",
     "unit": "kaoyan/json/HS07/HS07.1.json",
     "unitSha": "9ef756910c42"

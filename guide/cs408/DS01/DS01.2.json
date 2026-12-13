@@ -25,7 +25,7 @@
   "principle": "数清跑了几次、占了几份地方，只留随规模涨得最快的那一项。",
   "connect": "往后这把尺子先量顺序表与链表，同一组动作于是分成两种代价（DS02.2）。再往后树的高与排序的趟数都在这个量级里比（DS04.1、DS07.1）；辅助空间那一格只数额外申请的部分，输入本身不算。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0102.md",
+    "talk": "build/talk/408-kp-0102.md",
     "talkSha": "b7a55b9b7117",
     "unit": "cs408/json/DS01/DS01.2.json",
     "unitSha": "a98b8e39d8db"

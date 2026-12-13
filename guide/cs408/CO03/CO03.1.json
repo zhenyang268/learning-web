@@ -25,7 +25,7 @@
   "principle": "先问这一层在补哪一件事，再谈它的映射方式与由谁调动。",
   "connect": "往后接，速度那一层会拆成按内容查找的细节：地址怎么切成标记、组号与块内地址，命中率怎么算，写回与直写怎么配（CO03.5）。容量那一层会走向页表与地址转换，也就是虚拟存储那一套（CO03.6）。再往后是主存芯片的行列与引脚，那里只看容量与位宽。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0301.md",
+    "talk": "build/talk/408-kp-CO-0301.md",
     "talkSha": "1ee308ac290a",
     "unit": "cs408/json/CO03/CO03.1.json",
     "unitSha": "1b8c18f3f59d"

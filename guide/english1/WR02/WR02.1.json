@@ -21,7 +21,7 @@
   "principle": "每一段只干一件事，且这一件事必须能被上一段接住。",
   "connect": "往回是小作文（WR01.1）：那套功能三段在这里各加一层，说清事变成描述，给理由变成论证，表期待变成结论，预算翻倍。再往回，描述段不下结论，与阅读例证题的回溯判据同源（RC01.1）；语言层那几种升格手段与翻译的转换方向相反（TR01.1），一边拆得开，一边也压得紧，写出来的句子才立得住。",
   "source": {
-    "talk": "build/reading/talk/english1-wr-06.md",
+    "talk": "build/talk/english1-wr-06.md",
     "talkSha": "7064c60e611d",
     "unit": "english1/json/WR02/WR02.1.json",
     "unitSha": "28f006185800"

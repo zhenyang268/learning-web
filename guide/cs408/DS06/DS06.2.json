@@ -28,7 +28,7 @@
     "talk 说表长与比较次数关系时给出 log 以 2 为底加一，unit 与 notebook 源给的是判定树高度的夹逼 $2^{h-1}-1<n\\le 2^{h}-1$，card 按源采用树高夹逼的表述，不写互相混用的两个取整式。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-0602.md",
+    "talk": "build/talk/408-kp-0602.md",
     "talkSha": "878b6fce764a",
     "unit": "cs408/json/DS06/DS06.2.json",
     "unitSha": "0e5a614a96f0"

@@ -246,6 +246,8 @@ learning-web/
       syllabus.ts        # 总纲（数学大观：四条主轴 / 两个出口 / 交叉点 / 切入点 / 路线）
       angles.ts          # 切入点（原「现代分析学总纲」，一条具体路线，`#angles` 路由）
       syllabus-cs408.ts # 408 总纲占位
+      chart-cs408.ts    # 408 速成图示页（#chart，只放分值/主干/评分路线）
+      chart-math1.ts    # 数一速成图示页（#chart）
     types.ts             # ConceptNode 等接口（§4，定义见 DESIGN.md §8）
 docs/
     codes-map-2026-10-30.md   # 旧 → 新代号对照表（反馈给 .tex 用）
@@ -359,9 +361,6 @@ npm run import:docs         # 已归档；重跑会用旧源覆盖新内容
   `knowledge.html`（数学系）/`knowledge-emath.html`（工程数学）/`knowledge-cs408.html` /
   `knowledge-math1.html` /`knowledge-projects.html` /`knowledge-english1.html`，
   外加 `knowledge-index.html` 索引页（纯链接，file:// 也能开）；
-  以及 **`reading.html`**（口述版/TTS，也是主站导读层 Mode T 的源：408 四科导读 + 107 考点 + 数一 72 篇 + 英语题型，
-  由 `build/reading/` 生成，见 `prompt/kp-guide.md`。它不是第六个学科站：不进 `SUBJECTS`、
-  没有代号与语义边，脚本 `node tools/build-reading-standalone.mjs` 单独产出）；
   `dist/index.html` / `emath.html` / `cs408.html` 是**开发形态**（`type="module"` + 运行时 `fetch json/`）⇒ **必须 HTTP**。
   报告「双击白屏」时先确认打开的是哪个文件 —— 开发形态双击必然白屏，不是产物损坏。
   `json/` 是**只读数据集**（由 `.tex` 生成的产物，`index.json` 是物化索引），

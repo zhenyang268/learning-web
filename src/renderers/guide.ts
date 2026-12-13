@@ -11,20 +11,6 @@ import { escapeHtml, renderContent, renderInline, type RenderCtx } from './markd
  * 导语是「读之前先知道为什么」，藏进折叠面板就失去了作用。
  */
 
-/** talk 路径 → reading.html 的锚点 id（`build/reading/talk/408-kp-0203.md` → `408-kp-0203`） */
-function talkIdOf(path: string): string {
-  const base = path.split('/').pop() ?? '';
-  return base.replace(/\.md$/, '');
-}
-
-function readingLink(card: GuideCard): string {
-  const talk = card.source?.talk;
-  if (!talk) return '';
-  const id = talkIdOf(talk);
-  if (!/^[A-Za-z0-9-]+$/.test(id)) return '';
-  return `<p class="guidesrc"><a href="./reading.html#${escapeHtml(id)}">听这篇（朗读版）→</a></p>`;
-}
-
 export function renderGuideHtml(card: GuideCard): string {
   // 一篇导读共用一个编号计数器：`:::box` 在 lead / why / principle 之间连续
   const ctx: RenderCtx = { calloutSeq: { n: 0 } };
@@ -44,7 +30,6 @@ export function renderGuideHtml(card: GuideCard): string {
   ${why}
   ${principle}
   <div class="guideconnect">${renderContent(card.connect, ctx)}</div>
-  ${readingLink(card)}
 </section>`;
 }
 

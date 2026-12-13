@@ -21,7 +21,7 @@
   "principle": "先定型看是哪一种比，再决定用洛必达还是展开；阶数欠一层，主项就留在余项里。",
   "connect": "往下走，泰勒剩下的那个余项就是主项，证不等式、估函数值、判极值用的都是它的符号（HS02.5）；而单调、极值与曲率那一片，判据也是先把导数符号定下来再读性态（HS02.4）。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0203.md",
+    "talk": "build/talk/math1-HS-0203.md",
     "talkSha": "1b86b4c6dde6",
     "unit": "kaoyan/json/HS02/HS02.3.json",
     "unitSha": "12c1169cb195"

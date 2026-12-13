@@ -25,7 +25,7 @@
   "principle": "谁能直接定位，看指针是否集中；要几次读盘，看集中起来的指针是不是已经在内存里。",
   "connect": "索引块能覆盖的长度有限，文件再大就得多级索引，这一层延续上一讲的名字到索引翻译（OS04.1）。再往后，磁盘访问时间的几个分量告诉你这些多读的块到底多贵。",
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0402.md",
+    "talk": "build/talk/408-kp-OS-0402.md",
     "talkSha": "dabb2cca7e3e",
     "unit": "cs408/json/OS04/OS04.2.json",
     "unitSha": "4a57455b5b25"

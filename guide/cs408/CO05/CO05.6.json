@@ -29,7 +29,7 @@
     "talk 论预测损失未提延迟转移的去向，补为损失等于已取进流水线的条数、延迟槽把损失转给编译器填充，依据 notebook 源考法 3"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0506.md",
+    "talk": "build/talk/408-kp-CO-0506.md",
     "talkSha": "7a5283f3ca6c",
     "unit": "cs408/json/CO05/CO05.6.json",
     "unitSha": "8a4009a4a435"

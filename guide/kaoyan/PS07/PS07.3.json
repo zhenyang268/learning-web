@@ -21,7 +21,7 @@
   "principle": "先按知与不知定式子，再查分位点，最后把参数反解到中间。",
   "connect": "往后是假设检验：给一个待检验的取值，看它落没落进这段区间，就是同一件事换了个说法（PS08.1）。再往后两个总体比较，区间变成两段数据之差，合并方差与自由度一起换（PS08.2）。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0703.md",
+    "talk": "build/talk/math1-PS-0703.md",
     "talkSha": "f49b1760ec14",
     "unit": "kaoyan/json/PS07/PS07.3.json",
     "unitSha": "b1ac0dd182f0"

@@ -21,7 +21,7 @@
   "principle": "先把新变量的一句话翻译成旧变量的一件事，翻成区间就积分，翻成一个点就代公式。",
   "connect": "往下接 PS03.1 二维随机变量：新变量由两个旧变量共同决定，反解出来是平面上的一块区域，一维区间换成双重积分。再往后，统计量里那些抽样分布的密度都靠同一套反解站台。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0203.md",
+    "talk": "build/talk/math1-PS-0203.md",
     "talkSha": "4893b9dc848b",
     "unit": "kaoyan/json/PS02/PS02.3.json",
     "unitSha": "1726c6bb3366"

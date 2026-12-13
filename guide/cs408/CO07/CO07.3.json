@@ -21,7 +21,7 @@
   "principle": "接口的名字可以带 I/O，位置不能：只有夹在总线与外设之间的才算。",
   "connect": "往上是外部设备那一节，速度差与格式差正是这组寄存器要收掉的东西（CO07.2）。往下这三种 I/O 方式都以它为底座：查询反复读状态，中断靠状态触发请求线，DMA 由控制器代发地址（CO07.4）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0703.md",
+    "talk": "build/talk/408-kp-CO-0703.md",
     "talkSha": "61505e46b8f3",
     "unit": "cs408/json/CO07/CO07.3.json",
     "unitSha": "c6406e8a95ba"

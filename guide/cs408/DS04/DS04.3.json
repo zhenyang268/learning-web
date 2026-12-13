@@ -21,7 +21,7 @@
   "principle": "先看标志位再决定：顺着线索一步走，还是进子树找那个固定角落。",
   "connect": "线索之上再叠「左小右大」，就是二叉排序树与平衡树，它们不靠线索也能在树上做二分（DS06.3、DS06.4）；把空位用到极致的另一条路是把结点塞满，长成多路分支的形态（DS04.4）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0403.md",
+    "talk": "build/talk/408-kp-0403.md",
     "talkSha": "77f5c2b0781f",
     "unit": "cs408/json/DS04/DS04.3.json",
     "unitSha": "7e9fab0ec283"

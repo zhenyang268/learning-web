@@ -25,7 +25,7 @@
   "principle": "先问这一层存的是编号还是一串字符，再判它删掉之后还在不在、跨不跨文件系统。",
   "connect": "「索引号指向哪张表」这一层往下就是索引结点与文件分配表的分工，正是下一讲文件系统实现（OS04.2）。再往后，磁盘访问时间的几个分量决定这些查表动作到底多贵。",
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0401.md",
+    "talk": "build/talk/408-kp-OS-0401.md",
     "talkSha": "b838354b8086",
     "unit": "cs408/json/OS04/OS04.1.json",
     "unitSha": "2d0bca3be89b"

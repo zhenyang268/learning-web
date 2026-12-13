@@ -242,6 +242,23 @@
 - 判据：`renderContent` 里 `:::box` 必须渲染成 `<figure class="callout">`，框内正文仍过 KaTeX 与表格渲染；
   现有内容里没有以 `:::` 开头的行（0 命中），不会误伤。
 
+### 4.6.2 静态图示 `:::figure`（2026-12-13）
+
+速成页要放「主线图 / 得分路径图」时，用内联 SVG 容器，**不是**图片文件：
+
+```text
+:::figure 图 1：数据结构主线与手算落点
+<svg viewBox="0 0 720 190" ...>...</svg>
+:::
+```
+
+- 开头 `:::figure`（也接受 `:::fig` / `:::svg`），结尾单独一行 `:::`；**只接受以 `<svg` 开头的内联 SVG**。
+- 为什么不用 PNG/SVG 文件：单文件快照与 `file://` 双击必须能看；外链图片在快照里 404。
+- 为什么用 `currentColor`：14 套主题（含暗色）靠 CSS `color` 继承，图不用准备两套配色。
+- 清洗规则（`sanitizeSvg`）：去掉 `<script>`、`on*` 事件属性、`http(s)` 外链；只留静态图形。
+- 判据：`renderContent` 输出 `<figure class="md-figure">…<figcaption>…</figcaption></figure>`；
+  `npm run check` 的六站 DOM 断言里有「图示页内联 SVG 已渲染」。
+
 ### 4.7 定稿自检（十一条，交稿前逐条过）
 
 > 来源 v8.13 §4.10。这十一条是**闸门依据**：`build/audit_learning.py` 里能自动查的已转成规则（见 §7），

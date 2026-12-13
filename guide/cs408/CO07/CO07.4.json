@@ -21,7 +21,7 @@
   "principle": "要脱身，搬运权得离开处理器；中断只是把等在原地换成了被打断。",
   "connect": "上一节那组寄存器是这三种方式的公共底座，状态与数据两格怎么用，决定下面怎么分工（CO07.3）。往后到操作系统会换名字：预处理与后处理归驱动，收尾归中断处理程序（OS05.1）；判定标准仍是搬运时处理器在不在场。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0704.md",
+    "talk": "build/talk/408-kp-CO-0704.md",
     "talkSha": "1985a95cb975",
     "unit": "cs408/json/CO07/CO07.4.json",
     "unitSha": "6fff9ab72f1a"

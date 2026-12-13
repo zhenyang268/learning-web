@@ -21,7 +21,7 @@
   "principle": "迹对应相加、行列式对应相乘，这两个汇总数只替省展开，不能当特征值本身用。",
   "connect": "往下接 LA05.2：光有几个方向与方向够不够数是两个问题，够不够数决定了能否换成只剩伸缩的样子。再往下 LA05.3，对称把两件事一并解决，方向一定够数，还能挑成互相垂直。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0501.md",
+    "talk": "build/talk/math1-LA-0501.md",
     "talkSha": "902dac696a52",
     "unit": "kaoyan/json/LA05/LA05.1.json",
     "unitSha": "9248ad255e4b"

@@ -29,7 +29,7 @@
     "unit 的 intro 记真题落点为两处而 meta.examHits 只记一处，导语不引用任何落点数字，避免与正文冲突。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0601.md",
+    "talk": "build/talk/408-kp-NET-0601.md",
     "talkSha": "32d188ec4cff",
     "unit": "cs408/json/NT06/NT06.1.json",
     "unitSha": "42a7f0be270d"

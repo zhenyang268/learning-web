@@ -21,7 +21,7 @@
   "principle": "通量型配散度与闭曲面，环量型配旋度与闭曲线，先认微元再选公式。",
   "connect": "往下一层就是场论：梯度场、无旋场、有势场与单连通区域会顺着接上来；区域带洞时，旋度处处为零仍可能绕出非零环量。反方向也能用，内部难算时借边界上的积分反求面积与体积（HS06.4）。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0605.md",
+    "talk": "build/talk/math1-HS-0605.md",
     "talkSha": "61c0d56225fa",
     "unit": "kaoyan/json/HS06/HS06.5.json",
     "unitSha": "c9142a3eb4e2"

@@ -27,7 +27,7 @@
   ],
   "connect": "往下是 HS02.2 的中值定理：导数既然是每一点的倾斜程度，某段路上的平均倾斜程度总能在路上找到一点与之相等。再往后求极限、判单调、画图形，用的都是这一个数在不同条件下的翻版，见 HS02.3 与 HS02.4。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0201.md",
+    "talk": "build/talk/math1-HS-0201.md",
     "talkSha": "9a6ce1665e96",
     "unit": "kaoyan/json/HS02/HS02.1.json",
     "unitSha": "4248c37d65fa"

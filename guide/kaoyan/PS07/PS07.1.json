@@ -21,7 +21,7 @@
   "principle": "两个参数就列两个方程，一阶矩解不动时补二阶原点矩。",
   "connect": "往后两条路各吐出一个数，凭什么说哪个更靠得住，要看期望与方差（PS07.2）。再往后把点放宽成一段区间，就是区间估计（PS07.3）；两条路的估计量在后两处各自被评判、被夹进区间。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0701.md",
+    "talk": "build/talk/math1-PS-0701.md",
     "talkSha": "8d7f9f30046f",
     "unit": "kaoyan/json/PS07/PS07.1.json",
     "unitSha": "ec4b5740c933"

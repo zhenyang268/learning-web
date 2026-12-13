@@ -25,7 +25,7 @@
   "principle": "先认清是哪一套约定，再把判空、判满与元素个数写成同一套式子，不跨约定借公式。",
   "connect": "往上是栈把端口砍到一端，留下逆序（DS03.1）；往后队列最典型的两个用处是按层推进的树遍历与一圈圈外扩的图搜索（DS04.2、DS05.1）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0302.md",
+    "talk": "build/talk/408-kp-0302.md",
     "talkSha": "f396d5311551",
     "unit": "cs408/json/DS03/DS03.2.json",
     "unitSha": "666f11512d90"

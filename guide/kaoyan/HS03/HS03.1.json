@@ -21,7 +21,7 @@
   "principle": "能认出内层与它的导数就整块收进微分，认不出就看是不是两类相乘，再按优先序分部；结果永远补常数。",
   "connect": "这条线往下走是定积分：原函数拿到手，代上下限一减就出数（HS03.2）；再往后到反常积分，那里求原函数只是半成品，还要让端点退到极限位置才谈得上收敛（HS03.3）。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0301.md",
+    "talk": "build/talk/math1-HS-0301.md",
     "talkSha": "9a0d14cd256e",
     "unit": "kaoyan/json/HS03/HS03.1.json",
     "unitSha": "dba7a63c947d"

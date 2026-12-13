@@ -21,7 +21,7 @@
   "principle": "有解先看两个秩相不相等，解有几个再看秩与列数差多少。",
   "connect": "往上接 LA04.1：齐次那边只有一个秩要比，这里的多出来的判断仍是同一个秩，对象只是多了右端那一列。往下接 LA04.3，问两片解集是不是同一片、叠起来还剩什么，判据也落在秩上。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0402.md",
+    "talk": "build/talk/math1-LA-0402.md",
     "talkSha": "8d924828be7c",
     "unit": "kaoyan/json/LA04/LA04.2.json",
     "unitSha": "41488cc97845"

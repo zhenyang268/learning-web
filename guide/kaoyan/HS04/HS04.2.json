@@ -21,7 +21,7 @@
   "principle": "先把条件翻成一根向量，再写方程，最后才谈夹角和距离。",
   "connect": "法向量往后换了个名字：曲面在一点的切平面，法向量直接从方程里读出来，那里叫梯度（HS05.1）。夹角与距离的运算仍回到向量运算那一套（HS04.1）。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0402.md",
+    "talk": "build/talk/math1-HS-0402.md",
     "talkSha": "76052b7fc207",
     "unit": "kaoyan/json/HS04/HS04.2.json",
     "unitSha": "1b00cc29ce13"

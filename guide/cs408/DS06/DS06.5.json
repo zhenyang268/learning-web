@@ -28,7 +28,7 @@
     "talk 说红黑树与平衡二叉树「查找都是对数级，差别在常数与调整频率」，与 unit 的第三条考法一致，card 只引用方向，不复制两者比较的三条线，以免与 unit 正文重复。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-0605.md",
+    "talk": "build/talk/408-kp-0605.md",
     "talkSha": "4414f7620168",
     "unit": "cs408/json/DS06/DS06.5.json",
     "unitSha": "67c05554f64e"

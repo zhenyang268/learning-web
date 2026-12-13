@@ -21,7 +21,7 @@
   "principle": "先把这一小块有多少写成只含一个变量的式子，再动笔积分。",
   "connect": "往后二重积分把一小条换成面元，三重积分把薄层换成体积元，切法变了机器没变（HS06.1）。曲线积分的弧长元、曲面积分的面积元，与这里的写法同源。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0304.md",
+    "talk": "build/talk/math1-HS-0304.md",
     "talkSha": "3bdec396acf1",
     "unit": "kaoyan/json/HS03/HS03.4.json",
     "unitSha": "d458695f30f1"

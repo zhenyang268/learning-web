@@ -21,7 +21,7 @@
   "principle": "先指认哪一块是范围、哪一块是要数的部分，公式自然就位。",
   "connect": "往回接 PS01.1 的并交补与 PS01.2 的计数，两者提供分子分母上的数。往下接二维随机变量，条件分布就是把这里的事件换成变量取值，分母还是同一个。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0103.md",
+    "talk": "build/talk/math1-PS-0103.md",
     "talkSha": "4fbaf2ec8988",
     "unit": "kaoyan/json/PS01/PS01.3.json",
     "unitSha": "a34f8ff2b8bf"

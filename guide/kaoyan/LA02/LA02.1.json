@@ -21,7 +21,7 @@
   "principle": "凡要「交换位置」才成立的式子，先问那两个矩阵能不能交换；不能，公式就只对某一边成立。",
   "connect": "往后是 LA02.2 的逆与伴随：伴随不过是 $|A|A^{-1}$ 写成矩阵。再往后到 LA05.3 的实对称对角化，转置不变这个条件很强，它逼着特征值落在实轴上，特征向量取成正交。迹那条则通向特征值之和。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0201.md",
+    "talk": "build/talk/math1-LA-0201.md",
     "talkSha": "60ade8770866",
     "unit": "kaoyan/json/LA02/LA02.1.json",
     "unitSha": "d025ff6b8e3a"

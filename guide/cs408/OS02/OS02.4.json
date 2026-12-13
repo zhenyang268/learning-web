@@ -24,7 +24,7 @@
   ],
   "connect": "这一讲接着 OS02.3：信号量只要排错顺序，本身就够把系统一步送进死锁。资源分配图能不能化简，往下走就是图论里的环与可达性，这一科只用手工化简。",
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0204.md",
+    "talk": "build/talk/408-kp-OS-0204.md",
     "talkSha": "05b96d6d69c1",
     "unit": "cs408/json/OS02/OS02.4.json",
     "unitSha": "8b943d7c3240"

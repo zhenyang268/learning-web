@@ -25,7 +25,7 @@
   "principle": "结点数比边数多一，差的那一个就是根；其余度量都是这条减法式的变形。",
   "connect": "下一步二叉树把最多几个孩子定成二，同一个减法立刻给出叶结点与双分支结点的关系（DS04.2）；森林与二叉树的互相转换、以及用权值把带权路径长度压到最小，都从这条减法式往下走（DS04.5）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0401.md",
+    "talk": "build/talk/408-kp-0401.md",
     "talkSha": "ed679e41f546",
     "unit": "cs408/json/DS04/DS04.1.json",
     "unitSha": "9c41c450a4f5"

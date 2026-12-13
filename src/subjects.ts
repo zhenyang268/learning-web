@@ -13,6 +13,8 @@
 import { SYLLABUS_MD, SYLLABUS_TITLE, SYLLABUS_VERSION } from './content/syllabus';
 import { ANGLES_MD, ANGLES_TITLE, ANGLES_VERSION } from './content/angles';
 import { SYLLABUS_408_MD, SYLLABUS_408_TITLE, SYLLABUS_408_VERSION } from './content/syllabus-cs408';
+import { CHART_408_MD, CHART_408_TITLE, CHART_408_VERSION } from './content/chart-cs408';
+import { CHART_MATH1_MD, CHART_MATH1_TITLE, CHART_MATH1_VERSION } from './content/chart-math1';
 import {
   SYLLABUS_PROJECTS_HAS_ROUTES,
   SYLLABUS_PROJECTS_MD,
@@ -88,6 +90,13 @@ export interface Subject {
    * 2026-10-30 拆开：总纲讲全局图景，切入点讲一条走得通的路。
    */
   angles: { md: string; title: string; version: string } | null;
+  /**
+   * 图示页（`#chart`）：速成版的得分地图。
+   *
+   * 只服务 408 / 数一：把「分值 → 主线 → 评分路线 → 公式落点」压成一页图。
+   * 缺省（undefined）= 不渲染顶栏「图示」按钮，其余站一字不变。
+   */
+  chart?: { md: string; title: string; version: string } | null;
 }
 
 export const MATH: Subject = {
@@ -173,11 +182,37 @@ export const ENGMATH: Subject = {
 };
 
 /**
+ * 考研两站的域表：只留两筐 ——「详细 · 分章」与「速成 · 概述」。
+ *
+ * 真题与拔高归详细（练习层，仍按题线/年份分章）；速学稿、分层、导读归速成。
+ * 这不是删内容，只是侧栏分组：读者第一眼先选「读详细」还是「看速成」。
+ */
+const CS408_DOMAINS: readonly Domain[] = DOMAINS.filter((d) =>
+  ['DS', 'CO', 'OS', 'NT', 'EX', 'DL', 'QK', 'SY', 'GD'].includes(d.id),
+).map((d) =>
+  d.id === 'DL'
+    ? { ...d, group: 'examCalc' as GroupId }
+    : d.group === 'examKit'
+      ? { ...d, group: 'exam408' as GroupId }
+      : d,
+);
+
+const MATH1_DOMAINS: readonly Domain[] = DOMAINS.filter((d) =>
+  ['HS', 'LA', 'PS', 'DM', 'QK', 'SY'].includes(d.id),
+).map((d) =>
+  d.id === 'DM'
+    ? { ...d, group: 'examCalc' as GroupId }
+    : d.group === 'examKit'
+      ? { ...d, group: 'exam1' as GroupId }
+      : d,
+);
+
+/**
  * 数一考研（`kaoyan/json/`）。
  *
  * 与 408 是**两套考纲主键**（`M1-*` vs `408-*`），所以拆站不合并：
  * 合站会让「代号 → 侧栏第一级」同时承担两个坐标系。
- * 暂不提供总纲与切入点（`null`），顶栏那两个按钮不渲染。
+ * 总纲与切入点都不提供（`null`），只提供速成图示页（`chart`）。
  */
 export const MATH1: Subject = {
   id: 'math1',
@@ -189,6 +224,8 @@ export const MATH1: Subject = {
   entryHtml: 'math1.html',
   syllabus: null,
   angles: null,
+  chart: { md: CHART_MATH1_MD, title: CHART_MATH1_TITLE, version: CHART_MATH1_VERSION },
+  domainTable: MATH1_DOMAINS,
 };
 
 /**
@@ -226,6 +263,8 @@ export const CS408: Subject = {
   entryHtml: 'cs408.html',
   syllabus: { md: SYLLABUS_408_MD, title: SYLLABUS_408_TITLE, version: SYLLABUS_408_VERSION },
   angles: null, // 408 侧暂不提供「切入点」文档
+  chart: { md: CHART_408_MD, title: CHART_408_TITLE, version: CHART_408_VERSION },
+  domainTable: CS408_DOMAINS,
 };
 
 /**

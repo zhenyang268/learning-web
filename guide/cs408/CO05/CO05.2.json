@@ -29,7 +29,7 @@
     "talk 把节拍划分当作纯物理约束，补一句分层后取指、间址、执行、中断各是一段有头有尾的动作，依据 unit 关于四种工作周期的表述"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0502.md",
+    "talk": "build/talk/408-kp-CO-0502.md",
     "talkSha": "ba77bcfb5db4",
     "unit": "cs408/json/CO05/CO05.2.json",
     "unitSha": "7fc6f93f26a7"

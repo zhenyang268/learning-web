@@ -67,7 +67,6 @@
 - `npx tsc --noEmit`；
 - `npm run build`（六份快照 + provenance）；
 - `npm run check`（六站 DOM；耗时长，放最后）；
-- `node tools/check-reading.mjs`；
 - 构建后 `release/` 是否被 `sync-release` 同步（`release/` 与 `dist/` 的快照文件列表、大小一致）。
 
 判据：任一命令非 0 → **CRIT**；`release/` 落后于 `dist/` → **MAJ**（发布前必须 `npm run release`）。

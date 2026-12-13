@@ -26,7 +26,7 @@
   "connect": "邻居愿意说的那些话具体由哪个协议去说，是 NT04.2 的事；算出的表最终要落到地址与出口上，往前接 NT03.6 的按地址转发，往后由 NT04.3 交代地址怎么分段聚合。",
   "fixes": [],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0401.md",
+    "talk": "build/talk/408-kp-NET-0401.md",
     "talkSha": "c449a5f85ee8",
     "unit": "cs408/json/NT04/NT04.1.json",
     "unitSha": "0a43948739d8"

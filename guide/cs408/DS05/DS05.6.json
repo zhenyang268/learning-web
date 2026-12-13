@@ -24,7 +24,7 @@
   ],
   "connect": "往上是遍历，摘点的过程要在图上游走（DS05.3）。往下是最小生成树与最短路都不管方向约束（DS05.4、DS05.5），要到关键路径才用得上这套次序：正推最早时间，倒过来正是推最迟时间（DS05.7）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0506.md",
+    "talk": "build/talk/408-kp-0506.md",
     "talkSha": "25200f0ec842",
     "unit": "cs408/json/DS05/DS05.6.json",
     "unitSha": "7b7cbdaf0f10"

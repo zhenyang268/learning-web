@@ -21,7 +21,7 @@
   "principle": "缺未知函数就让新变量对横坐标求导，缺横坐标就让它挂在未知函数上求导。",
   "connect": "再往后是常系数线性方程：那一类不靠降阶，由特征根把解的形状直接读出来，一次积分都不做（HS08.3）。两者合起来才覆盖二阶，缺口的有无就是分界。几何与变化率列出的方程，能否降阶常常决定它能不能动笔（HS08.1）。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0802.md",
+    "talk": "build/talk/math1-HS-0802.md",
     "talkSha": "11f01930b55a",
     "unit": "kaoyan/json/HS08/HS08.2.json",
     "unitSha": "2b7996a6f70c"

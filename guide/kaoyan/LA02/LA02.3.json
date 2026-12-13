@@ -25,7 +25,7 @@
   "principle": "秩给的是上界，方向对了不等于能取等号；要等号先交出条件。",
   "connect": "往后到了 LA03.2，极大无关组就是拿秩挑出的那一组，维数仍是同一个数。再往后 LA04.1 判解，正规做法从比较两个秩收缩成只比秩与未知量个数。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0203.md",
+    "talk": "build/talk/math1-LA-0203.md",
     "talkSha": "3ff7758e7f61",
     "unit": "kaoyan/json/LA02/LA02.3.json",
     "unitSha": "03b286b85678"

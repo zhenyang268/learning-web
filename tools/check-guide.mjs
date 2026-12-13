@@ -301,7 +301,7 @@ function selfTest() {
     ],
     connect: '往后是线索树与图的邻接表，前者把空指针变成前驱后继，后者是链表的数组。相关代号见 DS04.1 与 DS05.1。',
     source: {
-      talk: 'build/reading/talk/408-kp-0203.md',
+      talk: 'build/talk/408-kp-0203.md',
       talkSha: 'aaaaaaaaaaaa',
       unit: 'cs408/json/DS02/DS02.3.json',
       unitSha: 'bbbbbbbbbbbb',
@@ -314,7 +314,7 @@ function selfTest() {
     unitCodes: new Set(['DS02.3', 'DS04.1', 'DS05.1']),
     unitPath: 'cs408/json/DS02/DS02.3.json',
     unitSha: 'bbbbbbbbbbbb',
-    talkPath: 'build/reading/talk/408-kp-0203.md',
+    talkPath: 'build/talk/408-kp-0203.md',
     talkSha: 'aaaaaaaaaaaa',
     notePath: '',
     noteSha: '',

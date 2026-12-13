@@ -21,7 +21,7 @@
   "principle": "行变换是唯一保住「主元列指回原向量编号」的操作，换算一律在它的许可范围内做。",
   "connect": "往后到 LA03.3，正交化把这组再改造一次，让投影互不干扰。再往后到 LA05.1，基与坐标的换算就由过渡矩阵承担，同一个向量换一组基便换一套坐标。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0302.md",
+    "talk": "build/talk/math1-LA-0302.md",
     "talkSha": "869615d68769",
     "unit": "kaoyan/json/LA03/LA03.2.json",
     "unitSha": "2b7a83cc09d1"

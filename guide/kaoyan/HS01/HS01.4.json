@@ -21,7 +21,7 @@
   "connect": "往下接 HS02.1 的导数，那里在连续之上再加一条差商有极限，因此连续是可导的前提，可导一定连续，反之不成立。本章四条闭区间性质也会被 HS01.1 的有界讨论反向引用。",
   "principle": "连续是三个量对齐；间断是至少一个对不上，分类只看对不上的是哪一个。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0104.md",
+    "talk": "build/talk/math1-HS-0104.md",
     "talkSha": "329197e9a24f",
     "unit": "kaoyan/json/HS01/HS01.4.json",
     "unitSha": "45b4311f30d0"

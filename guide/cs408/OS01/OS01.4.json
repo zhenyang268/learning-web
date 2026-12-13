@@ -24,7 +24,7 @@
     "talk 把外核写成「连抽象都不造地只把物理资源切块分给上层」，与源文件口径一致，保留；未采用 talk 中把分层与模块化合并成「不改变留多少在特权层」的一格，源文件把两者分开讲。"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-OS-0104.md",
+    "talk": "build/talk/408-kp-OS-0104.md",
     "talkSha": "1df6a5c6c367",
     "unit": "cs408/json/OS01/OS01.4.json",
     "unitSha": "a213f2f573d9"

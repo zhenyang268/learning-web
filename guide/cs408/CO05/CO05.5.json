@@ -25,7 +25,7 @@
     "talk 提到「返回到哪一条」时未区分终止一档，补为故障重执行、陷阱返回下一条、无法继续则不返回，依据 notebook 源考法 3 的分类"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0505.md",
+    "talk": "build/talk/408-kp-CO-0505.md",
     "talkSha": "489d46a43b7d",
     "unit": "cs408/json/CO05/CO05.5.json",
     "unitSha": "07e9938f216b"

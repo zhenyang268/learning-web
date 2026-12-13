@@ -21,7 +21,7 @@
   "principle": "先看区间再砍被积函数：对称先验奇偶，长区间先认周期，带参数的积分先把参数清出积分号。",
   "connect": "这条线往下走是反常积分：区间拉到无穷远或端点处函数冲高，做法仍是先剪开再取极限（HS03.3）。再往后是定积分的应用，面积、弧长、旋转体的量都从这几条性质搭出被积式。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0302.md",
+    "talk": "build/talk/math1-HS-0302.md",
     "talkSha": "9746d072802e",
     "unit": "kaoyan/json/HS03/HS03.2.json",
     "unitSha": "8a5e192efec3"

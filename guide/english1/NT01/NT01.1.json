@@ -21,7 +21,7 @@
   "principle": "接缝两端都有可指认的证据才算答案；指认不出，就是猜。",
   "connect": "往回借用阅读与完形那套证据判定（RC01.1、CZ01.1）：那边证据落在句中或题干与原文之间，这边落在两个语言单位的接缝，判据是同一条。往前是翻译（TR01.1），切意群与还原主干等于把接缝沿句内铺开；再往前是小作文（WR01.1）与图画作文（WR02.1），读者要能顺着指代与承接读完，写作才立得住。",
   "source": {
-    "talk": "build/reading/talk/english1-wr-03.md",
+    "talk": "build/talk/english1-wr-03.md",
     "talkSha": "53bbfaeab988",
     "unit": "english1/json/NT01/NT01.1.json",
     "unitSha": "fa13f5e19e70"

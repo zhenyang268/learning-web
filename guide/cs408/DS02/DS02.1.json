@@ -25,7 +25,7 @@
   "principle": "同一个动作，先问它要不要一步跳到某个位置或某个前驱。",
   "connect": "往上是绪论那两层分家，关系与摆法各说各的（DS01.1）。往后这六个动作开始结账：顺序表写成地址算术与搬移，链表写成改指针（DS02.2）；栈与队列就是在这组动作上加限制，禁掉一部分。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0201.md",
+    "talk": "build/talk/408-kp-0201.md",
     "talkSha": "4b06f9b8d948",
     "unit": "cs408/json/DS02/DS02.1.json",
     "unitSha": "79d13b287577"

@@ -21,7 +21,7 @@
   "principle": "先把不等式或方程挪成辅助函数的符号问题，再按区间端点、驻点与不可导点三处定值。",
   "connect": "这条线往下走是泰勒展开：函数换成展开式，不等式变成两个多项式比较，不必求导也能看主项（HS02.3）；含中间点的式子则交给中值定理，拉格朗日与柯西各配一种结论形状。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0205.md",
+    "talk": "build/talk/math1-HS-0205.md",
     "talkSha": "d465d6b410a4",
     "unit": "kaoyan/json/HS02/HS02.5.json",
     "unitSha": "365c327d70a6"

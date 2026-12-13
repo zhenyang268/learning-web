@@ -24,7 +24,7 @@
     "talk 的「磁盘那套算法只对机械转动的盘成立，和后来的闪存存储不是一套账」在 unit json 与 notebook 源中均无依据，已删去，不写进本卡"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0702.md",
+    "talk": "build/talk/408-kp-CO-0702.md",
     "talkSha": "060fc06a2ab0",
     "unit": "cs408/json/CO07/CO07.2.json",
     "unitSha": "082bef7685d9"

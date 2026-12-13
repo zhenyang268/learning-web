@@ -21,7 +21,7 @@
   "principle": "行变换只换说法，凡问秩、解集、相关性的地方它都合法；分块要成块才省事。",
   "connect": "往后 LA04.1 判齐次方程组，整套消元就是行变换连乘，化成行最简形后按主元与自由量读解。再往后到 LA05.1，相似与合同的替换各自写成一个可逆方块，左乘右乘的位置仍然照这里的规矩读。",
   "source": {
-    "talk": "build/reading/talk/math1-LA-0204.md",
+    "talk": "build/talk/math1-LA-0204.md",
     "talkSha": "bf4e5fd6a4e6",
     "unit": "kaoyan/json/LA02/LA02.4.json",
     "unitSha": "841cfd804030"

@@ -28,7 +28,7 @@
     "talk 说区分两种控制器只看速度，补一句速度之外还要看控制信号存在哪里以及改动难易，依据 unit 考法 1 的三条推论"
   ],
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0504.md",
+    "talk": "build/talk/408-kp-CO-0504.md",
     "talkSha": "18bc36bdbaff",
     "unit": "cs408/json/CO05/CO05.4.json",
     "unitSha": "493f2fe1a459"

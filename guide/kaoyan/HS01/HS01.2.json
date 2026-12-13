@@ -24,7 +24,7 @@
   ],
   "connect": "往下是 HS01.3 的函数极限，离散的项换成连续的自变量，起点的角色由整数让给邻域半径。再往后接 HS07.1 的数项级数判敛，那里比的其实是部分和数列的极限，用的仍是单调有界与夹逼。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0102.md",
+    "talk": "build/talk/math1-HS-0102.md",
     "talkSha": "5d752039bb37",
     "unit": "kaoyan/json/HS01/HS01.2.json",
     "unitSha": "fb6933f32930"

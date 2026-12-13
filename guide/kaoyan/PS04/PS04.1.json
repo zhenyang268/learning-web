@@ -25,7 +25,7 @@
   "principle": "先把求和结构摆出来，再决定哪一项敢拆；写着乘积的地方，独立没到手就不动。",
   "connect": "往下接 PS04.2 的方差与协方差，那里加法能拆到什么程度要看耦合是否被掐断。再往后到 PS05.1 的大数定律，整条论证都建在和的期望可拆与平均的方差上。",
   "source": {
-    "talk": "build/reading/talk/math1-PS-0401.md",
+    "talk": "build/talk/math1-PS-0401.md",
     "talkSha": "2bcd56dc363e",
     "unit": "kaoyan/json/PS04/PS04.1.json",
     "unitSha": "552dbd2c0d23"

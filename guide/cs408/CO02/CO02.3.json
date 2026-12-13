@@ -25,7 +25,7 @@
   "principle": "每一格只问一句：这套做法的码距，够不够你要的那件事。",
   "connect": "这套思路往后会在存储器与总线上再见：内存条的校验位、总线上带校验的传输，做的是同一笔买卖（CO03.2）。到数据链路那一侧，差错控制讲的是它在成帧之后更大尺度的版本（NT03.2）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0203.md",
+    "talk": "build/talk/408-kp-CO-0203.md",
     "talkSha": "5dc893b9e86b",
     "unit": "cs408/json/CO02/CO02.3.json",
     "unitSha": "0481983e179b"

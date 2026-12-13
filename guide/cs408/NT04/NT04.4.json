@@ -26,7 +26,7 @@
   "connect": "同一套把下一层局限当前提的思路，在传输层被推得更远：既然网络层明说会丢、会乱序，那边就自己补上确认与重传。分片前的地址分段与掩码判断由 NT04.3 给出，报文在网络里的走向则由 NT04.1、NT04.2 的表决定。",
   "fixes": [],
   "source": {
-    "talk": "build/reading/talk/408-kp-NET-0404.md",
+    "talk": "build/talk/408-kp-NET-0404.md",
     "talkSha": "075fe7ea8159",
     "unit": "cs408/json/NT04/NT04.4.json",
     "unitSha": "f83347a6b37d"

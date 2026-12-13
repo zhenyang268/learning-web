@@ -24,7 +24,7 @@
   ],
   "connect": "往上是存储结构，距离按方阵一步能到的权值初始化（DS05.2）。往下先分清生成树只管总和（DS05.4），再往关键路径去：那边算的是最长路，反向更新与这里同源（DS05.7）。",
   "source": {
-    "talk": "build/reading/talk/408-kp-0505.md",
+    "talk": "build/talk/408-kp-0505.md",
     "talkSha": "ce6a403c6be3",
     "unit": "cs408/json/DS05/DS05.5.json",
     "unitSha": "c98f04f29d57"

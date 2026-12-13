@@ -17,6 +17,9 @@
 - `build/reading/*.py`：去掉 `/Users/apple/...` 绝对路径，改仓库相对；入口加 `require_notebook()` 给出人话。
 - 父仓 `README.md`、`docs/INDEX.md` 与本文 `DESIGN.md` §16.2：口径改为「notebook = 历史源」。
 - **仍未归档**：`build/guide/make_map.py`、`build/reading/gen_*.py` 两条生成线（不在 check/build 链，保留用于从历史源重建）。
+- **2026-12-13 朗读版移除**：`readable/`、`reading.html`、`release/reading.html`、`src/reading/`、
+  `tools/check-reading.mjs`、`tools/build-reading-standalone.mjs` 与 `build/reading/` 生成线全部删除；
+  口述稿移到 `build/talk/`，只作 guide 的脚手架。上文与 §1 里的 `build/reading/*` 均成历史记录。
 
 ---
 

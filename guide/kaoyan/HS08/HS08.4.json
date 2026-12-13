@@ -21,7 +21,7 @@
   "principle": "全部便宜来自幂次配阶数：凡破坏这条对齐的操作，或换元只写一支的操作，都是错的。",
   "connect": "往后的几何与变化率两类建模，先认出结构再决定换元还是直接分离，比硬解省事得多；那几类列出来的多是一阶方程，落到 HS08.1 的那几类一阶解法上。算子记法那支则一直通向高阶与差分。",
   "source": {
-    "talk": "build/reading/talk/math1-HS-0804.md",
+    "talk": "build/talk/math1-HS-0804.md",
     "talkSha": "312efefb19c7",
     "unit": "kaoyan/json/HS08/HS08.4.json",
     "unitSha": "92bc185dc084"

@@ -25,7 +25,7 @@
   "principle": "先定这条运算被当成有符号还是无符号，再挑对应的那盏灯，两边各算一遍再对号。",
   "connect": "往下是浮点数表示，那边判越界只看阶码，尾数溢出能靠右规吸收，判据换了外衣而思路仍是找那道界（CO02.6）；运算的收尾放在浮点加减四步里再看一遍（CO02.7）。再往后，这两盏灯作为状态位进入条件转移，决定一条跳转走不走。",
   "source": {
-    "talk": "build/reading/talk/408-kp-CO-0204.md",
+    "talk": "build/talk/408-kp-CO-0204.md",
     "talkSha": "52a6ee3ca76a",
     "unit": "cs408/json/CO02/CO02.4.json",
     "unitSha": "45e28adeb40e"
