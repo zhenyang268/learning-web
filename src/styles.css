@@ -3890,10 +3890,27 @@ html {
   }
 }
 
-/* 桌面：收起左栏 / 右栏（2026-12-07 右栏也可收） */
-body.nav-collapsed main {
-  grid-template-columns: minmax(0, 1fr) 208px;
-  column-gap: 40px;
+/* 桌面：收起左栏 / 右栏（2026-12-07 右栏也可收）
+ *
+ * **轨道重排只属于桌面三栏**（2026-12-14 修）：≤1240 是单列，`body.aside-collapsed`
+ * 若继续把轨道改成 `192px minmax(0,1fr)`，左栏在窄屏本来就是 `display:none`，
+ * 正文会被排进那条 192px 的空列 —— 1024 实测正文宽 192px、右侧空出 744px。
+ * 所以三条 `grid-template-columns` 收进 `min-width: 1241px`；
+ * 窄屏下折叠**只隐藏栏**，轨道归单列规则（见上方 ≤1240 的 `main`）所有。
+ */
+@media (min-width: 1241px) {
+  body.nav-collapsed main {
+    grid-template-columns: minmax(0, 1fr) 208px;
+    column-gap: 40px;
+  }
+
+  body.aside-collapsed main {
+    grid-template-columns: 192px minmax(0, 1fr);
+  }
+
+  body.nav-collapsed.aside-collapsed main {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* 收起后正文与横幅同轴（x=84），右栏留在最右；正文宽度不放大，守住 40 汉字测宽 */
@@ -3901,20 +3918,10 @@ body.nav-collapsed #reader {
   margin-inline: 0;
 }
 
-body.nav-collapsed #sidebar {
-  display: none;
-}
-
-body.aside-collapsed main {
-  grid-template-columns: 192px minmax(0, 1fr);
-}
-
+/* 隐藏栏本身不分断点：窄屏点「右栏」也只该藏栏，不碰轨道 */
+body.nav-collapsed #sidebar,
 body.aside-collapsed #aside {
   display: none;
-}
-
-body.nav-collapsed.aside-collapsed main {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (max-width: 1240px) {
