@@ -1,6 +1,6 @@
 # learning-web — 协作规约
 
-> **读者**：人 + 编码 agent ｜ **最后更新**：2026-12-05
+> **读者**：人 + 编码 agent ｜ **最后更新**：2026-12-14
 > **本文是 `learning-web` 仓的入口文件**。展开内容按文档地图按需读取，不要一次性全读。
 >
 > **一句话**：本仓是**内容真源**（六个数据根 + 导读侧车）与可交互阅读面；`../notebook/` 已降级为历史源。
@@ -26,8 +26,8 @@
 | `build/archive/TASKBOOK.md` | 生成线施工任务书 v1.4（三 pass 流程、批次、P 篇特化）—— **历史档案** | 只在考据生成流程时读 |
 | `build/archive/orchestrate/` | 生成线总控：`pipeline.zsh`（D16/D17）、批次定义、交接文档（`HANDOFF-json.md` 是当时的进度真源） | 同上，历史档案 |
 | `../AGENTS.md`（父仓） | 代号体系、符号规范、环境坑、红线 | 任何时候都要遵守 |
-| `../dev-progress.md` | 进度唯一真源 | 判断某个模块是否已解锁 |
-| `../learning-todo/ns-progress.md` | 数学线关卡与掌握度真源 | 读掌握度状态时 |
+| `../docs/status/progress.md` | 父仓 graphics 实测记录，只读 | 核实依赖模块的验证范围 |
+| `src/modules/state.ts` | 站内掌握度与自测持久化 | 改存储、迁移或徽标前 |
 
 **真源约定（不可违反）**
 
@@ -37,8 +37,8 @@
 | 导读层 | `guide/<site>/<章>/<代号>.json`（**本仓**） | 与单元 json 同步改；契约见 `DESIGN.md` §17，内容判据见 `CONTENT.md` §3 |
 | 知识图谱的边与探针 | `graph/<chapter>.yaml`（**本仓**，见 §3.1） | 本仓维护 |
 | 学习词条占位 | `json/<chapter>/<code>.json`（**本仓**） | 已完成到「补全」，判据升级为 `CONTENT.md`（不再回阶段一只记关键词） |
-| 掌握度状态 | `../learning-todo/ns-progress.md` | **只读** + 生成待粘贴的 diff，不直接写 |
-| 进度与 Gate | `../dev-progress.md` | 只读 |
+| 站内掌握度 | 浏览器本地状态，见 `src/modules/state.ts` | 区分手动掌握度和自测派生等级，不回写外仓 |
+| 父仓工程进度 | `../docs/status/progress.md` | 只读 |
 | 构建产物 | `dist/` | 本仓生成，**gitignore** |
 
 > **2026-12-05 反转**：`json/` 从「notebook 的构建产物」改为**内容真源**。
@@ -177,12 +177,11 @@ notebook 退场后不再参与「是否过期」的判断。`graph/*.yaml` 的 `
 > 本节只留必须记住的约束。
 
 - **代号只到两级**（§1.3）；节点 `code` 取自单元 json 的 `code` 字段，不是手写的。
-- `difficulty`（内容有多难，来自 `ns-progress`）与 `mastery`（学到哪一级）
+- `difficulty`（内容有多难）与 `mastery`（学到哪一级）
   **两者正交**，UI 必须同时编码 —— 不要用颜色只表示其中一个。
 - **frontier 是算出来的**：`{ n | n.mastery < 3 且其所有 prereq 满足 mastery >= 3 }`，
   取拓扑序第一个即「下一步」。不要写死顺序。
-- **`../learning-todo/ns-progress.md` 只读**：用户改掌握度后只生成**待粘贴的 diff**，
-  **不直接写文件**（红线见 §8）。掌握度分级 L0–L5 的判据见 `DESIGN.md` §8.3。
+- 改站内状态前检查旧数据迁移。用独立测试数据验证保存、刷新和恢复，保留用户原有进度，不清空浏览器存储。
 - probes 的三级来源（会话日志 / `.tex` 关键词 / 人工）见 `DESIGN.md` §12。
 
 ---
@@ -259,9 +258,7 @@ docs/
 > `build/` 与 `src/` 是**两套互不依赖的产物**：`build/` 出静态文件（Python），
 > `src/` 出 web 外壳（Vite）。`build/` 的产物**不经 Flask**（§10 问题 Q2）。
 >
-> 2026-10-31 起 `build/` 只剩 `verify_kb.py` 一个活脚本，其余全部归档到
-> `build/archive/`：内容线 318/318 已完工，且本站已与 `.tex` 解耦（D26），
-> 那条链路的输入端不再需要。
+> 旧内容生成线在 `build/archive/`。当前校验与导读工具按 `package.json`、`build/` 和 `tools/` 实际入口核对。
 
 ---
 
@@ -275,7 +272,7 @@ npm run check:content-map   # 内容总图闸门：章覆盖 / 组归属 / surve
 npm run audit:learning      # **内容标准体检**（CONTENT.md：结构/反模式/公式/审核状态）
 npm run verify:docs         # doc-card/v1 结构 / 覆盖（源一致性 / 无损需加 --legacy-source）
 npm run check:guide         # 导读侧车（guide-card/v1）结构与覆盖闸门
-python3 tools/restamp-guide.py --apply   # 改过单元 json 之后：重算 guide 的 source.unitSha
+uv run python tools/restamp-guide.py   # 先预览全站受影响范围，确认导读仍匹配且只涉及本次目标后才加 --apply
 npm run verify:standalone   # notebook 缺席时的独立运行判据（两闸门加 --no-notebook 跑一遍）
 npm run check:cs408         # 408 子站复用同一套闸门（--subject cs408）
 npm run check:emath         # 工程数学站复用同一套闸门（--subject emath）
@@ -305,7 +302,7 @@ npm run import:docs         # 已归档；重跑会用旧源覆盖新内容
 > 别照着敲 —— 现在改内容就是直接改 `json/`，然后跑 `npm run audit:learning`。
 > `npm run import:docs` 只用于「从历史 notebook 恢复某单元」的考古场景，**不是日常回路**。
 
-**Python 一律走父仓的 uv 环境**（父仓 `AGENTS.md` 第七节）：
+**Python 一律走父仓的 uv 环境**（父仓 `AGENTS.md` §五–§六）：
 `uv run xxx` 跑命令、`uv add xxx` 装包。
 **禁止**系统 `python3`（`/usr/bin` 的 3.9.6）与裸 `pip install`。
 
@@ -410,13 +407,13 @@ npm run import:docs         # 已归档；重跑会用旧源覆盖新内容
 
 ## 8. 红线（Do Not Modify）
 
-- **父仓三子仓边界**：`learning-todo/`、`learning-viz/`、`learning-web/` 是独立 git 仓，
-  改动只能在各自仓内提交。**未经明确要求不 `git push`**（父仓 `AGENTS.md` 第九、十节）。
-- **`../notebook/`、`../learning-todo/`、`../dev-progress.md`**：本仓只读，不写。
+- **子仓边界**：`learning-todo/`、`learning-viz/`、`learning-web/` 是独立 git 仓，
+  改动只能在各自仓内提交。**未经明确要求不 `git push`**（父仓 `AGENTS.md` §六、§八）。
+- **`../notebook/`、`../learning-todo/`、`../docs/status/progress.md`**：本仓只读，不写。
 - **父仓 `pyproject.toml` / `uv.lock`**：本仓的 `uv add` 会写到这里（§6 校正 C5）——
   改动属**父仓**改动，在父仓提交，不要在本仓提交父仓文件。
 - **`dist/` 不入 git**：可完全重建，入 git 会与真源漂移且体积大（KaTeX 字体）。
-- **`ns-progress.md` 的会话日志**：append-only，不修改历史条目。
+- **外仓学习日志**仅供核对，不回写。
 - **已定稿的契约 version**：不向后不兼容地改。需要变更则升 `version` 并保留旧版一段时间。
 
 ---
@@ -463,19 +460,15 @@ npm run import:docs         # 已归档；重跑会用旧源覆盖新内容
 
 ---
 
-## 12. 开工顺序
+## 12. 按改动选择验证
 
-```
-0. [已决] §10 Q1 → 本仓 graph/；Q2 → 本仓 build/。无阻塞，可直接开工
-1. uv add --dev pypandoc-binary     # 落在父仓 pyproject.toml（§6 校正 C5）
-2. build/read_notebook.py + provenance.json
-3. build/filter_codename.py（正则用 [A-R]）→ 转 A1 → 目视比对 R3 三类结构
-4. 手写 graph/A1.yaml（A1 共 5 个小目：A1.1 黎曼→A1.5 L^p；含 tension/dual 语义边）
-5. build/build_graph.py → dist/graph/A1.json
-6. build/build_html.py → dist/graph/A1.html，双击打开验证 §3 三条约束
-7. 此后才动 src/（shell → renderers → viz 注册表）
-```
+先看目标文件的现有差异，按 §0 读对应契约。旧的 A1 导入流程已归档，日常修改直接从当前站点的源文件开始。
 
-**每步完成后停下报告，不要连续执行。**
-步骤 6 的产物是一个可独立打开的单文件 HTML —— 那是第一个能拿给人看的东西，
-在此之前不要碰 Vite 工程。**验收判据见 `DESIGN.md` §5。**
+| 改动 | 先验证什么 |
+|---|---|
+| 单元与导读 | 对照正文检查导读，按 §6 预览哈希变化，运行 `npm run audit:learning` 和 `npm run check:guide` |
+| 内容映射与代号 | `npm run check:content-map`，核对跨章链接和旧键迁移 |
+| 阅读器与交互 | `npm run typecheck`，在受影响页面验证首次打开、交互和刷新，检查窄屏公式及图表 |
+| 可视化注册表 | `npm run check:viz`，对照 §2 核实计算来源和失败提示 |
+
+这些是定位问题的检查。仍需按 §7 完成适用的全量验证。报告列出受影响的站点和单元、实跑结果及未覆盖范围，不把类型检查当成页面验收。

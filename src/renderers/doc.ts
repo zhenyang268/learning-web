@@ -169,6 +169,8 @@ const TOC_MIN = 8;
 /** 条目多到这个数就退到「只收大节」：27 条的目录已经比正文目录更难扫 */
 const TOC_MAX_DETAIL = 24;
 
+const examLesson = /^(?:QK0[1-7]|DM0[1-8]|DL4[1-7])\.1$/;
+
 function docTocNav(file: EntryFile): string {
   // 先按 level ≤3 收集（`doc-card` 的正文小节几乎全在 level 3），
   // 条目过多时**整体**降到 level ≤2，而不是硬截断前 N 条 ——
@@ -189,7 +191,7 @@ function docTocNav(file: EntryFile): string {
         (e.title ?? '').trim(),
       )}</button></li>`;
     });
-  if (rows.length < TOC_MIN) return '';
+  if (!rows.length || (rows.length < TOC_MIN && !examLesson.test(file.code ?? ''))) return '';
   return `<nav class="doctoc" aria-label="本页目录">
   <h2>本页目录 · ${rows.length} 节</h2>
   <ol>${rows.join('')}</ol>
@@ -234,8 +236,18 @@ export function renderDocHtml(
   if (guide) parts.push(renderGuideHtml(guide));
   // 考点页：本节讲解（章讲义里对应的那一节）——先看讲解，再看考法。
   if (lecture) parts.push(lectureBlock(lecture, ctx));
+  const lesson = examLesson.test(code);
+  const drill = lesson && !code.startsWith('QK');
+  if (lesson) parts.push('<div class="exam-lesson">');
+  if (drill) parts.push(`<div class="study-switch" role="group" aria-label="阅读方式">
+    <button type="button" data-study="read" aria-pressed="true">学习</button>
+    <button type="button" data-study="try" aria-pressed="false">练习</button>
+    <span>自拟题 · 练习时逐题查看解答</span>
+  </div>`);
   const toc = docTocNav(file);
-  if (toc) parts.push(toc);
+  if (toc && lesson) {
+    parts.push('<details class="lesson-index"><summary>本页目录</summary>' + toc + '</details>');
+  } else if (toc) parts.push(toc);
 
   file.entries.forEach((e, i) => {
     const level = typeof e.level === 'number' ? e.level : 2;
@@ -248,7 +260,26 @@ export function renderDocHtml(
     const head = level === 0 || !title
       ? ''
       : `<h${tag} class="dochead">${renderInline(title)}${mirror}</h${tag}>`;
-    const content = body ? `<div class="docbody">${renderContent(body, ctx)}</div>` : '';
+    // 题面与解答仍是连续 Markdown，只有主动进入练习时才遮住解答。
+    const split = drill ? body.indexOf('\n\n### 解题思路') : -1;
+    // 核对段只位于节末。先切主解答，再切核对段，练习时两者一起隐藏。
+    const renderLesson = (source: string) => {
+      const marker = '\n\n### 自测核对\n';
+      const at = lesson ? source.lastIndexOf(marker) : -1;
+      if (at < 0) return renderContent(source, ctx);
+      return renderContent(source.slice(0, at), ctx) +
+        '<details class="self-check"><summary>核对思路与答案</summary>' +
+        renderContent(source.slice(at + marker.length).trim(), ctx) + '</details>';
+    };
+    const prose = split < 0 ? renderLesson(body) :
+      `${renderContent(body.slice(0, split), ctx)}
+      <button type="button" class="reveal" hidden aria-expanded="true" aria-controls="answer-${i}">收起解答</button>
+      <div class="solution" id="answer-${i}">${renderLesson(body.slice(split).trim())}</div>`;
+    const links = lesson ? (e.links ?? []).filter(key => route?.has(key)).map(key => {
+      const label = key.startsWith('QK') ? '回顾速成' : /^(DM|DL)/.test(key) ? '专题练习' : '分章讲义';
+      return `<button class="chip" data-goto="${escapeHtml(key)}">${label} · ${escapeHtml(displayCode(key))} ↗</button>`;
+    }).join('') : '';
+    const content = body ? `<div class="docbody">${prose}</div>${links ? `<div class="lesson-links">${links}</div>` : ''}` : '';
     const cls = ['docsec', `docsec-l${level}`, e.type === 'heading' ? 'docsec-heading' : '']
       .filter(Boolean)
       .join(' ');
@@ -259,6 +290,7 @@ export function renderDocHtml(
       `<section class="${cls}" id="sec-${i}" data-entry="${escapeHtml(e.id)}">${head}${content}</section>`,
     );
   });
+  if (lesson) parts.push('</div>');
   const kps = chapterKpsNav(file, route);
   if (kps) parts.push(kps);
   const selftest = selftestSection(file, fm.kind === 'project');
@@ -544,6 +576,7 @@ export function schemaLabel(schema?: string): string {
  * 挤成一片灰（实测 `NT02.1`），去掉这枚后剩下全是数据里真实可查的字段。
  */
 function docMeta(file: EntryFile): string[] {
+  if (examLesson.test(file.code ?? '')) return [];
   const out: string[] = [];
   const m = ((file as unknown as { meta?: Record<string, unknown> }).meta ?? {}) as Record<string, unknown>;
   if (typeof m.kind === 'string') out.push(KIND_LABEL[m.kind] ?? String(m.kind));

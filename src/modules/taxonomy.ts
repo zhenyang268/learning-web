@@ -60,22 +60,22 @@ export const GROUPS: Group[] = [
   {
     id: 'exam408',
     label: '详细 · 408 分章',
-    blurb: '按课本分章：数据结构 / 组成原理 / 操作系统 / 计算机网络（含真题与拔高）',
+    blurb: '按课本分章：数据结构 / 组成原理 / 操作系统 / 计算机网络（含真题）',
   },
   {
     id: 'exam1',
     label: '详细 · 数一 分章',
-    blurb: '按课本分章：高等数学 / 线性代数 / 概率统计（含拔高）',
+    blurb: '按课本分章：高等数学 / 线性代数 / 概率统计',
   },
   {
     id: 'examQuick',
     label: '速成 · 概述',
-    blurb: '每科一页：分值地图、得分计算全表、拿分点；另配一页图示',
+    blurb: '按知识点阅读，配简短算例、分章讲义与专题入口',
   },
   {
     id: 'examCalc',
     label: '计算专题',
-    blurb: '按题线拆公式卡：题干给什么、求什么、公式、算例，再给拔高详解与配图',
+    blurb: '按题型练习，逐题查看方法、过程与结果',
   },
   {
     id: 'examEnglish1',
@@ -231,21 +231,21 @@ export const DOMAINS: Domain[] = [
     id: 'DL',
     group: 'examCalc',
     label: '计算专题 · 408',
-    blurb: '41–47 七条题线：公式卡 + 拔高详解 + 配图',
+    blurb: '41–47 七条题线：例题、分步解答与变式',
     legacyChapters: [],
   },
   {
     id: 'DM',
     group: 'examCalc',
     label: '计算专题 · 数一',
-    blurb: '八条题型线：公式卡 + 拔高详解 + 配图',
+    blurb: '八条题型线：例题、分步解答与变式',
     legacyChapters: [],
   },
   {
     id: 'QK',
     group: 'examQuick',
     label: '速成概述',
-    blurb: '一科一页：知识点、得分计算全表、拿分点与拔高分工',
+    blurb: '每科一页，按章串联概念、公式条件和算例',
     legacyChapters: [],
   },
   {

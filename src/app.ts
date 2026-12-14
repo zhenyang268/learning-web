@@ -641,6 +641,8 @@ function refreshChrome(): void {
   });
   // 顶栏重建后把右栏开关的 aria 拉回真实状态（模板默认 true）
   setAsideOpen(asideOpen);
+  // 顶栏内容换行后高度会变，同步给页内锚点的 scroll-margin-top
+  syncHeaderHeight();
   mountOverlay(elOverlay, { issues, fatal, onReload: () => void boot() });
   renderFrontier();
   refreshSidebar();
@@ -1231,6 +1233,12 @@ function apply(): void {
     route: motiv,
     frontier: frontierCode(),
   });
+  const lessonToc = elReader.querySelector('.exam-lesson .doctoc');
+  if (lessonToc) {
+    const copy = lessonToc.cloneNode(true) as HTMLElement;
+    copy.classList.add('lesson-outline');
+    elAside.prepend(copy);
+  }
   prefetch(code);
 }
 
@@ -1356,7 +1364,7 @@ function docView(kind: 'graph' | 'angles' | 'chart'): void {
       ? `<div class="box">
       <h4>这一页是什么</h4>
       <p class="kv">速成版的<b>得分地图</b>：分值、四科/三科主线、评分路线与公式落点。</p>
-      <p class="kv">正文与算例在左侧「速成 · 概述」的本科页；复杂计算的完整步骤在「拔高」题线。</p>
+      <p class="kv">正文与算例在左侧「速成 · 概述」的本科页；分步解答与独立练习在「计算专题」。</p>
       <h4 style="margin-top:16px">怎么用</h4>
       <p class="kv">先看<b>分值地图</b>定主战场，再看<b>主干图</b>回忆顺序，最后对着<b>必写清单</b>自查能不能写出中间步骤。</p>
     </div>`
@@ -1472,7 +1480,32 @@ function scopeOfProbeKey(key: string): string {
   return at < 0 ? key : key.slice(0, at);
 }
 
+/**
+ * 把 sticky 顶栏的实测高度写进 `--hdr`，供 CSS 的 `scroll-margin-top` 使用。
+ *
+ * 顶栏在 ≤1240 会换行，窄屏实测 111px 而桌面单行 ~60px；写死 86px 时页内目录
+ * 跳过去会把节标题压在顶栏下面（实测窄屏被遮 70px）。jsdom 没有布局、高度为 0，
+ * 此时不清掉变量，让 CSS 的 fallback 生效。
+ */
+let headerHooked = false;
+function syncHeaderHeight(): void {
+  const header = document.querySelector<HTMLElement>('header');
+  if (!header) return;
+  const h = Math.ceil(header.getBoundingClientRect().height);
+  if (h < 20) return;
+  document.documentElement.style.setProperty('--hdr', `${h}px`);
+}
+
 export async function boot(subject: Subject = MATH): Promise<void> {
+  syncHeaderHeight();
+  if (!headerHooked && typeof window !== 'undefined') {
+    headerHooked = true;
+    window.addEventListener('resize', syncHeaderHeight);
+    const header = document.querySelector<HTMLElement>('header');
+    if (header && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncHeaderHeight).observe(header);
+    }
+  }
   // 主题先于任何渲染：首帧内联脚本只保证「第一次进站不闪」，reboot（切站/重载）
   // 时这里要重放一次，否则 data-theme 会停在上一站的选择。
   initTheme();
@@ -1645,6 +1678,28 @@ document.addEventListener('click', (ev) => {
     // 都要刷新，不只是当前单元那一行；刷新在 kb:mastery 的轻量档里按作用域统一做
     // （档内同时就地刷正文徽标 / 路线卡 / 右栏，不整页重渲染）。
     document.dispatchEvent(new CustomEvent('kb:mastery', { detail: { scope } }));
+    return;
+  }
+  const study = (ev.target as Element).closest<HTMLButtonElement>('.exam-lesson [data-study], .exam-lesson .reveal');
+  if (study) {
+    const lesson = study.closest<HTMLElement>('.exam-lesson')!;
+    const practice = study.dataset.study === 'try';
+    const setAnswer = (button: HTMLButtonElement, open: boolean) => {
+      const answer = document.getElementById(button.getAttribute('aria-controls')!)!;
+      answer.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? '收起解答' : '查看解答';
+    };
+    if (study.dataset.study) {
+      lesson.querySelectorAll<HTMLButtonElement>('[data-study]').forEach(button =>
+        button.setAttribute('aria-pressed', String(button === study)));
+      lesson.querySelectorAll<HTMLButtonElement>('.reveal').forEach(button => {
+        button.hidden = !practice;
+        setAnswer(button, !practice);
+      });
+    } else {
+      setAnswer(study, study.getAttribute('aria-expanded') !== 'true');
+    }
     return;
   }
   // 页内目录（长文档）：滚动到本节，**不改 hash** —— hash 是路由，不是锚点。

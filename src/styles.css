@@ -4218,9 +4218,11 @@ body.aside-collapsed #aside {
   outline: none;
 }
 
-/* 页内锚点滚动时避开 sticky 顶栏（app.ts 用 scrollIntoView 的 start 对齐） */
+/* 页内锚点滚动时避开 sticky 顶栏（app.ts 用 scrollIntoView 的 start 对齐）。
+   顶栏高度随宽度换行变化（窄屏可到三行），由 app.ts 实测写入 --hdr；
+   取不到时回落到桌面单行时的 86px。 */
 .docsec[id^="sec-"] {
-  scroll-margin-top: 86px;
+  scroll-margin-top: calc(var(--hdr, 86px) + 14px);
 }
 
 @media (max-width: 700px) {
@@ -4383,4 +4385,105 @@ a.ref.cross {
   .readdoc .entry {
     break-inside: avoid-page;
   }
+}
+
+/* 考研速成与专题共用连续正文，宽屏目录放到右栏。 */
+.exam-lesson {
+  max-width: 44rem;
+  margin-inline: auto;
+  counter-reset: lesson;
+}
+.exam-lesson .docsec-l2 {
+  counter-increment: lesson;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--hdr, 86px) + 12px);
+  margin-bottom: 36px;
+}
+.exam-lesson .docsec-l2 > .dochead {
+  margin: 22px 0 14px;
+  text-wrap: pretty;
+}
+.exam-lesson .dochead::before {
+  content: counter(lesson, decimal-leading-zero);
+  font: 500 14px var(--mono);
+  color: var(--accent);
+  margin-right: 12px;
+}
+.exam-lesson .docbody h3.md-h {
+  font-size: 1rem;
+  margin: 24px 0 8px;
+  color: var(--tx2);
+}
+.exam-lesson .docbody h3.md-h + ul {
+  list-style: disc;
+  padding-left: 1.3em;
+  border: none;
+}
+.exam-lesson .docbody li + li { margin-top: .55em; }
+.exam-lesson .docbody p { line-height: 1.9; overflow-wrap: anywhere; }
+.exam-lesson .docbody pre { overflow-x: auto; }
+.study-switch, .lesson-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 16px 0 22px;
+  color: var(--tx-soft);
+  font-size: 13px;
+}
+.study-switch button, .exam-lesson .reveal {
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--tx);
+  cursor: pointer;
+  border: 1px solid var(--line2);
+  border-radius: 5px;
+}
+.study-switch button[aria-pressed="true"], .exam-lesson .reveal:hover {
+  color: var(--bg);
+  background: var(--tx);
+}
+.exam-lesson .solution { border-top: 1px dashed var(--line2); margin-top: 18px; }
+.lesson-outline { padding: 12px 0; border: none; max-height: 55vh; }
+.lesson-outline .toc-item, .exam-lesson .toc-item {
+  white-space: normal;
+  line-height: 1.55;
+  padding-block: 6px;
+  padding-left: 28px;
+  text-indent: -24px;
+}
+.lesson-outline .toc-item::before, .exam-lesson .toc-item::before { text-indent: 0; }
+@media (min-width: 1241px) {
+  body:not(.aside-collapsed):has(.lesson-outline) .exam-lesson .lesson-index { display: none; }
+}
+@media (max-width: 1240px) {
+  .lesson-outline { display: none; }
+}
+@media print {
+  .study-switch, .exam-lesson .reveal, .lesson-links { display: none; }
+}
+.lesson-index { margin: 0 0 18px; }
+.lesson-index summary {
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--accent);
+  padding: 8px 0;
+}
+.lesson-index .doctoc h2 { display: none; }
+@media (max-width: 700px) {
+  #reader:has(.exam-lesson) .pagehead h1 { font-size: 21px; line-height: 1.45; }
+  .study-switch span { width: 100%; }
+}
+
+.exam-lesson .self-check {
+  margin: 14px 0 20px;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--line2);
+}
+.exam-lesson .self-check summary {
+  color: var(--accent);
+  font-size: 15px;
+  padding-block: 8px;
+  cursor: pointer;
 }
