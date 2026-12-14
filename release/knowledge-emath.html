@@ -945,13 +945,26 @@ main {
   min-width: 0;
 }
 
-/* 单列后纸面占满轨道。这里必须写 `max-width: 100%` 且清掉 auto margin：
-   网格子项一旦有 `margin-inline: auto`，尺寸就从「拉伸」变成 fit-content，
-   max-width:none 会让它按内容撑到 1000px+（390 视口实测整页横向溢出）。 */
+/* 单列后纸面**不再拉满轨道**（2026-12-14）：1000–1240 视口下 16px 正文一行 55+ 汉字，
+   一行读到尾会丢行；这里把纸面收回测宽（40 汉字 + 左右 40），与桌面同宽，居中。
+   边注在正文下方同样收到测宽，避免「窄纸面 + 宽边注」两条左缘。
+   注意 max-width 必须给**定值**：网格子项的 `margin-inline: auto` 会把尺寸从拉伸
+   变成 fit-content，`max-width:none` 时按内容撑到 1000px+（旧版 390 实测整页横向溢出）；
+   给了 720 的上限后 fit-content 被钉住，不再有溢出。 */
 @media (max-width: 1240px) {
   #reader {
-    max-width: 100%;
-    margin-inline: 0;
+    /* `width: 100%` 必须先钉死：只有 max-width + auto margin 时，网格子项的
+       尺寸会退成 fit-content，内容宽 533 的页在 502 视口直接顶破（实测溢出 54）；
+       100% 让它按轨道算宽度，再由 max-width 收到测宽，auto margin 负责居中。 */
+    width: 100%;
+    max-width: calc(var(--measure) + 80px);
+    margin-inline: auto;
+  }
+
+  #aside {
+    width: 100%;
+    max-width: calc(var(--measure) + 80px);
+    margin-inline: auto;
   }
 }
 
@@ -2914,6 +2927,26 @@ a.sitemenu-item.on {
   /* li 自身是 overflow-x:auto 的滚动宿主（长公式不撑破纸面），
      但 outline 标记在外部时会被这个滚动容器裁掉；改 inside 让圆点留在盒内。 */
   list-style-position: inside;
+}
+
+/* 计算专题「公式卡」：`### 题号` 后紧跟的列表就是一张卡。
+   用左墨线分组、去掉圆点（标签本身已是「给 / 求 / 公式 / 答案」），
+   一页 6–8 张卡之间靠 26px 间距分开；不再靠四列表格横向滚动。 */
+.docbody h3.md-h + ul {
+  margin: 0 0 26px;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--line2);
+  list-style: none;
+}
+
+.docbody h3.md-h + ul > li {
+  margin: 3px 0;
+  line-height: 1.7;
+}
+
+/* 答案 / 分步列表：行距比正文略紧，条目之间的 2px 太挤，给到 5px */
+.docbody li + li {
+  margin-top: 5px;
 }
 
 /*
