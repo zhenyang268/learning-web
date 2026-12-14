@@ -1,38 +1,38 @@
 {
-  "schema": "doc-card/v1",
-  "code": "EG05.2",
-  "chapter": "EG05",
-  "title": "第 1 章 惊群效应：accept 惊群与 epoll 惊群",
-  "src": {
-    "file": "notebook/projects/eng/latent-issues/NOTES.md",
-    "sha256": "sha256:9707421bd6ca2876bd0c8596882ef3c8c5695f35b2c72f67a5e300ebd4023687"
+ "schema": "doc-card/v1",
+ "code": "EG05.2",
+ "chapter": "EG05",
+ "title": "第 1 章 惊群效应：accept 惊群与 epoll 惊群",
+ "src": {
+  "file": "notebook/projects/eng/latent-issues/NOTES.md",
+  "sha256": "sha256:9707421bd6ca2876bd0c8596882ef3c8c5695f35b2c72f67a5e300ebd4023687"
+ },
+ "notebook_commit": "76902231c347dba68b493cfe6ef895b83f89dc46",
+ "notebook_dirty": true,
+ "entries": [
+  {
+   "id": "EG05.2:brief.s01",
+   "type": "introduction",
+   "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
+   "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能判「一个连接到达唤醒几个等待者」，并分清 accept 惊群（现代内核已排他）与 epoll 惊群（默认非排他注册） | 不保证 `EPOLLEXCLUSIVE` 只唤醒一个——语义是「至少一个」，所以非阻塞 accept + `EAGAIN` 兜底仍必须 |\n| `EPOLLEXCLUSIVE` 的边界能说清：只能 `EPOLL_CTL_ADD` 指定、`MOD` 返回 `EINVAL`、不能与 `EPOLLONESHOT` 同用 | 不保证惊群会丢连接；它主要是性能问题（无效唤醒、上下文切换、cache 抖动、延迟毛刺） |\n| `SO_REUSEPORT` 与 `EPOLLEXCLUSIVE` 的架构差异能说清：共享一条 accept 队列 vs 每进程独立队列 + 四元组哈希分流 | 不保证 `SO_REUSEPORT` 分流均匀，进程重启时连接归属也会变 |\n| `SO_REUSEPORT` 能让进程间物理隔离、不存在共享等待队列（Linux 3.9 起） | 不保证换成分队列就没有负载不均：哈希不均与重启时的归属变化仍在 |\n\n**接口（4 条）**\n\n1. `fcntl(lfd, F_SETFL, O_NONBLOCK)` + `accept4(lfd, NULL, NULL, SOCK_NONBLOCK)`，`EAGAIN` 是正常退出而非错误。\n2. `epoll_ctl(epfd, EPOLL_CTL_ADD, lfd, &ev)`，`ev.events = EPOLLIN | EPOLLEXCLUSIVE`。\n3. `setsockopt(SO_REUSEPORT)`：每进程 bind 自己的 socket，队列物理隔离。\n4. `ss -lntp 'sport = :8080'`：看几个 pid 共享同一个 fd。\n\n**失效模式**\n\n- **条件**：$N$ 个进程各有 epoll 实例监听同一 listen fd，未加 `EPOLLEXCLUSIVE`。**症状**：一次事件触发 $N$ 次 callback，$N$ 个进程全被唤醒只有一个 accept 成功，`sys` CPU 升高、p99 抖动。**注入验证**：4 个进程各挂 epoll 不加排他，4 个进程的唤醒次数应接近 1:1:1:1。\n- **条件**：假设「我醒了就一定有连接」。**症状**：连接被别的进程抢走后本进程 accept 拿到 `EAGAIN`，被当错误处理时事件循环退出或计数失真。**注入验证**：人为让另一进程先抢走连接，本进程 `accept4` 应返回 `EAGAIN`，程序应继续循环。\n- **条件**：对已注册 fd 用 `EPOLL_CTL_MOD` 想改 `EPOLLEXCLUSIVE`。**症状**：返回 `EINVAL`。**注入验证**：注册后发一次 `MOD`，应当看到 `EINVAL`。\n- **条件**：SYN 突刺把 accept 队列打满。**症状**：`/proc/net/netstat` 的 `ListenOverflows` 上升、健康检查超时，扩容也救不回来——新实例同样被惊群打满。**注入验证**：把 backlog 调小再灌并发连接，`ListenOverflows`/`ListenDrops` 应从 0 变正。\n\n**最小闭环**\n\n4 进程共享一个 listen fd 做阻塞 accept → `ss -lntp` 确认 4 个 pid 同一 `fd=3`（同一 inode）→ 打 50 次 curl 看到「赢家通吃」→ 改成 4 个独立 epoll 实例且不加 `EPOLLEXCLUSIVE`，唤醒接近 1:1:1:1（惊群现身）→ 加 `EPOLLEXCLUSIVE` 或换 `SO_REUSEPORT` 再跑，唤醒数降回接近 accept 成功数。\n\n**验证**\n\n- **命令**：`python3 herd.py &` → `ss -lntp 'sport = :8080'` → `for i in $(seq 50); do curl -s http://127.0.0.1:8080/ >/dev/null; done`。\n- **数**：`ss` 输出里 4 个 pid 共用 `fd=3`；50 次连接通常由其中 1 个 pid 吃掉大部分，其余进程长期没有输出。\n- **基准**：换成 4 个 epoll 实例且不加 `EPOLLEXCLUSIVE`，4 个进程唤醒次数接近 1:1:1:1，即为 epoll 惊群的判据。",
+   "level": 2
   },
-  "notebook_commit": "76902231c347dba68b493cfe6ef895b83f89dc46",
-  "notebook_dirty": true,
-  "entries": [
-    {
-      "id": "EG05.2:brief.s01",
-      "type": "introduction",
-      "title": "五件：承诺 / 接口 / 失效模式 / 最小闭环 / 验证",
-      "content": "**承诺**\n\n| 保证 | 不保证 |\n|---|---|\n| 能判「一个连接到达唤醒几个等待者」，并分清 accept 惊群（现代内核已排他）与 epoll 惊群（默认非排他注册） | 不保证 `EPOLLEXCLUSIVE` 只唤醒一个——语义是「至少一个」，所以非阻塞 accept + `EAGAIN` 兜底仍必须 |\n| `EPOLLEXCLUSIVE` 的边界能说清：只能 `EPOLL_CTL_ADD` 指定、`MOD` 返回 `EINVAL`、不能与 `EPOLLONESHOT` 同用 | 不保证惊群会丢连接；它主要是性能问题（无效唤醒、上下文切换、cache 抖动、延迟毛刺） |\n| `SO_REUSEPORT` 与 `EPOLLEXCLUSIVE` 的架构差异能说清：共享一条 accept 队列 vs 每进程独立队列 + 四元组哈希分流 | 不保证 `SO_REUSEPORT` 分流均匀，进程重启时连接归属也会变 |\n| `SO_REUSEPORT` 能让进程间物理隔离、不存在共享等待队列（Linux 3.9 起） | 不保证换成分队列就没有负载不均：哈希不均与重启时的归属变化仍在 |\n\n**接口（4 条）**\n\n1. `fcntl(lfd, F_SETFL, O_NONBLOCK)` + `accept4(lfd, NULL, NULL, SOCK_NONBLOCK)`，`EAGAIN` 是正常退出而非错误。\n2. `epoll_ctl(epfd, EPOLL_CTL_ADD, lfd, &ev)`，`ev.events = EPOLLIN | EPOLLEXCLUSIVE`。\n3. `setsockopt(SO_REUSEPORT)`：每进程 bind 自己的 socket，队列物理隔离。\n4. `ss -lntp 'sport = :8080'`：看几个 pid 共享同一个 fd。\n\n**失效模式**\n\n- **条件**：$N$ 个进程各有 epoll 实例监听同一 listen fd，未加 `EPOLLEXCLUSIVE`。**症状**：一次事件触发 $N$ 次 callback，$N$ 个进程全被唤醒只有一个 accept 成功，`sys` CPU 升高、p99 抖动。**注入验证**：4 个进程各挂 epoll 不加排他，4 个进程的唤醒次数应接近 1:1:1:1。\n- **条件**：假设「我醒了就一定有连接」。**症状**：连接被别的进程抢走后本进程 accept 拿到 `EAGAIN`，被当错误处理时事件循环退出或计数失真。**注入验证**：人为让另一进程先抢走连接，本进程 `accept4` 应返回 `EAGAIN`，程序应继续循环。\n- **条件**：对已注册 fd 用 `EPOLL_CTL_MOD` 想改 `EPOLLEXCLUSIVE`。**症状**：返回 `EINVAL`。**注入验证**：注册后发一次 `MOD`，应当看到 `EINVAL`。\n- **条件**：SYN 突刺把 accept 队列打满。**症状**：`/proc/net/netstat` 的 `ListenOverflows` 上升、健康检查超时，扩容也救不回来——新实例同样被惊群打满。**注入验证**：把 backlog 调小再灌并发连接，`ListenOverflows`/`ListenDrops` 应从 0 变正。\n\n**最小闭环**\n\n4 进程共享一个 listen fd 做阻塞 accept → `ss -lntp` 确认 4 个 pid 同一 `fd=3`（同一 inode）→ 打 50 次 curl 看到「赢家通吃」→ 改成 4 个独立 epoll 实例且不加 `EPOLLEXCLUSIVE`，唤醒接近 1:1:1:1（惊群现身）→ 加 `EPOLLEXCLUSIVE` 或换 `SO_REUSEPORT` 再跑，唤醒数降回接近 accept 成功数。\n\n**验证**\n\n- **命令**：`python3 herd.py &` → `ss -lntp 'sport = :8080'` → `for i in $(seq 50); do curl -s http://127.0.0.1:8080/ >/dev/null; done`。\n- **数**：`ss` 输出里 4 个 pid 共用 `fd=3`；50 次连接通常由其中 1 个 pid 吃掉大部分，其余进程长期没有输出。\n- **基准**：换成 4 个 epoll 实例且不加 `EPOLLEXCLUSIVE`，4 个进程唤醒次数接近 1:1:1:1，即为 epoll 惊群的判据。",
-      "level": 2
-    },
-    {
-      "id": "EG05.2:body.s01",
-      "type": "extension",
-      "title": "第 1 章 惊群效应：accept 惊群与 epoll 惊群",
-      "level": 2,
-      "content": "**要解决的问题**：多个进程/线程共享同一个监听 fd 时，一个连接到达会唤醒多少个等待者。不解决这个问题，会出现「QPS 不高，但 CPU 被无效唤醒和上下文切换占满」的情况；接入层压测时尤其明显。\n\n**机制**：监听 socket 上维护一条等待队列，accept 和 epoll_wait 都是往这条队列里挂 waiter。内核的唤醒函数 `__wake_up_common` 在遍历队列时识别 `WQ_FLAG_EXCLUSIVE` 标志：一旦遇到排他 waiter，只唤醒一个，然后停止遍历。\n\n- **accept 侧**：`inet_csk_accept` 调用 `prepare_to_wait_exclusive`，所以现代 Linux 上 accept 本身就是排他唤醒，一个连接只叫醒一个进程。这就是「accept 惊群基本消失」的原因。\n- **epoll 侧**：每个 epoll 实例通过 poll table 往同一 socket 挂 `ep_poll_callback`，默认是**非排他**注册。N 个进程各有自己的 epoll 实例监听同一 listen fd（fork 继承），新连接会触发 N 次 callback，N 个进程全被唤醒，只有一个 accept 成功。Linux 4.5 起可以用 `EPOLLEXCLUSIVE` 把注册改成排他。\n- **`EPOLLEXCLUSIVE` 的语义是「至少唤醒一个」而规范并不保证只唤醒一个**，并且只能在 `EPOLL_CTL_ADD` 时指定，`MOD` 会返回 `EINVAL`，不能与 `EPOLLONESHOT` 同用。所以用户态必须用非阻塞 accept + `EAGAIN` 兜底，不能假设「我醒了就一定有连接」。\n- **另一条路线是 `SO_REUSEPORT`**（Linux 3.9 起）：每个进程 bind 自己的 socket，内核按四元组哈希把连接分流到某个 socket 的 accept 队列，进程之间物理隔离，不存在共享等待队列。\n\n简化后的内核路径：\n\n```c\n// __wake_up_common 的核心逻辑\nfor (curr = list_first_entry(...); ...; curr = next) {\n    if (curr->flags & WQ_FLAG_EXCLUSIVE) {\n        if (woken++ >= 1) break;   // 排他：只唤醒一个\n    }\n    curr->func(curr, mode, wake_flags, key);\n}\n```\n\n用户态正确写法：\n\n```c\nint lfd = socket(...);\nfcntl(lfd, F_SETFL, O_NONBLOCK);          // 必须非阻塞\nstruct epoll_event ev = { .events = EPOLLIN | EPOLLEXCLUSIVE, .data.fd = lfd };\nepoll_ctl(epfd, EPOLL_CTL_ADD, lfd, &ev);\nfor (;;) {\n    epoll_wait(epfd, evs, n, -1);\n    while ((cfd = accept4(lfd, NULL, NULL, SOCK_NONBLOCK)) >= 0) { /* 处理 */ }\n    // accept 返回 -1 且 errno == EAGAIN：正常退出内层循环，不是错误\n}\n```\n\n**最小例子**：4 个进程共享一个 listen fd 做阻塞 accept。\n\n```python\nimport os, socket\ns = socket.socket()\ns.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\ns.bind((\"127.0.0.1\", 8080)); s.listen(128)\nfor _ in range(4):\n    if os.fork() == 0:\n        n = 0\n        while True:\n            c, _ = s.accept(); n += 1\n            print(os.getpid(), n, flush=True)\n            c.close()\nos.wait()\n```\n\n```bash\npython3 herd.py &\nss -lntp 'sport = :8080'\n# LISTEN 0 128 127.0.0.1:8080 users:((\"python3\",pid=1001,fd=3),(\"python3\",pid=1002,fd=3),...)\nfor i in $(seq 50); do curl -s http://127.0.0.1:8080/ >/dev/null; done\n```\n\n结果：`ss` 显示 4 个 pid 持有同一个 fd=3（同一 inode）；50 次连接通常由其中 1 个 pid 吃掉大部分，其余进程长期没有输出——排他唤醒后，醒来的进程往往在再次调度中继续抢到连接，形成「赢家通吃」。把 accept 换成「4 个进程各自 epoll 实例 + 无 `EPOLLEXCLUSIVE`」再跑，就能看到 4 个进程的唤醒次数接近 1:1:1:1，即出现了 epoll 惊群。\n\n**面试高频问法**：\n\n1. **「accept 惊群在 Linux 上还存在吗？」**\n   - 考点：是否知道排他唤醒发生在内核而非用户态，以及剩余窗口。\n   - 答法：现代内核 accept 用排他唤醒，一个连接只叫醒一个；但被唤醒的进程可能被信号打断或被抢占，连接被别的进程抢走，所以非阻塞 accept + `EAGAIN` 仍是必备兜底。\n2. **「epoll 为什么还会惊群，EPOLLEXCLUSIVE 解决了什么？」**\n   - 考点：epoll 注册到 socket 等待队列默认非排他。\n   - 答法：N 个 epoll 实例监听同一 fd 会各自挂一个非排他 callback，每次事件全被唤醒；4.5 起 `EPOLLEXCLUSIVE` 改成排他注册，但语义是「至少一个」，所以不能省掉 EAGAIN 判断。\n3. **「EPOLLEXCLUSIVE 和 SO_REUSEPORT 怎么选？」**\n   - 考点：共享队列 vs 分队列的架构差异。\n   - 答法：`EPOLLEXCLUSIVE` 是共享一个 accept 队列，只唤醒一个，改动小，但可能负载不均；`SO_REUSEPORT` 是每进程独立队列、内核哈希分流，隔离更好，但哈希不均、进程重启时连接归属会变。\n4. **「惊群的危害只是性能吗？」**\n   - 考点：是否把它误判为正确性问题。\n   - 答法：主要是性能——无效上下文切换、cache 抖动、CPU 空转导致延迟毛刺；正确性靠的是非阻塞 accept 和错误处理，惊群本身不会让你丢连接。\n5. **「nginx 的 accept_mutex 为什么存在，现在还要吗？」**\n   - 考点：用户态串行化与内核能力的取舍。\n   - 答法：早期内核嘎http://wap.dfszgs.com 不支持排他唤醒，nginx 用用户态锁让只有一个 worker 进 accept，代价是锁开销和延迟；现在支持 `EPOLLEXCLUSIVE` / `SO_REUSEPORT` 后通常不再需要。"
-    }
-  ],
-  "source_h1": "latent-issues · 分章详细",
-  "meta": {
-    "kind": "project-chapter",
-    "group": "eng",
-    "project": "latent-issues",
-    "file": "NOTES.md",
-    "part": 1,
-    "parts": 12,
-    "section": "第 1 章 惊群效应：accept 惊群与 epoll 惊群"
+  {
+   "id": "EG05.2:body.s01",
+   "type": "extension",
+   "title": "第 1 章 惊群效应：accept 惊群与 epoll 惊群",
+   "level": 2,
+   "content": "**要解决的问题**：多个进程/线程共享同一个监听 fd 时，一个连接到达会唤醒多少个等待者。不解决这个问题，会出现「QPS 不高，但 CPU 被无效唤醒和上下文切换占满」的情况；接入层压测时尤其明显。\n\n**机制**：监听 socket 上维护一条等待队列，accept 和 epoll_wait 都是往这条队列里挂 waiter。内核的唤醒函数 `__wake_up_common` 在遍历队列时识别 `WQ_FLAG_EXCLUSIVE` 标志：一旦遇到排他 waiter，只唤醒一个，然后停止遍历。\n\n- **accept 侧**：`inet_csk_accept` 调用 `prepare_to_wait_exclusive`，所以现代 Linux 上 accept 本身就是排他唤醒，一个连接只叫醒一个进程。这就是「accept 惊群基本消失」的原因。\n- **epoll 侧**：每个 epoll 实例通过 poll table 往同一 socket 挂 `ep_poll_callback`，默认是**非排他**注册。N 个进程各有自己的 epoll 实例监听同一 listen fd（fork 继承），新连接会触发 N 次 callback，N 个进程全被唤醒，只有一个 accept 成功。Linux 4.5 起可以用 `EPOLLEXCLUSIVE` 把注册改成排他。\n- **`EPOLLEXCLUSIVE` 的语义是「至少唤醒一个」而规范并不保证只唤醒一个**，并且只能在 `EPOLL_CTL_ADD` 时指定，`MOD` 会返回 `EINVAL`，不能与 `EPOLLONESHOT` 同用。所以用户态必须用非阻塞 accept + `EAGAIN` 兜底，不能假设「我醒了就一定有连接」。\n- **另一条路线是 `SO_REUSEPORT`**（Linux 3.9 起）：每个进程 bind 自己的 socket，内核按四元组哈希把连接分流到某个 socket 的 accept 队列，进程之间物理隔离，不存在共享等待队列。\n\n简化后的内核路径：\n\n```c\n// __wake_up_common 的核心逻辑\nfor (curr = list_first_entry(...); ...; curr = next) {\n    if (curr->flags & WQ_FLAG_EXCLUSIVE) {\n        if (woken++ >= 1) break;   // 排他：只唤醒一个\n    }\n    curr->func(curr, mode, wake_flags, key);\n}\n```\n\n用户态正确写法：\n\n```c\nint lfd = socket(...);\nfcntl(lfd, F_SETFL, O_NONBLOCK);          // 必须非阻塞\nstruct epoll_event ev = { .events = EPOLLIN | EPOLLEXCLUSIVE, .data.fd = lfd };\nepoll_ctl(epfd, EPOLL_CTL_ADD, lfd, &ev);\nfor (;;) {\n    epoll_wait(epfd, evs, n, -1);\n    while ((cfd = accept4(lfd, NULL, NULL, SOCK_NONBLOCK)) >= 0) { /* 处理 */ }\n    // accept 返回 -1 且 errno == EAGAIN：正常退出内层循环，不是错误\n}\n```\n\n**最小例子**：4 个进程共享一个 listen fd 做阻塞 accept。\n\n```python\nimport os, socket\ns = socket.socket()\ns.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\ns.bind((\"127.0.0.1\", 8080)); s.listen(128)\nfor _ in range(4):\n    if os.fork() == 0:\n        n = 0\n        while True:\n            c, _ = s.accept(); n += 1\n            print(os.getpid(), n, flush=True)\n            c.close()\nos.wait()\n```\n\n```bash\npython3 herd.py &\nss -lntp 'sport = :8080'\n# LISTEN 0 128 127.0.0.1:8080 users:((\"python3\",pid=1001,fd=3),(\"python3\",pid=1002,fd=3),...)\nfor i in $(seq 50); do curl -s http://127.0.0.1:8080/ >/dev/null; done\n```\n\n结果：`ss` 显示 4 个 pid 持有同一个 fd=3（同一 inode）；50 次连接通常由其中 1 个 pid 吃掉大部分，其余进程长期没有输出——排他唤醒后，醒来的进程往往在再次调度中继续抢到连接，形成「赢家通吃」。把 accept 换成「4 个进程各自 epoll 实例 + 无 `EPOLLEXCLUSIVE`」再跑，就能看到 4 个进程的唤醒次数接近 1:1:1:1，即出现了 epoll 惊群。\n\n**面试高频问法**：\n\n1. **「accept 惊群在 Linux 上还存在吗？」**\n   - 考点：是否知道排他唤醒发生在内核而非用户态，以及剩余窗口。\n   - 答法：现代内核 accept 用排他唤醒，一个连接只叫醒一个；但被唤醒的进程可能被信号打断或被抢占，连接被别的进程抢走，所以非阻塞 accept + `EAGAIN` 仍是必备兜底。\n2. **「epoll 为什么还会惊群，EPOLLEXCLUSIVE 解决了什么？」**\n   - 考点：epoll 注册到 socket 等待队列默认非排他。\n   - 答法：N 个 epoll 实例监听同一 fd 会各自挂一个非排他 callback，每次事件全被唤醒；4.5 起 `EPOLLEXCLUSIVE` 改成排他注册，但语义是「至少一个」，所以不能省掉 EAGAIN 判断。\n3. **「EPOLLEXCLUSIVE 和 SO_REUSEPORT 怎么选？」**\n   - 考点：共享队列 vs 分队列的架构差异。\n   - 答法：`EPOLLEXCLUSIVE` 是共享一个 accept 队列，只唤醒一个，改动小，但可能负载不均；`SO_REUSEPORT` 是每进程独立队列、内核哈希分流，隔离更好，但哈希不均、进程重启时连接归属会变。\n4. **「惊群的危害只是性能吗？」**\n   - 考点：是否把它误判为正确性问题。\n   - 答法：主要是性能——无效上下文切换、cache 抖动、CPU 空转导致延迟毛刺；正确性靠的是非阻塞 accept 和错误处理，惊群本身不会让你丢连接。\n5. **「nginx 的 accept_mutex 为什么存在，现在还要吗？」**\n   - 考点：用户态串行化与内核能力的取舍。\n   - 答法：早期内核不支持排他唤醒，nginx 用用户态锁让只有一个 worker 进 accept，代价是锁开销和延迟；现在支持 `EPOLLEXCLUSIVE` / `SO_REUSEPORT` 后通常不再需要。"
   }
+ ],
+ "source_h1": "latent-issues · 分章详细",
+ "meta": {
+  "kind": "project-chapter",
+  "group": "eng",
+  "project": "latent-issues",
+  "file": "NOTES.md",
+  "part": 1,
+  "parts": 12,
+  "section": "第 1 章 惊群效应：accept 惊群与 epoll 惊群"
+ }
 }

@@ -26,7 +26,7 @@
     "HS01.0",
     "DM01.1"
    ],
-   "content": "极限存在要求左右极限存在且相等；四则运算要求分母极限非零。\n\n**两个重要极限**：$\\lim_{x\\to0}\\frac{\\sin x}{x}=1$，$\\lim_{x\\to\\infty}(1+\\frac1x)^x=e$，$\\lim_{x\\to0}(1+x)^{1/x}=e$。\n\n**七种未定式**：$\\frac00,\\frac\\infty\\infty,0\\cdot\\infty,\\infty-\\infty,0^0,1^\\infty,\\infty^0$；后三种取对数化成 $0\\cdot\\infty$。\n\n**洛必达条件**：分子分母同趋于 $0$ 或 $\\infty$，去心邻域可导且分母导数非零，$\\lim f'/g'$ 存在或为 $\\infty$，则 $\\lim f/g=\\lim f'/g'$；每步重新判型，导数比振荡时失效。\n\n**性质**：唯一性、局部有界性、保号性。\n\n**关键句**：先判型，再等价化简，最后才用洛必达；洛必达不是见到分式就能用。"
+   "content": "极限存在要求左右极限存在且相等；四则运算要求分母极限非零。\n\n**两个重要极限**：$\\lim_{x\\to0}\\frac{\\sin x}{x}=1$，$\\lim_{x\\to\\infty}(1+\\frac1x)^x=e$（$\\lim_{x\\to0}(1+x)^{1/x}=e$ 是同一极限换元后的写法）。\n\n**七种未定式**：$\\frac00,\\frac\\infty\\infty,0\\cdot\\infty,\\infty-\\infty,0^0,1^\\infty,\\infty^0$；后三种取对数化成 $0\\cdot\\infty$。\n\n**洛必达条件**：分子分母同趋于 $0$ 或 $\\infty$，去心邻域可导且分母导数非零，$\\lim f'/g'$ 存在或为 $\\infty$，则 $\\lim f/g=\\lim f'/g'$；每步重新判型，导数比振荡时失效。\n\n**性质**：唯一性、局部有界性、保号性。\n\n**关键句**：先判型，再等价化简，最后才用洛必达；洛必达不是见到分式就能用。"
   },
   {
    "id": "QK05.1:card.infinitesimal",
@@ -204,7 +204,7 @@
     "HS08.0",
     "DM05.1"
    ],
-   "content": "解微分方程先识别类型；高阶线性通解 = 齐次通解 + 非齐次特解。\n\n**一阶方程**：可分离 $\\frac{dy}{dx}=f(x)g(y)$；齐次型 $\\frac{dy}{dx}=\\varphi(\\frac yx)$ 令 $u=y/x$；一阶线性 $y'+P(x)y=Q(x)$ 通解\n$$\ny=e^{-\\int P\\,dx}\\left(\\int Q\\,e^{\\int P\\,dx}dx+C\\right).\n$$\n伯努利 $y'+py=qy^n$ 令 $z=y^{1-n}$ 化为线性；$Pdx+Qdy=0$ 且 $P_y=Q_x$ 为全微分方程，解 $u=C$。\n\n**可降阶**：$y''=f(x)$ 积两次；$y''=f(x,y')$ 令 $p=y'$；$y''=f(y,y')$ 令 $p=y'$，$y''=p\\frac{dp}{dy}$。\n\n**二阶常系数齐次** $y''+py'+qy=0$，特征方程 $r^2+pr+q=0$：两不等实根 $C_1e^{r_1x}+C_2e^{r_2x}$；重根 $(C_1+C_2x)e^{rx}$；共轭复根 $\\alpha\\pm i\\beta$：$e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$。\n\n**非齐次特解**：$f=e^{\\lambda x}P_m(x)$ 设 $y^*=x^ke^{\\lambda x}Q_m(x)$，$k$ 为 $\\lambda$ 作特征根的重数（0/1/2）；$f=e^{\\alpha x}(P_l\\cos\\beta x+P_n\\sin\\beta x)$ 设 $y^*=x^ke^{\\alpha x}(R_m\\cos\\beta x+S_m\\sin\\beta x)$，$m=\\max(l,n)$，$\\alpha\\pm i\\beta$ 为特征根时 $k=1$ 否则 $0$；$Q_m,R_m,S_m$ 为待定多项式，代入定系数。\n\n**Euler 方程** $x^2y''+pxy'+qy=f(x)$（$x>0$）令 $x=e^t$：$xy'=y_t$，$x^2y''=y_{tt}-y_t$，特征方程 $r(r-1)+pr+q=0$；$x<0$ 用 $\\vert x\\vert$ 或 $x=-e^t$。\n\n**应用题**：设变量 → 列方程与初值 → 求解 → 检验量纲与定义域。\n\n**关键句**：先判类型再套通解；特解遇共振乘 $x^k$，$k$ 由 $\\lambda$ 与特征根的关系定。"
+   "content": "解微分方程先识别类型；高阶线性通解 = 齐次通解 + 非齐次特解。\n\n**一阶方程**：可分离 $\\frac{dy}{dx}=f(x)g(y)$；齐次型 $\\frac{dy}{dx}=\\varphi(\\frac yx)$ 令 $u=y/x$；一阶线性 $y'+P(x)y=Q(x)$ 通解\n$$\ny=e^{-\\int P\\,dx}\\left(\\int Q\\,e^{\\int P\\,dx}dx+C\\right).\n$$\n伯努利 $y'+py=qy^n$（$n\\ne0,1$）令 $z=y^{1-n}$ 化为线性；$Pdx+Qdy=0$ 且 $P_y=Q_x$ 为全微分方程，解 $u=C$。\n\n**可降阶**：$y''=f(x)$ 积两次；$y''=f(x,y')$ 令 $p=y'$；$y''=f(y,y')$ 令 $p=y'$，$y''=p\\frac{dp}{dy}$。\n\n**二阶常系数齐次** $y''+py'+qy=0$，特征方程 $r^2+pr+q=0$：两不等实根 $C_1e^{r_1x}+C_2e^{r_2x}$；重根 $(C_1+C_2x)e^{rx}$；共轭复根 $\\alpha\\pm i\\beta$：$e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)$。\n\n**非齐次特解**：$f=e^{\\lambda x}P_m(x)$ 设 $y^*=x^ke^{\\lambda x}Q_m(x)$，$k$ 为 $\\lambda$ 作特征根的重数（0/1/2）；$f=e^{\\alpha x}(P_l\\cos\\beta x+P_n\\sin\\beta x)$ 设 $y^*=x^ke^{\\alpha x}(R_m\\cos\\beta x+S_m\\sin\\beta x)$，$m=\\max(l,n)$，$\\alpha\\pm i\\beta$ 为特征根时 $k=1$ 否则 $0$；$Q_m,R_m,S_m$ 为待定多项式，代入定系数。\n\n**Euler 方程** $x^2y''+pxy'+qy=f(x)$（$x>0$）令 $x=e^t$：$xy'=y_t$，$x^2y''=y_{tt}-y_t$，特征方程 $r(r-1)+pr+q=0$；$x<0$ 用 $\\vert x\\vert$ 或 $x=-e^t$。\n\n**应用题**：设变量 → 列方程与初值 → 求解 → 检验量纲与定义域。\n\n**关键句**：先判类型再套通解；特解遇共振乘 $x^k$，$k$ 由 $\\lambda$ 与特征根的关系定。"
   },
   {
    "id": "QK05.1:card.pitfalls",

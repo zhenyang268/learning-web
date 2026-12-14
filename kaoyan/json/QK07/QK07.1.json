@@ -33,7 +33,7 @@
    "type": "extension",
    "level": 2,
    "title": "古典、几何与伯努利概型",
-   "content": "古典概型：样本点有限等可能，$P(A)=\\frac{\\lvert A\\rvert}{\\lvert\\Omega\\rvert}$（分清有序/无序、放回/不放回）。几何概型：样本点均匀落在可度量区域 $\\Omega$，$P(A)=\\frac{m(A)}{m(\\Omega)}$（长度/面积/体积）。伯努利概型：$n$ 重独立重复试验，成功概率 $p$，成功次数 $X\\sim B(n,p)$，$P(X=k)=\\binom nk p^k(1-p)^{n-k}$。\n\n独立判定：$P(AB)=P(A)P(B)$，$P(B)>0$ 时等价于 $P(A\\mid B)=P(A)$；交为 $P(AB)=P(A)P(B)$，并为 $P(A\\cup B)=1-P(\\bar A)P(\\bar B)$；两两独立只查三个两两等式，相互独立还要 $P(ABC)=P(A)P(B)P(C)$。\n\n**关键句**：三种概型分别抓有限等可能、均匀测度、独立重复；套独立公式前先确认独立而非互斥。",
+   "content": "古典概型：样本点有限等可能，$P(A)=\\frac{\\lvert A\\rvert}{\\lvert\\Omega\\rvert}$（分清有序/无序、放回/不放回）。几何概型：样本点均匀落在可度量区域 $\\Omega$，$P(A)=\\frac{m(A)}{m(\\Omega)}$（长度/面积/体积）。伯努利概型：$n$ 重独立重复试验，成功概率 $p$，成功次数 $X\\sim B(n,p)$，$P(X=k)=\\binom nk p^k(1-p)^{n-k}$。\n\n独立判定：$P(AB)=P(A)P(B)$，$P(B)>0$ 时等价于 $P(A\\mid B)=P(A)$；若 $A,B$ 独立，则 $P(A\\cup B)=1-P(\\bar A)P(\\bar B)$；两两独立只查三个两两等式，相互独立还要 $P(ABC)=P(A)P(B)P(C)$（三个事件还需两两独立）。\n\n**关键句**：三种概型分别抓有限等可能、均匀测度、独立重复；套独立公式前先确认独立而非互斥。",
    "links": [
     "PS01.0",
     "DM07.1"
@@ -55,7 +55,7 @@
    "type": "extension",
    "level": 2,
    "title": "常见连续分布",
-   "content": "密度 $f\\ge0$，$\\int_{-\\infty}^{+\\infty}f(x)\\,dx=1$；$F(x)=\\int_{-\\infty}^xf(t)\\,dt$ 连续，$f$ 连续点 $F'(x)=f(x)$。任意 $c$ 有 $P(X=c)=0$，端点不影响：$P(a<X<b)=P(a\\le X\\le b)=\\int_a^bf(x)\\,dx$；改密度个别点的值不改变分布，密度值不是概率。\n\n| 分布 | 密度 |\n|---|---|\n| 均匀 $U(a,b)$ | $\\frac1{b-a}$，$a<x<b$ |\n| 指数 $E(\\lambda)$ | $\\lambda e^{-\\lambda x}$，$x>0$ |\n| 正态 $N(\\mu,\\sigma^2)$ | $\\frac1{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$ |\n\n指数分布无记忆性：$P(X>s+t\\mid X>s)=P(X>t)=e^{-\\lambda t}$（$s,t>0$）。正态标准化 $Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$，分布函数 $\\Phi$，对称 $\\Phi(-x)=1-\\Phi(x)$；$P(\\lvert X-\\mu\\rvert<3\\sigma)\\approx0.9973$（$3\\sigma$ 原则）。\n\n**关键句**：连续型概率用密度积分或 $F(b)-F(a)$，不看单点密度值；正态求概率先标准化，再用 $\\Phi$ 与对称性。",
+   "content": "密度 $f\\ge0$，$\\int_{-\\infty}^{+\\infty}f(x)\\,dx=1$；$F(x)=\\int_{-\\infty}^xf(t)\\,dt$ 连续，$f$ 连续点 $F'(x)=f(x)$。任意 $c$ 有 $P(X=c)=0$，端点不影响：$P(a<X<b)=P(a\\le X\\le b)=\\int_a^bf(x)\\,dx$；改密度个别点的值不改变分布，密度值不是概率。\n\n| 分布 | 密度 |\n|---|---|\n| 均匀 $U(a,b)$ | $\\frac1{b-a}$，$a<x<b$；其他为 $0$ |\n| 指数 $E(\\lambda)$ | $\\lambda e^{-\\lambda x}$，$x>0$ |\n| 正态 $N(\\mu,\\sigma^2)$ | $\\frac1{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$ |\n\n指数分布无记忆性：$P(X>s+t\\mid X>s)=P(X>t)=e^{-\\lambda t}$（$s,t>0$）。正态标准化 $Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$，分布函数 $\\Phi$，对称 $\\Phi(-x)=1-\\Phi(x)$；$P(\\lvert X-\\mu\\rvert<3\\sigma)\\approx0.9973$（$3\\sigma$ 原则）。\n\n**关键句**：连续型概率用密度积分或 $F(b)-F(a)$，不看单点密度值；正态求概率先标准化，再用 $\\Phi$ 与对称性。",
    "links": [
     "PS02.0",
     "DM07.1"
